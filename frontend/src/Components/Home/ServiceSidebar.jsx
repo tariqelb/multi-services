@@ -40,6 +40,10 @@ import {
     Inventory2Outlined,
     SellOutlined,
     PersonSearchOutlined,
+    NearMeOutlined,
+    ReceiptLongOutlined,
+    ForkRightOutlined,
+    AddRoadOutlined,
 } from "@mui/icons-material";
 
 // Icons for the service items (items[].icon).
@@ -79,6 +83,13 @@ const ITEM_ICONS = {
     aboutAccount: ManageAccountsOutlined,
     myAccount: AccountCircleOutlined,
     lookPart: ManageSearchOutlined,
+    // Driver (taxi)
+    taxi: LocalTaxiOutlined,
+    askTaxi: NearMeOutlined,
+    myRides: ReceiptLongOutlined,
+    sharedTrips: ForkRightOutlined,
+    postTrip: AddRoadOutlined,
+    driverProfile: ManageAccountsOutlined,
 };
 
 import { useLocation, useNavigate } from "react-router-dom";

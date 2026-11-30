@@ -67,7 +67,7 @@ const services = [
     {
         id: "driver",
         label: "Driver",
-        path: "/driver/description",
+        path: "/driver",
         icon: CarTaxiFront,
         paths: ["/driver"],
     },

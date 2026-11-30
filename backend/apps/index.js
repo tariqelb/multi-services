@@ -7,8 +7,9 @@
 import property from "./property/index.js";
 import vehicles from "./vehicles/index.js";
 import workers from "./workers/index.js";
+import driver from "./driver/index.js";
 import main from "./main/index.js";
 
-export const services = [property, vehicles, workers, main];
+export const services = [property, vehicles, workers, driver, main];
 
 export default services;

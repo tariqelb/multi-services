@@ -78,6 +78,19 @@ export const WORKER_NAV = [
     { path: "/daily-worker/materials/mine", exact: true, labelKey: "workersApp.sidebar.myMaterials", label: "My material", icon: "myMaterials" },
 ];
 
+// Driver (taxi): ask for a taxi, drivers, shared trips; then the driver's pages.
+export const DRIVER_NAV = [
+    // Find
+    { path: "/driver", exact: true, labelKey: "driverApp.nav.drivers", label: "Taxi drivers", icon: "taxi" },
+    { path: "/driver/request", exact: true, labelKey: "driverApp.nav.ask", label: "Ask for a taxi", icon: "askTaxi" },
+    { path: "/driver/rides", match: /^\/driver\/rides(\/[^/]+)?$/, labelKey: "driverApp.nav.myRides", label: "My rides", icon: "myRides" },
+    { path: "/driver/trips", match: /^\/driver\/trips(\/(?!new$)[^/]+(\/edit)?)?$/, labelKey: "driverApp.nav.trips", label: "Shared trips", icon: "sharedTrips" },
+    // Driver
+    { path: "/driver/requests", exact: true, labelKey: "driverApp.nav.requests", label: "Ride requests", icon: "requestBoard" },
+    { path: "/driver/trips/new", exact: true, labelKey: "driverApp.nav.postTrip", label: "Post a trip", icon: "postTrip" },
+    { path: "/driver/me", match: /^\/driver\/(me|publish)$/, labelKey: "driverApp.nav.myProfile", label: "My driver profile", icon: "driverProfile" },
+];
+
 export const SERVICE_NAVIGATION = [
     {
         id: "vehicles",
@@ -94,6 +107,22 @@ export const SERVICE_NAVIGATION = [
             publication: "/vehicles/mine",
             saved: "/vehicles/saved",
             alert: "/vehicles/alerts",
+        },
+    },
+    {
+        id: "driver",
+        prefixes: ["/driver"],
+        titleKey: "driverApp.topbar.title",
+        title: "Taxi",
+        icon: "taxi",
+        home: "/driver",
+        nav: DRIVER_NAV,
+        descriptionPath: "",
+        menu: {
+            profile: "/driver/me",
+            publication: "/driver/rides",
+            saved: null,
+            alert: null,
         },
     },
     {

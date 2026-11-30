@@ -83,6 +83,17 @@ import SparePartDetailsPage from "./Apps/vehicles/SpareParts/SparePartDetailsPag
 import DailyWorkerDescription from "./Apps/DailyWorker/Components/Descriprion/Description";
 import DeliveryManDescription from "./Apps/DelivryMan/Components/Descriprion/Description";
 import DriverDescription from "./Apps/Driver/Components/Descriprion/Description";
+import DriversPage from "./Apps/Driver/List/DriversPage";
+import RequestRidePage from "./Apps/Driver/Rides/RequestRidePage";
+import MyRidesPage from "./Apps/Driver/Rides/MyRidesPage";
+import RideDetailsPage from "./Apps/Driver/Rides/RideDetailsPage";
+import DriverRequestsPage from "./Apps/Driver/Rides/DriverRequestsPage";
+import DriverProfileForm from "./Apps/Driver/Profile/DriverProfileForm";
+import MyDriverProfile from "./Apps/Driver/Profile/MyDriverProfile";
+import DriverDetailsPage from "./Apps/Driver/Profile/DriverDetailsPage";
+import TripsPage from "./Apps/Driver/Trips/TripsPage";
+import TripForm from "./Apps/Driver/Trips/TripForm";
+import TripDetailsPage from "./Apps/Driver/Trips/TripDetailsPage";
 import ServicesCompaniesDescription from "./Apps/Services&Companies/Components/Description/Description";
 
 
@@ -153,7 +164,7 @@ import PublicationsReviewSection from "./Apps/Property/PublicationReviews/Public
 import FeedbackSection from "./Components/Admin/FeedbackReviews/FeedbackSection";
 
 import ServiceSidebar from "./Components/Home/ServiceSidebar";
-import { VEHICLE_NAV, WORKER_NAV } from "./Components/Home/serviceNavigation";
+import { DRIVER_NAV, VEHICLE_NAV, WORKER_NAV } from "./Components/Home/serviceNavigation";
 import { DASHBOARD_NAV, isDashboardPath } from "./Components/Dashboard/dashboardNavigation";
 import AboutServicePage from "./Components/Dashboard/About/AboutServicePage";
 import AdminSidebar from "./Components/Admin/AdminSidebar";
@@ -264,8 +275,11 @@ function DashboardLayout() {
         {
             prefix: "/driver",
             title: "Driver",
-            descriptionPath: "/driver/description",
+            // No "Description" entry: the Driver About page is in the dashboard sidebar.
+            descriptionPath: "",
             translationKey: "driver",
+            items: DRIVER_NAV,
+            itemsFirst: true,
         },
         {
             prefix: "/services-companies",
@@ -920,6 +934,19 @@ const router = createBrowserRouter([
                 path: "/driver/description",
                 element: <DriverDescription />,
             },
+            // Driver (taxi): fixed paths first, /driver/:id last.
+            { path: "/driver", element: <DriversPage /> },
+            { path: "/driver/request", element: <RequestRidePage /> },
+            { path: "/driver/rides", element: <MyRidesPage /> },
+            { path: "/driver/rides/:id", element: <RideDetailsPage /> },
+            { path: "/driver/requests", element: <DriverRequestsPage /> },
+            { path: "/driver/publish", element: <DriverProfileForm /> },
+            { path: "/driver/me", element: <MyDriverProfile /> },
+            { path: "/driver/trips", element: <TripsPage /> },
+            { path: "/driver/trips/new", element: <TripForm /> },
+            { path: "/driver/trips/:id", element: <TripDetailsPage /> },
+            { path: "/driver/trips/:id/edit", element: <TripForm /> },
+            { path: "/driver/:id", element: <DriverDetailsPage /> },
             {
                 path: "/services-companies/description",
                 element: <ServicesCompaniesDescription />,
