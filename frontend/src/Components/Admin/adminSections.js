@@ -19,6 +19,8 @@ export const ADMIN_GROUPS = [
         items: [
             { section: "users", path: "/admin/users", labelKey: "adminPanel.items.users", label: "Users", icon: "users" },
             { section: "visits", path: "/admin/visits", labelKey: "adminPanel.items.visits", label: "Visits", icon: "visits" },
+            // Feedback and reports about the whole application (was in Property).
+            { section: "feedback", path: "/admin/feedback", labelKey: "sidebar.feedbackReviews", label: "Feedback Reviews", icon: "feedback" },
             { section: "roles", path: "/admin/roles", labelKey: "adminPanel.items.roles", label: "Roles & access", icon: "roles", adminOnly: true },
         ],
     },
@@ -33,7 +35,6 @@ export const ADMIN_GROUPS = [
             { section: "knowledge", path: "/admin/knowledge", labelKey: "sidebar.knowledgeManagement", label: "Knowledge Management", icon: "knowledge" },
             { section: "propertyPublications", path: "/admin/publications", labelKey: "sidebar.publicationReviews", label: "Publication Reviews", icon: "publications" },
             { section: "propertyPublications", path: "/admin/portfolio", labelKey: "portfolioReview.navItem", label: "Portfolio Reviews", icon: "portfolio" },
-            { section: "feedback", path: "/admin/feedback", labelKey: "sidebar.feedbackReviews", label: "Feedback Reviews", icon: "feedback" },
             { section: "propertyRequests", path: "/admin/property/requests", labelKey: "requests.admin.navItem", label: "Requests", icon: "requests" },
         ],
     },
@@ -56,13 +57,18 @@ export const ADMIN_GROUPS = [
         label: "Daily Worker",
         icon: "dailyWorker",
         items: [
+            { section: "workerStatistics", path: "/admin/daily-worker/statistics", labelKey: "sidebar.statistics", label: "Statistics", icon: "statistics" },
             { section: "workerPublications", path: "/admin/daily-worker/publications", labelKey: "sidebar.publicationReviews", label: "Publication Reviews", icon: "publications" },
+            { section: "workerPublications", path: "/admin/daily-worker/jobs", labelKey: "workersApp.admin.jobsNav", label: "Job requests", icon: "requests" },
+            { section: "workerPublications", path: "/admin/daily-worker/materials", labelKey: "workersApp.admin.materialsNav", label: "Material market", icon: "materials" },
+            { section: "workerPublications", path: "/admin/daily-worker/wanted", labelKey: "workersApp.admin.wantedNav", label: "Wanted ads", icon: "wanted" },
             { section: "workerPublications", path: "/admin/daily-worker/portfolio", labelKey: "portfolioReview.navItem", label: "Portfolio Reviews", icon: "portfolio" },
+            { section: "workerExternalProfiles", path: "/admin/daily-worker/external-profiles", labelKey: "workerExternal.admin.navItem", label: "External profiles", icon: "externalListings" },
         ],
     },
     // Other services: no admin pages yet.
-    { id: "deliveryMan", labelKey: "adminPanel.groups.deliveryMan", label: "Delivery Man", icon: "deliveryMan", items: [] },
     { id: "driver", labelKey: "adminPanel.groups.driver", label: "Driver", icon: "driver", items: [] },
+    { id: "deliveryMan", labelKey: "adminPanel.groups.deliveryMan", label: "Delivery Man", icon: "deliveryMan", items: [] },
     { id: "servicesCompanies", labelKey: "adminPanel.groups.servicesCompanies", label: "Services & Companies", icon: "servicesCompanies", items: [] },
 ];
 

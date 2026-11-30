@@ -1,0 +1,351 @@
+[
+    {
+        "sourceName": "Mo9ef",
+        "hostnames": [
+            "mo9ef.ma",
+            "www.mo9ef.ma"
+        ],
+        "pathPrefix": "/offre/",
+        "linkPattern": "^/offre/[^/]+/?$",
+        "listPageUrls": [
+            "https://mo9ef.ma/trouver-mallam/"
+        ],
+        "search": {
+            "note": "Profile pages: /offre/<trade-name-city>/. Trade pages: /trouver-mallam/<trade>/ (no city filter). Check with Test before relying on it.",
+            "trades": [
+                "plumber",
+                "electrician",
+                "painter",
+                "carpenter"
+            ],
+            "templates": [
+                {
+                    "url": "/trouver-mallam/{trade}/"
+                },
+                {
+                    "url": "/trouver-mallam/"
+                }
+            ],
+            "maps": {
+                "trade": {
+                    "plumber": "plombier",
+                    "electrician": "electricien",
+                    "painter": "peintre",
+                    "carpenter": "menuisier"
+                }
+            },
+            "resultLinkPattern": "^/offre/[^/]+/?$"
+        },
+        "robots": {
+            "allowed": true,
+            "reason": "robots-allow",
+            "checkedAt": "2026-11-29T16:35:31.947Z"
+        },
+        "lastCollectedAt": "2026-11-29T16:36:05.492Z",
+        "lastCollectSummary": {
+            "requested": 10,
+            "saved": 10,
+            "alreadyInDb": 0,
+            "skippedNoTitle": 0,
+            "skippedNotWorker": 1,
+            "failed": 0,
+            "status": "completed"
+        }
+    },
+    {
+        "sourceName": "Khadamat Services",
+        "hostnames": [
+            "khadamatservices.ma",
+            "www.khadamatservices.ma"
+        ],
+        "pathPrefix": "/fr/pro/",
+        "linkPattern": "^/fr/pro/pro_[0-9a-f]{32}/?$",
+        "listPageUrls": [
+            "https://khadamatservices.ma/fr/pros"
+        ],
+        "search": {
+            "note": "Profile pages: /fr/pro/pro_<id>. Results: /fr/pros/<city>/<trade> (cities: casablanca, rabat-sale-temara, tanger) or /fr/pros/service/<trade>.",
+            "trades": [
+                "hvac",
+                "electrician",
+                "painter",
+                "plumber"
+            ],
+            "templates": [
+                {
+                    "url": "/fr/pros/{city}/{trade}"
+                },
+                {
+                    "url": "/fr/pros/service/{trade}"
+                },
+                {
+                    "url": "/fr/pros"
+                }
+            ],
+            "maps": {
+                "trade": {
+                    "hvac": "climatisation-froid",
+                    "electrician": "electricite",
+                    "painter": "peintre",
+                    "plumber": "plomberie"
+                },
+                "city": {
+                    "Casablanca": "casablanca",
+                    "Rabat": "rabat-sale-temara",
+                    "Sale": "rabat-sale-temara",
+                    "Temara": "rabat-sale-temara",
+                    "Tanger": "tanger"
+                }
+            },
+            "resultLinkPattern": "^/fr/pro/pro_[0-9a-f]{32}/?$"
+        },
+        "robots": {
+            "allowed": true,
+            "reason": "robots-allow",
+            "checkedAt": "2026-11-29T16:37:42.727Z"
+        },
+        "lastCollectedAt": "2026-11-29T16:38:04.232Z",
+        "lastCollectSummary": {
+            "requested": 10,
+            "saved": 10,
+            "alreadyInDb": 0,
+            "skippedNoTitle": 0,
+            "skippedNotWorker": 0,
+            "failed": 0,
+            "status": "completed"
+        }
+    },
+    {
+        "sourceName": "7rafti",
+        "hostnames": [
+            "7rafti.net",
+            "www.7rafti.net"
+        ],
+        "pathPrefix": "/ar/artisans/",
+        "linkPattern": "^/ar/artisans/[^/?]+/?$",
+        "listPageUrls": [
+            "https://7rafti.net/ar/artisans"
+        ],
+        "search": {
+            "note": "Profile pages: /ar/artisans/<name>. Results: /ar/artisans?category=<slug>&ville=<city>. Next pages are loaded with JavaScript: only the first page is read.",
+            "trades": [
+                "electrician",
+                "carpenter",
+                "mason",
+                "painter",
+                "plasterer"
+            ],
+            "templates": [
+                {
+                    "url": "/ar/artisans?category={trade}&ville={city}"
+                }
+            ],
+            "maps": {
+                "trade": {
+                    "electrician": "electrician",
+                    "carpenter": "carpenter",
+                    "mason": "construction",
+                    "painter": "painter",
+                    "plasterer": "plasterer",
+                    "any": ""
+                }
+            },
+            "resultLinkPattern": "^/ar/artisans/[^/?]+/?$"
+        },
+        "robots": {
+            "allowed": true,
+            "reason": "robots-allow",
+            "checkedAt": "2026-11-29T16:42:21.938Z"
+        },
+        "lastCollectedAt": "2026-11-29T16:43:49.447Z",
+        "lastCollectSummary": {
+            "requested": 10,
+            "saved": 10,
+            "alreadyInDb": 0,
+            "skippedNoTitle": 0,
+            "skippedNotWorker": 35,
+            "failed": 0,
+            "status": "completed"
+        }
+    },
+    {
+        "sourceName": "Maghrebna",
+        "hostnames": [
+            "maghrebna.ma",
+            "www.maghrebna.ma"
+        ],
+        "pathPrefix": "/listing/",
+        "linkPattern": "^/listing/[^/]+/?$",
+        "useSitemap": false,
+        "listPageUrls": [
+            "https://maghrebna.ma/listings/?_listing_type=service"
+        ],
+        "search": {
+            "note": "General directory (tourism, cars, hotels, services): only its service listings are read, and each page is checked (hotels, cars and tours are left out).",
+            "templates": [
+                {
+                    "url": "/listings/?_listing_type=service"
+                }
+            ],
+            "resultLinkPattern": "^/listing/[^/]+/?$"
+        },
+        "robots": {
+            "allowed": true,
+            "reason": "robots-allow",
+            "checkedAt": "2026-11-29T20:34:50.206Z"
+        },
+        "lastCollectedAt": "2026-11-29T20:35:12.138Z",
+        "lastCollectSummary": {
+            "requested": 10,
+            "saved": 0,
+            "alreadyInDb": 0,
+            "skippedNoTitle": 0,
+            "skippedNotWorker": 4,
+            "failed": 0,
+            "status": "completed"
+        }
+    },
+    {
+        "sourceName": "Taskit",
+        "hostnames": [
+            "taskit.ma",
+            "www.taskit.ma"
+        ],
+        "pathPrefix": "/",
+        "note": "The providers page (/fr/explore/providers) is built with JavaScript: no profile link can be read. Live search uses the search engine only (BRAVE_SEARCH_API_KEY).",
+        "robots": {
+            "allowed": true,
+            "reason": "robots-allow",
+            "checkedAt": "2026-11-29T21:03:30.015Z"
+        },
+        "lastCollectedAt": "2026-11-29T21:03:31.930Z",
+        "lastCollectSummary": {
+            "requested": 10,
+            "saved": 0,
+            "alreadyInDb": 0,
+            "skippedNoTitle": 0,
+            "skippedNotWorker": 0,
+            "failed": 0,
+            "status": "completed"
+        }
+    },
+    {
+        "sourceName": "AlloKhadma",
+        "hostnames": [
+            "allokhadma.com",
+            "www.allokhadma.com"
+        ],
+        "pathPrefix": "/",
+        "note": "Mobile app only: the website is a landing page without worker profiles. Nothing can be collected; the live search can only use the search engine (BRAVE_SEARCH_API_KEY).",
+        "robots": {
+            "allowed": true,
+            "reason": "no-robots",
+            "checkedAt": "2026-11-29T20:36:08.337Z"
+        },
+        "lastCollectedAt": "2026-11-29T20:36:10.449Z",
+        "lastCollectSummary": {
+            "requested": 10,
+            "saved": 0,
+            "alreadyInDb": 0,
+            "skippedNoTitle": 0,
+            "skippedNotWorker": 0,
+            "failed": 0,
+            "status": "completed"
+        }
+    },
+    {
+        "sourceName": "Qarib",
+        "hostnames": [
+            "qarib.ma",
+            "www.qarib.ma"
+        ],
+        "pathPrefix": "/",
+        "note": "Mobile app only: the website is a landing page without worker profiles. Nothing can be collected; the live search can only use the search engine (BRAVE_SEARCH_API_KEY).",
+        "robots": {
+            "allowed": true,
+            "reason": "robots-allow",
+            "checkedAt": "2026-11-29T20:36:23.941Z"
+        },
+        "lastCollectedAt": "2026-11-29T20:36:25.397Z",
+        "lastCollectSummary": {
+            "requested": 10,
+            "saved": 0,
+            "alreadyInDb": 0,
+            "skippedNoTitle": 0,
+            "skippedNotWorker": 0,
+            "failed": 0,
+            "status": "completed"
+        }
+    },
+    {
+        "sourceName": "M3almi",
+        "hostnames": [
+            "m3almi.ma",
+            "www.m3almi.ma"
+        ],
+        "pathPrefix": "/",
+        "note": "Single-page application built with JavaScript: no profile link can be read. Live search uses the search engine only (BRAVE_SEARCH_API_KEY).",
+        "robots": {
+            "allowed": true,
+            "reason": "robots-allow",
+            "checkedAt": "2026-11-29T20:36:40.134Z"
+        },
+        "lastCollectedAt": "2026-11-29T20:36:44.197Z",
+        "lastCollectSummary": {
+            "requested": 10,
+            "saved": 0,
+            "alreadyInDb": 0,
+            "skippedNoTitle": 0,
+            "skippedNotWorker": 0,
+            "failed": 0,
+            "status": "completed"
+        }
+    },
+    {
+        "sourceName": "Khedemlidaba",
+        "hostnames": [
+            "khedemlidaba.ma",
+            "www.khedemlidaba.ma"
+        ],
+        "pathPrefix": "/",
+        "note": "The website did not answer (checked November 2026). Nothing can be collected until it is back online.",
+        "robots": {
+            "allowed": true,
+            "reason": "no-robots",
+            "checkedAt": "2026-11-29T20:36:53.530Z"
+        },
+        "lastCollectedAt": "2026-11-29T20:36:53.744Z",
+        "lastCollectSummary": {
+            "requested": 10,
+            "saved": 0,
+            "alreadyInDb": 0,
+            "skippedNoTitle": 0,
+            "skippedNotWorker": 0,
+            "failed": 0,
+            "status": "completed"
+        }
+    },
+    {
+        "sourceName": "achno",
+        "hostnames": [
+            "achno.ma",
+            "www.achno.ma"
+        ],
+        "pathPrefix": "/services/",
+        "robots": {
+            "allowed": true,
+            "reason": "robots-allow",
+            "checkedAt": "2026-11-30T16:15:54.146Z"
+        },
+        "lastCollectedAt": "2026-11-30T16:15:57.200Z",
+        "lastCollectSummary": {
+            "requested": 10,
+            "saved": 0,
+            "alreadyInDb": 10,
+            "skippedNoTitle": 0,
+            "skippedNotWorker": 0,
+            "failed": 0,
+            "status": "completed"
+        }
+    }
+]

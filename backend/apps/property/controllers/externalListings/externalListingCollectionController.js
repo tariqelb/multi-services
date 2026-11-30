@@ -8,6 +8,8 @@
 //   POST   /api/property/external-listings/collect-site             { website, count } start a collection
 //   GET    /api/property/external-listings/collect-site/status      live progress + recent runs
 //   POST   /api/property/external-listings/collect-site/cancel      stop the running collection
+//   GET    /api/property/external-listings/websites/:hostname/listings         every listing of a website (links)
+//   POST   /api/property/external-listings/websites/:hostname/listings/remove  { ids, remember } delete chosen listings
 
 import ExternalListing from "../../models/ExternalListing.js";
 import {
@@ -22,6 +24,8 @@ import {
     startCollectionJob,
 } from "../../services/externalListings/siteCollector.js";
 import { isAvailabilityCheckRunning } from "../../services/externalListings/availabilityChecker.js";
+import { websiteListingsHandlers } from "../../../main/services/externalWebsiteListings.js";
+import { removeListings } from "../../services/externalListings/removedListings.js";
 
 function stripWww(hostname) {
     return String(hostname || "").toLowerCase().replace(/^www\./, "");
@@ -223,3 +227,13 @@ export async function cancelWebsiteCollection(req, res) {
             : "No collection is running.",
     });
 }
+
+// Admin: open a website card, see its listings, delete the chosen ones
+// (even if they are still available on the website).
+export const { listWebsiteListings, removeWebsiteListings } = websiteListingsHandlers({
+    Model: ExternalListing,
+    getSources: getSupportedSources,
+    removeListings,
+    extraFields: "listingType propertyType",
+    log: "[ExternalListings]",
+});

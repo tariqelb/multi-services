@@ -20,7 +20,6 @@ import {
     HomeWork,
     Hotel,
     LibraryBooksOutlined,
-    LocalShippingOutlined,
     LocalTaxiOutlined,
     ManageSearch,
     MenuBook,
@@ -35,6 +34,7 @@ import {
     TravelExplore,
     TwoWheelerOutlined,
 } from "@mui/icons-material";
+import { DeliveryRiderSvgIcon } from "../../ui/icons/DeliveryRiderIcon";
 
 /** Profile menu of the top bar (same order as in TopBar). */
 export const MENU_ITEMS = [
@@ -99,8 +99,8 @@ export const ABOUT_SERVICES = [
     // Not available yet: a short description and the link to its presentation page.
     { id: "services-companies", status: "soon", Icon: BusinessCenterOutlined, color: "#7C3AED", home: "/services-companies/description" },
     { id: "daily-worker", status: "soon", Icon: EngineeringOutlined, color: "#0D9488", home: "/daily-worker/description" },
-    { id: "delivery-man", status: "soon", Icon: LocalShippingOutlined, color: "#DB2777", home: "/delivery-man/description" },
     { id: "driver", status: "soon", Icon: LocalTaxiOutlined, color: "#CA8A04", home: "/driver/description" },
+    { id: "delivery-man", status: "soon", Icon: DeliveryRiderSvgIcon, color: "#DB2777", home: "/delivery-man/description" },
 ];
 
 /** Translation key of a service ("services-companies" -> "servicesCompanies"). */

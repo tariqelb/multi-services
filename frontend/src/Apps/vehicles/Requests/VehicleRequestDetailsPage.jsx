@@ -160,7 +160,7 @@ export default function VehicleRequestDetailsPage() {
 
             {data && (
                 <Stack spacing={3}>
-                    <VehicleRequestCard request={data.request} badges={!data.isOwner && data.matchesMyProfile ? <Chip size="small" color="primary" variant="outlined" label={t("requests.details.matchesYou", "Matches your settings")} /> : null} />
+                    <VehicleRequestCard request={data.request} showPhotos badges={!data.isOwner && data.matchesMyProfile ? <Chip size="small" color="primary" variant="outlined" label={t("requests.details.matchesYou", "Matches your settings")} /> : null} />
 
                     {data.isOwner ? (
                         <OwnerView data={data} onChanged={reload} />

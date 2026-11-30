@@ -824,12 +824,12 @@ const sendMail = async ({ to, subject, text, html }) => {
 };
 
 /** A new request matches the professional's settings. */
-export const sendRequestMatchEmail = async ({ to, language = "en", requestId, path, title, budget = "", message = "" }) => {
+export const sendRequestMatchEmail = async ({ to, language = "en", requestId, path, title, budget = "", message = "", settingsPath = "/setting" }) => {
     if (!to || !requestId) throw new Error("A recipient email and request are required.");
     const lang = normalizeLanguage(language);
     const t = requestTexts[lang];
     const url = `${getFrontendUrl()}${path || `/requests/${requestId}`}`;
-    const settingsUrl = `${getFrontendUrl()}/setting`;
+    const settingsUrl = `${getFrontendUrl()}${settingsPath}`;
 
     await sendMail({
         to,
@@ -852,18 +852,18 @@ export const sendRequestMatchEmail = async ({ to, language = "en", requestId, pa
 };
 
 /** Daily summary: several requests in one email. requests: [{ id, path, title, budget }], boardPath: the service's requests board */
-export const sendRequestDigestEmail = async ({ to, language = "en", requests = [], boardPath = "" }) => {
+export const sendRequestDigestEmail = async ({ to, language = "en", requests = [], boardPath = "", settingsPath = "/setting" }) => {
     if (!to || !requests.length) throw new Error("A recipient email and requests are required.");
     const lang = normalizeLanguage(language);
     const t = requestTexts[lang];
     const boardUrl = `${getFrontendUrl()}${boardPath || (requests.every((request) => String(request.path || "").startsWith("/vehicles")) ? "/vehicles/requests/board" : "/requests/board")}`;
-    const settingsUrl = `${getFrontendUrl()}/setting`;
     const lines = requests.map((request) => ({ ...request, url: `${getFrontendUrl()}${request.path || `/requests/${request.id}`}` }));
+    const customSettingsUrl = `${getFrontendUrl()}${settingsPath}`;
 
     await sendMail({
         to,
         subject: fill(t.digestSubject, { count: String(requests.length) }),
-        text: [t.digestHeading, "", ...lines.map((line) => `- ${line.title}${line.budget ? ` (${line.budget})` : ""}: ${line.url}`), "", `${t.settings}: ${settingsUrl}`].join("\n"),
+        text: [t.digestHeading, "", ...lines.map((line) => `- ${line.title}${line.budget ? ` (${line.budget})` : ""}: ${line.url}`), "", `${t.settings}: ${customSettingsUrl}`].join("\n"),
         html: makeEmailLayout({
             language: lang,
             heading: t.digestHeading,
@@ -879,7 +879,7 @@ export const sendRequestDigestEmail = async ({ to, language = "en", requests = [
                         )
                         .join("")}
                 </ul>
-                <p style="font-size:13px;color:#64748b"><a href="${escapeHtml(settingsUrl)}">${escapeHtml(t.settings)}</a></p>
+                <p style="font-size:13px;color:#64748b"><a href="${escapeHtml(customSettingsUrl)}">${escapeHtml(t.settings)}</a></p>
             `,
             buttonText: t.viewRequests,
             buttonUrl: boardUrl,

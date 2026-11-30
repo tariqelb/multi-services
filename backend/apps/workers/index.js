@@ -5,14 +5,27 @@
 // API under /api/workers.
 
 import router from "./routes/index.js";
+import { startJobRequestJobs } from "./jobs/jobRequestJobs.js";
+import { startExternalListingsCollectionJob } from "./jobs/externalProfilesCollectionJob.js";
+import { startExternalListingsAvailabilityJob } from "./jobs/externalProfilesAvailabilityJob.js";
 import { registerService } from "../main/services/serviceRegistry.js";
-import { getUserDetailStats, getUserListStats, onUserDeleted, userActivity, userListDefaults } from "./services/userHooks.js";
+import { getUserDetailStats, getUserListStats, getUserReviews, onUserDeleted, userActivity, userListDefaults } from "./services/userHooks.js";
 
-registerService("workers", { userListDefaults, userActivity, getUserListStats, getUserDetailStats, onUserDeleted });
+registerService("workers", { userListDefaults, userActivity, getUserListStats, getUserDetailStats, onUserDeleted, getUserReviews });
 
 export default {
     name: "workers",
     basePath: "/api/workers",
     router,
-    startJobs() {},
+    startJobs({ io } = {}) {
+        startJobRequestJobs(io);
+
+        // External profiles (Mo9ef, Khadamat Services, 7rafti...): nightly collection and weekly check, off by default.
+        if (process.env.WORKER_EXTERNAL_PROFILES_NIGHTLY_COLLECT === "true") {
+            startExternalListingsCollectionJob();
+        }
+        if (process.env.WORKER_EXTERNAL_PROFILES_WEEKLY_CHECK === "true") {
+            startExternalListingsAvailabilityJob();
+        }
+    },
 };

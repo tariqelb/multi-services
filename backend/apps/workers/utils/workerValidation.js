@@ -27,8 +27,12 @@ import {
     NAME_MAX,
     OFFER_DESCRIPTION_MAX,
     PAYMENT_TIMINGS,
+    PRICE_NOTE_MAX,
     PRICE_REQUIRED,
     PRICE_TYPES,
+    MAX_TRAVEL_FEE,
+    TRAVEL_FEES,
+    WORK_LOCATIONS,
     TEAM_MODES,
     WORK_DAYS,
     WORKPLACE_ADDRESS_MAX,
@@ -153,6 +157,27 @@ function buildOffer(raw = {}, index, errors) {
         offer.price = Math.round(price);
     }
 
+    // Price details (optional)
+    offer.negotiable = asBool(raw.negotiable);
+
+    const minimum = asNumber(raw.minimumCharge);
+    offer.minimumCharge = null;
+    if (minimum !== null && offer.priceType !== "quote") {
+        if (Number.isNaN(minimum) || minimum <= 0 || minimum > MAX_PRICE) errors[key("minimumCharge")] = "Enter a valid minimum in MAD.";
+        else offer.minimumCharge = Math.round(minimum);
+    }
+
+    const halfDay = asNumber(raw.halfDayPrice);
+    offer.halfDayPrice = null;
+    if (halfDay !== null && offer.priceType === "day") {
+        if (Number.isNaN(halfDay) || halfDay <= 0 || halfDay > MAX_PRICE) errors[key("halfDayPrice")] = "Enter a valid half-day price in MAD.";
+        else if (offer.price && halfDay >= offer.price) errors[key("halfDayPrice")] = "The half-day price must be lower than the day price.";
+        else offer.halfDayPrice = Math.round(halfDay);
+    }
+
+    offer.priceNote = cleanText(raw.priceNote, PRICE_NOTE_MAX + 1, { line: true });
+    if (offer.priceNote.length > PRICE_NOTE_MAX) errors[key("priceNote")] = `Up to ${PRICE_NOTE_MAX} characters.`;
+
     offer.paymentTiming = pick(String(raw.paymentTiming || ""), PAYMENT_TIMINGS, "");
     if (!offer.paymentTiming) errors[key("paymentTiming")] = "Choose when you are paid.";
 
@@ -247,6 +272,28 @@ export function buildWorkerProfile(body = {}) {
     } else {
         data.workplace = { kind: "", name: "", address: "", mapLink: "", keepImages: [] };
     }
+
+    // No workshop: optional link of his area, to appear on the workers map.
+    const areaLink = data.hasWorkplace ? "" : String(body.area?.mapLink ?? body.areaMapLink ?? "").trim();
+    if (areaLink && (!/^https?:\/\//i.test(areaLink) || areaLink.length > 500)) errors["area.mapLink"] = "Paste a Google Maps link (https://…).";
+    data.area = { mapLink: areaLink };
+
+    // Where clients hire him: at the client's place unless he has a workshop.
+    data.workLocation = data.hasWorkplace ? pick(String(body.workLocation || ""), WORK_LOCATIONS, "both") : "client";
+
+    // Travel to the client (not asked when he only works at his workshop).
+    if (data.workLocation === "workshop") {
+        data.travelFee = { type: "", amount: null };
+    } else {
+        const type = pick(String(body.travelFee?.type ?? body.travelFeeType ?? ""), TRAVEL_FEES, "free");
+        const amount = asNumber(body.travelFee?.amount ?? body.travelFeeAmount);
+        data.travelFee = { type, amount: null };
+        if (type === "fixed") {
+            if (amount === null || Number.isNaN(amount) || amount <= 0 || amount > MAX_TRAVEL_FEE) errors.travelFee = "Enter the travel fee in MAD.";
+            else data.travelFee.amount = Math.round(amount);
+        }
+    }
+    data.acceptsOtherCities = data.coverage === "morocco" ? false : asBool(body.acceptsOtherCities);
 
     // When
     data.workDays = WORK_DAYS.filter((day) => asList(body.workDays).map(String).includes(day));

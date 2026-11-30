@@ -34,6 +34,8 @@ import {
     startWebsiteCollection,
     getWebsiteCollectionStatus,
     cancelWebsiteCollection,
+    listWebsiteListings,
+    removeWebsiteListings,
 } from "../controllers/externalListings/externalListingCollectionController.js";
 
 import {
@@ -69,6 +71,10 @@ router.post(
     adminAccess("externalListings"),
     addCollectableWebsite
 );
+
+// Every listing of a website; delete the chosen ones.
+router.get("/websites/:hostname/listings", authMiddleware, adminAccess("externalListings"), listWebsiteListings);
+router.post("/websites/:hostname/listings/remove", authMiddleware, adminAccess("externalListings"), removeWebsiteListings);
 
 router.delete(
     "/websites/:hostname",

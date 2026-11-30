@@ -38,11 +38,31 @@ import PortfolioReview from "./Components/Admin/PortfolioReview";
 import VehicleStatisticsPage from "./Apps/vehicles/Admin/Statistics/VehicleStatisticsPage";
 // Daily worker service
 import WorkersPage from "./Apps/DailyWorker/List/WorkersPage";
+import WorkerSearchPage from "./Apps/DailyWorker/Search/WorkerSearchPage";
+import WorkersMapPage from "./Apps/DailyWorker/WorkerMap/WorkersMapPage";
 import WorkerDetailsPage from "./Apps/DailyWorker/Details/WorkerDetailsPage";
 import WorkerByUserRedirect from "./Apps/DailyWorker/Details/WorkerByUserRedirect";
 import WorkerProfileForm from "./Apps/DailyWorker/Form/WorkerProfileForm";
 import MyWorkerProfile from "./Apps/DailyWorker/MyProfile/MyWorkerProfile";
 import WorkerPublicationsReview from "./Apps/DailyWorker/Admin/WorkerPublicationsReview";
+import JobRequestsReview from "./Apps/DailyWorker/Admin/JobRequestsReview";
+import MaterialsReview from "./Apps/DailyWorker/Admin/MaterialsReview";
+import WantedReview from "./Apps/DailyWorker/Admin/WantedReview";
+import WantedPage from "./Apps/DailyWorker/Materials/WantedPage";
+import WantedForm from "./Apps/DailyWorker/Materials/WantedForm";
+import WantedDetails from "./Apps/DailyWorker/Materials/WantedDetails";
+import MyWorkerPublications from "./Apps/DailyWorker/MyProfile/MyWorkerPublications";
+import WorkerExternalProfilesPage from "./Apps/DailyWorker/ExternalProfiles/WorkerExternalProfilesPage";
+import WorkerExternalProfileSources from "./Apps/DailyWorker/ExternalProfiles/WorkerExternalProfileSources";
+import WorkerStatisticsPage from "./Apps/DailyWorker/Admin/Statistics/WorkerStatisticsPage";
+import MaterialsPage from "./Apps/DailyWorker/Materials/MaterialsPage";
+import MaterialForm from "./Apps/DailyWorker/Materials/MaterialForm";
+import MaterialDetails from "./Apps/DailyWorker/Materials/MaterialDetails";
+import MyMaterials from "./Apps/DailyWorker/Materials/MyMaterials";
+import JobRequestForm from "./Apps/DailyWorker/Jobs/JobRequestForm";
+import MyJobRequests from "./Apps/DailyWorker/Jobs/MyJobRequests";
+import JobsForMe from "./Apps/DailyWorker/Jobs/JobsForMe";
+import JobRequestDetails from "./Apps/DailyWorker/Jobs/JobRequestDetails";
 import VehicleReviewsPage from "./Apps/vehicles/Reviews/VehicleReviewsPage";
 import SavedVehiclesPage from "./Apps/vehicles/Saved/SavedVehiclesPage";
 import SparePartsPage from "./Apps/vehicles/SpareParts/SparePartsPage";
@@ -79,7 +99,8 @@ import SavedPage from "./Apps/Property/saved/SavedPage";
 import Alert from "./Apps/Property/Alert/Alert";
 import NotificationPage from "./Apps/Property/Notification/NotificationPage";
 import SettingPage from "./Components/Settings/SettingsPage";
-import FeedbackPage from "./Apps/Property/Feedback/FeedbackPage";
+import FeedbackPage from "./Components/Feedback/FeedbackPage";
+import AccountPage from "./Components/Account/AccountPage";
 
 // Roommate components
 import RoommatePage from "./Apps/Property/roommate/RoommatePage";
@@ -129,7 +150,7 @@ import { AboutPage, ContactPage, PrivacyPage, TermsPage } from "./Components/Inf
 
 
 import PublicationsReviewSection from "./Apps/Property/PublicationReviews/PublicationsReviewSection";
-import FeedbackSection from "./Apps/Property/FeedbackReviews/FeedbackSection";
+import FeedbackSection from "./Components/Admin/FeedbackReviews/FeedbackSection";
 
 import ServiceSidebar from "./Components/Home/ServiceSidebar";
 import { VEHICLE_NAV, WORKER_NAV } from "./Components/Home/serviceNavigation";
@@ -217,7 +238,8 @@ function DashboardLayout() {
         {
             prefix: "/daily-worker",
             title: "Daily Worker",
-            descriptionPath: "/daily-worker/description",
+            // No "Description" entry: the Daily worker About page is in the dashboard sidebar.
+            descriptionPath: "",
             translationKey: "dailyWorker",
             items: WORKER_NAV,
             itemsFirst: true,
@@ -609,6 +631,8 @@ const router = createBrowserRouter([
                 path: "/feedback",
                 element: <FeedbackPage />,
             },
+            // My account (main service): every service at a glance, my reviews.
+            { path: "/account", element: <AccountPage /> },
 
             // -----------------------------------------------------------------
             // External listings
@@ -702,6 +726,46 @@ const router = createBrowserRouter([
                 element: (
                     <AdminRoute section="workerPublications">
                         <WorkerPublicationsReview />
+                    </AdminRoute>
+                ),
+            },
+            {
+                path: "/admin/daily-worker/jobs",
+                element: (
+                    <AdminRoute section="workerPublications">
+                        <JobRequestsReview />
+                    </AdminRoute>
+                ),
+            },
+            {
+                path: "/admin/daily-worker/materials",
+                element: (
+                    <AdminRoute section="workerPublications">
+                        <MaterialsReview />
+                    </AdminRoute>
+                ),
+            },
+            {
+                path: "/admin/daily-worker/wanted",
+                element: (
+                    <AdminRoute section="workerPublications">
+                        <WantedReview />
+                    </AdminRoute>
+                ),
+            },
+            {
+                path: "/admin/daily-worker/statistics",
+                element: (
+                    <AdminRoute section="workerStatistics">
+                        <WorkerStatisticsPage />
+                    </AdminRoute>
+                ),
+            },
+            {
+                path: "/admin/daily-worker/external-profiles",
+                element: (
+                    <AdminRoute section="workerExternalProfiles">
+                        <WorkerExternalProfileSources />
                     </AdminRoute>
                 ),
             },
@@ -824,9 +888,29 @@ const router = createBrowserRouter([
             },
             // Daily worker: find a worker, publish / manage my worker profile.
             { path: "/daily-worker", element: <WorkersPage /> },
+            { path: "/daily-worker/map", element: <WorkersMapPage /> },
+            { path: "/daily-worker/search", element: <WorkerSearchPage /> },
+            { path: "/daily-worker/external", element: <WorkerExternalProfilesPage /> },
             { path: "/daily-worker/publish", element: <WorkerProfileForm /> },
             { path: "/daily-worker/me", element: <MyWorkerProfile /> },
             { path: "/daily-worker/user/:userId", element: <WorkerByUserRedirect /> },
+            // Job requests: clients post, matching workers answer.
+            { path: "/daily-worker/jobs/new", element: <JobRequestForm /> },
+            { path: "/daily-worker/jobs/mine", element: <MyJobRequests /> },
+            { path: "/daily-worker/jobs/for-me", element: <JobsForMe /> },
+            { path: "/daily-worker/jobs/:id", element: <JobRequestDetails /> },
+            { path: "/daily-worker/jobs/:id/edit", element: <JobRequestForm /> },
+            { path: "/daily-worker/materials", element: <MaterialsPage /> },
+            // Wanted ads (before /daily-worker/materials/:id)
+            { path: "/daily-worker/materials/wanted", element: <WantedPage /> },
+            { path: "/daily-worker/materials/wanted/new", element: <WantedForm /> },
+            { path: "/daily-worker/materials/wanted/:id", element: <WantedDetails /> },
+            { path: "/daily-worker/materials/wanted/:id/edit", element: <WantedForm /> },
+            { path: "/daily-worker/publications", element: <MyWorkerPublications /> },
+            { path: "/daily-worker/materials/new", element: <MaterialForm /> },
+            { path: "/daily-worker/materials/mine", element: <MyMaterials /> },
+            { path: "/daily-worker/materials/:id", element: <MaterialDetails /> },
+            { path: "/daily-worker/materials/:id/edit", element: <MaterialForm /> },
             { path: "/daily-worker/:id", element: <WorkerDetailsPage /> },
             {
                 path: "/delivery-man/description",

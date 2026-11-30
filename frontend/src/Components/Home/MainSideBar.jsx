@@ -7,14 +7,21 @@ import {
     House,
     CarFront,
     HardHat,
-    Truck,
     CarTaxiFront,
     Building2,
     ShieldCheck,
 } from "lucide-react";
 
+import DeliveryRiderIcon from "../ui/icons/DeliveryRiderIcon";
+
 import { isAdminPath, useAdminAccess } from "../Admin/adminSections";
 import { isDashboardPath } from "../Dashboard/dashboardNavigation";
+
+// A delivery man on his scooter with the delivery box on the back (same
+// line style as the other lucide icons of the bar).
+function DeliveryManIcon({ size = 20, strokeWidth = 2, ...props }) {
+    return <DeliveryRiderIcon size={size + 2} strokeWidth={strokeWidth * 0.9} {...props} />;
+}
 
 const services = [
     {
@@ -58,18 +65,18 @@ const services = [
         paths: ["/daily-worker"],
     },
     {
-        id: "delivery-man",
-        label: "Delivery Man",
-        path: "/delivery-man/description",
-        icon: Truck,
-        paths: ["/delivery-man"],
-    },
-    {
         id: "driver",
         label: "Driver",
         path: "/driver/description",
         icon: CarTaxiFront,
         paths: ["/driver"],
+    },
+    {
+        id: "delivery-man",
+        label: "Delivery Man",
+        path: "/delivery-man/description",
+        icon: DeliveryManIcon,
+        paths: ["/delivery-man"],
     },
     {
         id: "services-companies",

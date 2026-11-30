@@ -5,7 +5,7 @@
 // notified and reply with "I have a match". The seeker's contact details
 // stay hidden until the seeker shares them with a professional.
 //
-//   POST   /api/vehicles/requests                      post a request
+//   POST   /api/vehicles/requests                      post a request (JSON, or multipart with "images": spare part photos, 5 max)
 //   GET    /api/vehicles/requests/mine                 my requests
 //   GET    /api/vehicles/requests/board                requests for professionals (?matching, city, transaction, category, page)
 //   GET    /api/vehicles/requests/replies              replies I sent
@@ -43,6 +43,7 @@ import {
     shortName,
 } from "../../services/requests/requestRules.js";
 import { notifyContactShared, notifyNewResponse, notifyRequestRecipients } from "../../services/requests/requestNotifier.js";
+import { acceptsImages, requestImages } from "../../services/requests/requestImages.js";
 
 const PER_PAGE = 12;
 const LOG = "[VehicleRequests]";
@@ -92,13 +93,18 @@ const tooMany = (res) =>
     fail(res, 409, `You can have ${MAX_ACTIVE_REQUESTS} active requests at most. Close one first.`, { code: "TOO_MANY_ACTIVE" });
 
 export const createRequest = async (req, res) => {
+    let uploaded = [];
     try {
         const { data, errors } = buildRequestData(req.body);
         if (Object.keys(errors).length) return fail(res, 400, "Please check the form.", { errors });
 
         if ((await activeCount(me(req))) >= MAX_ACTIVE_REQUESTS) return tooMany(res);
 
-        const request = await VehicleRequest.create({ ...data, userId: me(req), status: "active", expiresAt: expiryFrom() });
+        // Photos of the part needed (ignored for cars and motos).
+        const files = acceptsImages(data.vehicleCategory) ? req.files || [] : [];
+        uploaded = files.length ? await requestImages.uploadImages(files) : [];
+
+        const request = await VehicleRequest.create({ ...data, images: uploaded, userId: me(req), status: "active", expiresAt: expiryFrom() });
         const plain = request.toObject();
 
         // How many professionals will hear about it (sent in the background).
@@ -107,6 +113,7 @@ export const createRequest = async (req, res) => {
 
         return res.status(201).json({ success: true, message: "Your request is published.", request: { ...requestView(plain), recipientsCount: recipients } });
     } catch (error) {
+        if (uploaded.length) await requestImages.deleteImages(uploaded);
         console.error(`${LOG} Create error:`, error);
         return fail(res, 500, "Unable to publish your request.");
     }
@@ -194,6 +201,7 @@ export const deleteRequest = async (req, res) => {
 
         await VehicleRequestResponse.deleteMany({ requestId: request._id });
         await VehicleRequest.deleteOne({ _id: request._id });
+        await requestImages.deleteImages(request.images || []);
 
         return res.status(200).json({ success: true, message: "Request deleted.", id: String(request._id) });
     } catch (error) {
@@ -503,6 +511,7 @@ export const adminDeleteRequest = async (req, res) => {
         const request = await VehicleRequest.findByIdAndDelete(id);
         if (!request) return fail(res, 404, "Request not found.");
         await VehicleRequestResponse.deleteMany({ requestId: request._id });
+        await requestImages.deleteImages(request.images || []);
 
         console.log(`${LOG} Admin ${me(req)} deleted request ${id}`);
         return res.status(200).json({ success: true, message: "Request deleted.", id });

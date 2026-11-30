@@ -13,12 +13,13 @@ import {
     getPublishingActivity,
     getUserDetailStats,
     getUserListStats,
+    getUserReviews,
     onUserDeleted,
     userListDefaults,
     userActivity,
 } from "./services/userHooks.js";
 
-registerService("vehicles", { userListDefaults, userActivity, getUserListStats, getUserDetailStats, onUserDeleted, getPublishingActivity, getListingSummary });
+registerService("vehicles", { userListDefaults, userActivity, getUserListStats, getUserDetailStats, onUserDeleted, getPublishingActivity, getListingSummary, getUserReviews });
 
 export default {
     name: "vehicles",

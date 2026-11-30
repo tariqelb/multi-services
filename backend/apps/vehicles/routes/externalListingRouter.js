@@ -37,6 +37,8 @@ import {
     getCollectableWebsites,
     getWebsiteCollectionStatus,
     startWebsiteCollection,
+    listWebsiteListings,
+    removeWebsiteListings,
 } from "../controllers/externalListings/externalListingCollectionController.js";
 import {
     cancelAvailabilityCheckController,
@@ -62,6 +64,9 @@ router.post("/search/websites/:hostname/test", ...admin, testWebsiteSearch);
 router.get("/websites", ...admin, getCollectableWebsites);
 router.post("/websites", ...admin, addCollectableWebsite);
 router.delete("/websites/:hostname", ...admin, deleteCollectableWebsite);
+// Every listing of a website; delete the chosen ones (even still available).
+router.get("/websites/:hostname/listings", ...admin, listWebsiteListings);
+router.post("/websites/:hostname/listings/remove", ...admin, removeWebsiteListings);
 router.post("/collect-site", ...admin, startWebsiteCollection);
 router.get("/collect-site/status", ...admin, getWebsiteCollectionStatus);
 router.post("/collect-site/cancel", ...admin, cancelWebsiteCollection);

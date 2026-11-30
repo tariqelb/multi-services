@@ -61,6 +61,15 @@ export const WORKPLACE_ADDRESS_MAX = 160;
 // Photos of the workshop / shop / garage.
 export const WORKPLACE_MAX_IMAGES = 4;
 
+// Where clients hire the worker (workshop only when he has one).
+export const WORK_LOCATIONS = ["client", "workshop", "both"];
+
+// Travel to the client: free, a fixed fee (amount), or depends on distance.
+export const TRAVEL_FEES = ["free", "fixed", "distance"];
+export const MAX_TRAVEL_FEE = 10000;
+
+export const PRICE_NOTE_MAX = 120;
+
 // Public list sorts.
 export const SORTS = ["newest", "priceAsc", "priceDesc", "experience", "available"];
 

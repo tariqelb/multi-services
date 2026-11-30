@@ -66,6 +66,12 @@ const initialForm = (prefill = {}) => ({
     bio: "",
     hasWorkplace: false,
     workplace: { kind: "workshop", name: "", address: "", mapLink: "" },
+    // No workshop: optional link of the area where he is based (workers map).
+    areaMapLink: "",
+    workLocation: "both",
+    travelFeeType: "free",
+    travelFeeAmount: "",
+    acceptsOtherCities: false,
     baseCity: "",
     coverage: "cities",
     cities: [],
@@ -92,12 +98,17 @@ const profileToForm = (profile) => ({
     gender: profile.gender || "",
     bio: profile.bio || "",
     hasWorkplace: Boolean(profile.hasWorkplace),
+    workLocation: profile.hasWorkplace ? profile.workLocation || "both" : "both",
+    travelFeeType: profile.travelFee?.type || "free",
+    travelFeeAmount: profile.travelFee?.amount != null ? String(profile.travelFee.amount) : "",
+    acceptsOtherCities: Boolean(profile.acceptsOtherCities),
     workplace: {
         kind: profile.workplace?.kind || "workshop",
         name: profile.workplace?.name || "",
         address: profile.workplace?.address || "",
         mapLink: profile.workplace?.mapLink || "",
     },
+    areaMapLink: profile.area?.mapLink || "",
     baseCity: profile.baseCity,
     coverage: profile.coverage,
     // The base city is always included: the picker shows the others.
@@ -207,9 +218,13 @@ export default function WorkerProfileForm() {
                 gender: form.gender,
                 bio: form.bio,
                 hasWorkplace: form.hasWorkplace,
+                workLocation: form.hasWorkplace ? form.workLocation : "client",
+                travelFee: { type: form.travelFeeType, amount: form.travelFeeType === "fixed" ? form.travelFeeAmount : "" },
+                acceptsOtherCities: form.coverage === "cities" && form.acceptsOtherCities,
                 workplace: form.hasWorkplace
                     ? { ...form.workplace, keepImages: placeImages.filter((image) => image.filename).map((image) => image.filename) }
                     : undefined,
+                area: { mapLink: form.hasWorkplace ? "" : form.areaMapLink.trim() },
                 baseCity: form.baseCity,
                 coverage: form.coverage,
                 cities: form.cities,
@@ -398,6 +413,30 @@ export default function WorkerProfileForm() {
                                 label={t("workersApp.form.hasWorkplace", "I have a workshop, a shop or a garage where clients can come")}
                             />
                         </FullRow>
+                        {!form.hasWorkplace && (
+                            <FullRow>
+                                <TextField
+                                    fullWidth
+                                    type="url"
+                                    label={t("workersApp.form.areaMap", "Your area on Google Maps (optional)")}
+                                    placeholder="https://maps.app.goo.gl/..."
+                                    value={form.areaMapLink}
+                                    onChange={(event) => set("areaMapLink", event.target.value)}
+                                    error={Boolean(fieldError("area.mapLink"))}
+                                    helperText={
+                                        fieldError("area.mapLink") ||
+                                        t("workersApp.form.areaMapHelp", "To appear on the workers map. Only an approximate area is shown, never the exact point. A nearby street or square is enough.")
+                                    }
+                                    slotProps={{
+                                        input: {
+                                            endAdornment: (
+                                                <MapLinkAdornment value={form.areaMapLink} onChange={(link) => set("areaMapLink", link)} searchHint={joinHint(form.baseCity)} />
+                                            ),
+                                        },
+                                    }}
+                                />
+                            </FullRow>
+                        )}
                         {form.hasWorkplace && (
                             <FullRow>
                                 <Stack spacing={2} sx={{ p: { xs: 2, sm: 2.5 }, borderRadius: 3, border: "1px solid", borderColor: "divider", bgcolor: "#FBFCFE" }}>
@@ -487,6 +526,60 @@ export default function WorkerProfileForm() {
                                         {fieldError("workplace.images") && <Typography variant="caption" color="error" className="Mui-error">{fieldError("workplace.images")}</Typography>}
                                     </Box>
                                 </Stack>
+                            </FullRow>
+                        )}
+
+                        {form.hasWorkplace && (
+                            <FullRow>
+                                <FieldGroupTitle>{t("workersApp.form.workLocation", "Where can clients hire you?")}</FieldGroupTitle>
+                                <ChoiceChips
+                                    options={[
+                                        { value: "client", label: t("workersApp.form.workLocationClient", "At the client's place") },
+                                        { value: "workshop", label: t("workersApp.form.workLocationWorkshop", "At my workshop") },
+                                        { value: "both", label: t("workersApp.form.workLocationBoth", "Both") },
+                                    ]}
+                                    value={form.workLocation}
+                                    onChange={(value) => set("workLocation", value)}
+                                />
+                            </FullRow>
+                        )}
+
+                        {!(form.hasWorkplace && form.workLocation === "workshop") && (
+                            <FullRow>
+                                <FieldGroupTitle>{t("workersApp.form.travelFee", "Travel to the client")}</FieldGroupTitle>
+                                <Stack direction={{ xs: "column", sm: "row" }} spacing={2} sx={{ alignItems: { sm: "center" } }}>
+                                    <ChoiceChips
+                                        options={[
+                                            { value: "free", label: t("workersApp.form.travelFree", "Free") },
+                                            { value: "fixed", label: t("workersApp.form.travelFixed", "Fixed fee") },
+                                            { value: "distance", label: t("workersApp.form.travelDistance", "Depends on distance") },
+                                        ]}
+                                        value={form.travelFeeType}
+                                        onChange={(value) => set("travelFeeType", value)}
+                                    />
+                                    {form.travelFeeType === "fixed" && (
+                                        <TextField
+                                            size="small"
+                                            type="number"
+                                            label={t("workersApp.form.travelAmount", "Travel fee (MAD)")}
+                                            value={form.travelFeeAmount}
+                                            onChange={(event) => set("travelFeeAmount", event.target.value)}
+                                            error={Boolean(fieldError("travelFee"))}
+                                            helperText={fieldError("travelFee")}
+                                            slotProps={{ htmlInput: { min: 1 } }}
+                                            sx={{ maxWidth: 200 }}
+                                        />
+                                    )}
+                                </Stack>
+                            </FullRow>
+                        )}
+
+                        {form.coverage === "cities" && (
+                            <FullRow>
+                                <FormControlLabel
+                                    control={<Switch checked={form.acceptsOtherCities} onChange={(event) => set("acceptsOtherCities", event.target.checked)} />}
+                                    label={t("workersApp.form.acceptsOtherCities", "I can accept jobs outside these cities (on agreement)")}
+                                />
                             </FullRow>
                         )}
                     </FormGrid>

@@ -1,12 +1,12 @@
 
 import React from "react";
 import {
-    Truck,
     Package,
     MapPin,
     Clock,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { DeliveryRiderSvgIcon } from "../../../../Components/ui/icons/DeliveryRiderIcon";
 
 const features = [
     {
@@ -44,7 +44,7 @@ export default function Description() {
             <div className="mx-auto max-w-6xl">
                 <div className="rounded-3xl bg-gradient-to-r from-orange-800 to-orange-500 p-6 text-white sm:p-10">
                     <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-white/15">
-                        <Truck size={30} />
+                        <DeliveryRiderSvgIcon sx={{ fontSize: 34 }} />
                     </div>
 
                     <p className="mb-2 text-sm font-semibold uppercase tracking-wider text-orange-100">

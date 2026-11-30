@@ -5,6 +5,8 @@
 
 import mongoose from "mongoose";
 
+import { reviewSummary } from "../../main/services/userReviews.js";
+
 import Vehicle from "../models/Vehicle.js";
 import VehicleDealer from "../models/VehicleDealer.js";
 import VehicleAlert from "../models/VehicleAlert.js";
@@ -14,6 +16,7 @@ import SparePart from "../models/SparePart.js";
 import SavedSparePart from "../models/SavedSparePart.js";
 import VehicleRequest from "../models/VehicleRequest.js";
 import VehicleRequestResponse from "../models/VehicleRequestResponse.js";
+import { requestImages } from "./requests/requestImages.js";
 import { vehicleImages } from "../controllers/vehicleController.js";
 import { partImages } from "../controllers/sparePartController.js";
 import VehiclePortfolioItem from "../models/VehiclePortfolioItem.js";
@@ -172,6 +175,9 @@ export async function onUserDeleted(userId) {
 
     // Requests posted by the user, and replies to them or by them.
     const requestIds = await VehicleRequest.distinct("_id", { userId });
+    // Photos of spare part requests.
+    const withImages = await VehicleRequest.find({ userId, "images.0": { $exists: true } }).select("images").lean();
+    await requestImages.deleteImages(withImages.flatMap((request) => request.images || []));
     await VehicleRequestResponse.deleteMany({ $or: [{ requesterId: userId }, { responderId: userId }, { requestId: { $in: requestIds } }] });
     await VehicleRequest.deleteMany({ userId });
 }
@@ -223,3 +229,6 @@ export async function getListingSummary({ kind, id, ownerId }) {
         link: kind === "part" ? `/vehicles/parts/${item._id}` : `/vehicles/${item._id}`,
     };
 }
+
+/** Reviews this user received in the vehicles service (My account > Reviews). */
+export const getUserReviews = (userId, options) => reviewSummary(VehicleReview, userId, options);

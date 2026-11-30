@@ -10,6 +10,7 @@
 //   DELETE /api/workers/me               delete my profile and portfolio
 //   GET    /api/workers/:id              public profile page
 
+import { EMPTY_RATING, ratingSummary, ratingsFor } from "./workerReviewController.js";
 import mongoose from "mongoose";
 
 import WorkerProfile from "../models/WorkerProfile.js";
@@ -47,6 +48,7 @@ import {
     isAvailableNow,
     normalize,
 } from "../utils/workerValidation.js";
+import { recordSearch, recordView } from "./statsTrackingController.js";
 
 // Photos of the workshop / shop / garage, sent with the profile form (field "workplaceImages").
 export const workplaceImages = createImageUpload({
@@ -71,8 +73,9 @@ const badRequest = (res, errors, message = "Please check the highlighted fields.
 -------------------------------------------------- */
 
 /** Profile as the pages receive it. */
-export function toProfileView(profile, { owner = null, now = new Date() } = {}) {
+export function toProfileView(profile, { owner = null, now = new Date(), mine = false } = {}) {
     if (!profile) return null;
+    const hasArea = !profile.hasWorkplace && profile.area?.location?.lat != null && profile.area?.location?.lng != null;
     return {
         id: String(profile._id),
         userId: String(profile.userId?._id || profile.userId),
@@ -95,6 +98,9 @@ export function toProfileView(profile, { owner = null, now = new Date() } = {}) 
                           : null,
               }
             : null,
+        // Area link: only for the owner (the map shows an approximate area).
+        hasArea,
+        area: mine ? { mapLink: profile.hasWorkplace ? "" : profile.area?.mapLink || "" } : null,
         baseCity: profile.baseCity,
         coverage: profile.coverage,
         cities: profile.cities || [],
@@ -103,6 +109,9 @@ export function toProfileView(profile, { owner = null, now = new Date() } = {}) 
         hasBreak: Boolean(profile.hasBreak),
         break: profile.hasBreak ? { start: profile.break?.start || "", end: profile.break?.end || "" } : null,
         worksAtNight: Boolean(profile.worksAtNight),
+        workLocation: profile.workLocation || "client",
+        travelFee: profile.workLocation === "workshop" ? null : { type: profile.travelFee?.type || "free", amount: profile.travelFee?.amount ?? null },
+        acceptsOtherCities: Boolean(profile.acceptsOtherCities),
         languages: profile.languages || [],
         teamMode: profile.teamMode,
         teamSize: profile.teamSize,
@@ -131,8 +140,18 @@ export function toProfileView(profile, { owner = null, now = new Date() } = {}) 
             visit: { free: offer.visit?.free !== false, fee: offer.visit?.fee ?? null },
             guarantee: offer.guarantee || "",
             description: offer.description || "",
+            negotiable: Boolean(offer.negotiable),
+            minimumCharge: offer.minimumCharge ?? null,
+            halfDayPrice: offer.halfDayPrice ?? null,
+            priceNote: offer.priceNote || "",
         })),
         status: profile.status,
+        jobAlerts: {
+            enabled: profile.jobAlerts?.enabled !== false,
+            frequency: profile.jobAlerts?.frequency || "instant",
+            notification: profile.jobAlerts?.notification !== false,
+            email: profile.jobAlerts?.email !== false,
+        },
         views: profile.views || 0,
         createdAt: profile.createdAt,
         updatedAt: profile.updatedAt,
@@ -161,6 +180,8 @@ export const getWorkerOptions = (req, res) =>
         genders: GENDERS,
         workplaceKinds: WORKPLACE_KINDS,
         workplaceMaxImages: WORKPLACE_MAX_IMAGES,
+        workLocations: ["client", "workshop", "both"],
+        travelFees: ["free", "fixed", "distance"],
         teamModes: TEAM_MODES,
         contactPreferences: CONTACT_PREFERENCES,
         availability: AVAILABILITY,
@@ -200,6 +221,10 @@ export function buildListQuery(query = {}, now = new Date()) {
     if (query.team === "team") profile.teamMode = "team";
     if (query.workplace === "true" || query.workplace === "1") profile.hasWorkplace = true;
     if (query.night === "true" || query.night === "1") profile.worksAtNight = true;
+    if (query.travelFree === "true" || query.travelFree === "1") {
+        and.push({ workLocation: { $ne: "workshop" }, $or: [{ "travelFee.type": "free" }, { "travelFee.type": { $exists: false } }] });
+    }
+    if (query.negotiable === "true" || query.negotiable === "1") offer["offers.negotiable"] = true;
     const gender = String(query.gender || "");
     if (GENDERS.includes(gender)) profile.gender = gender;
 
@@ -275,6 +300,10 @@ export function toOfferCard(row, now = new Date()) {
         price: offer.price ?? null,
         paymentTiming: offer.paymentTiming,
         deposit: { required: Boolean(offer.deposit?.required), percent: offer.deposit?.percent ?? null },
+        negotiable: Boolean(offer.negotiable),
+        halfDayPrice: offer.halfDayPrice ?? null,
+        workLocation: row.workLocation || "client",
+        travelFree: row.workLocation !== "workshop" && (row.travelFee?.type || "free") === "free",
         updatedAt: offer.updatedAt || row.updatedAt,
     };
 }
@@ -346,9 +375,13 @@ export const listWorkers = async (req, res) => {
         ]);
 
         const total = result?.total?.[0]?.count || 0;
+        const rows = result?.items || [];
+        // What clients look for (trade, city) and whether they found someone.
+        recordSearch(req, { trade: profile.trades || "", city: String(req.query.city || "").trim().slice(0, 60), results: total });
+        const ratings = await ratingsFor(rows.map((row) => row.userId));
         return res.status(200).json({
             success: true,
-            workers: (result?.items || []).map((row) => toOfferCard(row, now)),
+            workers: rows.map((row) => ({ ...toOfferCard(row, now), rating: ratings.get(String(row.userId)) || { ...EMPTY_RATING } })),
             pagination: { page, limit, total, totalPages: Math.max(1, Math.ceil(total / limit)) },
         });
     } catch (error) {
@@ -381,13 +414,17 @@ export const getWorker = async (req, res) => {
 
         // Count visits of other people (not the owner), without waiting.
         if (!isOwner) WorkerProfile.updateOne({ _id: profile._id }, { $inc: { views: 1 } }).catch(() => {});
+        // Daily worker › Statistics (owners and bots are not counted).
+        if (!isOwner) recordView(req, "worker", profile);
 
         const contact = contactFromOwner(owner);
+        const rating = await ratingSummary(profile.userId);
         return res.status(200).json({
             success: true,
             worker: {
                 ...toProfileView(profile, { owner }),
                 isOwner,
+                rating,
                 contact: {
                     phone: profile.contactPreference === "whatsapp" ? "" : contact.phone,
                     whatsappNumber: profile.contactPreference === "call" ? "" : contact.whatsappNumber,
@@ -417,7 +454,7 @@ export const getMyWorkerProfile = async (req, res) => {
         const contact = user ? contactFromOwner(user) : null;
         return res.status(200).json({
             success: true,
-            profile: toProfileView(profile, { owner: user }),
+            profile: toProfileView(profile, { owner: user, mine: true }),
             prefill: {
                 firstName: user?.firstName || "",
                 lastName: user?.lastName || "",
@@ -495,6 +532,22 @@ export const saveMyWorkerProfile = async (req, res) => {
 
         if (files.length) uploaded = await workplaceImages.uploadImages(files);
 
+        // Area (no workshop): read from its link too, kept when the link did not change.
+        let areaLocation = { lat: null, lng: null };
+        if (data.area.mapLink) {
+            const previous = profile?.area;
+            if (previous?.mapLink === data.area.mapLink && previous?.location?.lat != null) {
+                areaLocation = { lat: previous.location.lat, lng: previous.location.lng };
+            } else {
+                try {
+                    areaLocation = await extractGoogleMapsLocation(data.area.mapLink);
+                } catch (error) {
+                    return badRequest(res, { "area.mapLink": error.message || "This Google Maps link cannot be read." });
+                }
+            }
+        }
+        data.area = { mapLink: data.area.mapLink, location: areaLocation };
+
         const { keepImages: _keep, ...place } = data.workplace;
         data.workplace = { ...place, location, images: [...kept, ...uploaded] };
 
@@ -523,7 +576,7 @@ export const saveMyWorkerProfile = async (req, res) => {
         return res.status(created ? 201 : 200).json({
             success: true,
             message: created ? "Your worker profile is published." : "Your changes are saved.",
-            profile: toProfileView(saved, { owner: user }),
+            profile: toProfileView(saved, { owner: user, mine: true }),
         });
     } catch (error) {
         if (uploaded.length) await workplaceImages.deleteImages(uploaded);

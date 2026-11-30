@@ -4,16 +4,14 @@
 // 3 trades appears under each of them). Filters live in the address
 // (?trade=plumber&city=Agadir&available=true...), so a search can be shared.
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Alert, Autocomplete, Box, Button, Collapse, Pagination, Skeleton, Stack, TextField, Typography } from "@mui/material";
-import EngineeringOutlinedIcon from "@mui/icons-material/EngineeringOutlined";
 import SearchOffRoundedIcon from "@mui/icons-material/SearchOffRounded";
 import TuneRoundedIcon from "@mui/icons-material/TuneRounded";
 
 import axiosInstance from "../../../api/axiosInstance";
-import PageHeader from "../../../Components/ui/PageHeader";
 import { pagePaddingSx } from "../../../Components/ui/PageContainer";
 import { FilterChips, FilterField, FilterGrid, FilterPanel, FilterSearch, FilterSelect, filterFieldSx } from "../../../Components/ui/FilterKit";
 import moroccanCities from "../../../data/moroccanCities";
@@ -21,10 +19,12 @@ import { labelOf, langOf, tradeFilter, tradeOf, useWorkerOptions } from "../work
 import { languageLabel } from "../workerFormat";
 import WorkerOfferCard from "./WorkerOfferCard";
 import PublishWorkerFab from "../Components/PublishWorkerFab";
+import WorkersBanner from "./WorkersBanner";
+import WorkerCategories from "./WorkerCategories";
 
 const PAGE_SIZE = 12;
-const FILTER_KEYS = ["q", "trade", "specialty", "city", "available", "urgent", "team", "workplace", "night", "gender", "language", "priceType", "maxPrice", "minExperience", "noDeposit"];
-const QUICK_KEYS = ["available", "urgent", "night", "noDeposit", "team", "workplace"];
+const FILTER_KEYS = ["q", "trade", "specialty", "city", "available", "urgent", "team", "workplace", "night", "travelFree", "negotiable", "gender", "language", "priceType", "maxPrice", "minExperience", "noDeposit"];
+const QUICK_KEYS = ["available", "urgent", "night", "noDeposit", "travelFree", "negotiable", "team", "workplace"];
 
 const readFilters = (params) => Object.fromEntries(FILTER_KEYS.map((key) => [key, params.get(key) || ""]));
 
@@ -58,6 +58,7 @@ export default function WorkersPage() {
     }
 
     const [moreOpen, setMoreOpen] = useState(false);
+    const listRef = useRef(null);
     const [data, setData] = useState({ workers: [], pagination: { total: 0, totalPages: 1 } });
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
@@ -89,6 +90,13 @@ export default function WorkersPage() {
         setParams(writeParams(applied, { sort: sort !== "newest" ? sort : "", page: next > 1 ? String(next) : "" }));
         window.scrollTo({ top: 0, behavior: "smooth" });
     };
+    // Category tile: that trade only (or every trade), applied at once.
+    const chooseCategory = (trade) => {
+        const next = { ...draft, trade, specialty: "" };
+        setDraft(next);
+        apply(next);
+        listRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
     const changeSort = (value) => setParams(writeParams(applied, { sort: value !== "newest" ? value : "" }));
     // Quick chips apply at once.
     const changeQuick = (values) => {
@@ -116,12 +124,10 @@ export default function WorkersPage() {
 
     return (
         <Box component="main" sx={{ flex: 1, minWidth: 0, width: "100%", bgcolor: "#F5F7FB", minHeight: "calc(100vh - 4rem)", overflowX: "clip" }}>
-            <Box sx={pagePaddingSx}>
-                <PageHeader
-                    icon={<EngineeringOutlinedIcon />}
-                    title={t("workersApp.list.pageTitle", "Find a worker")}
-                    subtitle={t("workersApp.list.pageSubtitle", "Artisans and day workers across Morocco: plumbers, electricians, painters, cleaners and more.")}
-                />
+            <WorkersBanner />
+            <WorkerCategories selected={applied.trade} onSelect={chooseCategory} />
+
+            <Box ref={listRef} sx={{ ...pagePaddingSx, scrollMarginTop: 80 }}>
 
                 <FilterPanel title={t("workersApp.filters.title", "Find a worker")} activeCount={activeCount} onClear={reset} clearLabel={t("workersApp.filters.clear", "Clear")}>
                     <FilterSearch
@@ -177,6 +183,8 @@ export default function WorkersPage() {
                             { value: "urgent", label: t("workersApp.filters.urgent", "Urgent jobs") },
                             { value: "night", label: t("workersApp.filters.night", "Works at night") },
                             { value: "noDeposit", label: t("workersApp.filters.noDeposit", "No deposit") },
+                            { value: "travelFree", label: t("workersApp.filters.travelFree", "Free travel") },
+                            { value: "negotiable", label: t("workersApp.filters.negotiable", "Negotiable price") },
                             { value: "team", label: t("workersApp.filters.team", "Works with a team") },
                             { value: "workplace", label: t("workersApp.filters.workplace", "Has a workshop or shop") },
                         ]}

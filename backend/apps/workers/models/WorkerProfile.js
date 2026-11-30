@@ -44,6 +44,13 @@ const offerSchema = new mongoose.Schema(
         },
         guarantee: { type: String, default: "" },
         description: { type: String, default: "" },
+        // Price details
+        negotiable: { type: Boolean, default: false },
+        minimumCharge: { type: Number, default: null },
+        // Only for a price per day.
+        halfDayPrice: { type: Number, default: null },
+        // What the price includes (short).
+        priceNote: { type: String, default: "" },
     },
     { timestamps: true }
 );
@@ -77,6 +84,26 @@ const workerProfileSchema = new mongoose.Schema(
             },
         },
 
+        // Without a workshop: optional Google Maps link of the area where he is based.
+        // Shown on the map as an approximate area (never the exact point).
+        area: {
+            mapLink: { type: String, default: "" },
+            location: {
+                lat: { type: Number, default: null },
+                lng: { type: Number, default: null },
+            },
+        },
+
+        // client | workshop | both (workshop only with a workplace).
+        workLocation: { type: String, enum: ["client", "workshop", "both"], default: "client" },
+        // Going to the client: free | fixed (amount) | distance. "" when he only works at his workshop.
+        travelFee: {
+            type: { type: String, enum: ["free", "fixed", "distance", ""], default: "free" },
+            amount: { type: Number, default: null },
+        },
+        // May accept a job outside his cities (on agreement).
+        acceptsOtherCities: { type: Boolean, default: false },
+
         workDays: { type: [{ type: String, enum: WORK_DAYS }], default: [] },
         hours: {
             start: { type: String, default: "08:00" },
@@ -108,6 +135,14 @@ const workerProfileSchema = new mongoose.Schema(
         // Trade ids of the offers (filters) and normalised words (search).
         trades: { type: [String], default: [], index: true },
         searchText: { type: String, default: "" },
+
+        // Job requests from clients that match his trades and cities.
+        jobAlerts: {
+            enabled: { type: Boolean, default: true },
+            frequency: { type: String, enum: ["instant", "daily"], default: "instant" },
+            notification: { type: Boolean, default: true },
+            email: { type: Boolean, default: true },
+        },
 
         // hidden: the worker took his profile offline (only he and admins see it).
         status: { type: String, enum: PROFILE_STATUSES, default: "active", index: true },

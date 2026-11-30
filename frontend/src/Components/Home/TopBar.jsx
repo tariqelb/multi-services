@@ -1,4 +1,8 @@
-// /home/tariq/multi-services/app/frontend/src/Components/Home/TopBar.jsx
+// src/Components/Home/TopBar.jsx
+// Top bar: logo, language, notifications and the profile menu. The profile
+// menu follows the page: a service's own pages (vehicles, daily worker), the
+// real estate pages (default), or the main service (dashboard pages: global
+// account, reviews, feedback, settings — see MAIN_MENU).
 import axiosInstance from "../../api/axiosInstance";
 import { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
@@ -17,6 +21,9 @@ import {
     Library,
     MessageSquare,
     BellRing,
+    Star,
+    CircleUserRound,
+    LifeBuoy,
 } from "lucide-react";
 
 import logo from "../../assets/iconlogo.png";
@@ -26,7 +33,7 @@ import {
     connectSocket,
     disconnectSocket,
 } from "../../Socket/Socket";
-import { serviceForPath } from "./serviceNavigation";
+import { MAIN_MENU, isMainServicePath, serviceForPath } from "./serviceNavigation";
 
 export default function TopBar({ sidebarOpen, setSidebarOpen }) {
     const [profileOpen, setProfileOpen] = useState(false);
@@ -357,7 +364,13 @@ export default function TopBar({ sidebarOpen, setSidebarOpen }) {
         ...(service?.menu || {}),
     };
 
-    const menuItems = [
+    const MAIN_ICONS = { account: CircleUserRound, notifications: Bell, reviews: Star, feedback: MessageSquare, settings: Settings, help: LifeBuoy };
+
+    // Main service (Overview, About pages, Settings...): global entries, not
+    // the pages of one service.
+    const menuItems = isMainServicePath(location.pathname)
+        ? MAIN_MENU.map((item) => ({ label: t(item.labelKey, item.label), path: item.path, icon: MAIN_ICONS[item.icon] || UserRound }))
+        : [
         { label: t("topbar.myProfile"), path: menu.profile, icon: UserRound },
         { label: t("topbar.notification"), path: "/notificationpage", icon: Bell },
         { label: t("topbar.myPublication"), path: menu.publication, icon: Library },

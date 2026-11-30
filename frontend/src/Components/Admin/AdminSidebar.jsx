@@ -21,7 +21,6 @@ import {
     ExpandMore,
     FeedbackOutlined,
     HomeWorkOutlined,
-    LocalShippingOutlined,
     LocalTaxiOutlined,
     ManageAccountsOutlined,
     PeopleAltOutlined,
@@ -34,13 +33,16 @@ import {
 
 import { ADMIN_GROUPS, adminItemForPath, useAdminAccess } from "./adminSections";
 import AutoStoriesOutlined from "@mui/icons-material/AutoStoriesOutlined";
+import HandymanOutlined from "@mui/icons-material/HandymanOutlined";
+import PersonSearchOutlined from "@mui/icons-material/PersonSearchOutlined";
+import { DeliveryRiderSvgIcon } from "../ui/icons/DeliveryRiderIcon";
 
 const ICONS = {
     account: PersonOutlined,
     property: HomeWorkOutlined,
     vehicles: DirectionsCarOutlined,
     dailyWorker: EngineeringOutlined,
-    deliveryMan: LocalShippingOutlined,
+    deliveryMan: DeliveryRiderSvgIcon,
     driver: LocalTaxiOutlined,
     servicesCompanies: BusinessOutlined,
     users: PeopleAltOutlined,
@@ -53,6 +55,8 @@ const ICONS = {
     feedback: FeedbackOutlined,
     requests: CampaignOutlined,
     portfolio: AutoStoriesOutlined,
+    materials: HandymanOutlined,
+    wanted: PersonSearchOutlined,
 };
 
 export default function AdminSidebar({ sidebarOpen, setSidebarOpen }) {

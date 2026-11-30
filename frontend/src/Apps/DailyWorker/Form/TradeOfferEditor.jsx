@@ -196,6 +196,46 @@ export default function TradeOfferEditor({ index, offer, options, errors = {}, u
                         slotProps={{ htmlInput: { min: 1 }, input: { endAdornment: <InputAdornment position="end">MAD</InputAdornment> } }}
                     />
                 )}
+                {offer.priceType === "day" && (
+                    <TextField
+                        type="number"
+                        label={t("workersApp.form.halfDayPrice", "Half-day price (MAD, optional)")}
+                        value={offer.halfDayPrice}
+                        onChange={(event) => set("halfDayPrice", event.target.value)}
+                        error={Boolean(error("halfDayPrice"))}
+                        helperText={error("halfDayPrice")}
+                        slotProps={{ htmlInput: { min: 1 }, input: { endAdornment: <InputAdornment position="end">MAD</InputAdornment> } }}
+                    />
+                )}
+                {offer.priceType !== "quote" && (
+                    <TextField
+                        type="number"
+                        label={t("workersApp.form.minimumCharge", "Minimum charge per job (MAD, optional)")}
+                        value={offer.minimumCharge}
+                        onChange={(event) => set("minimumCharge", event.target.value)}
+                        error={Boolean(error("minimumCharge"))}
+                        helperText={error("minimumCharge") || t("workersApp.form.minimumChargeHelp", "The smallest amount for which you accept a job.")}
+                        slotProps={{ htmlInput: { min: 1 }, input: { endAdornment: <InputAdornment position="end">MAD</InputAdornment> } }}
+                    />
+                )}
+                <FullRow>
+                    <TextField
+                        fullWidth
+                        label={t("workersApp.form.priceNote", "What does the price include? (optional)")}
+                        placeholder={t("workersApp.form.priceNotePlaceholder", "e.g. Labour only, parts paid by the client")}
+                        value={offer.priceNote}
+                        onChange={(event) => set("priceNote", event.target.value)}
+                        error={Boolean(error("priceNote"))}
+                        helperText={error("priceNote") || `${offer.priceNote.length} / 120`}
+                        slotProps={{ htmlInput: { maxLength: 120 } }}
+                    />
+                </FullRow>
+                <FullRow>
+                    <FormControlLabel
+                        control={<Switch checked={offer.negotiable} onChange={(event) => set("negotiable", event.target.checked)} />}
+                        label={t("workersApp.form.negotiable", "My price is negotiable")}
+                    />
+                </FullRow>
                 <TextField
                     select
                     required

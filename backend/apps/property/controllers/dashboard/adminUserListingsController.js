@@ -5,7 +5,7 @@
 
 import Property from "../../models/Property.js";
 import SavedProperty from "../../models/SavedProperty.js";
-import Feedback from "../../models/Feedback.js";
+import Feedback from "../../../main/models/Feedback.js";
 import PropertyAlert from "../../models/PropertyAlert.js";
 
 import { getAdminUserOrRespond } from "../../../main/controllers/admin/adminUsersController.js";

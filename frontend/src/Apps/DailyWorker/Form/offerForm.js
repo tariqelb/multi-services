@@ -19,6 +19,10 @@ export const emptyOffer = () => ({
     visitFee: "",
     guarantee: "",
     description: "",
+    negotiable: false,
+    minimumCharge: "",
+    halfDayPrice: "",
+    priceNote: "",
 });
 
 /** API offer -> form offer. */
@@ -41,6 +45,10 @@ export const offerToForm = (offer) => ({
     visitFee: offer.visit?.fee != null ? String(offer.visit.fee) : "",
     guarantee: offer.guarantee || "",
     description: offer.description || "",
+    negotiable: Boolean(offer.negotiable),
+    minimumCharge: offer.minimumCharge != null ? String(offer.minimumCharge) : "",
+    halfDayPrice: offer.halfDayPrice != null ? String(offer.halfDayPrice) : "",
+    priceNote: offer.priceNote || "",
 });
 
 /** Form offer -> API body. */

@@ -29,6 +29,7 @@ import {
 import PageLayout from "../../Home/PageLayout";
 import { ABOUT_BASE } from "../dashboardNavigation";
 import { ABOUT_SERVICES, MENU_ITEMS, aboutServiceById, textKey } from "./aboutServices";
+import { MAIN_MENU } from "../../Home/serviceNavigation";
 
 // Arrows point the reading direction.
 const arrow = <ArrowForward sx={{ "[dir=rtl] &": { transform: "scaleX(-1)" } }} />;
@@ -263,6 +264,23 @@ function AccountGuide() {
 
             <SectionTitle title={t(`${base}.menuTitle`)} subtitle={t(`${base}.menuSubtitle`)} />
             <MenuList color={color} text={(item) => t(`${base}.menu.${item.key}`)} />
+
+            {/* Main service pages (Overview, About..., Settings): global menu */}
+            <SectionTitle
+                title={t(`${base}.mainMenuTitle`, "On the main pages")}
+                subtitle={t(`${base}.mainMenuSubtitle`, "On Overview, the About pages, Settings, Notifications and Feedback, the menu is not tied to a service:")}
+            />
+            <Paper sx={{ ...cardSx, p: 0, overflow: "hidden" }}>
+                {MAIN_MENU.map((item, index) => (
+                    <Stack key={item.path} direction="row" spacing={1} sx={{ p: { xs: 1.75, sm: 2 }, alignItems: "center", flexWrap: "wrap", rowGap: 0.5, borderTop: index ? "1px solid" : 0, borderColor: "divider" }}>
+                        <Typography sx={{ fontWeight: 700 }}>{t(item.labelKey, item.label)}</Typography>
+                        <Chip component={RouterLink} to={item.path} clickable size="small" label={<bdi dir="ltr">{item.path}</bdi>} sx={{ height: 22, fontSize: 12, fontFamily: "monospace" }} />
+                        <Typography variant="body2" color="text.secondary" sx={{ flexBasis: "100%", lineHeight: 1.7 }}>
+                            {t(`${base}.mainMenu.${item.icon}`)}
+                        </Typography>
+                    </Stack>
+                ))}
+            </Paper>
 
             <Paper sx={{ ...cardSx, mt: 2 }}>
                 <Stack direction="row" spacing={1.5} sx={{ alignItems: "flex-start" }}>

@@ -32,6 +32,11 @@ const vehicleRequestSchema = new mongoose.Schema(
         transmission: { type: String, enum: [...VEHICLE_TRANSMISSIONS, ""], default: "" },
         partCategory: { type: String, enum: [...PART_CATEGORIES, ""], default: "" },
         partName: { type: String, trim: true, maxlength: 120, default: "" },
+        // Spare parts: photos of the part needed (old one, reference label...), up to 5.
+        images: {
+            type: [{ _id: false, filename: { type: String, default: "" }, path: { type: String, default: "" } }],
+            default: [],
+        },
 
         city: { type: String, required: true, trim: true, maxlength: 100 },
         neighborhoods: { type: String, trim: true, maxlength: 200, default: "" },

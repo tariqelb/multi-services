@@ -23,6 +23,7 @@ import {
     respondToRequest,
     shareContact,
 } from "../controllers/requests/requestController.js";
+import { requestImages } from "../services/requests/requestImages.js";
 
 const router = Router();
 
@@ -42,7 +43,8 @@ router.get("/user/:userId", getUserPublicRequests);
 router.get("/admin", authMiddleware, adminAccess("vehicleRequests"), adminListRequests);
 router.delete("/admin/:id", authMiddleware, adminAccess("vehicleRequests"), adminDeleteRequest);
 
-router.post("/", authMiddleware, postLimiter, createRequest);
+// JSON, or multipart with up to 5 "images" (spare part requests).
+router.post("/", authMiddleware, postLimiter, requestImages.middleware, createRequest);
 router.get("/:id", authMiddleware, getRequest);
 router.patch("/:id", authMiddleware, closeRequest);
 router.post("/:id/renew", authMiddleware, renewRequest);

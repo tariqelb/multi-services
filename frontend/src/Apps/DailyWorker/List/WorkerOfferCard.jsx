@@ -11,6 +11,7 @@ import BoltRoundedIcon from "@mui/icons-material/BoltRounded";
 import StorefrontOutlinedIcon from "@mui/icons-material/StorefrontOutlined";
 import BedtimeOutlinedIcon from "@mui/icons-material/BedtimeOutlined";
 import GroupsOutlinedIcon from "@mui/icons-material/GroupsOutlined";
+import StarRoundedIcon from "@mui/icons-material/StarRounded";
 
 import WorkerAvatar from "../Components/WorkerAvatar";
 import getImageUrl from "../../../utils/getImageUrl";
@@ -44,13 +45,14 @@ export default function WorkerOfferCard({ worker, options, onClick }) {
         >
             <CardActionArea onClick={onClick} sx={{ height: "100%", display: "flex", flexDirection: "column", alignItems: "stretch" }}>
                 {/* Picture: newest portfolio photo, or the default picture (man / woman). */}
-                <Box sx={{ position: "relative", height: 170, bgcolor: "#E2E8F0", flexShrink: 0 }}>
+                {/* 4:3 picture, so the photo is seen whole (not only its top). */}
+                <Box sx={{ position: "relative", aspectRatio: "4 / 3", bgcolor: "#E2E8F0", flexShrink: 0 }}>
                     <Box
                         component="img"
                         src={cover}
                         alt=""
                         loading="lazy"
-                        sx={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: hasCover ? "center" : "center 15%", display: "block" }}
+                        sx={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center", display: "block" }}
                     />
                     <Chip
                         size="small"
@@ -85,6 +87,17 @@ export default function WorkerOfferCard({ worker, options, onClick }) {
                     <Typography variant="body2" sx={{ color: "primary.main", fontWeight: 700 }} noWrap>
                         {tradeName(options, worker, lang, t("workersApp.trade.other", "Other"))}
                     </Typography>
+                    {worker.rating?.totalReviews > 0 && (
+                        <Stack direction="row" spacing={0.5} sx={{ alignItems: "center", mt: 0.25 }}>
+                            <StarRoundedIcon sx={{ fontSize: 18, color: "#F59E0B" }} />
+                            <Typography variant="body2" sx={{ fontWeight: 700 }}>
+                                {worker.rating.averageRating.toFixed(1)}
+                            </Typography>
+                            <Typography variant="body2" sx={{ color: "text.secondary" }}>
+                                ({worker.rating.totalReviews})
+                            </Typography>
+                        </Stack>
+                    )}
                 </Box>
 
                 {specialties.length > 0 && (
@@ -143,7 +156,11 @@ export default function WorkerOfferCard({ worker, options, onClick }) {
                         <Typography variant="h6" sx={{ fontWeight: 800, color: "#0F172A", fontSize: "1.05rem", lineHeight: 1.3 }}>
                             {priceText(t, worker, lang)}
                         </Typography>
-                        <Typography variant="caption" sx={{ color: "text.secondary" }}>
+                        {worker.negotiable && (
+                            <Chip size="small" color="success" variant="outlined" label={t("workersApp.offer.negotiable", "Negotiable")} sx={{ height: 20, fontSize: 11, fontWeight: 700, mb: 0.5 }} />
+                        )}
+                        <Typography variant="caption" sx={{ color: "text.secondary", display: "block" }}>
+                            {worker.travelFree && worker.workLocation !== "workshop" ? `${t("workersApp.travel.free", "Free travel")} · ` : ""}
                             {worker.deposit?.required
                                 ? worker.deposit.percent
                                     ? t("workersApp.card.depositPercent", "Deposit {{percent}}%", { percent: worker.deposit.percent })

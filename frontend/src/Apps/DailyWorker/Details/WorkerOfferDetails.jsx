@@ -11,6 +11,8 @@ import Inventory2OutlinedIcon from "@mui/icons-material/Inventory2Outlined";
 import HomeRepairServiceOutlinedIcon from "@mui/icons-material/HomeRepairServiceOutlined";
 import WorkspacePremiumOutlinedIcon from "@mui/icons-material/WorkspacePremiumOutlined";
 import SchoolOutlinedIcon from "@mui/icons-material/SchoolOutlined";
+import TimelapseOutlinedIcon from "@mui/icons-material/TimelapseOutlined";
+import PriceCheckOutlinedIcon from "@mui/icons-material/PriceCheckOutlined";
 
 import { FactGrid, DescriptionText } from "../../../Components/ui/DetailsKit";
 import { langOf, specialtyNames, tradeName } from "../workerOptions";
@@ -51,9 +53,12 @@ export default function WorkerOfferDetails({ offer, options, highlighted = false
                         {experienceText(t, offer.experienceYears)}
                     </Typography>
                 </Box>
-                <Typography variant="h6" sx={{ fontWeight: 800, color: "primary.main", whiteSpace: "nowrap" }}>
-                    {priceText(t, offer, lang)}
-                </Typography>
+                <Box sx={{ textAlign: { sm: "end" } }}>
+                    <Typography variant="h6" sx={{ fontWeight: 800, color: "primary.main", whiteSpace: "nowrap" }}>
+                        {priceText(t, offer, lang)}
+                    </Typography>
+                    {offer.negotiable && <Chip size="small" color="success" variant="outlined" label={t("workersApp.offer.negotiable", "Negotiable")} sx={{ fontWeight: 700 }} />}
+                </Box>
             </Stack>
 
             {specialties.length > 0 && (
@@ -64,9 +69,17 @@ export default function WorkerOfferDetails({ offer, options, highlighted = false
                 </Stack>
             )}
 
+            {offer.priceNote && (
+                <Typography variant="body2" sx={{ color: "text.secondary", mb: 1.5, fontStyle: "italic" }}>
+                    {offer.priceNote}
+                </Typography>
+            )}
+
             <FactGrid
                 minWidth={200}
                 items={[
+                    { icon: <TimelapseOutlinedIcon />, label: t("workersApp.offer.halfDay", "Half day"), value: offer.halfDayPrice ? mad(offer.halfDayPrice) : "" },
+                    { icon: <PriceCheckOutlinedIcon />, label: t("workersApp.offer.minimum", "Minimum per job"), value: offer.minimumCharge ? mad(offer.minimumCharge) : "" },
                     { icon: <PaymentsOutlinedIcon />, label: t("workersApp.offer.payment", "Payment"), value: paymentTimingLabel(t, offer.paymentTiming) },
                     { icon: <AccountBalanceWalletOutlinedIcon />, label: t("workersApp.offer.deposit", "Deposit"), value: deposit },
                     { icon: <Inventory2OutlinedIcon />, label: t("workersApp.offer.materials", "Materials"), value: materialsLabel(t, offer.materials) },

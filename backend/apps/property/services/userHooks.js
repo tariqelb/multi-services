@@ -5,13 +5,16 @@
 
 import mongoose from "mongoose";
 
+import { reviewSummary } from "../../main/services/userReviews.js";
+
 import Property from "../models/Property.js";
 import SavedProperty from "../models/SavedProperty.js";
 import PropertyAlert from "../models/PropertyAlert.js";
 import RoommateListing from "../models/RoommateListing.js";
 import Establishment from "../models/Establishment.js";
 import SavedListing from "../models/SavedListing.js";
-import Feedback from "../models/Feedback.js";
+// Feedback belongs to the main service (whole application); counted here for the admin users list.
+import Feedback from "../../main/models/Feedback.js";
 import PropertyRequest from "../models/PropertyRequest.js";
 import PropertyRequestResponse from "../models/PropertyRequestResponse.js";
 import RoommateAlert from "../models/RoommateAlert.js";
@@ -270,3 +273,6 @@ export async function getListingSummary({ kind, id, ownerId }) {
         link: `/properties/${property._id}`,
     };
 }
+
+/** Reviews this user received in the property service (My account > Reviews). */
+export const getUserReviews = (userId, options) => reviewSummary(Review, userId, options);

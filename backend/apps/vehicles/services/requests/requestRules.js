@@ -186,6 +186,7 @@ export function requestView(request, { now = new Date() } = {}) {
         transmission: request.transmission || "",
         partCategory: request.partCategory || "",
         partName: request.partName || "",
+        images: (request.images || []).map((image) => ({ filename: image.filename, path: image.path })),
         city: request.city,
         neighborhoods: request.neighborhoods || "",
         budgetMin: request.budgetMin ?? null,

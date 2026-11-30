@@ -10,7 +10,7 @@
 //   /api/property/search               search page
 //   /api/property/reviews              publishers ranked by reviews
 //   /api/property/profiles/:userId     public profile + reviews
-//   /api/property/feedback             feedback and reports
+//   /api/property/feedback             old address of /api/feedback (feedback is in the main service now)
 //   /api/property/knowledge            help center
 //   /api/property/dashboard            analytics and admin tools
 //   /api/property/requests             "I am looking for..." requests (see requestRouter.js)
@@ -28,7 +28,8 @@ import externalListingRouter from "./externalListingRouter.js";
 import searchRouter from "./searchRouter.js";
 import reviewsRouter from "./reviewsRouter.js";
 import profileRouter from "./profileRouter.js";
-import feedbackRouter from "./feedbackRouter.js";
+// Feedback belongs to the whole application (main service): same router, old address kept.
+import feedbackRouter from "../../main/routes/feedbackRouter.js";
 import knowledgeRouter from "./knowledgeRouter.js";
 import dashboardRouter from "./dashboardRouter.js";
 import propertyRouter from "./propertyRouter.js";

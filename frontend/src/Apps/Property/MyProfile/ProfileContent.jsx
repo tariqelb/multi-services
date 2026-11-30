@@ -3,7 +3,7 @@ import { pagePaddingSx } from "../../../Components/ui/PageContainer";
 import React, { useCallback, useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 
 import VisibilityOutlined from "@mui/icons-material/VisibilityOutlined";
 import {
@@ -70,7 +70,9 @@ export default function ProfileContent() {
     const profileLoading = Boolean(profileState.loading);
     const profileError = profileState.error;
 
-    const [activeTab, setActiveTab] = useState(0);
+    // ?tab=reviews | requests | portfolio opens that tab (e.g. from My account > Reviews).
+    const [searchParams] = useSearchParams();
+    const [activeTab, setActiveTab] = useState(() => ({ reviews: 3, requests: 4, portfolio: "portfolio" })[searchParams.get("tab")] ?? 0);
 
     const [statistics, setStatistics] = useState({
         ...initialStatistics,

@@ -9,6 +9,8 @@
 //       getUserListStats: async (userIds) => Map(userId -> { publishedProperties, ... }),
 //       getUserDetailStats: async (userId) => ({ totalPublications, ... }),
 //       onUserDeleted: async (userId) => { ... },          // remove the user's data in this service
+//       getUserReviews: async (userId, { limit }) => ({ averageRating, totalReviews, distribution, reviews }),
+//                                                           // reviews received (My account > Reviews)
 //   });
 
 const services = new Map();
@@ -54,6 +56,25 @@ export function getUserActivityKeys() {
 export async function getUserDetailStats(userId) {
     const results = await Promise.all(hooksWith("getUserDetailStats").map(([, hooks]) => hooks.getUserDetailStats(userId)));
     return Object.assign({}, ...results);
+}
+
+/**
+ * Reviews a user received, per service ("My account > Reviews"):
+ * { property: { averageRating, totalReviews, distribution, reviews }, vehicles: {...}, workers: {...} }.
+ * A service that fails is left out (the page shows the others).
+ */
+export async function getUserReviewSummaries(userId, options = {}) {
+    const entries = await Promise.all(
+        hooksWith("getUserReviews").map(async ([name, hooks]) => {
+            try {
+                return [name, await hooks.getUserReviews(userId, options)];
+            } catch (error) {
+                console.error(`[Account] ${name} reviews error:`, error.message);
+                return null;
+            }
+        })
+    );
+    return Object.fromEntries(entries.filter(Boolean));
 }
 
 /** Called before an account is permanently deleted. A failing service stops the deletion. */

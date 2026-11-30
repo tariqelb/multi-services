@@ -9,9 +9,12 @@
 //   menu      profile menu of the top bar: My Profile, Notification,
 //             My Publication, Saved, Feedback, Alert, Settings (paths of the service)
 //
-// Item: { path, labelKey, label, icon, exact }
+// Item: { path, labelKey, label, icon, exact, match, active }
+//   active: (location) => boolean, when the path alone cannot tell (?category=part)
 //   icon:  key of the icon (see ITEM_ICONS in ServiceSidebar and TopBar)
 //   exact: active only on that exact path
+
+import { isDashboardPath } from "../Dashboard/dashboardNavigation";
 
 export const VEHICLE_NAV = [
     { path: "/vehicles", exact: true, labelKey: "vehiclesApp.sidebar.browse", label: "Find a vehicle", icon: "browse" },
@@ -26,7 +29,21 @@ export const VEHICLE_NAV = [
     { path: "/motos/publish", exact: true, labelKey: "vehiclesApp.sidebar.publishMoto", label: "Publish a moto or bike", icon: "publishMoto" },
     { path: "/vehicles/parts/publish", exact: true, labelKey: "vehiclesApp.sidebar.publishPart", label: "Publish a spare part", icon: "publish" },
     // Requests: "I am looking for..." (post one / board for dealers and owners).
-    { path: "/vehicles/requests/new", exact: true, labelKey: "requests.nav.post", label: "Post a request", icon: "postRequest" },
+    {
+        path: "/vehicles/requests/new",
+        labelKey: "requests.nav.post",
+        label: "Post a request",
+        icon: "postRequest",
+        active: (location) => location.pathname === "/vehicles/requests/new" && !/category=part/.test(location.search),
+    },
+    // The same form for a spare part, with photos of the part.
+    {
+        path: "/vehicles/requests/new?category=part",
+        labelKey: "requests.nav.lookPart",
+        label: "Look for a spare part",
+        icon: "lookPart",
+        active: (location) => location.pathname === "/vehicles/requests/new" && /category=part/.test(location.search),
+    },
     { path: "/vehicles/requests/board", exact: true, labelKey: "requests.nav.board", label: "Requests board", icon: "requestBoard" },
     // My Publication, Saved and Alerts are in the profile menu of the top bar
     // (My Publication: vehicles, motos & bikes, spare parts and my requests).
@@ -35,9 +52,30 @@ export const VEHICLE_NAV = [
 
 // Daily worker: find a worker, publish / manage my (one) worker profile.
 export const WORKER_NAV = [
+    // Find
     { path: "/daily-worker", exact: true, labelKey: "workersApp.sidebar.browse", label: "Find a worker", icon: "worker" },
+    // One search for workers, material and wanted ads, with a map (like the property and vehicle "Search").
+    { path: "/daily-worker/search", exact: true, labelKey: "workersApp.sidebar.search", label: "Search", icon: "search" },
+    { path: "/daily-worker/map", exact: true, labelKey: "workersApp.sidebar.map", label: "Find on map", icon: "map" },
+    { path: "/daily-worker/external", exact: true, labelKey: "workerExternal.nav", label: "Other websites", icon: "external" },
+    // Active on the market, the wanted ads and their pages (not on "new", "mine", "edit").
+    {
+        path: "/daily-worker/materials",
+        match: /^\/daily-worker\/materials(\/wanted)?(\/(?!new$|mine$)[^/]+)?$/,
+        labelKey: "workersApp.sidebar.materials",
+        label: "Material market",
+        icon: "materials",
+    },
+    // Publish
     { path: "/daily-worker/publish", exact: true, labelKey: "workersApp.sidebar.publish", label: "Publish my profile", icon: "publish" },
+    { path: "/daily-worker/jobs/new", exact: true, labelKey: "workersApp.sidebar.postJob", label: "Post a job", icon: "postRequest" },
+    { path: "/daily-worker/materials/new", exact: true, labelKey: "workersApp.sidebar.sellMaterial", label: "Sell or rent material", icon: "sellMaterial" },
+    { path: "/daily-worker/materials/wanted/new", exact: true, labelKey: "workersApp.sidebar.wantMaterial", label: "Look for material", icon: "wantMaterial" },
+    // Mine
     { path: "/daily-worker/me", exact: true, labelKey: "workersApp.sidebar.mine", label: "My worker profile", icon: "workerProfile" },
+    { path: "/daily-worker/jobs/for-me", exact: true, labelKey: "workersApp.sidebar.jobsForMe", label: "Jobs for me", icon: "requestBoard" },
+    { path: "/daily-worker/jobs/mine", exact: true, labelKey: "workersApp.sidebar.myJobs", label: "My job requests", icon: "myRequests" },
+    { path: "/daily-worker/materials/mine", exact: true, labelKey: "workersApp.sidebar.myMaterials", label: "My material", icon: "myMaterials" },
 ];
 
 export const SERVICE_NAVIGATION = [
@@ -66,17 +104,33 @@ export const SERVICE_NAVIGATION = [
         icon: "worker",
         home: "/daily-worker",
         nav: WORKER_NAV,
-        descriptionPath: "/daily-worker/description",
+        // No "Description" entry in the Daily worker sidebar (see App.jsx serviceSidebarConfig).
+        descriptionPath: "",
         // No saved workers or alerts yet: those entries are hidden (null).
         menu: {
             profile: "/daily-worker/me",
-            publication: "/daily-worker/me",
+            publication: "/daily-worker/publications",
             saved: null,
             alert: null,
         },
     },
 ];
 
+// Main service (dashboard pages: Overview, About ..., Settings, Notifications,
+// Feedback, My account): the profile menu of the top bar shows global entries
+// instead of the real estate pages.
+export const MAIN_MENU = [
+    { path: "/account", labelKey: "topbar.myAccount", label: "My account", icon: "account" },
+    { path: "/notificationpage", labelKey: "topbar.notification", label: "Notification", icon: "notifications" },
+    { path: "/account?tab=reviews", labelKey: "topbar.myReviews", label: "My reviews", icon: "reviews" },
+    { path: "/feedback", labelKey: "topbar.feedback", label: "Feedback", icon: "feedback" },
+    { path: "/setting", labelKey: "topbar.settings", label: "Settings", icon: "settings" },
+    { path: "/about-services/account", labelKey: "topbar.help", label: "Help: top bar & account", icon: "help" },
+];
+
 /** Service of a path, or null (real estate pages and shared pages). */
 export const serviceForPath = (pathname) =>
     SERVICE_NAVIGATION.find((service) => service.prefixes.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`))) || null;
+
+/** Pages of the main service: they show MAIN_MENU in the top bar. */
+export const isMainServicePath = (pathname) => isDashboardPath(pathname);

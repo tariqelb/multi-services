@@ -7,7 +7,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { Alert, Box, Button, Chip, CircularProgress, Divider, Stack, Typography } from "@mui/material";
+import { Alert, Box, Button, Chip, CircularProgress, Divider, Rating, Stack, Typography } from "@mui/material";
 import PhoneRoundedIcon from "@mui/icons-material/PhoneRounded";
 import WhatsAppIcon from "@mui/icons-material/WhatsApp";
 import VerifiedRoundedIcon from "@mui/icons-material/VerifiedRounded";
@@ -46,12 +46,29 @@ import PortfolioSection from "../../../Components/Profile/Portfolio/PortfolioSec
 import { buildEmbedUrl } from "../../../Components/MapPicker/mapLinkUtils";
 import WorkerAvatar from "../Components/WorkerAvatar";
 import WorkerOfferDetails from "./WorkerOfferDetails";
+import WorkerReviews from "../Components/WorkerReviews";
+import ReviewsOutlinedIcon from "@mui/icons-material/ReviewsOutlined";
 import { langOf, tradeName, useWorkerOptions } from "../workerOptions";
-import { availabilityBadge, cityName, coverageText, daysText, fullName, hoursText, languageLabel, workplaceLabel } from "../workerFormat";
+import {
+    availabilityBadge,
+    cityName,
+    coverageText,
+    daysText,
+    fullName,
+    hoursText,
+    languageLabel,
+    travelFeeText,
+    workLocationLabel,
+    workplaceLabel,
+} from "../workerFormat";
+import HomeWorkOutlinedIcon from "@mui/icons-material/HomeWorkOutlined";
+import DirectionsCarOutlinedIcon from "@mui/icons-material/DirectionsCarOutlined";
+import TravelExploreOutlinedIcon from "@mui/icons-material/TravelExploreOutlined";
+import { trackWorkerContact } from "../statsTracking";
 
 const waLink = (number) => `https://wa.me/${String(number).replace(/\D/g, "")}`;
 
-function ContactButtons({ contact, t, compact = false }) {
+function ContactButtons({ contact, t, compact = false, onContact }) {
     if (!contact?.phone && !contact?.whatsappNumber) {
         return <Typography variant="body2" sx={{ color: "text.secondary" }}>{t("workersApp.details.noContact", "No contact number yet.")}</Typography>;
     }
@@ -63,6 +80,7 @@ function ContactButtons({ contact, t, compact = false }) {
                     size="large"
                     component="a"
                     href={`tel:${contact.phone}`}
+                    onClick={() => onContact?.("phone")}
                     startIcon={<PhoneRoundedIcon />}
                     endIcon={contact.contactVerified?.phone ? <VerifiedRoundedIcon /> : null}
                     fullWidth
@@ -76,6 +94,7 @@ function ContactButtons({ contact, t, compact = false }) {
                     size="large"
                     component="a"
                     href={waLink(contact.whatsappNumber)}
+                    onClick={() => onContact?.("whatsapp")}
                     target="_blank"
                     rel="noopener noreferrer"
                     startIcon={<WhatsAppIcon />}
@@ -104,6 +123,8 @@ export default function WorkerDetailsPage() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
     const [portfolio, setPortfolio] = useState({ items: [], loading: true });
+    // Updated by the reviews section (after my review).
+    const [rating, setRating] = useState(null);
 
     useEffect(() => {
         let cancelled = false;
@@ -124,6 +145,12 @@ export default function WorkerDetailsPage() {
             cancelled = true;
         };
     }, [id, t]);
+
+    // From a review notification (#reviews): open on the reviews.
+    useEffect(() => {
+        if (!worker || window.location.hash !== "#reviews") return;
+        setTimeout(() => document.getElementById("reviews")?.scrollIntoView({ behavior: "smooth", block: "start" }), 300);
+    }, [worker]);
 
     // Scroll to the trade the visitor clicked in the list.
     useEffect(() => {
@@ -159,6 +186,8 @@ export default function WorkerDetailsPage() {
     const facts = [
         { icon: <PlaceOutlinedIcon />, label: t("workersApp.details.base", "Lives in"), value: cityName(worker.baseCity, lang) },
         { icon: <PlaceOutlinedIcon />, label: t("workersApp.details.worksIn", "Works in"), value: coverageText(t, worker, lang, 8) },
+        { icon: <HomeWorkOutlinedIcon />, label: t("workersApp.details.workLocation", "Work location"), value: workLocationLabel(t, worker.workLocation) },
+        { icon: <DirectionsCarOutlinedIcon />, label: t("workersApp.details.travel", "Travel"), value: travelFeeText(t, worker.travelFee, lang, { short: true }) },
         { icon: <CalendarMonthOutlinedIcon />, label: t("workersApp.details.days", "Working days"), value: daysText(t, worker.workDays) },
         { icon: <ScheduleOutlinedIcon />, label: t("workersApp.details.hours", "Hours"), value: hoursText(worker.hours) },
         { icon: <FreeBreakfastOutlinedIcon />, label: t("workersApp.details.break", "Lunch break"), value: worker.hasBreak ? hoursText(worker.break) : "" },
@@ -175,6 +204,7 @@ export default function WorkerDetailsPage() {
         worker.hasVehicle && { icon: <LocalShippingOutlinedIcon />, label: t("workersApp.details.hasVehicle", "Has a vehicle") },
         worker.acceptsUrgent && { icon: <BoltRoundedIcon />, label: t("workersApp.details.urgent", "Accepts urgent jobs") },
         worker.worksAtNight && { icon: <BedtimeOutlinedIcon />, label: t("workersApp.details.night", "Works at night") },
+        worker.acceptsOtherCities && { icon: <TravelExploreOutlinedIcon />, label: t("workersApp.details.otherCities", "Other cities on agreement") },
     ].filter(Boolean);
 
     const main = (
@@ -193,6 +223,27 @@ export default function WorkerDetailsPage() {
                         <Typography variant="body1" sx={{ color: "text.secondary", mt: 0.5 }}>
                             {offers.map((offer) => tradeName(options, offer, lang)).join(" · ")}
                         </Typography>
+                        {(() => {
+                            const shown = rating || worker.rating;
+                            return (
+                                <Stack
+                                    direction="row"
+                                    spacing={0.75}
+                                    component="button"
+                                    type="button"
+                                    onClick={() => document.getElementById("reviews")?.scrollIntoView({ behavior: "smooth", block: "start" })}
+                                    sx={{ alignItems: "center", mt: 0.75, p: 0, border: 0, bgcolor: "transparent", cursor: "pointer", color: "text.secondary", font: "inherit" }}
+                                >
+                                    <Rating value={shown?.averageRating || 0} precision={0.1} readOnly size="small" />
+                                    <Typography variant="body2" sx={{ fontWeight: 700 }}>
+                                        {shown?.totalReviews ? shown.averageRating.toFixed(1) : ""}
+                                    </Typography>
+                                    <Typography variant="body2" sx={{ textDecoration: "underline" }}>
+                                        {t("workersApp.reviews.count", "{{count}} reviews", { count: shown?.totalReviews || 0 })}
+                                    </Typography>
+                                </Stack>
+                            );
+                        })()}
                         {extras.length > 0 && (
                             <Stack direction="row" useFlexGap sx={{ flexWrap: "wrap", gap: 1, mt: 1.25 }}>
                                 {extras.map((extra) => (
@@ -252,6 +303,12 @@ export default function WorkerDetailsPage() {
                 </Stack>
             </DetailsSection>
 
+            <Box id="reviews" sx={{ scrollMarginTop: 96 }}>
+                <DetailsSection title={t("workersApp.reviews.title", "Reviews")} icon={<ReviewsOutlinedIcon />}>
+                    <WorkerReviews userId={worker.userId} readOnly={worker.isOwner} onRatingChange={setRating} />
+                </DetailsSection>
+            </Box>
+
             <DetailsSection
                 title={t("workersApp.details.portfolio", "Work & videos")}
                 subtitle={t("workersApp.details.portfolioHint", "Photos of finished jobs and videos published by the worker.")}
@@ -275,7 +332,7 @@ export default function WorkerDetailsPage() {
                     {t("workersApp.details.contact", "Contact the worker")}
                 </Typography>
                 <Stack spacing={1.25} sx={{ mt: 1 }}>
-                    <ContactButtons contact={worker.contact} t={t} />
+                    <ContactButtons contact={worker.contact} t={t} onContact={(channel) => !worker.isOwner && trackWorkerContact("worker", worker.id, channel)} />
                 </Stack>
                 <Stack direction="row" spacing={1} sx={{ mt: 2, color: "text.secondary", alignItems: "flex-start" }}>
                     <InfoOutlinedIcon sx={{ fontSize: 18, mt: 0.25 }} />
@@ -302,7 +359,7 @@ export default function WorkerDetailsPage() {
             <DetailsBackButton onClick={() => goBack()} label={t("workersApp.details.back", "Back")} />
             <DetailsLayout main={main} sidebar={sidebar} />
             <MobileActionBar>
-                <ContactButtons contact={worker.contact} t={t} compact />
+                <ContactButtons contact={worker.contact} t={t} compact onContact={(channel) => !worker.isOwner && trackWorkerContact("worker", worker.id, channel)} />
             </MobileActionBar>
         </DetailsContainer>
     );

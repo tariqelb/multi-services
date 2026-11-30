@@ -61,6 +61,12 @@ export default function MiddleContent({ activeNav }) {
             available: false,
         },
         {
+            key: "driver",
+            image: driverImage,
+            path: "/driver/description",
+            available: false,
+        },
+        {
             key: "deliveryMan",
             image: deliveryManImage,
             path: "/delivery-man/description",
@@ -70,12 +76,6 @@ export default function MiddleContent({ activeNav }) {
             key: "transporter",
             image: transporterImage,
             path: "/daily-worker/description",
-            available: false,
-        },
-        {
-            key: "driver",
-            image: driverImage,
-            path: "/driver/description",
             available: false,
         },
     ];

@@ -9,6 +9,7 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Alert, Autocomplete, Box, Button, Collapse, Fab, Pagination, Skeleton, Stack, TextField, Tooltip, Typography } from "@mui/material";
 import TuneRoundedIcon from "@mui/icons-material/TuneRounded";
+import CampaignOutlinedIcon from "@mui/icons-material/CampaignOutlined";
 import SearchOffRoundedIcon from "@mui/icons-material/SearchOffRounded";
 import AddIcon from "@mui/icons-material/Add";
 
@@ -22,6 +23,8 @@ import { optionLabel, optionList } from "../vehicleFormat";
 import VehiclesBanner from "../VehicleList/VehiclesBanner";
 import SparePartCard from "./SparePartCard";
 import PartCategories from "./PartCategories";
+import VehicleRequestCta from "../Requests/VehicleRequestCta";
+import { REQUEST_BASE, vehicleRequestQuery } from "../Requests/vehicleRequestOptions";
 import { PART_CONDITIONS, PART_SELLER_TYPES } from "./sparePartOptions";
 
 const PAGE_SIZE = 12;
@@ -110,6 +113,8 @@ export default function SparePartsPage() {
     const makeCategory = draft.vehicleType === "moto" ? "moto" : "car";
     const { parts = [], pagination } = data;
     const activeCount = countActive(applied);
+    // "Looking for a part?": the request form opens with the search (city, make, model, words).
+    const partRequestQuery = vehicleRequestQuery({ partCategory: "any", city: applied.city, make: applied.make, model: applied.model, q: applied.q });
 
     return (
         <Box component="main" sx={{ flex: 1, minWidth: 0, width: "100%", boxSizing: "border-box", bgcolor: "#F5F7FB", minHeight: "calc(100vh - 4rem)", overflowX: "clip" }}>
@@ -206,6 +211,28 @@ export default function SparePartsPage() {
                     </Stack>
                 </FilterPanel>
 
+                {/* Looking for a part: post a request (with photos of the part). */}
+                <Stack
+                    direction={{ xs: "column", sm: "row" }}
+                    spacing={1.5}
+                    sx={{ alignItems: { sm: "center" }, justifyContent: "space-between", mb: 2.5, p: { xs: 1.75, sm: 2 }, borderRadius: "14px", border: "1px solid #BFDBFE", bgcolor: "#EFF6FF" }}
+                >
+                    <Box sx={{ minWidth: 0 }}>
+                        <Typography sx={{ fontWeight: 800, color: "#0F172A" }}>{t("vehiclesApp.parts.lookingTitle", "Looking for a part?")}</Typography>
+                        <Typography variant="body2" sx={{ color: "#334155" }}>
+                            {t("vehiclesApp.parts.lookingText", "Describe it and add photos: parts shops and sellers in your city are notified and contact you.")}
+                        </Typography>
+                    </Box>
+                    <Button
+                        variant="contained"
+                        startIcon={<CampaignOutlinedIcon />}
+                        onClick={() => navigate(`${REQUEST_BASE}/new?${partRequestQuery}`)}
+                        sx={{ textTransform: "none", fontWeight: 700, flexShrink: 0, alignSelf: { xs: "flex-start", sm: "center" } }}
+                    >
+                        {t("vehiclesApp.parts.lookingButton", "Post a part request")}
+                    </Button>
+                </Stack>
+
                 <Stack direction="row" sx={{ alignItems: { xs: "flex-start", sm: "center" }, justifyContent: "space-between", flexWrap: "wrap", gap: 1.5, mt: { xs: 2.5, sm: 3 }, mb: { xs: 2, sm: 3 } }}>
                     <Box sx={{ minWidth: 0 }}>
                         <Typography variant="h5" sx={{ fontWeight: 700, color: "#0F172A", fontSize: { xs: "1.2rem", sm: "1.4rem", md: "1.5rem" } }}>
@@ -254,6 +281,7 @@ export default function SparePartsPage() {
                             {t("vehiclesApp.parts.empty", "No spare part matches these filters")}
                         </Typography>
                         <Typography>{t("vehiclesApp.list.emptyHint", "Try fewer filters, or another city.")}</Typography>
+                        <VehicleRequestCta query={partRequestQuery} />
                         {(activeCount > 0 || applied.partCategory || applied.q) && (
                             <Button onClick={() => setParams(sortValue ? { sort } : {})}>{t("vehiclesApp.filters.clear", "Clear")}</Button>
                         )}

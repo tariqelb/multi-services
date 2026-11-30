@@ -56,6 +56,8 @@ import TravelExploreRoundedIcon from "@mui/icons-material/TravelExploreRounded";
 import SchoolOutlinedIcon from "@mui/icons-material/SchoolOutlined";
 import FactCheckOutlinedIcon from "@mui/icons-material/FactCheckOutlined";
 
+import WebsiteListingsDialog from "../../../Components/Admin/ExternalListings/WebsiteListingsDialog";
+import FormatListBulletedRoundedIcon from "@mui/icons-material/FormatListBulletedRounded";
 import axiosInstance from "../../../api/axiosInstance";
 import PageHeader from "../../../Components/ui/PageHeader";
 import { pagePaddingSx } from "../../../Components/ui/PageContainer";
@@ -99,6 +101,8 @@ export default function VehicleExternalListingSources() {
     const [notice, setNotice] = useState("");
     const [refreshing, setRefreshing] = useState(false);
     const [deleteTarget, setDeleteTarget] = useState(null);
+    // Website whose listings are open (see, open, delete).
+    const [listingsOf, setListingsOf] = useState(null);
     // Website whose live search settings are open.
     const [searchTarget, setSearchTarget] = useState(null);
 
@@ -732,9 +736,17 @@ export default function VehicleExternalListingSources() {
                                         </Avatar>
 
                                         <Box sx={{ minWidth: 0, flex: 1 }}>
-                                            <Typography sx={{ fontWeight: 700 }} noWrap>
+                                            <Link
+                                                component="button"
+                                                type="button"
+                                                underline="hover"
+                                                color="text.primary"
+                                                onClick={() => setListingsOf(item)}
+                                                title={t("externalWebsiteListings.open", "See the listings of this website")}
+                                                sx={{ fontWeight: 700, fontSize: "1rem", display: "block", maxWidth: "100%", textAlign: "start", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}
+                                            >
                                                 {item.sourceName}
-                                            </Typography>
+                                            </Link>
                                             <Link
                                                 href={`https://${item.hostname}`}
                                                 target="_blank"
@@ -765,8 +777,12 @@ export default function VehicleExternalListingSources() {
                                     <Stack direction="row" sx={{ flexWrap: "wrap", gap: 0.75, mt: 1.5 }}>
                                         <Chip
                                             size="small"
+                                            clickable
+                                            color="primary"
+                                            icon={<FormatListBulletedRoundedIcon />}
+                                            onClick={() => setListingsOf(item)}
                                             label={tr("collect.listingCount", "{{count}} listings", {
-                                                count: item.activeListingCount,
+                                                count: item.listingCount ?? item.activeListingCount,
                                             })}
                                         />
                                         <Chip
@@ -896,6 +912,14 @@ export default function VehicleExternalListingSources() {
             </Stack>
 
             {/* Delete confirmation */}
+            <WebsiteListingsDialog
+                api={API}
+                website={listingsOf}
+                describe={(listing) => [listing.make, listing.model, listing.category, listing.listingType].filter(Boolean).join(" · ")}
+                onClose={() => setListingsOf(null)}
+                onRemoved={() => loadWebsites()}
+            />
+
             <Dialog open={Boolean(deleteTarget)} onClose={() => setDeleteTarget(null)} maxWidth="xs" fullWidth>
                 <DialogTitle>{tr("collect.deleteTitle", "Remove this website?")}</DialogTitle>
                 <DialogContent>

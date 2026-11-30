@@ -32,9 +32,14 @@ import {
     HomeWorkOutlined,
     BusinessCenterOutlined,
     EngineeringOutlined,
-    LocalShippingOutlined,
     LocalTaxiOutlined,
     ManageAccountsOutlined,
+    AccountCircleOutlined,
+    ManageSearchOutlined,
+    HandymanOutlined,
+    Inventory2Outlined,
+    SellOutlined,
+    PersonSearchOutlined,
 } from "@mui/icons-material";
 
 // Icons for the service items (items[].icon).
@@ -65,13 +70,20 @@ const ITEM_ICONS = {
     // Daily worker
     worker: EngineeringOutlined,
     workerProfile: ManageAccountsOutlined,
-    aboutDelivery: LocalShippingOutlined,
+    materials: HandymanOutlined,
+    myMaterials: Inventory2Outlined,
+    sellMaterial: SellOutlined,
+    wantMaterial: PersonSearchOutlined,
+    aboutDelivery: DeliveryRiderSvgIcon,
     aboutDriver: LocalTaxiOutlined,
     aboutAccount: ManageAccountsOutlined,
+    myAccount: AccountCircleOutlined,
+    lookPart: ManageSearchOutlined,
 };
 
 import { useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { DeliveryRiderSvgIcon } from "../ui/icons/DeliveryRiderIcon";
 
 export default function ServiceSidebar({
     sidebarOpen,
@@ -145,11 +157,16 @@ export default function ServiceSidebar({
 
     const handleNavigation = () => goTo(descriptionPath);
 
-    // Service pages: exact match, or the path and its sub-pages.
+    // Service pages: a test of the location (item.active), a pattern (item.match),
+    // exact match, or the path and its sub-pages.
     const isItemActive = (item) =>
-        item.exact
-            ? location.pathname === item.path
-            : location.pathname === item.path || location.pathname.startsWith(`${item.path}/`);
+        item.active
+            ? item.active(location)
+            : item.match
+            ? item.match.test(location.pathname)
+            : item.exact
+              ? location.pathname === item.path
+              : location.pathname === item.path || location.pathname.startsWith(`${item.path}/`);
 
     const serviceItems = items.map((item) => {
                         const active = isItemActive(item);

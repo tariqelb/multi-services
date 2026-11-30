@@ -114,3 +114,26 @@ export const workplaceLabel = (t, kind) =>
 
 export const genderLabel = (t, gender) =>
     ({ male: t("workersApp.gender.male", "Man"), female: t("workersApp.gender.female", "Woman") })[gender] || "";
+
+export const workLocationLabel = (t, value) =>
+    ({
+        client: t("workersApp.workLocation.client", "At the client's place"),
+        workshop: t("workersApp.workLocation.workshop", "At the workshop"),
+        both: t("workersApp.workLocation.both", "At the client's place or at the workshop"),
+    })[value] || "";
+
+/**
+ * "Free travel", "Travel: 30 MAD", "Travel fee depends on distance".
+ * short: under a "Travel" label -> "Free", "30 MAD", "Depends on distance".
+ */
+export function travelFeeText(t, travelFee, lang, { short = false } = {}) {
+    if (!travelFee) return "";
+    if (travelFee.type === "fixed" && travelFee.amount) {
+        const amount = `${formatNumber(travelFee.amount, lang)} ${t("workersApp.price.currency", "MAD")}`;
+        return short ? amount : t("workersApp.travel.fixed", "Travel: {{amount}}", { amount });
+    }
+    if (travelFee.type === "distance") {
+        return short ? t("workersApp.form.travelDistance", "Depends on distance") : t("workersApp.travel.distance", "Travel fee depends on distance");
+    }
+    return short ? t("workersApp.form.travelFree", "Free") : t("workersApp.travel.free", "Free travel");
+}
