@@ -8,7 +8,8 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "vehicle-photos": "node scripts/download-vehicle-photos.mjs"
+    "vehicle-photos": "node scripts/download-vehicle-photos.mjs",
+    "worker-photos": "node scripts/download-worker-photos.mjs"
   },
   "overrides": {
     "minimatch": "^11.0.1"
