@@ -66,8 +66,17 @@ export const ADMIN_GROUPS = [
             { section: "workerExternalProfiles", path: "/admin/daily-worker/external-profiles", labelKey: "workerExternal.admin.navItem", label: "External profiles", icon: "externalListings" },
         ],
     },
+    {
+        id: "driver",
+        labelKey: "adminPanel.groups.driver",
+        label: "Taxi Driver",
+        icon: "driver",
+        items: [
+            { section: "taxiStatistics", path: "/admin/driver/statistics", labelKey: "sidebar.statistics", label: "Statistics", icon: "statistics" },
+            { section: "taxiModeration", path: "/admin/driver/moderation", labelKey: "taxiAdmin.navItem", label: "Reports & blocking", icon: "moderation" },
+        ],
+    },
     // Other services: no admin pages yet.
-    { id: "driver", labelKey: "adminPanel.groups.driver", label: "Driver", icon: "driver", items: [] },
     { id: "deliveryMan", labelKey: "adminPanel.groups.deliveryMan", label: "Delivery Man", icon: "deliveryMan", items: [] },
     { id: "servicesCompanies", labelKey: "adminPanel.groups.servicesCompanies", label: "Services & Companies", icon: "servicesCompanies", items: [] },
 ];

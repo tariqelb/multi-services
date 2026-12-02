@@ -23,6 +23,8 @@ import ContactButtons from "../Components/ContactButtons";
 import DriverAvatar from "../Components/DriverAvatar";
 import RatingLine from "../Components/RatingLine";
 import ReviewsList from "../Components/ReviewsList";
+import FavoriteButton from "../Components/FavoriteButton";
+import ReportButton from "../Components/ReportButton";
 import { areaLabel, carText, cityName, formatDateTime, fullName, languageLabel, langOf, money } from "../driverFormat";
 
 function Section({ title, icon, children }) {
@@ -75,6 +77,7 @@ export default function DriverDetailsPage() {
                             <Typography variant="h5" sx={{ fontWeight: 900 }}>{fullName(driver)}</Typography>
                             <Chip size="small" label={driver.online ? t("driverApp.online", "Online") : t("driverApp.offline", "Offline")} color={driver.online ? "success" : "default"} />
                             {driver.taxiNumber && <Chip size="small" label={`N° ${driver.taxiNumber}`} sx={{ bgcolor: "#FACC15", fontWeight: 800 }} />}
+                            {!driver.isOwner && <FavoriteButton driverId={driver.id} isFavorite={driver.isFavorite} size="small" sx={{ border: "1px solid", borderColor: "divider" }} />}
                         </Stack>
                         <RatingLine rating={driver.rating} rides={driver.completedRides} />
                         <Typography sx={{ color: "text.secondary", mt: 0.5 }}>
@@ -96,6 +99,7 @@ export default function DriverDetailsPage() {
                                     {t("driverApp.details.ask", "Ask this driver")}
                                 </Button>
                                 <ContactButtons contact={driver.contact} size="small" />
+                                <ReportButton role="driver" userId={driver.userId} name={[driver.firstName, driver.lastName].filter(Boolean).join(" ")} size="small" />
                             </>
                         )}
                     </Stack>

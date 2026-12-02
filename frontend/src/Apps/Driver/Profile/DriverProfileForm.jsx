@@ -33,6 +33,7 @@ const emptyForm = () => ({
     baseCity: "",
     serviceArea: "city",
     intercityCities: [],
+    acceptsParcels: true,
     taxiNumber: "",
     car: { make: "", model: "", color: "", year: "", seats: 4, plate: "", airConditioning: false },
 });
@@ -70,6 +71,7 @@ export default function DriverProfileForm() {
                         baseCity: profile.baseCity,
                         serviceArea: profile.serviceArea,
                         intercityCities: profile.intercityCities,
+                        acceptsParcels: profile.acceptsParcels !== false,
                         taxiNumber: profile.taxiNumber,
                         car: { ...emptyForm().car, ...profile.car, year: profile.car.year ?? "" },
                     });
@@ -202,6 +204,10 @@ export default function DriverProfileForm() {
                             )}
                         />
                     )}
+                    <FormControlLabel
+                        control={<Switch checked={form.acceptsParcels !== false} onChange={(event) => set("acceptsParcels", event.target.checked)} />}
+                        label={t("driverApp.form.acceptsParcels", "I also carry parcels (clients send a small package with me)")}
+                    />
                 </Stack>
             </FormSection>
 

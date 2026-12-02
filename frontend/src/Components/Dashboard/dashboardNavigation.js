@@ -13,12 +13,14 @@ export const DASHBOARD_NAV = [
     { path: "/", exact: true, labelKey: "dashboardSidebar.overview", label: "Overview", icon: "dashboard" },
     // Global account: every service at a glance, reviews received everywhere.
     { path: "/account", exact: true, labelKey: "dashboardSidebar.myAccount", label: "My account", icon: "myAccount" },
+    // Same order as the services everywhere: open ones, then coming soon.
     { path: `${ABOUT_BASE}/property`, exact: true, labelKey: "dashboardSidebar.aboutProperty", label: "About Property", icon: "aboutProperty" },
     { path: `${ABOUT_BASE}/vehicles`, exact: true, labelKey: "dashboardSidebar.aboutVehicles", label: "About Vehicles", icon: "browse" },
-    { path: `${ABOUT_BASE}/services-companies`, exact: true, labelKey: "dashboardSidebar.aboutServicesCompanies", label: "About Services & Companies", icon: "aboutCompanies" },
     { path: `${ABOUT_BASE}/daily-worker`, exact: true, labelKey: "dashboardSidebar.aboutDailyWorker", label: "About Daily Worker", icon: "aboutWorker" },
-    { path: `${ABOUT_BASE}/driver`, exact: true, labelKey: "dashboardSidebar.aboutDriver", label: "About Driver", icon: "aboutDriver" },
+    { path: `${ABOUT_BASE}/driver`, exact: true, labelKey: "dashboardSidebar.aboutDriver", label: "About Taxi Driver", icon: "aboutDriver" },
+    { path: `${ABOUT_BASE}/transporter`, exact: true, labelKey: "dashboardSidebar.aboutTransporter", label: "About Transporter", icon: "aboutTransporter" },
     { path: `${ABOUT_BASE}/delivery-man`, exact: true, labelKey: "dashboardSidebar.aboutDeliveryMan", label: "About Delivery Man", icon: "aboutDelivery" },
+    { path: `${ABOUT_BASE}/services-companies`, exact: true, labelKey: "dashboardSidebar.aboutServicesCompanies", label: "About Services & Companies", icon: "aboutCompanies" },
     // The top bar: language, notifications and the profile menu.
     { path: `${ABOUT_BASE}/account`, exact: true, labelKey: "dashboardSidebar.aboutAccount", label: "Top bar & my account", icon: "aboutAccount" },
 ];

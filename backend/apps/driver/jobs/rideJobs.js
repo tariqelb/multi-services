@@ -16,7 +16,7 @@ export function startRideJobs(io) {
         running = true;
         try {
             const summary = await expireRideRequests({ io });
-            if (summary.expired || summary.tripsClosed) console.log("[Driver] Expiry:", JSON.stringify(summary));
+            if (summary.expired || summary.tripsClosed || summary.reminders || summary.confirmAsks) console.log("[Driver] Expiry:", JSON.stringify(summary));
         } catch (error) {
             console.error("[Driver] Expiry failed:", error);
         } finally {

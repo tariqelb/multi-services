@@ -10,6 +10,7 @@ import { Alert, Box, Chip, CircularProgress, Typography } from "@mui/material";
 import TravelExploreOutlinedIcon from "@mui/icons-material/TravelExploreOutlined";
 
 import axiosInstance from "../../../api/axiosInstance";
+import { insideArea } from "../../../Components/MapArea/areaGeometry";
 import PageHeader from "../../../Components/ui/PageHeader";
 import { pagePaddingSx } from "../../../Components/ui/PageContainer";
 import { FilterField, FilterGrid, FilterPanel, FilterSelect } from "../../../Components/ui/FilterKit";
@@ -33,6 +34,8 @@ export default function VehiclesMapPage() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
     const [filters, setFilters] = useState(DEFAULT_FILTERS);
+    // Search area drawn on the map or "near me" (see Components/MapArea).
+    const [area, setArea] = useState(null);
 
     useEffect(() => {
         let cancelled = false;
@@ -80,6 +83,7 @@ export default function VehiclesMapPage() {
     const shown = useMemo(
         () =>
             vehicles.filter((vehicle) => {
+                if (!insideArea(vehicle.location, area)) return false;
                 const isMoto = vehicle.category === "moto";
                 if (filters.category === "moto" && !isMoto) return false;
                 if (filters.category === "car" && isMoto) return false;
@@ -90,7 +94,7 @@ export default function VehiclesMapPage() {
                 if (filters.maxPrice !== "" && Number(vehicle.price) > Number(filters.maxPrice)) return false;
                 return true;
             }),
-        [vehicles, filters],
+        [vehicles, filters, area],
     );
 
     const activeCount = Object.keys(DEFAULT_FILTERS).filter((key) => filters[key] !== DEFAULT_FILTERS[key]).length;
@@ -176,7 +180,7 @@ export default function VehiclesMapPage() {
                 <Box className="find-map-message">
                     <Alert severity="error">{error}</Alert>
                 </Box>
-            ) : shown.length === 0 ? (
+            ) : shown.length === 0 && !area ? (
                 <Box className="find-map-message">
                     <Typography sx={{ fontWeight: 600 }}>{t("vehiclesApp.map.emptyTitle", "No vehicle on the map")}</Typography>
                     <Typography sx={{ color: "text.secondary" }}>
@@ -184,7 +188,7 @@ export default function VehiclesMapPage() {
                     </Typography>
                 </Box>
             ) : (
-                <VehicleMap vehicles={shown} onVehicleClick={openVehicle} />
+                <VehicleMap vehicles={shown} area={area} onAreaChange={setArea} emptyText={t("vehiclesApp.map.emptyArea", "No vehicle in this area. Draw a bigger area or clear it.")} onVehicleClick={openVehicle} />
             )}
         </Box>
     );

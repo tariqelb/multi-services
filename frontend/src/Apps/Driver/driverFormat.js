@@ -74,7 +74,14 @@ export const areaLabel = (t, area) =>
 
 export const languageLabel = (t, value) => t(`driverApp.languages.${value}`, value);
 export const colorLabel = (t, value) => t(`driverApp.colors.${value}`, value);
-export const stepLabel = (t, value) => t(`driverApp.steps.${value}`, value);
+const PARCEL_STEPS = { accepted: "Driver chosen", onTheWay: "Coming for the parcel", arrived: "At the pickup place", started: "Parcel picked up", completed: "Delivered", cancelled: "Cancelled" };
+/** Step of a ride; a parcel has its own words ("Parcel picked up", "Delivered"). */
+export const stepLabel = (t, value, service = "ride") =>
+    service === "parcel" && PARCEL_STEPS[value] ? t(`driverApp.parcelSteps.${value}`, PARCEL_STEPS[value]) : t(`driverApp.steps.${value}`, value);
+export const isParcel = (request) => request?.service === "parcel";
+export const emptyParcel = () => ({ size: "small", description: "", fragile: false, pickupNote: "", recipientName: "", recipientPhone: "" });
+export const parcelSizeLabel = (t, size) =>
+    t(`driverApp.parcel.sizeShort.${size || "small"}`, { small: "Small parcel", medium: "Medium parcel", large: "Large parcel" }[size] || "Parcel");
 export const reasonLabel = (t, value) => t(`driverApp.reasons.${value}`, value);
 
 export const carText = (t, car = {}) =>
@@ -82,7 +89,7 @@ export const carText = (t, car = {}) =>
 
 /** Request status as the client sees it. */
 export function requestStatusLabel(t, request) {
-    if (request.status === "accepted") return stepLabel(t, request.rideStatus || "accepted");
+    if (request.status === "accepted") return stepLabel(t, request.rideStatus || "accepted", request.service);
     return t(`driverApp.requestStatus.${request.status}`, request.status);
 }
 

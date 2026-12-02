@@ -8,6 +8,7 @@
 //   GET /api/workers/admin/statistics/views             ?type=all|worker|material|wanted
 //   GET /api/workers/admin/statistics/external-clicks   profiles of other websites opened
 //   GET /api/workers/admin/statistics/contacts          call / WhatsApp buttons
+//   GET /api/workers/admin/statistics/saved             profiles saved for later (most saved, by trade, by city)
 // Views, searches, contacts and external clicks come from WorkerStatEvent;
 // the rest from the profiles, job requests, material, portfolio and reviews.
 
@@ -23,6 +24,8 @@ import WorkerPortfolioItem from "../../models/WorkerPortfolioItem.js";
 import WorkerReview from "../../models/WorkerReview.js";
 import WorkerExternalProfile from "../../models/WorkerExternalProfile.js";
 import WorkerStatEvent from "../../models/WorkerStatEvent.js";
+import WorkerSaved from "../../models/WorkerSaved.js";
+import { savedStatistics } from "../../../main/utils/savedStats.js";
 
 import { bucketExpression, changeFor, currentMatch, fillHours, getRangeWindow, hourExpression, rate, round } from "../../../main/utils/analytics.js";
 import { countPair, countUnique, mergeTrends, topArrayValues, topValues, trendRows, uniquePair } from "../../../main/utils/statsKit.js";
@@ -89,6 +92,7 @@ export const getWorkerOverview = handle("overview", async (window) => {
         trendExternal,
         trendSearches,
         contactChannels,
+        saves,
     ] = await Promise.all([
         uniquePair(WorkerStatEvent, window, "createdAt", "$visitorKey"),
         countPair(WorkerStatEvent, window, "createdAt", { kind: "view" }),
@@ -110,6 +114,7 @@ export const getWorkerOverview = handle("overview", async (window) => {
         trendRows(WorkerStatEvent, eventMatch(window, "external"), "createdAt", window.unit, "externalClicks"),
         trendRows(WorkerStatEvent, eventMatch(window, "search"), "createdAt", window.unit, "searches"),
         topValues(WorkerStatEvent, eventMatch(window, "contact"), "channel"),
+        countPair(WorkerSaved, window, "createdAt"),
     ]);
 
     const funnelSteps = [
@@ -130,6 +135,7 @@ export const getWorkerOverview = handle("overview", async (window) => {
             newResponses,
             newPublications: sumPairs(window, newMaterials, newWanted),
             newReviews,
+            saves,
         },
         ratios: {
             contactRate: rate(contacts.value, views.value),
@@ -594,4 +600,49 @@ export const getWorkerContacts = handle("contacts", async (window) => {
     const data = await eventTab(window, "contact");
     const views = await WorkerStatEvent.countDocuments(eventMatch(window, "view"));
     return { ...data, contactRate: rate(data.summary.total.value, views) };
+});
+
+/* ---------------------------------------------------------------- saved profiles */
+
+/** Profiles saved for later: how many, by whom, the most saved workers, by trade and by city. */
+export const getWorkerSaved = handle("saved", async (window) => {
+    const stats = await savedStatistics({ Model: WorkerSaved, itemField: "workerId", window });
+    const match = currentMatch(window, "createdAt");
+    const [profiles, byProfile] = await Promise.all([
+        WorkerProfile.find({ _id: { $in: stats.topRows.map((row) => row._id) } }).select("firstName lastName baseCity offers.trade offers.customTrade status").lean(),
+        // Saves of the period with the saved profile's main trade and city.
+        WorkerSaved.aggregate([
+            { $match: match },
+            { $lookup: { from: WorkerProfile.collection.name, localField: "workerId", foreignField: "_id", as: "profile" } },
+            { $unwind: "$profile" },
+            { $project: { profile: { baseCity: "$profile.baseCity", trade: { $arrayElemAt: ["$profile.offers.trade", 0] } } } },
+            { $facet: {
+                byTrade: [{ $group: { _id: "$profile.trade", value: { $sum: 1 } } }, { $sort: { value: -1 } }, { $limit: 10 }],
+                byCity: [{ $group: { _id: "$profile.baseCity", value: { $sum: 1 } } }, { $sort: { value: -1 } }, { $limit: 10 }],
+            } },
+        ]),
+    ]);
+    const profileOf = new Map(profiles.map((profile) => [String(profile._id), profile]));
+    const facets = byProfile[0] || { byTrade: [], byCity: [] };
+    return {
+        kpis: { saves: stats.saves },
+        summary: { savers: stats.savers, profilesSaved: stats.itemsSaved, totalNow: stats.totalNow, savesPerSaver: stats.savers ? round(stats.saves.value / stats.savers, 1) : 0 },
+        trend: mergeTrends([stats.trend], window, { saves: 0 }),
+        mostSaved: stats.topRows.map((row) => {
+            const profile = profileOf.get(String(row._id));
+            return {
+                id: String(row._id),
+                name: profile ? [profile.firstName, profile.lastName].filter(Boolean).join(" ") : "—",
+                trade: profile?.offers?.[0]?.trade || "",
+                customTrade: profile?.offers?.[0]?.customTrade || "",
+                city: profile?.baseCity || "",
+                active: profile?.status === "active",
+                saves: row.saves,
+                savers: row.savers,
+                link: `/daily-worker/${row._id}`,
+            };
+        }),
+        byTrade: facets.byTrade.filter((row) => row._id).map((row) => ({ name: row._id, value: row.value })),
+        byCity: facets.byCity.filter((row) => row._id).map((row) => ({ name: row._id, value: row.value })),
+    };
 });

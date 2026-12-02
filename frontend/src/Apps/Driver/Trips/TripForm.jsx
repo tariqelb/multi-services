@@ -5,7 +5,9 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { Alert, Autocomplete, Box, Button, CircularProgress, FormControlLabel, Switch, TextField } from "@mui/material";
+import { Alert, Autocomplete, Box, Button, Chip, CircularProgress, FormControlLabel, Stack, Switch, TextField, Typography } from "@mui/material";
+import MyLocationRoundedIcon from "@mui/icons-material/MyLocationRounded";
+import PlaceRoundedIcon from "@mui/icons-material/PlaceRounded";
 import AddRoadRoundedIcon from "@mui/icons-material/AddRoadRounded";
 import RouteRoundedIcon from "@mui/icons-material/RouteRounded";
 import EventSeatRoundedIcon from "@mui/icons-material/EventSeatRounded";
@@ -13,7 +15,8 @@ import EventSeatRoundedIcon from "@mui/icons-material/EventSeatRounded";
 import axiosInstance from "../../../api/axiosInstance";
 import moroccanCities from "../../../data/moroccanCities";
 import { FormGrid, FormPage, FormPageHeader, FormSection, FormSubmitBar, FullRow } from "../../../Components/ui/FormKit";
-import { langOf } from "../driverFormat";
+import PinMap from "../Components/PinMap";
+import { currentPosition, langOf } from "../driverFormat";
 
 const localInput = (value) => {
     const date = new Date(value);
@@ -27,7 +30,8 @@ export default function TripForm() {
     const { t, i18n } = useTranslation();
     const lang = langOf(i18n);
     const navigate = useNavigate();
-    const [form, setForm] = useState(() => ({ fromCity: "", toCity: "", departureAt: localInput(Date.now() + 24 * 3600000), places: 4, pricePerPerson: "", meetingPoint: "", luggage: true, note: "" }));
+    const [form, setForm] = useState(() => ({ fromCity: "", toCity: "", departureAt: localInput(Date.now() + 24 * 3600000), places: 4, pricePerPerson: "", meetingPoint: "", meetingLocation: null, luggage: true, note: "" }));
+    const [locating, setLocating] = useState(false);
     const [locked, setLocked] = useState(false); // passengers joined: cities and price stay
     const [needsProfile, setNeedsProfile] = useState(false);
     const [loading, setLoading] = useState(isEdit);
@@ -43,7 +47,7 @@ export default function TripForm() {
                 .then(({ data }) => {
                     if (cancelled) return;
                     const trip = data.trip;
-                    setForm({ fromCity: trip.fromCity, toCity: trip.toCity, departureAt: localInput(trip.departureAt), places: trip.places, pricePerPerson: String(trip.pricePerPerson), meetingPoint: trip.meetingPoint, luggage: trip.luggage, note: trip.note });
+                    setForm({ fromCity: trip.fromCity, toCity: trip.toCity, departureAt: localInput(trip.departureAt), places: trip.places, pricePerPerson: String(trip.pricePerPerson), meetingPoint: trip.meetingPoint, meetingLocation: trip.meetingLocation || null, luggage: trip.luggage, note: trip.note });
                     setLocked(trip.passengersCount > 0);
                 })
                 .catch(() => !cancelled && setMessage(t("driverApp.trips.notFound", "Trip not found.")))
@@ -133,6 +137,31 @@ export default function TripForm() {
                         onChange={(event) => set("meetingPoint", event.target.value)}
                         inputProps={{ maxLength: 200 }}
                     />
+                    <FullRow>
+                        <Stack direction="row" spacing={1} useFlexGap sx={{ alignItems: "center", flexWrap: "wrap", mb: 1 }}>
+                            <PlaceRoundedIcon sx={{ color: "#16A34A" }} />
+                            <Typography sx={{ fontWeight: 700 }}>{t("driverApp.trips.meetingOnMap", "Meeting point on the map")}</Typography>
+                            <Button
+                                size="small"
+                                variant="outlined"
+                                startIcon={<MyLocationRoundedIcon />}
+                                disabled={locating}
+                                onClick={async () => {
+                                    setLocating(true);
+                                    const point = await currentPosition();
+                                    setLocating(false);
+                                    if (point) set("meetingLocation", point);
+                                }}
+                            >
+                                {locating ? t("driverApp.place.locating", "Locating...") : t("driverApp.place.myLocation", "My location")}
+                            </Button>
+                            {form.meetingLocation && <Chip size="small" color="success" variant="outlined" label={t("driverApp.place.pointSet", "Exact place set")} onDelete={() => set("meetingLocation", null)} />}
+                        </Stack>
+                        <PinMap value={form.meetingLocation} city={form.fromCity} color="#16A34A" label={t("driverApp.trips.meetingPoint", "Meeting point")} hint={t("driverApp.trips.tapMeeting", "Tap the map at the meeting point")} onChange={(point) => set("meetingLocation", point)} />
+                        <Typography variant="caption" sx={{ color: "text.secondary" }}>
+                            {t("driverApp.trips.meetingMapHint", "Travellers see this place on a map. Tap the map or drag the pin.")}
+                        </Typography>
+                    </FullRow>
                 </FormGrid>
             </FormSection>
 

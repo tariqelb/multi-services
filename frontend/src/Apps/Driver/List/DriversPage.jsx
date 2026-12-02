@@ -18,7 +18,7 @@ import DriverCard from "../Components/DriverCard";
 import { LANGUAGES, languageLabel, langOf } from "../driverFormat";
 
 const PAGE_SIZE = 12;
-const KEYS = ["q", "city", "area", "toCity", "online", "language", "ac", "sort"];
+const KEYS = ["q", "city", "area", "toCity", "online", "language", "ac", "favorites", "sort"];
 const read = (params) => Object.fromEntries(KEYS.map((key) => [key, params.get(key) || ""]));
 
 export default function DriversPage() {
@@ -139,9 +139,12 @@ export default function DriversPage() {
                         options={[
                             { value: "online", label: t("driverApp.list.onlineNow", "Online now") },
                             { value: "ac", label: t("driverApp.list.ac", "Air conditioning") },
+                            { value: "favorites", label: t("driverApp.favorites.filter", "My favourites") },
                         ]}
-                        value={["online", "ac"].filter((key) => applied[key])}
-                        onChange={(values) => apply({ online: values.includes("online") ? "true" : "", ac: values.includes("ac") ? "true" : "" })}
+                        value={["online", "ac", "favorites"].filter((key) => applied[key])}
+                        onChange={(values) =>
+                            apply({ online: values.includes("online") ? "true" : "", ac: values.includes("ac") ? "true" : "", favorites: values.includes("favorites") ? "true" : "" })
+                        }
                     />
                 </FilterPanel>
 

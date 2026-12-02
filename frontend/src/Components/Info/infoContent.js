@@ -15,23 +15,34 @@ const content = {
         onThisPage: "On this page",
         about: {
             title: "About MultiServices",
-            subtitle: "One place in Morocco to find a home, a roommate, a hotel or a riad.",
+            subtitle: "One platform in Morocco for everyday needs: a home, a vehicle, a worker, a taxi, and soon transport, delivery and companies.",
             sections: [
                 {
                     heading: "What we do",
                     paragraphs: [
-                        "MultiServices helps people in Morocco find and publish places to live and stay: properties for sale or rent, furnished rentals, rooms to share, hotels, riads and guesthouses.",
-                        "Anyone can publish for free after verifying their email and WhatsApp number, so visitors can contact real people directly.",
+                        "MultiServices brings together, in one account, the services people in Morocco use every day. Each service has its own space, with a list, a search, a map, alerts and reviews, and everything is free to publish.",
+                        "You talk directly with real people: publishers verify their email and their WhatsApp number, and we take no commission.",
+                    ],
+                },
+                {
+                    heading: "Our services",
+                    list: [
+                        "Property: homes and land for sale or rent, furnished rentals, roommates, hotels, riads and guesthouses, with a map, alerts and the Knowledge Center.",
+                        "Vehicles: cars, motos, bikes and spare parts for sale or rent, from private sellers and professionals.",
+                        "Daily Worker: plumbers, electricians, painters, masons and more, rated by their clients. Post a job, rent or sell material.",
+                        "Taxi Driver: ask for a taxi, drivers of your city send their price and you choose. Live map, shared trips from city to city, reviews.",
+                        "Transporter (coming soon): move your luggage, furniture or goods from place to place with a truck, a van or a triporteur.",
+                        "Delivery Man (coming soon): send a package or goods with a delivery person of your city.",
+                        "Services & Companies (coming soon): find local professionals, agencies and companies, with their reviews.",
                     ],
                 },
                 {
                     heading: "What you can do",
                     list: [
-                        "Browse properties, furnished rentals, roommate announcements and establishments, on a list or on a map.",
-                        "Save the listings you like and create alerts: we notify you by email or WhatsApp when a matching listing is published.",
-                        "Publish and manage your own listings, and see how many people viewed or contacted them.",
-                        "Read the Knowledge Center: practical guides and videos about buying, renting and owning property in Morocco.",
-                        "See listings from other Moroccan real-estate websites, with a link to the original ad.",
+                        "Browse each service on a list or on a map, search around you or in an area you draw.",
+                        "Save what you like and create alerts: we tell you by email or WhatsApp when something matching is published.",
+                        "Publish for free and manage everything from My account: your publications, your counters and the reviews you received in every service.",
+                        "Rate the people you dealt with, so everyone can choose with confidence.",
                     ],
                 },
                 {
@@ -39,14 +50,14 @@ const content = {
                     list: [
                         "Verified publishers: an email and a WhatsApp number are verified before publishing.",
                         "Direct contact: you talk to the publisher, we do not take a commission.",
-                        "Moderation: reported or misleading publications can be removed and accounts suspended.",
-                        "Three languages: English, French and Arabic.",
+                        "Safety: reports, reviews and moderation; misleading publications are removed and accounts can be blocked.",
+                        "Three languages, on computer and phone: English, French and Arabic.",
                     ],
                 },
                 {
                     heading: "What comes next",
                     paragraphs: [
-                        "More services are being prepared on the same platform: cars, drivers, delivery, daily workers and companies.",
+                        "Transporter, Delivery Man and Services & Companies are being prepared on the same platform, with the same account. Their presentation pages are already online.",
                     ],
                 },
             ],
@@ -231,23 +242,34 @@ const content = {
         onThisPage: "Sur cette page",
         about: {
             title: "À propos de MultiServices",
-            subtitle: "Un seul endroit au Maroc pour trouver un logement, un colocataire, un hôtel ou un riad.",
+            subtitle: "Une seule plateforme au Maroc pour le quotidien : un logement, un véhicule, un travailleur, un taxi, et bientôt le transport, la livraison et les entreprises.",
             sections: [
                 {
                     heading: "Ce que nous faisons",
                     paragraphs: [
-                        "MultiServices aide les personnes au Maroc à trouver et publier des lieux où vivre et séjourner : biens à vendre ou à louer, locations meublées, chambres en colocation, hôtels, riads et maisons d'hôtes.",
-                        "Tout le monde peut publier gratuitement après avoir vérifié son e-mail et son numéro WhatsApp : les visiteurs contactent ainsi de vraies personnes, directement.",
+                        "MultiServices réunit, avec un seul compte, les services que les Marocains utilisent tous les jours. Chaque service a son espace, avec une liste, une recherche, une carte, des alertes et des avis, et la publication est gratuite.",
+                        "Vous parlez directement à de vraies personnes : les annonceurs vérifient leur e-mail et leur numéro WhatsApp, et nous ne prenons aucune commission.",
+                    ],
+                },
+                {
+                    heading: "Nos services",
+                    list: [
+                        "Immobilier : maisons et terrains à vendre ou à louer, locations meublées, colocation, hôtels, riads et maisons d'hôtes, avec une carte, des alertes et le Centre de connaissances.",
+                        "Véhicules : voitures, motos, vélos et pièces détachées à vendre ou à louer, par des particuliers et des professionnels.",
+                        "Travailleur journalier : plombiers, électriciens, peintres, maçons et plus, notés par leurs clients. Publiez une mission, louez ou vendez du matériel.",
+                        "Chauffeur de taxi : demandez un taxi, les chauffeurs de votre ville envoient leur prix et vous choisissez. Carte en direct, trajets partagés entre villes, avis.",
+                        "Transporteur (bientôt) : déplacez vos bagages, meubles ou marchandises d'un endroit à un autre en camion, camionnette ou triporteur.",
+                        "Livreur (bientôt) : envoyez un colis ou des marchandises avec un livreur de votre ville.",
+                        "Services et entreprises (bientôt) : trouvez des professionnels, agences et entreprises près de vous, avec leurs avis.",
                     ],
                 },
                 {
                     heading: "Ce que vous pouvez faire",
                     list: [
-                        "Parcourir les biens, locations meublées, annonces de colocation et établissements, en liste ou sur une carte.",
-                        "Enregistrer vos annonces préférées et créer des alertes : nous vous prévenons par e-mail ou WhatsApp dès qu'une annonce correspond.",
-                        "Publier et gérer vos annonces, et voir combien de personnes les ont vues ou vous ont contacté.",
-                        "Lire le Centre de connaissances : guides et vidéos pratiques sur l'achat, la location et la propriété au Maroc.",
-                        "Voir des annonces d'autres sites immobiliers marocains, avec un lien vers l'annonce d'origine.",
+                        "Parcourir chaque service en liste ou sur une carte, chercher autour de vous ou dans une zone que vous dessinez.",
+                        "Enregistrer ce qui vous plaît et créer des alertes : nous vous prévenons par e-mail ou WhatsApp dès que quelque chose correspond.",
+                        "Publier gratuitement et tout gérer depuis Mon compte : vos publications, vos compteurs et les avis reçus dans chaque service.",
+                        "Noter les personnes avec qui vous avez traité, pour que chacun choisisse en confiance.",
                     ],
                 },
                 {
@@ -255,13 +277,15 @@ const content = {
                     list: [
                         "Annonceurs vérifiés : un e-mail et un numéro WhatsApp sont vérifiés avant de publier.",
                         "Contact direct : vous parlez à l'annonceur, nous ne prenons aucune commission.",
-                        "Modération : les publications signalées ou trompeuses peuvent être retirées et les comptes suspendus.",
-                        "Trois langues : anglais, français et arabe.",
+                        "Sécurité : signalements, avis et modération ; les publications trompeuses sont retirées et les comptes peuvent être bloqués.",
+                        "Trois langues, sur ordinateur et téléphone : anglais, français et arabe.",
                     ],
                 },
                 {
                     heading: "Et ensuite",
-                    paragraphs: ["D'autres services sont en préparation sur la même plateforme : voitures, chauffeurs, livraison, travailleurs journaliers et entreprises."],
+                    paragraphs: [
+                        "Transporteur, Livreur et Services et entreprises sont en préparation sur la même plateforme, avec le même compte. Leurs pages de présentation sont déjà en ligne.",
+                    ],
                 },
             ],
         },
@@ -404,23 +428,34 @@ const content = {
         onThisPage: "في هذه الصفحة",
         about: {
             title: "عن MultiServices",
-            subtitle: "مكان واحد في المغرب للعثور على سكن أو شريك سكن أو فندق أو رياض.",
+            subtitle: "منصة واحدة في المغرب لحاجيات الحياة اليومية: سكن، مركبة، عامل، طاكسي، وقريباً النقل والتوصيل والشركات.",
             sections: [
                 {
                     heading: "ماذا نفعل",
                     paragraphs: [
-                        "تساعد MultiServices الناس في المغرب على إيجاد ونشر أماكن للسكن والإقامة: عقارات للبيع أو الكراء، شقق مفروشة، غرف للسكن المشترك، فنادق ورياضات ودور ضيافة.",
-                        "يمكن لأي شخص النشر مجاناً بعد التحقق من بريده الإلكتروني ورقم واتساب، ليتواصل الزوار مع أشخاص حقيقيين مباشرة.",
+                        "تجمع MultiServices، بحساب واحد، الخدمات التي يستعملها المغاربة كل يوم. لكل خدمة فضاؤها، مع قائمة وبحث وخريطة وتنبيهات وتقييمات، والنشر مجاني.",
+                        "تتواصل مباشرة مع أشخاص حقيقيين: يتحقق الناشرون من بريدهم الإلكتروني ورقم واتساب، ولا نأخذ أي عمولة.",
+                    ],
+                },
+                {
+                    heading: "خدماتنا",
+                    list: [
+                        "العقار: منازل وأراضٍ للبيع أو الكراء، شقق مفروشة، سكن مشترك، فنادق ورياضات ودور ضيافة، مع خريطة وتنبيهات ومركز المعرفة.",
+                        "المركبات: سيارات ودراجات نارية وهوائية وقطع غيار للبيع أو الكراء، من الخواص والمهنيين.",
+                        "العامل اليومي: سباكون وكهربائيون وصباغون وبناؤون وغيرهم، يقيّمهم زبناؤهم. انشر مهمة، أكرِ أو بِع معدات.",
+                        "سائق الطاكسي: اطلب طاكسي، يرسل سائقو مدينتك ثمنهم وتختار أنت. خريطة مباشرة، رحلات مشتركة بين المدن، تقييمات.",
+                        "الناقل (قريباً): انقل أمتعتك أو أثاثك أو بضائعك من مكان إلى آخر بشاحنة أو سيارة نقل أو تريبورتور.",
+                        "عامل التوصيل (قريباً): أرسل طرداً أو بضائع مع عامل توصيل من مدينتك.",
+                        "الخدمات والشركات (قريباً): ابحث عن مهنيين ووكالات وشركات قربك، مع تقييماتهم.",
                     ],
                 },
                 {
                     heading: "ما يمكنك فعله",
                     list: [
-                        "تصفح العقارات والشقق المفروشة وإعلانات السكن المشترك والمؤسسات، في قائمة أو على الخريطة.",
-                        "حفظ الإعلانات التي تعجبك وإنشاء تنبيهات: نخبرك عبر البريد أو واتساب عند نشر إعلان مطابق.",
-                        "نشر إعلاناتك وإدارتها، ومعرفة عدد من شاهدها أو تواصل معك.",
-                        "قراءة مركز المعرفة: أدلة ومقاطع فيديو عملية حول الشراء والكراء والملكية في المغرب.",
-                        "مشاهدة إعلانات من مواقع عقارية مغربية أخرى، مع رابط إلى الإعلان الأصلي.",
+                        "تصفح كل خدمة في قائمة أو على الخريطة، وابحث حولك أو في منطقة ترسمها.",
+                        "احفظ ما يعجبك وأنشئ تنبيهات: نخبرك عبر البريد أو واتساب عند نشر ما يطابق بحثك.",
+                        "انشر مجاناً وأدر كل شيء من حسابي: منشوراتك وعداداتك والتقييمات التي تلقيتها في كل خدمة.",
+                        "قيّم الأشخاص الذين تعاملت معهم، ليختار الجميع بثقة.",
                     ],
                 },
                 {
@@ -428,11 +463,16 @@ const content = {
                     list: [
                         "ناشرون موثقون: يتم التحقق من البريد الإلكتروني ورقم واتساب قبل النشر.",
                         "تواصل مباشر: تتحدث مع الناشر، ولا نأخذ أي عمولة.",
-                        "الإشراف: يمكن حذف المنشورات المبلغ عنها أو المضللة وتعليق الحسابات.",
-                        "ثلاث لغات: الإنجليزية والفرنسية والعربية.",
+                        "الأمان: بلاغات وتقييمات وإشراف؛ تُحذف المنشورات المضللة ويمكن حظر الحسابات.",
+                        "ثلاث لغات، على الحاسوب والهاتف: الإنجليزية والفرنسية والعربية.",
                     ],
                 },
-                { heading: "ما القادم", paragraphs: ["خدمات أخرى قيد التحضير على نفس المنصة: السيارات، السائقون، التوصيل، العمال اليوميون والشركات."] },
+                {
+                    heading: "ما القادم",
+                    paragraphs: [
+                        "الناقل وعامل التوصيل والخدمات والشركات قيد التحضير على نفس المنصة وبنفس الحساب. صفحات تقديمها متاحة الآن.",
+                    ],
+                },
             ],
         },
         contact: {

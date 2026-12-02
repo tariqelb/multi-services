@@ -2,7 +2,7 @@
 
 
 import DashboardOutlinedIcon from "@mui/icons-material/DashboardOutlined";
-import React from "react";
+import { Fragment } from "react";
 import PageLayout from "./PageLayout";
 
 import {
@@ -23,6 +23,9 @@ import propertiesImage from "../../assets/properties.jpg";
 import carsImage from "../../assets/cars.jpg";
 import servicesImage from "../../assets/services.jpg";
 import deliveryManImage from "../../assets/delivery-man.jpg";
+// Daily worker card: workers of several trades at work.
+import dailyWorkerImage from "../../assets/daily-workers.jpg";
+// Transporter (coming soon): a truck on the road.
 import transporterImage from "../../assets/transporter.jpg";
 import driverImage from "../../assets/driver.jpg";
 
@@ -40,44 +43,17 @@ export default function MiddleContent({ activeNav }) {
 
     const isRTL = currentLanguage === "ar";
 
-    // Each service uses the same destination as MainSideBar.
+    // The services of the platform, in this order everywhere (main bar, About
+    // pages, footer). Each one uses the same destination as MainSideBar;
+    // "Coming soon" ones open their presentation page.
     const services = [
-        {
-            key: "properties",
-            image: propertiesImage,
-            path: "/properties",
-            available: true,
-        },
-        {
-            key: "cars",
-            image: carsImage,
-            path: "/vehicles",
-            available: true,
-        },
-        {
-            key: "services",
-            image: servicesImage,
-            path: "/services-companies/description",
-            available: false,
-        },
-        {
-            key: "driver",
-            image: driverImage,
-            path: "/driver/description",
-            available: false,
-        },
-        {
-            key: "deliveryMan",
-            image: deliveryManImage,
-            path: "/delivery-man/description",
-            available: false,
-        },
-        {
-            key: "transporter",
-            image: transporterImage,
-            path: "/daily-worker/description",
-            available: false,
-        },
+        { key: "properties", image: propertiesImage, path: "/properties", available: true },
+        { key: "cars", image: carsImage, path: "/vehicles", available: true },
+        { key: "dailyWorker", image: dailyWorkerImage, path: "/daily-worker", available: true },
+        { key: "driver", image: driverImage, path: "/driver", available: true },
+        { key: "transporter", image: transporterImage, path: "/transporter/description", available: false },
+        { key: "deliveryMan", image: deliveryManImage, path: "/delivery-man/description", available: false },
+        { key: "services", image: servicesImage, path: "/services-companies/description", available: false },
     ];
 
     const handleCardClick = (service) => {
@@ -109,14 +85,22 @@ export default function MiddleContent({ activeNav }) {
                         alignItems: "stretch",
                     }}
                 >
-                    {services.map((service) => (
+                    {services.map((service, index) => (
+                        <Fragment key={service.key}>
+                        {/* The services coming soon start a new row with their title. */}
+                        {!service.available && services[index - 1]?.available && (
+                            <Grid size={12}>
+                                <Typography sx={{ fontWeight: 800, fontSize: { xs: 17, md: 19 }, mt: { xs: 1, md: 1.5 } }}>
+                                    {t("middleContent.comingSoonTitle")}
+                                </Typography>
+                                <Typography variant="body2" sx={{ color: "text.secondary" }}>
+                                    {t("middleContent.comingSoonSubtitle")}
+                                </Typography>
+                            </Grid>
+                        )}
                         <Grid
-                            key={service.key}
-                            size={{
-                                xs: 12,
-                                sm: 6,
-                                lg: 4,
-                            }}
+                            // Open services: 2 in a row (4 on very large screens); coming soon: 3.
+                            size={service.available ? { xs: 12, sm: 6, xl: 3 } : { xs: 12, sm: 6, md: 4 }}
                             sx={{
                                 display: "flex",
                                 minWidth: 0,
@@ -326,6 +310,7 @@ export default function MiddleContent({ activeNav }) {
                                 </CardActionArea>
                             </Card>
                         </Grid>
+                        </Fragment>
                     ))}
                 </Grid>
             </PageLayout>

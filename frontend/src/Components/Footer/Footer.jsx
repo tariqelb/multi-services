@@ -1,5 +1,4 @@
 
-import React from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
@@ -13,61 +12,47 @@ import {
 
 import {
     HomeRounded,
-    ApartmentRounded,
-    PeopleAltRounded,
-    HotelRounded,
-    TravelExploreRounded,
+    DirectionsCarRounded,
+    EngineeringRounded,
+    LocalTaxiRounded,
+    LocalShippingRounded,
+    BusinessCenterRounded,
     LocationOnOutlined,
     EmailOutlined,
 } from "@mui/icons-material";
 
 import logo from "../../assets/iconlogo.png";
+import { DeliveryRiderSvgIcon } from "../ui/icons/DeliveryRiderIcon";
 import { socialLinks } from "./socialLinks";
 import { getInfoContent } from "../Info/infoContent";
 
+// The services of the platform, in the order of the dashboard. "soon": not
+// open yet, the link opens its presentation page.
 const services = [
-    {
-        label: "realEstate",
-        icon: <HomeRounded />,
-        path: "/properties",
-    },
-    {
-        label: "furnishedRentals",
-        icon: <ApartmentRounded />,
-        path: "/furnishedProperties",
-    },
-    {
-        label: "roommates",
-        icon: <PeopleAltRounded />,
-        path: "/roommates",
-    },
-    {
-        label: "establishments",
-        icon: <HotelRounded />,
-        path: "/establishments",
-    },
-    {
-        label: "exploreMap",
-        icon: <TravelExploreRounded />,
-        path: "/findbymap",
-    },
+    { label: "property", icon: <HomeRounded />, path: "/properties" },
+    { label: "vehicles", icon: <DirectionsCarRounded />, path: "/vehicles" },
+    { label: "dailyWorker", icon: <EngineeringRounded />, path: "/daily-worker" },
+    { label: "taxiDriver", icon: <LocalTaxiRounded />, path: "/driver" },
+    { label: "transporter", icon: <LocalShippingRounded />, path: "/transporter/description", soon: true },
+    { label: "deliveryMan", icon: <DeliveryRiderSvgIcon />, path: "/delivery-man/description", soon: true },
+    { label: "servicesCompanies", icon: <BusinessCenterRounded />, path: "/services-companies/description", soon: true },
 ];
 
 const quickLinks = [
     { label: "dashboard", path: "/" },
-    { label: "browseProperties", path: "/properties" },
-    { label: "browseRoommates", path: "/roommates" },
-    { label: "browseEstablishments", path: "/establishments" },
+    { label: "myAccount", path: "/account" },
     { label: "findOnMap", path: "/findbymap" },
-    { label: "alerts", path: "/alert" },
+    { label: "vehiclesMap", path: "/vehicles/map" },
+    { label: "workersMap", path: "/daily-worker/map" },
+    { label: "taxiMap", path: "/driver/map" },
+    { label: "askTaxi", path: "/driver/request" },
 ];
 
 const publishLinks = [
     { label: "publishAd", path: "/properties/publish" },
-    {
-        label: "publishEstablishment",
-        path: "/establishments/publish",
-    },
+    { label: "publishVehicle", path: "/vehicles/publish" },
+    { label: "publishWorker", path: "/daily-worker/publish" },
+    { label: "publishDriver", path: "/driver/publish" },
     { label: "myPublications", path: "/mypublication" },
 ];
 
@@ -76,8 +61,6 @@ const supportLinks = [
     { label: "settings", path: "/setting" },
     { label: "sendFeedback", path: "/feedback" },
 ];
-
-
 
 function FooterLink({ to, children }) {
     return (
@@ -132,8 +115,8 @@ export default function Footer() {
                     sx={{
                         display: "grid",
                         gridTemplateColumns: {
-                            xs: "1fr 1fr",
-                            md: "1.5fr 1fr 1fr 1fr",
+                            xs: "minmax(0, 1fr) minmax(0, 1fr)",
+                            md: "1.4fr 1fr 1.1fr 1fr",
                         },
                         gap: { xs: 4, md: 5 },
                     }}
@@ -237,8 +220,8 @@ export default function Footer() {
                         </Stack>
                     </Box>
 
-                    {/* Explore */}
-                    <Box>
+                    {/* Explore (after the services on phones) */}
+                    <Box sx={{ order: { xs: 2, md: 1 } }}>
                         <Typography sx={sectionTitle}>
                             {t("footer.explore")}
                         </Typography>
@@ -255,18 +238,18 @@ export default function Footer() {
                         </Stack>
                     </Box>
 
-                    {/* Services */}
-                    <Box>
+                    {/* Services: full width on phones, two columns */}
+                    <Box sx={{ gridColumn: { xs: "1 / -1", md: "auto" }, order: { xs: 1, md: 2 } }}>
                         <Typography sx={sectionTitle}>
                             {t("footer.ourServices")}
                         </Typography>
 
-                        <Stack spacing={1.5}>
+                        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr 1fr", md: "1fr" }, columnGap: 2, rowGap: 1.5 }}>
                             {services.map((item) => (
                                 <Stack
                                     key={item.label}
                                     direction="row"
-                                    spacing={1} sx={{ alignItems: "center" }}
+                                    spacing={1} sx={{ alignItems: "center", minWidth: 0 }}
                                 >
                                     <Box
                                         sx={{
@@ -283,13 +266,18 @@ export default function Footer() {
                                     <FooterLink to={item.path}>
                                         {t(`footer.services.${item.label}`)}
                                     </FooterLink>
+                                    {item.soon && (
+                                        <Box component="span" sx={soonBadge}>
+                                            {t("footer.soon")}
+                                        </Box>
+                                    )}
                                 </Stack>
                             ))}
-                        </Stack>
+                        </Box>
                     </Box>
 
                     {/* Account and support */}
-                    <Box>
+                    <Box sx={{ order: 3 }}>
                         <Typography sx={sectionTitle}>
                             {t("footer.accountSupport")}
                         </Typography>
@@ -425,6 +413,19 @@ const sectionTitle = {
     fontWeight: 700,
     color: "text.primary",
     mb: 2.5,
+};
+
+const soonBadge = {
+    fontSize: "0.6875rem",
+    fontWeight: 700,
+    lineHeight: 1,
+    color: "#B45309",
+    bgcolor: "#FEF3C7",
+    borderRadius: "999px",
+    px: 0.75,
+    py: 0.4,
+    whiteSpace: "nowrap",
+    flexShrink: 0,
 };
 
 const contactIcon = {

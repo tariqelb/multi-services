@@ -20,13 +20,15 @@
 //   GET    /api/workers/admin/materials  admin review of material listings (DELETE /:id)
 //   /api/workers/materials/wanted/...    wanted ads (see controllers/materialWantedController.js)
 //   GET    /api/workers/admin/wanted     admin review of wanted ads (DELETE /:id)
-//   GET    /api/workers/admin/statistics/:tab   Daily worker › Statistics (overview, activity, demand, market, views, external-clicks, contacts)
+//   GET    /api/workers/admin/statistics/:tab   Daily worker › Statistics (overview, activity, demand, market, views, external-clicks, contacts, saved)
 //   POST   /api/workers/stats/contact    call / WhatsApp button pressed
+//   GET    /api/workers/reviews/ranking  workers ranked by their reviews (?q, page)
 //   GET    /api/workers/reviews/:userId  reviews of a worker (PUT add/change mine, DELETE mine)
 //   DELETE /api/workers/admin/reviews/:id  admin moderation
 //   GET    /api/workers/me/publications  "My publications" page summary
 //   GET    /api/workers/admin/publications        admin review (DELETE /:id)
 //   GET    /api/workers/admin/portfolio           admin portfolio review (DELETE /:id)
+//   GET    /api/workers/saved            my saved worker profiles (GET /saved/ids, PUT / DELETE /saved/:workerId)
 //   GET    /api/workers/user/:userId     { id } of a user's worker profile
 //   *      /api/workers/external-profiles  profiles from other websites (externalProfileRouter)
 //   GET    /api/workers/:id              public profile page
@@ -34,6 +36,9 @@
 
 import { getWorkersMap } from "../controllers/workerMapController.js";
 import { searchWorkerService } from "../controllers/workerSearchController.js";
+import { reviewRankingHandler } from "../../main/services/reviewRanking.js";
+import WorkerReview from "../models/WorkerReview.js";
+import WorkerProfile from "../models/WorkerProfile.js";
 import { Router } from "express";
 
 import externalProfileRouter from "./externalProfileRouter.js";
@@ -55,6 +60,7 @@ import {
     workplaceImages,
 } from "../controllers/workerController.js";
 import { deleteWorkerPublication, getWorkerPublications } from "../controllers/admin/workerAdminController.js";
+import { listSavedWorkerIds, listSavedWorkers, setSavedWorker } from "../controllers/savedWorkerController.js";
 import { portfolio, portfolioImages } from "../controllers/portfolio/portfolioController.js";
 import {
     chooseWorker,
@@ -104,6 +110,7 @@ import { trackContact } from "../controllers/statsTrackingController.js";
 import {
     getWorkerActivity,
     getWorkerContacts,
+    getWorkerSaved,
     getWorkerDemand,
     getWorkerExternalClicks,
     getWorkerMarket,
@@ -148,6 +155,17 @@ router.patch("/me/job-alerts", authMiddleware, setMyJobAlerts);
 router.get("/me/publications", authMiddleware, getMyPublications);
 
 // Reviews of workers
+// Reviews page: workers ranked by their reviews (?q, page). Before /reviews/:userId.
+router.get(
+    "/reviews/ranking",
+    searchLimiter,
+    reviewRankingHandler({
+        Model: WorkerReview,
+        publisherIds: () => WorkerProfile.distinct("userId"),
+        profileIdsOf: async (userIds) => new Map((await WorkerProfile.find({ userId: { $in: userIds } }).select("userId").lean()).map((p) => [String(p.userId), p._id])),
+        log: "[Workers]",
+    })
+);
 router.get("/reviews/:userId", optionalAuthMiddleware, listWorkerReviews);
 router.put("/reviews/:userId", authMiddleware, saveWorkerReview);
 router.delete("/reviews/:userId", authMiddleware, deleteMyWorkerReview);
@@ -251,6 +269,7 @@ router.get("/admin/statistics/market", ...statistics, getWorkerMarket);
 router.get("/admin/statistics/views", ...statistics, getWorkerViews);
 router.get("/admin/statistics/external-clicks", ...statistics, getWorkerExternalClicks);
 router.get("/admin/statistics/contacts", ...statistics, getWorkerContacts);
+router.get("/admin/statistics/saved", ...statistics, getWorkerSaved);
 
 // Admin panel
 const review = [authMiddleware, adminAccess("workerPublications")];
@@ -268,6 +287,12 @@ router.delete("/admin/portfolio/:id", ...review, portfolio.adminDelete);
 
 // Public profile of a user (portfolio review links), then /:id last.
 router.get("/user/:userId", optionalAuthMiddleware, getWorkerIdByUser);
+// Saved profiles (before "/:id")
+router.get("/saved", authMiddleware, listSavedWorkers);
+router.get("/saved/ids", authMiddleware, listSavedWorkerIds);
+router.put("/saved/:workerId", authMiddleware, setSavedWorker);
+router.delete("/saved/:workerId", authMiddleware, setSavedWorker);
+
 router.get("/:id", optionalAuthMiddleware, getWorker);
 
 export default router;

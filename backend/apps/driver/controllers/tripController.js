@@ -23,9 +23,10 @@ import { OWNER_CONTACT_FIELDS, contactFromOwner } from "../../main/utils/ownerCo
 import { hideSuspended, isPublisherSuspended } from "../../main/services/accountStatus.js";
 import { LIMITS } from "../utils/driverOptions.js";
 import { buildReview, buildSharedTrip } from "../utils/driverValidation.js";
-import { cityRegex } from "../utils/geo.js";
+import { areaCondition } from "../utils/geo.js";
 import { isId, ratingsFor, sameUser, toDriverView } from "./driverProfileController.js";
 import { notifyTripJoined, notifyTripLeft, notifyTripPassengers } from "../services/rideNotifier.js";
+import { refuseIfBlocked } from "../services/taxiBlocks.js";
 
 const badRequest = (res, errors) => res.status(400).json({ success: false, message: Object.values(errors)[0], errors });
 const notFound = (res) => res.status(404).json({ success: false, message: "Trip not found." });
@@ -53,6 +54,7 @@ export function toTripView(trip, { now = new Date(), driver = null, viewerId = n
         fromCity: trip.fromCity,
         toCity: trip.toCity,
         meetingPoint: trip.meetingPoint || "",
+        meetingLocation: trip.meetingLocation?.lat != null ? { lat: trip.meetingLocation.lat, lng: trip.meetingLocation.lng } : null,
         departureAt: trip.departureAt,
         places: trip.places,
         placesLeft: placesLeft(trip),
@@ -88,8 +90,8 @@ export function tripListFilter(query = {}, now = new Date()) {
     const filter = { status: { $in: ["open", "full"] }, departureAt: { $gt: now } };
     const from = String(query.from || "").trim().slice(0, 60);
     const to = String(query.to || "").trim().slice(0, 60);
-    if (from) filter.fromCity = cityRegex(from);
-    if (to) filter.toCity = cityRegex(to);
+    if (from) filter.fromCity = areaCondition(from);
+    if (to) filter.toCity = areaCondition(to);
     // One day (local date "YYYY-MM-DD"; Morocco is UTC+1/UTC+0, the whole day is kept).
     if (/^\d{4}-\d{2}-\d{2}$/.test(String(query.date || ""))) {
         const start = new Date(`${query.date}T00:00:00Z`);
@@ -184,7 +186,7 @@ export async function updateTrip(req, res) {
         if (Object.keys(errors).length) return badRequest(res, errors);
 
         const changedTime = new Date(data.departureAt).getTime() !== new Date(trip.departureAt).getTime();
-        trip.set({ meetingPoint: data.meetingPoint, note: data.note, departureAt: data.departureAt, places: data.places, pricePerPerson: trip.passengers.length ? trip.pricePerPerson : data.pricePerPerson, luggage: data.luggage });
+        trip.set({ meetingPoint: data.meetingPoint, meetingLocation: data.meetingLocation, note: data.note, departureAt: data.departureAt, places: data.places, pricePerPerson: trip.passengers.length ? trip.pricePerPerson : data.pricePerPerson, luggage: data.luggage });
         trip.status = placesLeft(trip) > 0 ? "open" : "full";
         await trip.save();
         if (changedTime && trip.passengers.length) {
@@ -212,7 +214,7 @@ export async function setTripStatus(req, res) {
         const trip = await SharedTrip.findById(req.params.id).lean();
         if (!trip || !sameUser(trip.driverUserId, req.user.userId)) return notFound(res);
         if (!(TRIP_MOVES[next] || []).includes(trip.status)) return res.status(400).json({ success: false, message: "This step is not possible now." });
-        const updated = await SharedTrip.findOneAndUpdate({ _id: trip._id, status: trip.status }, { $set: { status: next } }, { new: true }).lean();
+        const updated = await SharedTrip.findOneAndUpdate({ _id: trip._id, status: trip.status }, { $set: { status: next } }, { returnDocument: "after" }).lean();
         if (!updated) return res.status(409).json({ success: false, message: "The trip changed, refresh the page." });
 
         const userIds = (trip.passengers || []).map((passenger) => passenger.userId);
@@ -261,6 +263,7 @@ export async function joinTrip(req, res) {
         const trip = await SharedTrip.findById(req.params.id).lean();
         if (!trip || (await isPublisherSuspended(trip.driverUserId))) return notFound(res);
         if (sameUser(trip.driverUserId, req.user.userId)) return res.status(400).json({ success: false, message: "This is your trip." });
+        if (await refuseIfBlocked(res, req.user.userId, "client")) return undefined;
         if (tripStatus(trip, now) !== "open") return res.status(409).json({ success: false, code: "CLOSED", message: "This trip is full or closed." });
         if ((trip.passengers || []).some((passenger) => sameUser(passenger.userId, req.user.userId))) return res.status(409).json({ success: false, message: "You already joined this trip." });
         if (places > placesLeft(trip)) return res.status(409).json({ success: false, code: "NOT_ENOUGH", message: `Only ${placesLeft(trip)} place(s) left.` });
@@ -274,7 +277,7 @@ export async function joinTrip(req, res) {
                 $expr: { $lte: [{ $add: [{ $sum: "$passengers.places" }, places] }, "$places"] },
             },
             { $push: { passengers: { userId: req.user.userId, places, note } } },
-            { new: true }
+            { returnDocument: "after" }
         );
         if (!updated) return res.status(409).json({ success: false, code: "RETRY", message: "Places just changed: try again." });
         if (placesLeft(updated) === 0) {
@@ -301,7 +304,8 @@ export async function leaveTrip(req, res) {
         passenger.deleteOne();
         if (trip.status === "full") trip.status = "open";
         await trip.save();
-        notifyTripLeft({ io: ioOf(req), trip });
+        const user = await User.findById(req.user.userId).select("firstName lastName").lean();
+        notifyTripLeft({ io: ioOf(req), trip, name: shortName(user) });
         return res.status(200).json({ success: true });
     } catch (error) {
         console.error("[Driver] Leave error:", error);

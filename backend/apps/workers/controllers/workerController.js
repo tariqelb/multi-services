@@ -15,6 +15,7 @@ import mongoose from "mongoose";
 
 import WorkerProfile from "../models/WorkerProfile.js";
 import WorkerPortfolioItem from "../models/WorkerPortfolioItem.js";
+import WorkerSaved from "../models/WorkerSaved.js";
 import { extractGoogleMapsLocation } from "../../main/utils/googleMapsLocation.js";
 import { createImageUpload } from "../../main/middleware/imageUpload.js";
 import User from "../../main/models/User.js";
@@ -424,6 +425,7 @@ export const getWorker = async (req, res) => {
             worker: {
                 ...toProfileView(profile, { owner }),
                 isOwner,
+                isSaved: Boolean(viewerId && !isOwner && (await WorkerSaved.exists({ userId: viewerId, workerId: profile._id }))),
                 rating,
                 contact: {
                     phone: profile.contactPreference === "whatsapp" ? "" : contact.phone,
@@ -594,7 +596,7 @@ export const setMyAvailability = async (req, res) => {
         const profile = await WorkerProfile.findOneAndUpdate(
             { userId: req.user.userId },
             { $set: { availability: data } },
-            { new: true }
+            { returnDocument: "after" }
         ).lean();
         if (!profile) return res.status(404).json({ success: false, message: "Publish your worker profile first." });
 
@@ -610,7 +612,7 @@ export const setMyVisibility = async (req, res) => {
         const status = String(req.body?.status || "");
         if (!["active", "hidden"].includes(status)) return res.status(400).json({ success: false, message: "Invalid status." });
 
-        const profile = await WorkerProfile.findOneAndUpdate({ userId: req.user.userId }, { $set: { status } }, { new: true }).lean();
+        const profile = await WorkerProfile.findOneAndUpdate({ userId: req.user.userId }, { $set: { status } }, { returnDocument: "after" }).lean();
         if (!profile) return res.status(404).json({ success: false, message: "Publish your worker profile first." });
 
         return res.status(200).json({ success: true, status: profile.status });
@@ -627,6 +629,8 @@ export function createDeleteMine({ deletePortfolio }) {
             if (!profile) return res.status(404).json({ success: false, message: "You have no worker profile." });
             await deleteWorkplaceImages(profile).catch((error) => console.error("[Workers] Workplace photos cleanup:", error));
             await deletePortfolio(req.user.userId).catch((error) => console.error("[Workers] Portfolio cleanup:", error));
+            // Nobody keeps a deleted profile in "Saved profiles".
+            await WorkerSaved.deleteMany({ workerId: profile._id }).catch((error) => console.error("[Workers] Saved cleanup:", error));
             return res.status(200).json({ success: true, message: "Your worker profile is deleted." });
         } catch (error) {
             console.error("[Workers] Delete error:", error);

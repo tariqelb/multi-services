@@ -42,9 +42,9 @@
         "robots": {
             "allowed": true,
             "reason": "robots-allow",
-            "checkedAt": "2026-11-28T01:00:00.013Z"
+            "checkedAt": "2026-12-02T01:00:00.009Z"
         },
-        "lastCollectedAt": "2026-11-28T01:00:11.266Z",
+        "lastCollectedAt": "2026-12-02T01:00:06.141Z",
         "lastCollectSummary": {
             "requested": 10,
             "saved": 0,
@@ -82,13 +82,13 @@
         "robots": {
             "allowed": true,
             "reason": "robots-allow",
-            "checkedAt": "2026-11-28T01:00:11.522Z"
+            "checkedAt": "2026-12-02T01:00:06.514Z"
         },
-        "lastCollectedAt": "2026-11-28T01:00:41.287Z",
+        "lastCollectedAt": "2026-12-02T01:00:13.592Z",
         "lastCollectSummary": {
             "requested": 10,
-            "saved": 10,
-            "alreadyInDb": 1,
+            "saved": 0,
+            "alreadyInDb": 0,
             "skippedNoImage": 0,
             "skippedNotVehicle": 0,
             "failed": 0,
@@ -123,13 +123,13 @@
         "robots": {
             "allowed": true,
             "reason": "no-robots",
-            "checkedAt": "2026-11-28T01:00:41.590Z"
+            "checkedAt": "2026-12-02T01:00:14.020Z"
         },
-        "lastCollectedAt": "2026-11-28T01:01:06.747Z",
+        "lastCollectedAt": "2026-12-02T01:00:38.082Z",
         "lastCollectSummary": {
             "requested": 10,
             "saved": 10,
-            "alreadyInDb": 4,
+            "alreadyInDb": 0,
             "skippedNoImage": 0,
             "skippedNotVehicle": 0,
             "failed": 0,
@@ -146,9 +146,9 @@
         "robots": {
             "allowed": true,
             "reason": "robots-allow",
-            "checkedAt": "2026-11-28T01:01:07.108Z"
+            "checkedAt": "2026-12-02T01:00:38.100Z"
         },
-        "lastCollectedAt": "2026-11-28T01:01:08.660Z",
+        "lastCollectedAt": "2026-12-02T01:00:39.521Z",
         "lastCollectSummary": {
             "requested": 10,
             "saved": 0,
@@ -169,9 +169,9 @@
         "robots": {
             "allowed": true,
             "reason": "robots-allow",
-            "checkedAt": "2026-11-28T01:01:09.110Z"
+            "checkedAt": "2026-12-02T01:00:39.600Z"
         },
-        "lastCollectedAt": "2026-11-28T01:01:10.285Z",
+        "lastCollectedAt": "2026-12-02T01:00:40.685Z",
         "lastCollectSummary": {
             "requested": 10,
             "saved": 0,
@@ -192,9 +192,9 @@
         "robots": {
             "allowed": true,
             "reason": "robots-allow",
-            "checkedAt": "2026-11-28T01:01:10.612Z"
+            "checkedAt": "2026-12-02T01:00:41.101Z"
         },
-        "lastCollectedAt": "2026-11-28T01:01:11.533Z",
+        "lastCollectedAt": "2026-12-02T01:00:41.883Z",
         "lastCollectSummary": {
             "requested": 10,
             "saved": 0,
@@ -215,15 +215,15 @@
         "robots": {
             "allowed": true,
             "reason": "robots-allow",
-            "checkedAt": "2026-11-28T01:01:11.614Z"
+            "checkedAt": "2026-12-02T01:00:42.103Z"
         },
-        "lastCollectedAt": "2026-11-28T01:04:20.182Z",
+        "lastCollectedAt": "2026-12-02T01:01:34.357Z",
         "lastCollectSummary": {
             "requested": 10,
             "saved": 0,
             "alreadyInDb": 0,
             "skippedNoImage": 0,
-            "skippedNotVehicle": 90,
+            "skippedNotVehicle": 12,
             "failed": 0,
             "status": "completed"
         }
@@ -238,9 +238,9 @@
         "robots": {
             "allowed": false,
             "reason": "robots-disallow-all",
-            "checkedAt": "2026-11-28T01:04:20.267Z"
+            "checkedAt": "2026-12-02T01:01:34.645Z"
         },
-        "lastCollectedAt": "2026-11-28T01:04:21.108Z",
+        "lastCollectedAt": "2026-12-02T01:01:35.605Z",
         "lastCollectSummary": {
             "requested": 10,
             "saved": 0,
@@ -262,9 +262,9 @@
         "robots": {
             "allowed": true,
             "reason": "no-robots",
-            "checkedAt": "2026-11-28T01:04:21.266Z"
+            "checkedAt": "2026-12-02T01:01:35.645Z"
         },
-        "lastCollectedAt": "2026-11-28T01:04:27.837Z",
+        "lastCollectedAt": "2026-12-02T01:01:41.703Z",
         "lastCollectSummary": {
             "requested": 10,
             "saved": 0,

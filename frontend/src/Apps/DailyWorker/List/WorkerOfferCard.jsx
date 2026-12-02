@@ -14,12 +14,13 @@ import GroupsOutlinedIcon from "@mui/icons-material/GroupsOutlined";
 import StarRoundedIcon from "@mui/icons-material/StarRounded";
 
 import WorkerAvatar from "../Components/WorkerAvatar";
+import SaveWorkerButton from "../Saved/SaveWorkerButton";
 import getImageUrl from "../../../utils/getImageUrl";
 import { defaultCover } from "../workerPictures";
 import { langOf, specialtyNames, tradeName } from "../workerOptions";
 import { availabilityBadge, coverageText, experienceText, fullName, priceText, workplaceLabel } from "../workerFormat";
 
-export default function WorkerOfferCard({ worker, options, onClick }) {
+export default function WorkerOfferCard({ worker, options, onClick, onSavedChange }) {
     const { t, i18n } = useTranslation();
     const lang = langOf(i18n);
     const badge = availabilityBadge(t, worker.availability, lang);
@@ -68,6 +69,8 @@ export default function WorkerOfferCard({ worker, options, onClick }) {
                             sx={{ position: "absolute", top: 12, insetInlineEnd: 12, fontWeight: 700, bgcolor: "rgba(255,255,255,.92)" }}
                         />
                     )}
+                    {/* Save for later ("Saved profiles"). */}
+                    <SaveWorkerButton workerId={worker.id} size="small" onChange={onSavedChange} sx={{ position: "absolute", bottom: 10, insetInlineEnd: 10 }} />
                     {showAvatar && (
                         <WorkerAvatar
                             src={worker.profileImage}

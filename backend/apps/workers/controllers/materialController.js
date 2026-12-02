@@ -531,7 +531,7 @@ export async function sendMaterialRequest(req, res) {
                 $set: { ...data, ownerId: material.userId, status: "pending", answeredAt: null, readAt: null },
                 $setOnInsert: { materialId: material._id, requesterId: req.user.userId },
             },
-            { upsert: true, new: true }
+            { upsert: true, returnDocument: "after" }
         ).lean();
 
         if (existing?.status !== "pending") inBackground("Material request notification", notifyNewMaterialRequest({ material, request, io: ioOf(req) }));

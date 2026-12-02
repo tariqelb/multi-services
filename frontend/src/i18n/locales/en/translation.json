@@ -44,40 +44,47 @@
     },
     "middleContent": {
         "overview": "Services Dashboard And Overview",
-        "subtitle": "Select a service category below to manage listings and requests.",
+        "subtitle": "Choose a service. Property, Vehicles, Daily Worker and Taxi Driver are open; Transporter, Delivery Man and Services & Companies are coming soon.",
         "comingSoon": "Coming Soon",
         "services": {
             "properties": {
-                "title": "Properties",
-                "description": "Buy, Sell & Rent Properties",
-                "details": "Explore thousands of verified residential and commercial properties available for immediate purchase, sale, or lease in your area."
+                "title": "Property",
+                "description": "Buy, sell & rent homes",
+                "details": "Homes and land for sale or rent, furnished rentals, roommates, hotels and riads, on a list or on a map, with alerts."
             },
             "cars": {
                 "title": "Vehicles",
-                "description": "Buy, Sell & Rent Vehicles",
-                "details": "Browse a wide selection of brand new and pre-owned cars, trucks, and SUVs with transparent pricing and direct owner contacts."
+                "description": "Buy, sell & rent vehicles",
+                "details": "Cars, motos, bikes and spare parts from private sellers and professionals, with direct contact."
             },
             "services": {
-                "title": "Services",
-                "description": "Find Companies & Offices",
-                "details": "Connect with certified local professionals, corporate offices, agencies, and businesses ready to cater to your project requirements."
+                "title": "Services & Companies",
+                "description": "Find professionals and companies",
+                "details": "Local professionals, agencies and companies with their services and reviews, to contact directly."
             },
             "deliveryMan": {
                 "title": "Delivery Man",
-                "description": "Hire a Delivery Person",
-                "details": "Book reliable on-demand couriers and delivery riders for fast, secure package transport and local errand execution."
+                "description": "Send a package with a delivery person",
+                "details": "Delivery people of your city carry your packages, shopping and documents quickly, at the time that suits you."
             },
             "transporter": {
                 "title": "Transporter",
-                "description": "Book Transport Services",
-                "details": "Access heavy-duty trucks, moving vans, and logistics transport providers for smooth relocation and cargo delivery."
+                "description": "Move your luggage and goods",
+                "details": "Truck, van or triporteur: someone takes your luggage, furniture or goods from one place to another, in your city or to another city."
             },
             "driver": {
-                "title": "Driver",
-                "description": "Hire a Personal Driver",
-                "details": "Hire professional, vetted private drivers for daily commutes, special occasions, out-of-town trips, or personal chauffeuring."
+                "title": "Taxi Driver",
+                "description": "Ask for a taxi, your price from the driver",
+                "details": "Set your pickup and destination: taxi drivers of your city send their price and you choose. Shared trips from city to city too."
+            },
+            "dailyWorker": {
+                "title": "Daily Worker",
+                "description": "Find a worker for a day or a job",
+                "details": "Plumbers, electricians, painters, masons and more near you, rated by their clients. Post a job, rent or sell material."
             }
-        }
+        },
+        "comingSoonTitle": "Coming soon",
+        "comingSoonSubtitle": "Open a card to see what each service will offer."
     },
     "login": {
         "welcome": "Welcome to your application where you can do multiple tasks in one place",
@@ -1754,10 +1761,114 @@
         "totalTime": "{{time}} in total",
         "trend": "Traffic over time",
         "trendDescription": "Sessions and unique visitors",
-        "uniqueVisitors": "Unique visitors"
+        "uniqueVisitors": "Unique visitors",
+        "allServices": "All services",
+        "byService": "Visits by service",
+        "byServiceDescription": "Page views of each service. Click a service to see its pages.",
+        "pagesOf": "Pages of {{service}}",
+        "pagesTitle": "Pages",
+        "serviceFilter": "Service",
+        "serviceLine": "{{visitors}} visitors · {{sessions}} sessions · avg {{time}}",
+        "serviceTrend": "Page views by service",
+        "serviceTrendDescription": "The most visited services over time",
+        "services": {
+            "property": "Property",
+            "vehicles": "Vehicles",
+            "dailyWorker": "Daily Worker",
+            "taxiDriver": "Taxi Driver",
+            "transporter": "Transporter",
+            "deliveryMan": "Delivery Man",
+            "servicesCompanies": "Services & Companies",
+            "dashboard": "Dashboard & account",
+            "admin": "Admin",
+            "info": "About, contact, legal",
+            "auth": "Log in & sign up",
+            "other": "Other"
+        },
+        "pages": {
+            "overview": "Overview",
+            "myAccount": "My account",
+            "aboutService": "About a service",
+            "settings": "Settings",
+            "notifications": "Notifications",
+            "feedback": "Feedback",
+            "profile": "Profile",
+            "properties": "Properties",
+            "publishProperty": "Publish a property",
+            "editProperty": "Edit a property",
+            "property": "A property",
+            "furnished": "Furnished rentals",
+            "furnishedItem": "A furnished rental",
+            "establishments": "Establishments",
+            "publishEstablishment": "Publish an establishment",
+            "establishment": "An establishment",
+            "roommates": "Roommates",
+            "roommate": "A roommate",
+            "propertyMap": "Property map",
+            "search": "Search",
+            "propertyReviews": "Reviews",
+            "postRequest": "Post a request",
+            "requestsBoard": "Requests board",
+            "request": "A request",
+            "myPublications": "My publications",
+            "saved": "Saved",
+            "alerts": "Alerts",
+            "externalListings": "Other websites",
+            "knowledge": "Knowledge Center",
+            "vehicles": "Vehicles",
+            "motos": "Motos & bikes",
+            "vehiclesMap": "Vehicles map",
+            "vehiclesSearch": "Search",
+            "publishVehicle": "Publish a vehicle",
+            "parts": "Spare parts",
+            "vehicleReviews": "Reviews",
+            "vehicleRequests": "Requests",
+            "vehicleExternal": "Other websites",
+            "vehicleMine": "My space",
+            "vehicleSeller": "A seller",
+            "vehiclesDescription": "Presentation",
+            "vehicle": "A vehicle",
+            "workers": "Find a worker",
+            "workerSearch": "Search",
+            "workersMap": "Workers map",
+            "workerExternal": "Other websites",
+            "publishWorker": "Publish my profile",
+            "workerMine": "My worker profile",
+            "workerReviews": "Reviews",
+            "workerDescription": "Presentation",
+            "jobs": "Jobs",
+            "materials": "Material market",
+            "worker": "A worker",
+            "taxiDrivers": "Taxi drivers",
+            "taxiMap": "Taxis on the map",
+            "askTaxi": "Ask for a taxi",
+            "myRides": "My rides",
+            "ride": "A ride",
+            "rideRequests": "Ride requests (drivers)",
+            "favoriteDrivers": "Favourite drivers",
+            "trips": "Shared trips",
+            "postTrip": "Post a trip",
+            "trip": "A shared trip",
+            "driverMine": "My driver profile",
+            "taxiReviews": "Reviews",
+            "taxiDescription": "Presentation",
+            "taxiDriver": "A taxi driver",
+            "transporter": "Presentation",
+            "deliveryMan": "Presentation",
+            "servicesCompanies": "Presentation",
+            "about": "About",
+            "contact": "Contact",
+            "privacy": "Privacy",
+            "terms": "Terms",
+            "login": "Log in / sign up",
+            "admin": "Admin",
+            "savedWorkers": "Saved profiles",
+            "sendParcel": "Send a parcel",
+            "parcelRequests": "Parcel requests (drivers)"
+        }
     },
     "footer": {
-        "description": "One platform, endless possibilities. Discover properties, vehicles, professional services, and everyday solutions all in one place.",
+        "description": "One platform for everyday life in Morocco: property, vehicles, daily workers and taxis today; transport, delivery and companies soon.",
         "socialProfile": "Visit our {{platform}} profile",
         "explore": "Explore",
         "ourServices": "Our Services",
@@ -1767,15 +1878,23 @@
             "browseProperties": "Browse Properties",
             "savedProperties": "Saved Properties",
             "myPublications": "My Publications",
-            "publishAd": "Publish an Ad",
+            "publishAd": "Publish a property",
             "myProfile": "My Profile",
             "settings": "Settings",
             "sendFeedback": "Send Feedback",
             "browseRoommates": "Find Roommates",
             "browseEstablishments": "Browse Establishments",
-            "findOnMap": "Find on Map",
+            "findOnMap": "Properties on the map",
             "alerts": "My Alerts",
-            "publishEstablishment": "Publish an Establishment"
+            "publishEstablishment": "Publish an Establishment",
+            "myAccount": "My account",
+            "vehiclesMap": "Vehicles on the map",
+            "workersMap": "Workers on the map",
+            "taxiMap": "Taxis on the map",
+            "askTaxi": "Ask for a taxi",
+            "publishVehicle": "Publish a vehicle",
+            "publishWorker": "Publish my worker profile",
+            "publishDriver": "Publish my taxi driver profile"
         },
         "services": {
             "realEstate": "Real Estate",
@@ -1785,13 +1904,21 @@
             "furnishedRentals": "Furnished Rentals",
             "roommates": "Find a Roommate",
             "establishments": "Hotels & Establishments",
-            "exploreMap": "Explore the Map"
+            "exploreMap": "Explore the Map",
+            "property": "Property",
+            "vehicles": "Vehicles",
+            "dailyWorker": "Daily Worker",
+            "taxiDriver": "Taxi Driver",
+            "transporter": "Transporter",
+            "deliveryMan": "Delivery Man",
+            "servicesCompanies": "Services & Companies"
         },
         "location": "Morocco",
         "rightsReserved": "All rights reserved.",
         "motto": "Built to make everyday life easier.",
         "madeWithCare": "Made with care ♥",
-        "publishing": "Publishing"
+        "publishing": "Publishing",
+        "soon": "Soon"
     },
     "adminContactActions": {
         "title": "Client Contact Actions",
@@ -4195,7 +4322,8 @@
             "legendApproximate": "City centre, no exact location ({{count}})",
             "approximateNote": "Approximate position (city centre)",
             "viewDetails": "View details",
-            "markerLabel": "View {{title}}"
+            "markerLabel": "View {{title}}",
+            "emptyArea": "No vehicle in this area. Draw a bigger area or clear it."
         },
         "alerts": {
             "title": "Vehicle alerts",
@@ -4553,7 +4681,7 @@
             "vehicles": "Vehicles",
             "dailyWorker": "Daily Worker",
             "deliveryMan": "Delivery Man",
-            "driver": "Driver",
+            "driver": "Taxi Driver",
             "servicesCompanies": "Services & Companies"
         },
         "items": {
@@ -4958,9 +5086,10 @@
         "aboutServicesCompanies": "About Services & Companies",
         "aboutDailyWorker": "About Daily Worker",
         "aboutDeliveryMan": "About Delivery Man",
-        "aboutDriver": "About Driver",
+        "aboutDriver": "About Taxi Driver",
         "aboutAccount": "Top bar & my account",
-        "myAccount": "My account"
+        "myAccount": "My account",
+        "aboutTransporter": "About Transporter"
     },
     "aboutServices": {
         "open": "Open",
@@ -5132,12 +5261,81 @@
         },
         "dailyWorker": {
             "title": "About Daily Worker",
-            "intro": "Daily and temporary jobs, for people looking for work and for those who need a hand.",
-            "soon": "This service is not available yet. You will be able to post a daily job or find one near you, by skills and availability.",
+            "intro": "Workers for a day or a job (plumbers, electricians, painters, masons...), a market for material, and jobs for those who work.",
             "highlights": {
-                "one": "Find daily and temporary work in your area.",
-                "two": "Work according to your skills and your schedule.",
-                "three": "Get in touch with people and businesses looking for workers."
+                "one": "Find a worker by trade and city, on the list, the search page or the map, and call him directly.",
+                "two": "Post a job: workers of your trade and city are told and contact you.",
+                "three": "Workers: publish your profile and your work photos, get jobs and reviews; sell or rent your material."
+            },
+            "sidebarSubtitle": "Click the helmet icon in the main bar to open the Daily Worker sidebar. Here is what each entry does.",
+            "entries": {
+                "findWorker": {
+                    "what": "Workers near you by trade, with their rating and availability.",
+                    "how": "Choose a trade and a city, open a worker to see his photos and reviews, then call or WhatsApp him."
+                },
+                "search": {
+                    "what": "One search for workers, with filters and the results on a map.",
+                    "how": "Type a trade or a name and set the filters."
+                },
+                "map": {
+                    "what": "A map with the workers near you.",
+                    "how": "Move and zoom to your area, click a marker to open the worker."
+                },
+                "external": {
+                    "what": "Worker profiles found on other websites.",
+                    "how": "Open one to see it on its website."
+                },
+                "materials": {
+                    "what": "Tools and material for sale or for rent, and wanted ads.",
+                    "how": "Filter by category and city, then contact the owner."
+                },
+                "publish": {
+                    "what": "The form to publish your worker profile.",
+                    "how": "Choose your trades, your city, your availability and add photos of your work, then publish."
+                },
+                "postJob": {
+                    "what": "Post a job you need done.",
+                    "how": "Say the trade, the city, the date and describe the job: matching workers are told."
+                },
+                "sellMaterial": {
+                    "what": "Sell or rent out your tools and material.",
+                    "how": "Add the item, its price and photos, then publish."
+                },
+                "wantMaterial": {
+                    "what": "Look for material you need.",
+                    "how": "Say what you need: owners can send you an offer."
+                },
+                "mine": {
+                    "what": "Your worker profile, your counters and your reviews.",
+                    "how": "Edit, hide or delete your profile and set your job alerts."
+                },
+                "jobsForMe": {
+                    "what": "Jobs posted for your trades and city.",
+                    "how": "Open a job and contact the client."
+                },
+                "myJobs": {
+                    "what": "The jobs you posted.",
+                    "how": "Edit, close or delete them."
+                },
+                "myMaterials": {
+                    "what": "Your material listings.",
+                    "how": "Edit them, mark them sold or rented, and answer the requests."
+                },
+                "reviews": {
+                    "what": "The best rated workers.",
+                    "how": "Search a worker by name and open his profile."
+                },
+                "saved": {
+                    "what": "The worker profiles you saved for later.",
+                    "how": "Tap the bookmark on a worker's card or page; find them here and call them again. Your own worker profile is in the top bar menu."
+                }
+            },
+            "menu": {
+                "profile": "Your worker profile, your counters and reviews.",
+                "notification": "Every notification: jobs for you, offers on your material, reviews.",
+                "publication": "Your profile, material, wanted ads, jobs and portfolio in one page.",
+                "feedback": "Report a bug, a problem with a user, or send an idea.",
+                "settings": "Your account: profile, password, phone and notifications."
             }
         },
         "deliveryMan": {
@@ -5151,13 +5349,70 @@
             }
         },
         "driver": {
-            "title": "About Driver",
-            "intro": "Rides where you agree on the price with the driver.",
-            "soon": "This service is not available yet. You will set your pickup and destination, receive offers from drivers and choose the one that suits you.",
+            "title": "About Taxi Driver",
+            "intro": "Taxi rides where the driver proposes the price and you choose, and shared trips from city to city.",
             "highlights": {
-                "one": "Set your pickup point and your destination.",
-                "two": "Receive and compare the drivers' offers.",
-                "three": "Agree on the fare before the ride."
+                "one": "Set your pickup and destination: the taxi drivers of your city (Grand Agadir, Grand Casablanca...) are notified and send their price.",
+                "two": "Accept the offer you like, follow your taxi on the map, then rate the ride.",
+                "three": "Taxi drivers: publish your profile, go online and answer requests; post shared trips to fill your taxi."
+            },
+            "sidebarSubtitle": "Click the taxi icon in the main bar to open the Taxi Driver sidebar. Here is what each entry does.",
+            "entries": {
+                "drivers": {
+                    "what": "Taxi drivers of your city with their taxi, rating and whether they are online.",
+                    "how": "Open a driver to see his profile and reviews, call him, or add him to your favourites."
+                },
+                "ask": {
+                    "what": "The form to ask for a taxi now or later.",
+                    "how": "Choose your pickup and destination (or use your position), the number of passengers, then send. Drivers answer with a price; accept the one you want."
+                },
+                "myRides": {
+                    "what": "Your taxi requests and rides, open or past.",
+                    "how": "Open a ride to see the offers, the driver on the map, cancel, or rate it at the end."
+                },
+                "trips": {
+                    "what": "Shared trips from city to city posted by taxi drivers.",
+                    "how": "Filter by departure, destination and date, then book your seats."
+                },
+                "requests": {
+                    "what": "For taxi drivers: the clients' requests in your area.",
+                    "how": "Go online, then send your price on a request. You are notified as soon as a client asks for a taxi."
+                },
+                "postTrip": {
+                    "what": "For taxi drivers: post a trip from city to city with free seats.",
+                    "how": "Choose the cities, the date and time, the seats and the price per seat, then publish."
+                },
+                "myProfile": {
+                    "what": "Your taxi driver profile: your taxi, your activity, your trips and reviews.",
+                    "how": "Edit your profile, hide it, set your request alerts and see your earnings."
+                },
+                "reviews": {
+                    "what": "The best rated taxi drivers, and the reviews you received and gave.",
+                    "how": "Search a driver by name; open the \"My reviews\" tab to see your ratings as a driver and as a client."
+                },
+                "map": {
+                    "what": "A live map of the online taxis around you (approximate places).",
+                    "how": "Use your position or a city, tap a taxi and press \"Ask this driver\": your request goes to him only."
+                },
+                "favorites": {
+                    "what": "The taxi drivers you saved with the heart, online ones first.",
+                    "how": "Tap the heart on a driver's card or page to add him; press \"Ask this driver\" to send your request to him only."
+                },
+                "parcel": {
+                    "what": "Send a parcel with a taxi going that way, in the city or to another city.",
+                    "how": "Say where the driver collects it, where it goes, what it is and who receives it. Drivers answer with a price and can write to you; accept one and follow the parcel until it is delivered."
+                },
+                "parcelRequests": {
+                    "what": "For taxi drivers: the parcels clients want to send with a taxi going that way.",
+                    "how": "Open a parcel, see where to collect it and where it goes, send your price or write to the client. New parcels ring with their own tone; turn it on or off in the alert settings."
+                }
+            },
+            "menu": {
+                "profile": "Your taxi driver profile, your activity and your reviews.",
+                "notification": "Every notification: new taxi requests, offers on your request, the ride's steps, bookings and reviews.",
+                "publication": "Your shared trips, your taxi requests, your bookings and the rides you drove.",
+                "feedback": "Report a bug, a problem with a driver or a client, or send an idea.",
+                "settings": "Your account: profile, password, phone and notifications."
             }
         },
         "account": {
@@ -5210,6 +5465,16 @@
                 "feedback": "Send an idea, a problem or a report about the whole application.",
                 "settings": "Personal information, password, language, notifications, social media, public profile.",
                 "help": "This page: how the top bar and the menus work."
+            }
+        },
+        "transporter": {
+            "title": "About Transporter",
+            "intro": "People with a truck, a van or a triporteur who move your luggage, furniture and goods.",
+            "soon": "This service is not available yet. You will describe what to move, from where to where and when; transporters of your city send their price and you choose, like the Taxi Driver service.",
+            "highlights": {
+                "one": "Move luggage, furniture, appliances or goods, in the city or from city to city.",
+                "two": "Choose the vehicle that fits: truck, van, pickup or triporteur.",
+                "three": "Transporters send their price; you compare their reviews and choose."
             }
         }
     },
@@ -6560,7 +6825,9 @@
             "myMaterials": "My material",
             "sellMaterial": "Sell or rent material",
             "wantMaterial": "Look for material",
-            "search": "Search"
+            "search": "Search",
+            "reviews": "Reviews",
+            "saved": "Saved profiles"
         },
         "topbar": {
             "title": "Daily worker"
@@ -6592,7 +6859,8 @@
             "viewProfile": "View profile",
             "markerLabel": "View {{name}}",
             "legendWorkshops": "Workshop, shop or garage ({{count}})",
-            "legendAreas": "Approximate area ({{count}})"
+            "legendAreas": "Approximate area ({{count}})",
+            "emptyArea": "No worker in this area. Draw a bigger area or clear it."
         },
         "publications": {
             "error": "Unable to load your publications.",
@@ -6698,6 +6966,23 @@
             "saleAndRent": "Sale or rent",
             "forRent": "For rent",
             "forSale": "For sale"
+        },
+        "reviewsPage": {
+            "ranked": "{{count}} rated workers, best first",
+            "search": "Find a worker",
+            "subtitle": "See how plumbers, electricians, painters and other workers are rated by their clients before you call them.",
+            "title": "Workers' reviews"
+        },
+        "saved": {
+            "add": "Save this profile",
+            "count": "{{count}} profiles",
+            "emptyText": "Tap the bookmark on a worker's card or page to keep him here: a plumber, an electrician or a painter you want to call again.",
+            "emptyTitle": "No saved profile yet",
+            "loadFailed": "Unable to load your saved profiles.",
+            "remove": "Remove from saved profiles",
+            "savedShort": "Saved",
+            "subtitle": "The workers you saved for later. Call them when you need them.",
+            "title": "Saved profiles"
         }
     },
     "workerExternal": {
@@ -6803,7 +7088,8 @@
         "services": {
             "property": "Property",
             "vehicles": "Vehicles",
-            "workers": "Daily worker"
+            "workers": "Daily worker",
+            "driver": "Taxi Driver"
         },
         "counts": {
             "properties": "Properties",
@@ -6818,7 +7104,10 @@
             "trades": "Trades offered",
             "materials": "Material listings",
             "wanted": "Wanted ads",
-            "portfolio": "Portfolio items"
+            "portfolio": "Portfolio items",
+            "completedRides": "Rides driven",
+            "sharedTrips": "Shared trips",
+            "rideRequests": "Taxi requests"
         },
         "stats": {
             "services": "Services used",
@@ -6954,7 +7243,8 @@
             "newJobs": "Job requests",
             "newResponses": "Workers interested",
             "newPublications": "Material & wanted ads",
-            "newReviews": "Reviews"
+            "newReviews": "Reviews",
+            "saves": "Profiles saved"
         },
         "market": {
             "accepted": "{{rate}} accepted",
@@ -6999,7 +7289,8 @@
             "external": "Other websites",
             "market": "Material market",
             "overview": "Overview",
-            "views": "Page views"
+            "views": "Page views",
+            "saved": "Saved profiles"
         },
         "title": "Daily worker statistics",
         "values": {
@@ -7037,6 +7328,19 @@
             "itemTypes": "By kind of page",
             "sources": "By website",
             "channels": "By channel"
+        },
+        "saved": {
+            "byUsers": "{{count}} users",
+            "inactive": "Not online",
+            "mostSaved": "Most saved workers",
+            "perSaver": "{{value}} profiles per user",
+            "profilesSaved": "Different workers saved",
+            "savers": "Users who saved",
+            "saves": "Profiles saved",
+            "subtitle": "Worker profiles that users saved for later with the bookmark: the workers clients want to call again.",
+            "title": "Saved profiles",
+            "totalNow": "Saved in total",
+            "totalNowHint": "All saved profiles today, every period"
         }
     },
     "searchMap": {
@@ -7100,7 +7404,8 @@
             "submitHint": "Then go online on the “Ride requests” page to receive clients.",
             "save": "Save",
             "publish": "Publish",
-            "saving": "Saving..."
+            "saving": "Saving...",
+            "acceptsParcels": "I also carry parcels (clients send a small package with me)"
         },
         "actions": {
             "cancel": "Cancel",
@@ -7108,7 +7413,8 @@
             "keep": "Keep it",
             "back": "Back",
             "later": "Later",
-            "confirm": "Confirm"
+            "confirm": "Confirm",
+            "close": "Close"
         },
         "details": {
             "notFound": "Driver not found.",
@@ -7129,14 +7435,20 @@
             "ask": "Ask for a taxi",
             "trips": "Shared trips",
             "postTrip": "Post a trip",
-            "myProfile": "My driver profile"
+            "myProfile": "My driver profile",
+            "reviews": "Reviews",
+            "map": "Taxis on the map",
+            "favorites": "My favourite drivers",
+            "parcel": "Send a parcel",
+            "parcelRequests": "Parcel requests"
         },
         "online": "Online",
         "offline": "Offline",
         "card": {
             "seats": "{{count}} places",
             "ac": "A/C",
-            "goesTo": "Goes to: {{cities}}"
+            "goesTo": "Goes to: {{cities}}",
+            "new": "New"
         },
         "trips": {
             "placesLeft": "{{count}} place(s) left",
@@ -7208,7 +7520,10 @@
                 "departed": "Left",
                 "completed": "Finished",
                 "cancelled": "Cancelled"
-            }
+            },
+            "meetingMapHint": "Travellers see this place on a map. Tap the map or drag the pin.",
+            "meetingOnMap": "Meeting point on the map",
+            "tapMeeting": "Tap the map at the meeting point"
         },
         "me": {
             "emptyTitle": "You are a taxi driver?",
@@ -7223,7 +7538,31 @@
             "delete": "Delete my driver profile",
             "deleteTitle": "Delete your driver profile?",
             "deleteText": "Your profile and taxi photos are deleted, your upcoming shared trips are cancelled. Your past rides stay in your clients' history.",
-            "deleteConfirm": "Delete"
+            "deleteConfirm": "Delete",
+            "badge": "Taxi driver · {{city}}",
+            "deleted": "Your driver profile is deleted.",
+            "manage": "Driver profile",
+            "noProfile": "No driver profile yet",
+            "shownNotice": "Your profile is visible again.",
+            "stats": {
+                "active": "{{count}} active",
+                "bookings": "Trips I booked",
+                "driven": "Rides I drove",
+                "requests": "My taxi requests",
+                "reviews": "Reviews",
+                "trips": "Shared trips",
+                "upcoming": "{{count}} upcoming",
+                "views": "Visits on my page",
+                "favorites": "Favourite drivers"
+            },
+            "tabs": {
+                "bookings": "Trips I booked ({{count}})",
+                "driven": "Rides I drove ({{count}})",
+                "requests": "My taxi requests ({{count}})",
+                "reviews": "Reviews ({{count}})",
+                "trips": "My shared trips ({{count}})",
+                "favorites": "Favourite drivers ({{count}})"
+            }
         },
         "list": {
             "error": "Unable to load the drivers.",
@@ -7269,7 +7608,9 @@
             "waitingHint": "Online drivers near you received your request. Prices appear here as soon as they answer.",
             "waitingLaterHint": "The drivers of {{city}} received your booking. Prices appear here as they answer.",
             "otherChosen": "The client chose another driver.",
-            "closed": "This request is closed."
+            "closed": "This request is closed.",
+            "noDriver": "No taxi driver of {{city}} is on the app yet. Keep the request open, share the app with taxi drivers you know, or try a shared trip.",
+            "reached": "Sent to {{count}} taxi driver(s)"
         },
         "ride": {
             "notFound": "Ride not found.",
@@ -7357,7 +7698,19 @@
             "yourPrice": "Your price: {{price}}",
             "sendPrice": "Send a price",
             "empty": "No open request right now",
-            "emptyHint": "New requests appear here at once, with a notification."
+            "emptyHint": "New requests appear here at once, with a notification.",
+            "approxPickup": "Exact pickup not given",
+            "listView": "List",
+            "mapHint": "Green numbers: where the clients wait (same order as the list). Dashed: only the city is known. Blue: you.",
+            "mapView": "Map",
+            "openRequest": "Open",
+            "you": "You",
+            "kinds": {
+                "all": "All",
+                "now": "Now",
+                "parcel": "Parcels",
+                "scheduled": "Booked for later"
+            }
         },
         "request": {
             "failed": "Unable to send your request.",
@@ -7382,7 +7735,11 @@
             "submitTitle": "No price to set",
             "submitHint": "Drivers send you their price. Their phone appears only after you accept one.",
             "submit": "Find a taxi",
-            "sending": "Sending..."
+            "sending": "Sending...",
+            "askAll": "Ask all drivers",
+            "directHint": "Only {{name}} receives this request.",
+            "laterHint2": "Drivers send their price and can write to you until 15 minutes before. The driver you choose confirms ahead, and you both get a reminder.",
+            "submitHint2": "Drivers send you their price and can write to you. Their phone appears only after you accept one."
         },
         "place": {
             "locateFailed": "Your position is not available. Allow the location in your browser or choose on the map.",
@@ -7392,11 +7749,25 @@
             "locating": "Locating...",
             "myLocation": "My location",
             "onMap": "Choose on the map",
-            "pointSet": "Exact place set"
+            "pointSet": "Exact place set",
+            "dragHint": "Drag the pin or tap the map to correct the place.",
+            "pin": "Drag the pin",
+            "tapMap": "Tap the map where you are"
         },
         "reviews": {
             "none": "No rating yet.",
-            "count": "{{count}} ratings"
+            "count": "{{count}} ratings",
+            "asClient": "As a client",
+            "asDriver": "As a taxi driver",
+            "given": "Ratings I gave",
+            "loadFailed": "Unable to load your reviews.",
+            "noneGiven": "You have not rated anyone yet.",
+            "ranked": "{{count}} rated taxi drivers, best first",
+            "search": "Find a taxi driver",
+            "subtitle": "Taxi drivers rated by their clients after each ride. Choose a driver you can trust.",
+            "tabBest": "Best taxi drivers",
+            "tabMine": "My reviews",
+            "title": "Taxi reviews"
         },
         "rating": {
             "new": "New",
@@ -7452,7 +7823,526 @@
             "completed": "Ride finished"
         },
         "topbar": {
-            "title": "Taxi"
+            "title": "Taxi Driver"
+        },
+        "stats": {
+            "title": "My activity",
+            "today": "Today",
+            "week": "Last 7 days",
+            "month": "Last 30 days",
+            "total": "Since the start",
+            "trips": "{{count}} shared trips",
+            "accepted": "Prices accepted",
+            "sent": "{{count}} prices sent",
+            "averagePrice": "Average ride",
+            "rating": "Rating",
+            "cancelled": "Rides I cancelled",
+            "chart": "Earnings of the last 14 days",
+            "note": "From the prices of the rides you finished in the app (and your shared trips). Paid in cash: the app does not take a commission."
+        },
+        "favorites": {
+            "filter": "My favourites",
+            "askOne": "Or ask one of your favourite drivers:",
+            "remove": "Remove from my favourites",
+            "add": "Add to my favourites",
+            "count": "{{count}} drivers",
+            "emptyText": "Tap the heart on a taxi driver you liked: you will find him here and can ask him directly next time.",
+            "emptyTitle": "No favourite driver yet",
+            "find": "Find taxi drivers",
+            "loadFailed": "Unable to load your favourite drivers.",
+            "subtitle": "The taxi drivers you saved with the heart. Ask one of them directly: the request goes to him only.",
+            "title": "My favourite drivers"
+        },
+        "live": {
+            "sharingWaiting": "Getting your position…",
+            "sharing": "Your position is shared with the client",
+            "denied": "Position blocked: allow the location for this site so the client can follow you",
+            "unavailable": "Position not available on this device",
+            "taxi": "Your taxi",
+            "title": "Follow your taxi",
+            "toDestination": "{{km}} km to the destination · ≈ {{min}} min",
+            "toPickup": "{{km}} km from you · ≈ {{min}} min",
+            "on": "Live position",
+            "waiting": "Waiting for the driver's position…"
+        },
+        "alertSettings": {
+            "failed": "Unable to save your alert settings.",
+            "title": "Request alerts",
+            "ready": "This device rings and shows a notification for each new request.",
+            "notReady": "Turn on the sound and the notifications of this device so you never miss a client.",
+            "close": "Close",
+            "open": "Settings",
+            "sound": "Sound and vibration on this device",
+            "test": "Test the sound",
+            "system": "Notifications of this device",
+            "systemHint": "Shown even when the app is in the background (browser open).",
+            "allowed": "Allowed",
+            "blocked": "Blocked in the browser settings",
+            "unsupported": "Not available on this browser",
+            "allow": "Allow notifications",
+            "whatsapp": "WhatsApp message for each new request",
+            "whatsappHint": "Useful when the app is closed. At most one message every 5 minutes.",
+            "whatsappOff": "Needs a verified WhatsApp number (Settings).",
+            "sms": "SMS for each new request",
+            "smsHint": "Sent only when no WhatsApp message was sent. At most one every 5 minutes.",
+            "smsOff": "Not available for now (needs a verified phone number).",
+            "acceptsParcels": "I carry parcels",
+            "acceptsParcelsHint": "Clients of your city send a parcel with a taxi going that way. Off: you do not receive parcel requests.",
+            "parcelAlerts": "Notification and ring tone for parcels",
+            "parcelAlertsHint": "Its own ring tone, different from ride requests. Off: parcels stay in your list, without alert.",
+            "parcelsTitle": "Parcel requests",
+            "testParcel": "Test the parcel tone"
+        },
+        "alerts": {
+            "title": "MultiServices Taxi",
+            "see": "See",
+            "newRequest": "New taxi request: send your price",
+            "offerAccepted": "Your price was accepted! Go to the client.",
+            "offerDeclined": "The client declined your price.",
+            "requestClosed": "The client chose another driver.",
+            "requestCancelled": "A ride was cancelled.",
+            "newOffer": "New price for your taxi request",
+            "requestExpired": "No taxi accepted in time: you can ask again.",
+            "tripJoined": "A traveller joined your shared trip",
+            "tripLeft": "A traveller left your shared trip",
+            "tripUpdate": "One of your shared trips changed",
+            "onTheWay": "Your taxi is on the way",
+            "arrived": "Your taxi is here!",
+            "completed": "Ride finished: rate your driver",
+            "driverNear": "Your taxi is less than 500 m away: get ready!",
+            "newParcel": "New parcel to carry: send your price",
+            "newBooking": "New ride booked for later: send your price"
+        },
+        "publications": {
+            "error": "Unable to load your publications.",
+            "manage": "Manage my profile",
+            "subtitle": "Your shared trips, your taxi requests and the rides you drove."
+        },
+        "reviewsCount": "{{count}} reviews",
+        "map": {
+            "about": "About {{km}} km from you",
+            "ask": "Ask",
+            "askAll": "Ask for a taxi: drivers of your city are told",
+            "count": "{{count}} online",
+            "listTitle": "Nearest first",
+            "loadFailed": "Unable to load the taxis around you.",
+            "locateFailed": "Your position is not available: allow the location in your browser or choose a city.",
+            "none": "No taxi online here right now.",
+            "orCity": "Or choose a city",
+            "privacy": "Positions are approximate (about 1 km) to protect the drivers. Only drivers who are online and shared their position appear.",
+            "profile": "See his profile",
+            "refresh": "Refresh",
+            "subtitle": "Online taxi drivers near you, live. Tap a taxi to ask that driver directly.",
+            "title": "Taxis around you",
+            "updated": "Updated {{time}}"
+        },
+        "report": {
+            "client": "Report this client",
+            "clientTitle": "Report {{name}}",
+            "close": "Close",
+            "comment": "Details (optional)",
+            "driver": "Report this driver",
+            "driverTitle": "Report {{name}}",
+            "failed": "Unable to send your report.",
+            "intro": "What happened? The person is not told who reported them.",
+            "send": "Send the report",
+            "sent": "Thank you. Our team checks every report and can block the person from the Taxi service.",
+            "sentShort": "Reported",
+            "theClient": "the client",
+            "theDriver": "the driver",
+            "reasons": {
+                "dangerousDriving": "Dangerous driving",
+                "rude": "Rude or aggressive",
+                "overcharged": "Asked more than the agreed price",
+                "noShow": "Did not come",
+                "carCondition": "Taxi in bad condition or not the one shown",
+                "harassment": "Harassment or inappropriate behaviour",
+                "fakeProfile": "Fake profile or not a taxi driver",
+                "didNotPay": "Did not pay",
+                "fakeRequest": "Fake request",
+                "other": "Something else"
+            }
+        },
+        "booking": {
+            "booked": "Booked",
+            "confirm": "I will be there",
+            "confirmAsk": "Booked for {{date}}: confirm to your client that you will be there.",
+            "confirmed": "Confirmed by the driver",
+            "confirmedText": "Your driver confirmed he will be there on {{date}}.",
+            "notConfirmed": "Waiting for the driver to confirm",
+            "waitingText": "Booked for {{date}}. Your driver will confirm before; you both get a reminder 30 minutes before.",
+            "youConfirmed": "You confirmed this booking. Be there on {{date}}."
+        },
+        "chat": {
+            "empty": "No message yet. Ask about the price, the time or where to meet.",
+            "failed": "Unable to send your message.",
+            "otherDrivers": "Drivers who wrote to you",
+            "placeholder": "Write a message…",
+            "send": "Send",
+            "with": "Messages with {{name}}",
+            "withClient": "Talk with the client",
+            "write": "Messages"
+        },
+        "parcel": {
+            "collectAt": "Collect the parcel at",
+            "deliverTo": "Deliver to",
+            "description": "What do you send?",
+            "descriptionPlaceholder": "e.g. papers in an envelope, a bag of clothes, keys",
+            "fragile": "Fragile, handle with care",
+            "fragileShort": "Fragile",
+            "from": "Where the driver collects the parcel",
+            "fromHint": "The exact place: street, shop, building... or a pin on the map.",
+            "modeParcel": "Send a parcel",
+            "modeRide": "A ride for me",
+            "pickupNote": "Where exactly to collect it (optional)",
+            "pickupNotePlaceholder": "e.g. the pharmacy next to the mosque, ask for Ahmed",
+            "pickupNoteShort": "Where to collect it:",
+            "recipient": "Recipient:",
+            "recipientName": "Who receives it",
+            "recipientPhone": "Recipient's phone",
+            "recipientPhoneHint": "Seen only by the driver you choose.",
+            "route": "From where to where",
+            "rules": "No money, valuables, medicines or forbidden items. The driver may look at the parcel before taking it.",
+            "section": "The parcel",
+            "size": "Size",
+            "sizes": {
+                "large": "Large (big box, in the boot)",
+                "medium": "Medium (a bag)",
+                "small": "Small (envelope, small box)"
+            },
+            "sizeShort": {
+                "small": "Small parcel",
+                "medium": "Medium parcel",
+                "large": "Large parcel"
+            },
+            "submit": "Find a driver",
+            "subtitle": "A taxi going that way carries your parcel, in your city or to another city. Say where the driver collects it and who receives it; drivers answer with their price.",
+            "title": "Send a parcel",
+            "titleClient": "Your parcel",
+            "titleDirect": "Send a parcel with {{name}}",
+            "titleDriver": "Parcel to carry",
+            "to": "Where the parcel goes"
+        },
+        "parcelSteps": {
+            "accepted": "Driver chosen",
+            "onTheWay": "Coming for the parcel",
+            "arrived": "At the pickup place",
+            "started": "Parcel picked up",
+            "completed": "Delivered",
+            "cancelled": "Cancelled"
+        },
+        "parcelNext": {
+            "onTheWay": "I am coming for the parcel",
+            "arrived": "I am at the pickup place",
+            "started": "I have the parcel",
+            "completed": "Parcel delivered"
+        },
+        "parcels": {
+            "current": "Parcels I carry",
+            "empty": "No parcel waiting right now",
+            "emptyHistory": "No parcel carried yet.",
+            "newOne": "New parcel request!",
+            "off": "You do not carry parcels: turn on “I carry parcels” in the alert settings below to receive them.",
+            "open": "Parcels waiting for a driver ({{count}})",
+            "subtitle": "Clients send a parcel with a taxi going that way, in your city or to another city. Send your price; the client chooses.",
+            "tabHistory": "My parcels history",
+            "tabNow": "Parcels and current deliveries",
+            "title": "Parcel requests"
         }
+    },
+    "mapArea": {
+        "cancel": "Cancel",
+        "clear": "Clear the area",
+        "distance": "Distance",
+        "draw": "Draw an area",
+        "drawHint": "Press and draw around the place you want, then release.",
+        "locationDenied": "Allow the location in your browser to search near you.",
+        "nearMe": "Near me",
+        "nearMeKm": "Near me · {{km}} km",
+        "noGeolocation": "Your browser cannot give your position.",
+        "redraw": "Draw again",
+        "withinKm": "Within {{km}} km"
+    },
+    "taxiAdmin": {
+        "alreadyBlocked": "Blocked",
+        "asClient": "As a client",
+        "asDriver": "As a driver",
+        "block": "Block",
+        "blockClient": "Block this client",
+        "blockDriver": "Block this driver",
+        "blockFailed": "Unable to block this person.",
+        "blockTitle": "Block from the Taxi service",
+        "blocked": "Blocked from the Taxi service.",
+        "blockedBy": "by {{name}}",
+        "blockedClient": "Blocked as client",
+        "blockedDriver": "Blocked as driver",
+        "by": "By",
+        "clientEffect": "He cannot ask for a taxi nor book a shared trip; his open requests are cancelled.",
+        "close": "Close",
+        "dismiss": "Dismiss",
+        "driverEffect": "His driver profile is hidden and blocked, his prices are withdrawn and his coming shared trips are cancelled.",
+        "findHint": "Name, email or phone",
+        "findTitle": "Block someone",
+        "hasDriverProfile": "Taxi driver · {{city}}",
+        "loadFailed": "Unable to load.",
+        "navItem": "Reports & blocking",
+        "noBlock": "Nobody is blocked.",
+        "noReport": "No report here.",
+        "nobody": "Nobody found.",
+        "note": "Team note",
+        "reason": "Reason (kept for the team)",
+        "reopen": "Reopen",
+        "reported": "Reported",
+        "reportedClient": "About a client",
+        "reportedDriver": "About a driver",
+        "resolve": "Resolved",
+        "ride": "Ride {{id}}",
+        "saveFailed": "Unable to save.",
+        "subtitle": "What users report about taxi drivers and clients, and who is blocked from the Taxi service.",
+        "tabBlocks": "Blocked",
+        "tabReports": "Reports",
+        "times": "Reported {{count}} times",
+        "title": "Taxi reports & blocking",
+        "trip": "Shared trip",
+        "unblock": "Unblock",
+        "unblockHint": "An unblocked driver finds his profile hidden: he shows it again from My profile.",
+        "status": {
+            "open": "Open",
+            "resolved": "Resolved",
+            "dismissed": "Dismissed",
+            "all": "All"
+        }
+    },
+    "taxiStats": {
+        "acceptRate": "Requests with a taxi",
+        "byCityChart": "Requests by city",
+        "cityTable": "Rides by city",
+        "hours": "When clients ask for a taxi",
+        "kpis": {
+            "blocked": "{{count}} blocked · {{reports}} open reports",
+            "completed": "Rides completed",
+            "onlineNow": "Drivers online now",
+            "requests": "Taxi requests",
+            "unmet": "No taxi in time",
+            "noDriver": "No driver in the city",
+            "cancelled": "Cancelled",
+            "offers": "Prices sent by drivers",
+            "newDrivers": "New driver profiles",
+            "sharedTrips": "Shared trips posted",
+            "reports": "Reports",
+            "favorites": "Drivers added to favourites",
+            "messages": "Messages",
+            "parcels": "Parcel requests",
+            "scheduled": "Booked rides"
+        },
+        "noData": "No taxi request in this period.",
+        "noDriverRate": "No driver in the city at all",
+        "noRoutes": "No city to city request.",
+        "noUnmet": "Every request found a taxi.",
+        "note": "“No taxi in time”: the request expired without an accepted price. “No driver in the city”: no taxi driver of that area is on the app. Booked shared-trip places: {{seats}}.",
+        "offersPerRequest": "{{count}} prices per request on average",
+        "other": "Other",
+        "overview": "Overview",
+        "overviewHint": "Requests made in the period and what became of them.",
+        "prices": {
+            "average": "average accepted price · {{count}} rides",
+            "city": "Inside the city",
+            "intercity": "City to city",
+            "max": "Highest",
+            "min": "Lowest",
+            "perKm": "Per km",
+            "title": "Accepted prices",
+            "subtitle": "The prices clients accepted: inside the city, city to city and parcels, by city.",
+            "byCity": "Average price by city",
+            "compared": "Requests with several prices",
+            "offersWhenCompared": "Prices per compared request",
+            "parcel": "Parcels",
+            "spread": "Gap between the prices",
+            "spreadHint": "highest minus lowest price, on average"
+        },
+        "rates": "How requests end",
+        "routeLine": "{{count}} with a taxi",
+        "routes": "City to city routes asked for",
+        "subtitle": "Taxi requests, prices, rides by city and the demand no taxi answered.",
+        "table": {
+            "city": "City",
+            "completed": "Completed",
+            "drivers": "Drivers (online)",
+            "price": "Average price",
+            "requests": "Requests",
+            "unmet": "No taxi",
+            "unmetRate": "Unmet %"
+        },
+        "title": "Taxi statistics",
+        "trend": "Requests, rides and unmet demand",
+        "unmetCities": "Where clients wait in vain",
+        "unmetCitiesHint": "Cities that need more taxi drivers on the app.",
+        "unmetLine": "{{requests}} requests · {{drivers}} drivers ({{online}} online now)",
+        "unmetRate": "No taxi in time",
+        "unmetShort": "Not answered",
+        "status": {
+            "completed": "Completed",
+            "acceptedNotFinished": "Accepted, not finished",
+            "expired": "No taxi in time",
+            "cancelled": "Cancelled"
+        },
+        "chat": {
+            "acceptRate": "Requests with messages that found a driver",
+            "conversations": "Conversations",
+            "effect": "Does talking help?",
+            "perConversation": "{{value}} messages each",
+            "requestsLine": "{{count}} requests had messages, {{accepted}} found a driver.",
+            "subtitle": "Clients and drivers who talk before the ride, and the drivers clients keep.",
+            "title": "Messages and favourite drivers",
+            "trend": "Messages over time"
+        },
+        "favorites": {
+            "hidden": "Profile hidden",
+            "most": "Most favourite drivers",
+            "none": "No driver added to favourites in this period.",
+            "savers": "Clients with favourites",
+            "total": "{{count}} favourites in total",
+            "summary": "favourites in total · {{savers}} clients added {{drivers}} drivers in this period",
+            "title": "Favourite drivers"
+        },
+        "parcels": {
+            "acceptRate": "Parcels with a driver",
+            "acceptedLine": "{{count}} with a driver",
+            "averagePrice": "Average price",
+            "delivered": "Parcels delivered",
+            "fragileLine": "{{count}} fragile",
+            "intercity": "To another city",
+            "none": "No parcel in this period.",
+            "routeLine": "{{count}} with a driver",
+            "routes": "Where parcels go",
+            "sizes": "Parcel sizes",
+            "subtitle": "Clients who send a parcel with a taxi going that way, in the city or to another city.",
+            "title": "Parcels by taxi",
+            "trend": "Parcel requests over time",
+            "deliveredRate": "Delivered (of those with a driver)",
+            "rates": "What happens to parcels",
+            "unmetRate": "No driver in time"
+        },
+        "scheduled": {
+            "acceptRate": "Bookings with a driver",
+            "completed": "Booked rides completed",
+            "confirmRate": "Confirmed by the driver",
+            "confirmed": "Confirmed by the driver",
+            "confirmedLine": "of {{count}} with a driver",
+            "driverCancelled": "{{count}} cancelled by the driver",
+            "hours": "{{value}} h",
+            "hoursChart": "Booked for which hour",
+            "lead": "Booked ahead",
+            "rates": "Bookings",
+            "subtitle": "Airport, station, early morning: rides booked ahead, confirmed by the driver.",
+            "title": "Rides booked for later",
+            "none": "No booking in this period.",
+            "places": "Where booked rides go",
+            "trend": "Bookings over time",
+            "unmetRate": "No driver for the booking"
+        },
+        "subtitle2": "Taxi requests, parcels, bookings, prices, cities and drivers: what clients ask for and what they find.",
+        "tabs": {
+            "overview": "Overview",
+            "demand": "Demand by city",
+            "prices": "Prices",
+            "parcels": "Parcels",
+            "scheduled": "Booked rides",
+            "community": "Messages & favourites",
+            "drivers": "Drivers"
+        },
+        "overviewTab": {
+            "title": "Taxi overview",
+            "subtitle": "Requests, rides, parcels and bookings of the period, and the drivers online now.",
+            "funnel": "From request to ride",
+            "mix": "What clients ask for",
+            "seats": "Shared-trip places booked",
+            "trend": "Requests, rides, parcels and bookings"
+        },
+        "funnel": {
+            "requests": "Requests",
+            "accepted": "A driver chosen",
+            "completed": "Completed"
+        },
+        "mix": {
+            "rideNow": "Rides now",
+            "scheduled": "Booked rides",
+            "parcels": "Parcels"
+        },
+        "offersPerRequestShort": "Prices per request",
+        "demand": {
+            "title": "Demand by city",
+            "subtitle": "Where clients ask for a taxi, where no taxi answers, and the routes between cities.",
+            "kinds": "Inside the city or to another city"
+        },
+        "community": {
+            "ratingLine": "Drivers {{drivers}} · clients {{clients}}",
+            "reviews": "Ratings given"
+        },
+        "drivers": {
+            "title": "Taxi drivers",
+            "subtitle": "New drivers, who is online, where they drive and the most active drivers.",
+            "active": "Published drivers",
+            "answering": "Drivers who sent prices",
+            "areas": "Where drivers work",
+            "none": "No ride taken in this period.",
+            "note": "Earnings: prices of the rides completed in the period (paid to the driver in cash).",
+            "offerAcceptRate": "Prices accepted by clients",
+            "offersLine": "{{count}} prices sent",
+            "onlineRate": "Online now",
+            "parcelRate": "Carry parcels",
+            "photoRate": "With photos of the taxi",
+            "profiles": "Driver profiles",
+            "top": "Most active drivers",
+            "topLine": "{{completed}} completed · {{parcels}} parcels · {{earnings}} MAD",
+            "totalLine": "{{count}} profiles in total",
+            "trend": "New driver profiles over time"
+        }
+    },
+    "mainSidebar": {
+        "main": "MultiServices",
+        "property": "Property",
+        "vehicles": "Vehicles",
+        "daily-worker": "Daily Worker",
+        "driver": "Taxi Driver",
+        "transporter": "Transporter",
+        "delivery-man": "Delivery Man",
+        "services-companies": "Services & Companies"
+    },
+    "transporter": {
+        "sidebar": {
+            "description": "Description"
+        },
+        "brand": "MultiServices / Transporter",
+        "soon": "Coming soon",
+        "heroTitle": "Your luggage and goods, from place to place",
+        "heroDescription": "Moving house, a sofa to bring home, goods for your shop or bags to take to the station: find someone near you with a truck, a van or a triporteur, and choose the price that suits you.",
+        "sectionTitle": "What you will be able to do",
+        "features": {
+            "moving": {
+                "title": "Moving and furniture",
+                "description": "Move house or a few pieces of furniture, with or without help to carry."
+            },
+            "vehicles": {
+                "title": "Truck, van or pickup",
+                "description": "Choose the size you need, from a small van to a truck."
+            },
+            "cityToCity": {
+                "title": "City or city to city",
+                "description": "Inside your city, or to another city of Morocco."
+            },
+            "goods": {
+                "title": "Goods and luggage",
+                "description": "Shop goods, materials, bags and boxes, taken where you want."
+            },
+            "triporteur": {
+                "title": "Triporteur for short trips",
+                "description": "A triporteur for small loads in the neighbourhood, quick and cheap."
+            }
+        },
+        "meanwhileTitle": "Meanwhile",
+        "meanwhileText": "For a small load, a taxi driver can take you and your luggage, and the Daily Worker service has people to help you carry.",
+        "sharedTrips": "See the shared trips",
+        "dailyWorker": "Find a worker"
     }
 }

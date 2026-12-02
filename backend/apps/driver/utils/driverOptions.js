@@ -10,6 +10,9 @@ export const CONTACT_PREFERENCES = ["both", "call", "whatsapp"];
 // A ride request: a taxi inside the city, or a taxi from one city to another.
 export const RIDE_KINDS = ["city", "intercity"];
 export const RIDE_WHEN = ["now", "scheduled"];
+// What the client asks: a taxi ride, or a parcel carried by a taxi going that way.
+export const RIDE_SERVICES = ["ride", "parcel"];
+export const PARCEL_SIZES = ["small", "medium", "large"]; // envelope / shoe box, a bag, a big box
 
 // Request: waiting for offers -> a driver chosen (accepted) -> ... or closed.
 export const REQUEST_STATUSES = ["open", "accepted", "expired", "cancelled"];
@@ -41,5 +44,14 @@ export const LIMITS = {
     maxCarImages: 4,
     maxIntercityCities: 20,
     onlineStaleHours: 12, // "online" drivers not seen for this long are shown offline
+    externalAlertMinutes: 5, // at most one WhatsApp / SMS alert per driver in this time
+    reminderMinutes: 30, // scheduled rides: reminder to the driver and the client before the time
+    locationFreshMinutes: 3, // live position older than this is not shown
+    driverLocationFreshMinutes: 30,
+    nearAlertMeters: 500, // "your taxi is less than 500 m away" // a driver's position older than this is not used to find nearby requests
     maxTripDays: 30,
+    confirmAskHours: 12, // scheduled rides: the driver is asked to confirm this long before (or at once when booked later)
+    messageMaxLength: 500,
+    maxMessagesPerThread: 200,
+    chatOpenHours: 24, // the client and the driver can still write this long after the ride
 };

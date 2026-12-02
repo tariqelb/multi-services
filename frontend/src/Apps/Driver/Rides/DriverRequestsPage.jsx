@@ -6,26 +6,33 @@
 //     page is open, the position is refreshed every 4 minutes.
 //   - rides I drive (accepted, in progress), then the open requests I can answer
 //     (live), and the history.
+// /driver/parcels (parcelsOnly) — the same page for parcel requests only:
+// clients who send a parcel with a taxi going that way.
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { Alert, Box, Button, Chip, Paper, Skeleton, Stack, Switch, Tab, Tabs, Typography } from "@mui/material";
+import { Alert, Box, Button, Chip, Paper, Skeleton, Stack, Switch, Tab, Tabs, ToggleButton, ToggleButtonGroup, Typography } from "@mui/material";
+import ViewListRoundedIcon from "@mui/icons-material/ViewListRounded";
+import MapRoundedIcon from "@mui/icons-material/MapRounded";
 import CampaignRoundedIcon from "@mui/icons-material/CampaignRounded";
 import LocalTaxiRoundedIcon from "@mui/icons-material/LocalTaxiRounded";
 import MyLocationRoundedIcon from "@mui/icons-material/MyLocationRounded";
 import NotificationsActiveRoundedIcon from "@mui/icons-material/NotificationsActiveRounded";
+import Inventory2OutlinedIcon from "@mui/icons-material/Inventory2Outlined";
 
 import axiosInstance from "../../../api/axiosInstance";
 import PageHeader from "../../../Components/ui/PageHeader";
 import { pagePaddingSx } from "../../../Components/ui/PageContainer";
 import RideListItem from "../Components/RideListItem";
+import RequestsMap from "../Components/RequestsMap";
+import AlertSettings from "../Components/AlertSettings";
 import useDriverLive from "../useDriverLive";
 import { currentPosition, langOf, money } from "../driverFormat";
 
 const HEARTBEAT_MS = 4 * 60 * 1000;
 
-export default function DriverRequestsPage() {
+export default function DriverRequestsPage({ parcelsOnly = false }) {
     const { t, i18n } = useTranslation();
     const lang = langOf(i18n);
     const navigate = useNavigate();
@@ -40,26 +47,56 @@ export default function DriverRequestsPage() {
     const [error, setError] = useState("");
     const [switching, setSwitching] = useState(false);
     const [notice, setNotice] = useState("");
+    // Which requests: all, now, booked for later, parcels.
+    const [kind, setKind] = useState(parcelsOnly ? "parcel" : "all");
     const lastCount = useRef(null);
+    // Open requests as a list or on a map (kept on this device).
+    const [view, setView] = useState(() => {
+        try {
+            return localStorage.getItem("driverRequestsView") === "map" ? "map" : "list";
+        } catch {
+            return "list";
+        }
+    });
+    const [me, setMe] = useState(null);
+    const changeView = (value) => {
+        if (!value) return;
+        setView(value);
+        try {
+            localStorage.setItem("driverRequestsView", value);
+        } catch {
+            /* private mode */
+        }
+    };
+
+    // Map view: my position, to see how far the clients are.
+    useEffect(() => {
+        if (view !== "map" || me) return undefined;
+        let cancelled = false;
+        currentPosition({ timeout: 8000 }).then((point) => !cancelled && point && setMe(point));
+        return () => {
+            cancelled = true;
+        };
+    }, [view, me]);
 
     const load = useCallback(async () => {
         try {
             if (tab === "history") {
                 const { data } = await axiosInstance.get("/driver/rides/driving", { params: { scope: "history" } });
-                setHistory(data.rides);
+                setHistory(parcelsOnly ? data.rides.filter((ride) => ride.service === "parcel") : data.rides);
                 return;
             }
             const [forMe, driving] = await Promise.all([axiosInstance.get("/driver/requests/for-me"), axiosInstance.get("/driver/rides/driving")]);
             setProfile(forMe.data.profile);
             setRequests(forMe.data.requests);
-            setRides(driving.data.rides);
+            setRides(parcelsOnly ? driving.data.rides.filter((ride) => ride.service === "parcel") : driving.data.rides);
             setError("");
         } catch (requestError) {
             setError(requestError.response?.data?.message || t("driverApp.requests.error", "Unable to load the ride requests."));
         } finally {
             setLoading(false);
         }
-    }, [tab, t]);
+    }, [tab, t, parcelsOnly]);
 
     useEffect(() => {
         (async () => {
@@ -72,14 +109,16 @@ export default function DriverRequestsPage() {
     // A new request arrived: short notice on the page.
     useEffect(() => {
         if (loading) return;
-        if (lastCount.current !== null && requests.length > lastCount.current) setNotice(t("driverApp.requests.newOne", "New ride request!"));
-        lastCount.current = requests.length;
-    }, [requests, loading, t]);
+        const count = parcelsOnly ? requests.filter((item) => item.service === "parcel").length : requests.length;
+        if (lastCount.current !== null && count > lastCount.current) setNotice(parcelsOnly ? t("driverApp.parcels.newOne", "New parcel request!") : t("driverApp.requests.newOne", "New ride request!"));
+        lastCount.current = count;
+    }, [requests, loading, t, parcelsOnly]);
 
     const goOnline = async (online) => {
         try {
             setSwitching(true);
             const location = online ? await currentPosition() : null;
+            if (location) setMe(location);
             const { data } = await axiosInstance.patch("/driver/me/online", { online, location });
             setProfile((current) => ({ ...current, online: data.online, hasLocation: data.hasLocation }));
             await load();
@@ -95,6 +134,7 @@ export default function DriverRequestsPage() {
         if (!profile?.online) return undefined;
         const timer = setInterval(async () => {
             const location = await currentPosition({ timeout: 8000 });
+            if (location) setMe(location);
             axiosInstance.patch("/driver/me/online", { online: true, location }).catch(() => {});
         }, HEARTBEAT_MS);
         return () => clearInterval(timer);
@@ -116,14 +156,28 @@ export default function DriverRequestsPage() {
     }
 
     const online = Boolean(profile?.online);
+    const shown = requests.filter((item) => {
+        if (kind === "parcel") return item.service === "parcel";
+        if (kind === "all") return true;
+        return item.service !== "parcel" && item.when === kind;
+    });
 
     return (
         <Box component="main" sx={{ ...pagePaddingSx, maxWidth: 980, mx: "auto" }}>
             <PageHeader
-                icon={<CampaignRoundedIcon />}
-                title={t("driverApp.requests.title", "Ride requests")}
-                subtitle={t("driverApp.requests.subtitle", "Clients of your city ask for a taxi: send your price, the client chooses.")}
+                icon={parcelsOnly ? <Inventory2OutlinedIcon /> : <CampaignRoundedIcon />}
+                title={parcelsOnly ? t("driverApp.parcels.title", "Parcel requests") : t("driverApp.requests.title", "Ride requests")}
+                subtitle={
+                    parcelsOnly
+                        ? t("driverApp.parcels.subtitle", "Clients send a parcel with a taxi going that way, in your city or to another city. Send your price; the client chooses.")
+                        : t("driverApp.requests.subtitle", "Clients of your city ask for a taxi: send your price, the client chooses.")
+                }
             />
+            {parcelsOnly && profile && profile.acceptsParcels === false && (
+                <Alert severity="warning" sx={{ mb: 2.5 }}>
+                    {t("driverApp.parcels.off", "You do not carry parcels: turn on “I carry parcels” in the alert settings below to receive them.")}
+                </Alert>
+            )}
 
             {/* Online switch */}
             {tab === "now" && profile && (
@@ -164,9 +218,11 @@ export default function DriverRequestsPage() {
                 </Paper>
             )}
 
+            {tab === "now" && profile && <AlertSettings defaultOpen={parcelsOnly && profile.acceptsParcels === false} />}
+
             <Tabs value={tab} onChange={(_, value) => setParams(value === "history" ? { tab: value } : {})} sx={{ mb: 2 }}>
-                <Tab value="now" label={t("driverApp.requests.tabNow", "Requests and current rides")} />
-                <Tab value="history" label={t("driverApp.requests.tabHistory", "My rides history")} />
+                <Tab value="now" label={parcelsOnly ? t("driverApp.parcels.tabNow", "Parcels and current deliveries") : t("driverApp.requests.tabNow", "Requests and current rides")} />
+                <Tab value="history" label={parcelsOnly ? t("driverApp.parcels.tabHistory", "My parcels history") : t("driverApp.requests.tabHistory", "My rides history")} />
             </Tabs>
 
             {notice && (
@@ -185,13 +241,19 @@ export default function DriverRequestsPage() {
                     {history.map((ride) => (
                         <RideListItem key={ride.id} request={ride} onClick={() => navigate(`/driver/rides/${ride.id}`)} extra={ride.client ? <Typography variant="body2">{ride.client.name}</Typography> : null} />
                     ))}
-                    {!history.length && <Typography sx={{ color: "text.secondary", textAlign: "center", py: 6 }}>{t("driverApp.requests.emptyHistory", "No ride yet.")}</Typography>}
+                    {!history.length && (
+                        <Typography sx={{ color: "text.secondary", textAlign: "center", py: 6 }}>
+                            {parcelsOnly ? t("driverApp.parcels.emptyHistory", "No parcel carried yet.") : t("driverApp.requests.emptyHistory", "No ride yet.")}
+                        </Typography>
+                    )}
                 </Stack>
             ) : (
                 <Stack spacing={3}>
                     {rides.length > 0 && (
                         <Box>
-                            <Typography variant="h6" sx={{ fontWeight: 800, mb: 1.25 }}>{t("driverApp.requests.current", "My current rides")}</Typography>
+                            <Typography variant="h6" sx={{ fontWeight: 800, mb: 1.25 }}>
+                                {parcelsOnly ? t("driverApp.parcels.current", "Parcels I carry") : t("driverApp.requests.current", "My current rides")}
+                            </Typography>
                             <Stack spacing={1.5}>
                                 {rides.map((ride) => (
                                     <RideListItem key={ride.id} request={ride} onClick={() => navigate(`/driver/rides/${ride.id}`)} extra={ride.client ? <Typography variant="body2" sx={{ fontWeight: 600 }}>{ride.client.name}</Typography> : null} />
@@ -200,13 +262,45 @@ export default function DriverRequestsPage() {
                         </Box>
                     )}
                     <Box>
-                        <Typography variant="h6" sx={{ fontWeight: 800, mb: 1.25 }}>
-                            {t("driverApp.requests.open", "Open requests ({{count}})", { count: requests.length })}
-                        </Typography>
+                        <Stack direction="row" spacing={1} sx={{ alignItems: "center", justifyContent: "space-between", mb: 1.25 }}>
+                            <Typography variant="h6" sx={{ fontWeight: 800 }}>
+                                {parcelsOnly
+                                    ? t("driverApp.parcels.open", "Parcels waiting for a driver ({{count}})", { count: shown.length })
+                                    : t("driverApp.requests.open", "Open requests ({{count}})", { count: requests.length })}
+                            </Typography>
+                            <ToggleButtonGroup size="small" exclusive value={view} onChange={(_, value) => changeView(value)}>
+                                <ToggleButton value="list" aria-label={t("driverApp.requests.listView", "List")}>
+                                    <ViewListRoundedIcon fontSize="small" sx={{ marginInlineEnd: 0.5 }} />
+                                    {t("driverApp.requests.listView", "List")}
+                                </ToggleButton>
+                                <ToggleButton value="map" aria-label={t("driverApp.requests.mapView", "Map")}>
+                                    <MapRoundedIcon fontSize="small" sx={{ marginInlineEnd: 0.5 }} />
+                                    {t("driverApp.requests.mapView", "Map")}
+                                </ToggleButton>
+                            </ToggleButtonGroup>
+                        </Stack>
+                        {!parcelsOnly && (
+                        <Stack direction="row" spacing={0.75} useFlexGap sx={{ flexWrap: "wrap", mb: 1.5 }}>
+                            {[
+                                ["all", t("driverApp.requests.kinds.all", "All"), requests.length],
+                                ["now", t("driverApp.requests.kinds.now", "Now"), requests.filter((item) => item.service !== "parcel" && item.when === "now").length],
+                                ["scheduled", t("driverApp.requests.kinds.scheduled", "Booked for later"), requests.filter((item) => item.service !== "parcel" && item.when === "scheduled").length],
+                                ["parcel", t("driverApp.requests.kinds.parcel", "Parcels"), requests.filter((item) => item.service === "parcel").length],
+                            ].map(([value, label, count]) => (
+                                <Chip key={value} clickable color={kind === value ? "primary" : "default"} variant={kind === value ? "filled" : "outlined"} label={`${label} (${count})`} onClick={() => setKind(value)} />
+                            ))}
+                        </Stack>
+                        )}
+                        {view === "map" && shown.length > 0 && (
+                            <Box sx={{ mb: 2 }}>
+                                <RequestsMap requests={shown} me={me} onOpen={(request) => navigate(`/driver/rides/${request.id}`)} />
+                            </Box>
+                        )}
                         <Stack spacing={1.5}>
-                            {requests.map((request) => (
+                            {shown.map((request, index) => (
                                 <RideListItem
                                     key={request.id}
+                                    number={view === "map" ? index + 1 : null}
                                     request={request}
                                     onClick={() => navigate(`/driver/rides/${request.id}`)}
                                     extra={
@@ -230,9 +324,11 @@ export default function DriverRequestsPage() {
                                 />
                             ))}
                         </Stack>
-                        {!requests.length && (
+                        {!shown.length && (
                             <Paper variant="outlined" sx={{ p: 4, borderRadius: "16px", textAlign: "center", color: "text.secondary" }}>
-                                <Typography sx={{ fontWeight: 700, color: "text.primary" }}>{t("driverApp.requests.empty", "No open request right now")}</Typography>
+                                <Typography sx={{ fontWeight: 700, color: "text.primary" }}>
+                                    {parcelsOnly ? t("driverApp.parcels.empty", "No parcel waiting right now") : t("driverApp.requests.empty", "No open request right now")}
+                                </Typography>
                                 <Typography variant="body2">{t("driverApp.requests.emptyHint", "New requests appear here at once, with a notification.")}</Typography>
                             </Paper>
                         )}

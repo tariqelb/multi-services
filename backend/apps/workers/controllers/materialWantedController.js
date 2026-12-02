@@ -468,7 +468,7 @@ export async function sendOffer(req, res) {
         const offer = await WorkerMaterialOffer.findOneAndUpdate(
             { wantedId: wanted._id, sellerId: req.user.userId },
             { $set: { ...data, ownerId: wanted.userId, status: "pending", answeredAt: null, readAt: null }, $setOnInsert: { wantedId: wanted._id, sellerId: req.user.userId } },
-            { upsert: true, new: true }
+            { upsert: true, returnDocument: "after" }
         ).lean();
 
         if (existing?.status !== "pending") inBackground("Offer notification", notifyNewOffer({ wanted, offer, io: ioOf(req) }));

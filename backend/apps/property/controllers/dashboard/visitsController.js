@@ -19,6 +19,7 @@ import {
     round,
     startOfDay,
 } from "../../../main/utils/analytics.js";
+import { VISIT_SERVICE_IDS, serviceExpression } from "../../../main/utils/visitServices.js";
 
 const MAX_COUNTED_INTERVAL_SECONDS = 45;
 const SESSION_TIMEOUT_MINUTES = 30;
@@ -44,6 +45,18 @@ const stripQuery = (pathExpression) => ({
         0,
     ],
 });
+
+/** [{ date, service, views }] -> filled series [{ date, property: 3, taxiDriver: 1, ... }]. */
+export function serviceTrendRows(rows = [], window) {
+    const byDate = new Map();
+    rows.forEach((row) => {
+        const entry = byDate.get(row.date) || { date: row.date };
+        entry[row.service] = (entry[row.service] || 0) + row.views;
+        byDate.set(row.date, entry);
+    });
+    const empty = Object.fromEntries(VISIT_SERVICE_IDS.map((id) => [id, 0]));
+    return fillSeries([...byDate.values()], window, empty);
+}
 
 const getSessionTimeoutStart = (now = new Date()) =>
     new Date(now.getTime() - SESSION_TIMEOUT_MINUTES * 60 * 1000);
@@ -259,7 +272,11 @@ export const endVisit = async (req, res) => {
     }
 };
 
-// GET /api/property/dashboard/visits?range=30d&page=1&limit=10&filter=all
+// GET /api/property/dashboard/visits?range=30d&page=1&limit=10&filter=all&service=all
+// service: property | vehicles | dailyWorker | taxiDriver | transporter |
+// deliveryMan | servicesCompanies | dashboard | admin | info | auth | other:
+// the page lists (most viewed, entry, exit) of that service only.
+// byService / serviceTrend: views of each service (see main/utils/visitServices.js).
 export const getVisitAnalytics = async (req, res) => {
     try {
         const now = new Date();
@@ -273,6 +290,9 @@ export const getVisitAnalytics = async (req, res) => {
         const visitorFilter = VISITOR_FILTERS.includes(req.query.filter)
             ? req.query.filter
             : "all";
+
+        const service = VISIT_SERVICE_IDS.includes(req.query.service) ? req.query.service : null;
+        const onlyService = (field) => (service ? [{ $match: { [field]: service } }] : []);
 
         const sessionMatch = currentMatch(window, "startedAt");
         const previousSessionMatch = previousMatch(window, "startedAt");
@@ -389,8 +409,48 @@ export const getVisitAnalytics = async (req, res) => {
                             { $project: { _id: 0, hour: "$_id", sessions: 1 } },
                         ],
 
+                        // Views, visitors, sessions and time of each service.
+                        byService: [
+                            { $unwind: "$pageHistory" },
+                            { $project: { visitorId: 1, durationSeconds: { $ifNull: ["$pageHistory.durationSeconds", 0] }, service: serviceExpression("$pageHistory.path") } },
+                            {
+                                $group: {
+                                    _id: "$service",
+                                    views: { $sum: 1 },
+                                    visitors: { $addToSet: "$visitorId" },
+                                    sessions: { $addToSet: "$_id" },
+                                    durationSeconds: { $sum: "$durationSeconds" },
+                                },
+                            },
+                            {
+                                $project: {
+                                    _id: 0,
+                                    service: "$_id",
+                                    views: 1,
+                                    durationSeconds: 1,
+                                    uniqueVisitors: { $size: "$visitors" },
+                                    sessions: { $size: "$sessions" },
+                                    avgDurationSeconds: { $round: [{ $divide: ["$durationSeconds", "$views"] }, 0] },
+                                },
+                            },
+                            { $sort: { views: -1 } },
+                        ],
+
+                        // Page views of each service over time.
+                        serviceTrend: [
+                            { $unwind: "$pageHistory" },
+                            {
+                                $group: {
+                                    _id: { date: bucketExpression({ $ifNull: ["$pageHistory.visitedAt", "$startedAt"] }, window.unit), service: serviceExpression("$pageHistory.path") },
+                                    views: { $sum: 1 },
+                                },
+                            },
+                            { $project: { _id: 0, date: "$_id.date", service: "$_id.service", views: 1 } },
+                        ],
+
                         topPages: [
                             { $unwind: "$pageHistory" },
+                            ...(service ? [{ $match: { $expr: { $eq: [serviceExpression("$pageHistory.path"), service] } } }] : []),
                             {
                                 $group: {
                                     _id: stripQuery("$pageHistory.path"),
@@ -405,7 +465,7 @@ export const getVisitAnalytics = async (req, res) => {
                             },
                             { $match: { _id: { $nin: ["", null] } } },
                             { $sort: { views: -1 } },
-                            { $limit: 10 },
+                            { $limit: service ? 15 : 10 },
                             {
                                 $project: {
                                     _id: 0,
@@ -432,6 +492,7 @@ export const getVisitAnalytics = async (req, res) => {
                                 },
                             },
                             { $match: { path: { $nin: ["", null] } } },
+                            ...(service ? [{ $addFields: { service: serviceExpression("$path") } }, ...onlyService("service")] : []),
                             { $group: { _id: "$path", sessions: { $sum: 1 } } },
                             { $sort: { sessions: -1 } },
                             { $limit: 8 },
@@ -441,6 +502,7 @@ export const getVisitAnalytics = async (req, res) => {
                         exitPages: [
                             { $project: { path: stripQuery("$lastPage") } },
                             { $match: { path: { $nin: ["", null] } } },
+                            ...(service ? [{ $addFields: { service: serviceExpression("$path") } }, ...onlyService("service")] : []),
                             { $group: { _id: "$path", sessions: { $sum: 1 } } },
                             { $sort: { sessions: -1 } },
                             { $limit: 8 },
@@ -583,6 +645,9 @@ export const getVisitAnalytics = async (req, res) => {
             }),
 
             hourly: fillHours(facets.hourly, "sessions"),
+            service: service || "all",
+            byService: facets.byService,
+            serviceTrend: serviceTrendRows(facets.serviceTrend, window),
             topPages: facets.topPages,
             entryPages: facets.entryPages,
             exitPages: facets.exitPages,

@@ -1,7 +1,8 @@
 // src/Apps/Driver/Components/PlaceField.jsx
 // A place of a ride (pickup or destination): city, address or landmark, and
-// an optional exact point ("my location" or chosen on the map). The point
-// lets the nearest taxis receive the request.
+// an optional exact point ("my location" or a pin on the map, which can be
+// dragged). The point lets the nearest taxis receive the request and shows
+// drivers where to come.
 
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -11,11 +12,10 @@ import MapOutlinedIcon from "@mui/icons-material/MapOutlined";
 import PlaceRoundedIcon from "@mui/icons-material/PlaceRounded";
 
 import moroccanCities from "../../../data/moroccanCities";
-import MapPickerDialog from "../../../Components/MapPicker/MapPickerDialog";
-import { buildGoogleMapsLink, parseCoordinates } from "../../../Components/MapPicker/mapLinkUtils";
+import PinMap from "./PinMap";
 import { currentPosition, langOf } from "../driverFormat";
 
-export default function PlaceField({ label, value, onChange, errors = {}, name, allowMyLocation = true, color = "#16A34A" }) {
+export default function PlaceField({ label, value, onChange, errors = {}, name, allowMyLocation = true, color = "#16A34A", hideAddress = false, addressLabel, addressHint }) {
     const { t, i18n } = useTranslation();
     const lang = langOf(i18n);
     const [mapOpen, setMapOpen] = useState(false);
@@ -25,6 +25,8 @@ export default function PlaceField({ label, value, onChange, errors = {}, name, 
     const city = moroccanCities.find((item) => item.en === value.city) || null;
     const hasPoint = value.lat != null && value.lng != null;
     const set = (patch) => onChange({ ...value, ...patch });
+    // The map opens with "Choose on the map", or by itself once the place is set.
+    const showMap = mapOpen || hasPoint;
 
     const useMyLocation = async () => {
         setLocating(true);
@@ -59,25 +61,27 @@ export default function PlaceField({ label, value, onChange, errors = {}, name, 
                         />
                     )}
                 />
-                <TextField
+                {!hideAddress && <TextField
                     name={`${name}.address`}
-                    label={t("driverApp.place.address", "Address, neighbourhood or landmark")}
-                    placeholder={t("driverApp.place.addressHint", "e.g. Talborjt, near the mosque")}
+                    label={addressLabel || t("driverApp.place.address", "Address, neighbourhood or landmark")}
+                    placeholder={addressHint || t("driverApp.place.addressHint", "e.g. Talborjt, near the mosque")}
                     value={value.address}
                     onChange={(event) => set({ address: event.target.value })}
                     error={Boolean(errors[`${name}.address`])}
                     helperText={errors[`${name}.address`] || locateError || ""}
                     inputProps={{ maxLength: 160 }}
-                />
+                />}
                 <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: "wrap", alignItems: "center" }}>
                     {allowMyLocation && (
                         <Button size="small" variant="outlined" startIcon={<MyLocationRoundedIcon />} onClick={useMyLocation} disabled={locating}>
                             {locating ? t("driverApp.place.locating", "Locating...") : t("driverApp.place.myLocation", "My location")}
                         </Button>
                     )}
-                    <Button size="small" variant="outlined" startIcon={<MapOutlinedIcon />} onClick={() => setMapOpen(true)}>
-                        {t("driverApp.place.onMap", "Choose on the map")}
-                    </Button>
+                    {!showMap && (
+                        <Button size="small" variant="outlined" startIcon={<MapOutlinedIcon />} onClick={() => setMapOpen(true)}>
+                            {t("driverApp.place.onMap", "Choose on the map")}
+                        </Button>
+                    )}
                     {hasPoint && (
                         <Chip
                             size="small"
@@ -85,22 +89,15 @@ export default function PlaceField({ label, value, onChange, errors = {}, name, 
                             variant="outlined"
                             icon={<PlaceRoundedIcon />}
                             label={t("driverApp.place.pointSet", "Exact place set")}
-                            onDelete={() => set({ lat: null, lng: null })}
+                            onDelete={() => {
+                                set({ lat: null, lng: null });
+                                setMapOpen(false);
+                            }}
                         />
                     )}
                 </Stack>
+                {showMap && <PinMap value={value} city={value.city} color={color} label={label} onChange={(point) => set(point)} />}
             </Stack>
-            <MapPickerDialog
-                open={mapOpen}
-                onClose={() => setMapOpen(false)}
-                initialValue={hasPoint ? buildGoogleMapsLink({ lat: value.lat, lng: value.lng }) : ""}
-                searchHint={[value.address, value.city].filter(Boolean).join(", ")}
-                onSelect={(link) => {
-                    const point = parseCoordinates(link);
-                    if (point) set({ lat: point.lat, lng: point.lng });
-                    setMapOpen(false);
-                }}
-            />
         </Box>
     );
 }

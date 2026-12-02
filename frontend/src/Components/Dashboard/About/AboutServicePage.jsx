@@ -123,11 +123,13 @@ function EntryCard({ entry, base, color }) {
 }
 
 /** The profile menu of the top bar, item by item. text(item) -> description. */
-function MenuList({ color, text, paths = {} }) {
+function MenuList({ color, text, paths = {}, onlyLinked = false }) {
     const { t } = useTranslation();
+    // In a service, the menu has only the pages that service has (no "Saved" in Taxi driver...).
+    const items = onlyLinked ? MENU_ITEMS.filter((item) => paths[item.key]) : MENU_ITEMS;
     return (
         <Paper sx={{ ...cardSx, p: 0, overflow: "hidden" }}>
-            {MENU_ITEMS.map((item, index) => (
+            {items.map((item, index) => (
                 <Stack
                     key={item.key}
                     direction="row"
@@ -205,7 +207,7 @@ function LiveService({ service }) {
                 title={t("aboutServices.menuTitle", "Your menu in this service")}
                 subtitle={t("aboutServices.menuSubtitle", "Click your name at the top right. In this service, the menu opens these pages:")}
             />
-            <MenuList color={service.color} paths={service.menu} text={(item) => t(`${base}.menu.${item.key}`)} />
+            <MenuList color={service.color} paths={service.menu} onlyLinked text={(item) => t(`${base}.menu.${item.key}`)} />
 
             <OtherServices currentId={service.id} />
         </PageLayout>

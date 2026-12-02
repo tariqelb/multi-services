@@ -1,6 +1,6 @@
 // admin/components/Visit/VisitsSection.jsx
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import {
@@ -11,6 +11,9 @@ import {
     CardContent,
     Chip,
     Collapse,
+    LinearProgress,
+    MenuItem,
+    TextField,
     Pagination,
     Stack,
     ToggleButton,
@@ -38,7 +41,10 @@ import {
     PersonOutlineOutlined,
     UndoOutlined,
     VisibilityOutlined,
+    AppsOutlined,
 } from "@mui/icons-material";
+
+import { VISIT_SERVICES, describePage, visitService } from "./visitPages";
 
 import {
     ChartCard,
@@ -204,7 +210,10 @@ function VisitorCard({ visitor, locale }) {
                                         color={index === pageHistory.length - 1 ? "primary" : "grey"}
                                     />
                                 }
-                                title={`${t("visitsSection.pageVisited", "Page")} #${index + 1}`}
+                                title={(() => {
+                                    const info = describePage(page.path, t);
+                                    return `#${index + 1} · ${info.serviceName} · ${info.name}`;
+                                })()}
                             >
                                 <Typography
                                     variant="body2"
@@ -251,21 +260,77 @@ function VisitorCard({ visitor, locale }) {
     );
 }
 
+/** Views by service; a click shows the pages of that service. */
+function ServiceBreakdown({ rows = [], selected, onSelect, locale }) {
+    const { t } = useTranslation();
+    const total = rows.reduce((sum, row) => sum + (row.views || 0), 0);
+    if (!rows.length) return <EmptyState message={t("visitsSection.empty", "No sessions found.")} height={160} />;
+    return (
+        <Stack spacing={1}>
+            {rows.map((row) => {
+                const service = visitService(row.service);
+                const share = total ? Math.round((row.views / total) * 1000) / 10 : 0;
+                const active = selected === row.service;
+                return (
+                    <Box
+                        key={row.service}
+                        onClick={() => onSelect(active ? "all" : row.service)}
+                        sx={{ p: 1.25, borderRadius: 2, cursor: "pointer", bgcolor: active ? "action.selected" : "action.hover", border: "1px solid", borderColor: active ? service.color : "transparent" }}
+                    >
+                        <Stack direction="row" spacing={1.25} sx={{ alignItems: "center" }}>
+                            <Box sx={{ width: 12, height: 12, borderRadius: "50%", bgcolor: service.color, flexShrink: 0 }} />
+                            <Box sx={{ flex: 1, minWidth: 0 }}>
+                                <Typography variant="body2" noWrap sx={{ fontWeight: 700 }}>
+                                    {t(`visitsSection.services.${service.id}`, service.label)}
+                                </Typography>
+                                <Typography variant="caption" noWrap component="div" sx={{ color: "text.secondary" }}>
+                                    {t("visitsSection.serviceLine", "{{visitors}} visitors · {{sessions}} sessions · avg {{time}}", {
+                                        visitors: formatNumber(row.uniqueVisitors, locale),
+                                        sessions: formatNumber(row.sessions, locale),
+                                        time: formatDuration(row.avgDurationSeconds),
+                                    })}
+                                </Typography>
+                            </Box>
+                            <Box sx={{ textAlign: "end", flexShrink: 0 }}>
+                                <Typography variant="body2" sx={{ fontWeight: 800 }}>{formatNumber(row.views, locale)}</Typography>
+                                <Typography variant="caption" sx={{ color: "text.secondary" }}>{`${share} %`}</Typography>
+                            </Box>
+                        </Stack>
+                        <LinearProgress
+                            variant="determinate"
+                            value={share}
+                            sx={{ mt: 1, height: 5, borderRadius: 5, bgcolor: "background.paper", "& .MuiLinearProgress-bar": { borderRadius: 5, bgcolor: service.color } }}
+                        />
+                    </Box>
+                );
+            })}
+        </Stack>
+    );
+}
+
 export default function VisitsSection() {
     const { t, i18n } = useTranslation();
     const locale = getLocale(i18n.language);
 
-    const [range, setRange] = useState("30d");
-    const [filter, setFilter] = useState("all");
+    const [range, setRangeValue] = useState("30d");
+    const [filter, setFilterValue] = useState("all");
     const [page, setPage] = useState(1);
+    // Pages of one service only ("all": every page).
+    const [service, setService] = useState("all");
 
-    useEffect(() => {
+    // A new period or filter starts again at the first page of sessions.
+    const setRange = (value) => {
+        setRangeValue(value);
         setPage(1);
-    }, [range, filter]);
+    };
+    const setFilter = (value) => {
+        setFilterValue(value);
+        setPage(1);
+    };
 
     const { data, loading, error, reload } = useAnalyticsData(
         "/property/dashboard/visits",
-        { range, filter, page, limit: PAGE_SIZE },
+        { range, filter, page, limit: PAGE_SIZE, service },
         { refreshMs: LIVE_REFRESH_MS }
     );
 
@@ -277,13 +342,41 @@ export default function VisitsSection() {
     const peakHour = getPeakHour(data?.hourly, "sessions");
 
     const pageItems = (rows = [], valueKey, extra) =>
-        rows.map((row) => ({
+        rows.map((row) => {
+            const info = describePage(row.path, t);
+            return {
             key: row.path,
-            primary: row.path,
+            primary: info.name,
+            secondary: `${info.serviceName} · ${row.path}`,
             value: row[valueKey],
             valueLabel: formatNumber(row[valueKey], locale),
             extra: extra?.(row),
-        }));
+            };
+        });
+
+    // Services with views in the period, for the trend chart.
+    const byService = data?.byService || [];
+    const trendServices = byService
+        .filter((row) => row.views > 0 && !["other", "auth", "admin"].includes(row.service))
+        .slice(0, 6)
+        .map((row) => visitService(row.service));
+    const serviceFilter = (
+        <TextField
+            select
+            size="small"
+            value={service}
+            onChange={(event) => setService(event.target.value)}
+            sx={{ minWidth: 200 }}
+            label={t("visitsSection.serviceFilter", "Service")}
+        >
+            <MenuItem value="all">{t("visitsSection.allServices", "All services")}</MenuItem>
+            {VISIT_SERVICES.map((item) => (
+                <MenuItem key={item.id} value={item.id}>
+                    {t(`visitsSection.services.${item.id}`, item.label)}
+                </MenuItem>
+            ))}
+        </TextField>
+    );
 
     return (
         <Stack spacing={3}>
@@ -404,6 +497,37 @@ export default function VisitsSection() {
                     ]}
                 />
             </ChartCard>
+
+            <ChartGrid template="5fr 7fr">
+                <ChartCard
+                    title={t("visitsSection.byService", "Visits by service")}
+                    subtitle={t("visitsSection.byServiceDescription", "Page views of each service. Click a service to see its pages.")}
+                    action={<AppsOutlined color="action" />}
+                    height={null}
+                >
+                    <ServiceBreakdown rows={byService} selected={service} onSelect={setService} locale={locale} />
+                </ChartCard>
+                <ChartCard
+                    title={t("visitsSection.serviceTrend", "Page views by service")}
+                    subtitle={t("visitsSection.serviceTrendDescription", "The most visited services over time")}
+                    height={360}
+                >
+                    <TrendChart
+                        data={data?.serviceTrend || []}
+                        locale={locale}
+                        series={trendServices.map((item) => ({ key: item.id, name: t(`visitsSection.services.${item.id}`, item.label), color: item.color }))}
+                    />
+                </ChartCard>
+            </ChartGrid>
+
+            <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5} sx={{ alignItems: { sm: "center" }, justifyContent: "space-between" }}>
+                <Typography variant="h6" sx={{ fontWeight: 700 }}>
+                    {service === "all"
+                        ? t("visitsSection.pagesTitle", "Pages")
+                        : t("visitsSection.pagesOf", "Pages of {{service}}", { service: t(`visitsSection.services.${service}`, visitService(service).label) })}
+                </Typography>
+                {serviceFilter}
+            </Stack>
 
             <ChartGrid template="7fr 5fr">
                 <ChartCard

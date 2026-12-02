@@ -17,6 +17,8 @@ import ContactVerification from "./ContactVerification";
 import ProfessionalProfileSettings from "./ProfessionalProfileSettings";
 import PublicVisibilitySettings from "./PublicVisibilitySettings";
 import SocialLinksSettings from "./SocialLinksSettings";
+// Taxi drivers only: ride and parcel request alerts (ring tones, WhatsApp, SMS).
+import AlertSettings from "../../Apps/Driver/Components/AlertSettings";
 
 const emptyProfile = {
     firstName: "",
@@ -689,6 +691,8 @@ export default function SettingsPage() {
                     error={preferencesError}
                     onSave={saveWhatsappPreferences}
                 />
+
+                <AlertSettings hideWithoutProfile defaultOpen sx={{ mb: 0 }} />
 
                 {/* What visitors see on my public profiles */}
                 <PublicVisibilitySettings />

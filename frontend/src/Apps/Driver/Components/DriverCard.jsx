@@ -13,15 +13,16 @@ import getImageUrl from "../../../utils/getImageUrl";
 import { areaLabel, carText, cityName, COLOR_SWATCH, fullName, langOf } from "../driverFormat";
 import DriverAvatar from "./DriverAvatar";
 import RatingLine from "./RatingLine";
+import FavoriteButton from "./FavoriteButton";
 
-export default function DriverCard({ driver, onClick }) {
+export default function DriverCard({ driver, onClick, onFavoriteChange, footer = null }) {
     const { t, i18n } = useTranslation();
     const lang = langOf(i18n);
     const photo = driver.carImages?.[0]?.path ? getImageUrl(driver.carImages[0].path) : "";
 
     return (
-        <Card variant="outlined" sx={{ height: "100%", borderRadius: "16px", transition: "box-shadow .15s, transform .15s", "&:hover": { boxShadow: "0 10px 24px rgba(15,23,42,.10)", transform: "translateY(-2px)" } }}>
-            <CardActionArea onClick={onClick} sx={{ height: "100%", display: "flex", flexDirection: "column", alignItems: "stretch" }}>
+        <Card variant="outlined" sx={{ position: "relative", height: "100%", display: "flex", flexDirection: "column", borderRadius: "16px", transition: "box-shadow .15s, transform .15s", "&:hover": { boxShadow: "0 10px 24px rgba(15,23,42,.10)", transform: "translateY(-2px)" } }}>
+            <CardActionArea onClick={onClick} sx={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "stretch", justifyContent: "flex-start" }}>
                 <Box sx={{ position: "relative", aspectRatio: "16 / 9", bgcolor: "#FEF9C3", display: "grid", placeItems: "center", overflow: "hidden" }}>
                     {photo ? (
                         <Box component="img" src={photo} alt="" loading="lazy" sx={{ width: "100%", height: "100%", objectFit: "cover" }} />
@@ -70,6 +71,10 @@ export default function DriverCard({ driver, onClick }) {
                     </Stack>
                 </Stack>
             </CardActionArea>
+            {/* Outside the card's button (a button cannot hold another one) */}
+            <FavoriteButton driverId={driver.id} isFavorite={driver.isFavorite} onChange={onFavoriteChange} size="small" sx={{ position: "absolute", top: 44, insetInlineEnd: 10 }} />
+            {/* Optional actions under the card (e.g. "Ask this driver" in My favourites). */}
+            {footer}
         </Card>
     );
 }

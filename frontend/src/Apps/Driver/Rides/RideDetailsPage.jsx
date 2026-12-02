@@ -5,6 +5,8 @@
 //   a driver            sends or changes his price
 //   the chosen driver   client's phone, steps (on my way, arrived, started, finished)
 // Live: the page refreshes on "driver:update" events, and every 15 s while active.
+// Chat: the client and each driver talk (price, time, parcel); a booked ride
+// is confirmed ahead by the chosen driver.
 
 import { useCallback, useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
@@ -33,6 +35,9 @@ import LocalTaxiRoundedIcon from "@mui/icons-material/LocalTaxiRounded";
 import StarRoundedIcon from "@mui/icons-material/StarRounded";
 import SendRoundedIcon from "@mui/icons-material/SendRounded";
 import TimerOutlinedIcon from "@mui/icons-material/TimerOutlined";
+import ChatBubbleOutlineRoundedIcon from "@mui/icons-material/ChatBubbleOutlineRounded";
+import VerifiedRoundedIcon from "@mui/icons-material/VerifiedRounded";
+import Badge from "@mui/material/Badge";
 
 import axiosInstance from "../../../api/axiosInstance";
 import { pagePaddingSx } from "../../../Components/ui/PageContainer";
@@ -43,6 +48,14 @@ import RateDialog from "../Components/RateDialog";
 import RatingLine from "../Components/RatingLine";
 import RideSummary from "../Components/RideSummary";
 import useDriverLive from "../useDriverLive";
+import useLiveSharing from "../useLiveSharing";
+import RideLiveMap from "../Components/RideLiveMap";
+import PlacesMap from "../Components/PlacesMap";
+import ReportButton from "../Components/ReportButton";
+import RideChat, { RideChatDialog } from "../Components/RideChat";
+import useRideThreads from "../Components/useRideThreads";
+import MyLocationRoundedIcon from "@mui/icons-material/MyLocationRounded";
+import LocationDisabledRoundedIcon from "@mui/icons-material/LocationDisabledRounded";
 import {
     CANCEL_REASONS_CLIENT,
     CANCEL_REASONS_DRIVER,
@@ -51,6 +64,7 @@ import {
     carText,
     formatDateTime,
     fullName,
+    isParcel,
     langOf,
     mmss,
     money,
@@ -63,6 +77,21 @@ import {
 
 const TONE_COLORS = { info: "#2563EB", success: "#16A34A", warning: "#D97706", error: "#DC2626", default: "#64748B" };
 const isLive = (request) => request && (request.status === "open" || (request.status === "accepted" && !["completed", "cancelled"].includes(request.rideStatus)));
+const LIVE_STEPS = ["accepted", "onTheWay", "arrived", "started"];
+const rideGoingOn = (request) => request?.status === "accepted" && LIVE_STEPS.includes(request.rideStatus);
+
+/** Driver side: is his position reaching the client? */
+function SharingChip({ sharing }) {
+    const { t } = useTranslation();
+    if (sharing.status === "off") return null;
+    const map = {
+        waiting: { color: "default", text: t("driverApp.live.sharingWaiting", "Getting your position…"), icon: <MyLocationRoundedIcon /> },
+        sharing: { color: "success", text: t("driverApp.live.sharing", "Your position is shared with the client"), icon: <MyLocationRoundedIcon /> },
+        denied: { color: "error", text: t("driverApp.live.denied", "Position blocked: allow the location for this site so the client can follow you"), icon: <LocationDisabledRoundedIcon /> },
+        unavailable: { color: "warning", text: t("driverApp.live.unavailable", "Position not available on this device"), icon: <LocationDisabledRoundedIcon /> },
+    }[sharing.status];
+    return <Chip color={map.color} variant={sharing.status === "sharing" ? "filled" : "outlined"} icon={map.icon} label={map.text} sx={{ mt: 1.5, maxWidth: "100%", height: "auto", "& .MuiChip-label": { whiteSpace: "normal", py: 0.5 } }} />;
+}
 
 function Card({ children, sx }) {
     return (
@@ -80,14 +109,23 @@ function RideStepper({ request }) {
         <Stepper activeStep={request.rideStatus === "completed" ? RIDE_STEPS.length : active} alternativeLabel sx={{ "& .MuiStepLabel-label": { fontSize: { xs: "0.7rem", sm: "0.8rem" } } }}>
             {RIDE_STEPS.map((step) => (
                 <Step key={step}>
-                    <StepLabel>{stepLabel(t, step)}</StepLabel>
+                    <StepLabel>{stepLabel(t, step, request.service)}</StepLabel>
                 </Step>
             ))}
         </Stepper>
     );
 }
 
-function OfferCard({ offer, onAccept, onDecline, busy }) {
+function ChatButton({ unread = 0, onClick }) {
+    const { t } = useTranslation();
+    return (
+        <Button color="inherit" onClick={onClick} startIcon={<Badge color="error" badgeContent={unread} max={9}><ChatBubbleOutlineRoundedIcon /></Badge>}>
+            {t("driverApp.chat.write", "Messages")}
+        </Button>
+    );
+}
+
+function OfferCard({ offer, onAccept, onDecline, busy, onChat, unread = 0 }) {
     const { t, i18n } = useTranslation();
     const lang = langOf(i18n);
     const driver = offer.driver;
@@ -117,7 +155,8 @@ function OfferCard({ offer, onAccept, onDecline, busy }) {
                 <Typography variant="body2" sx={{ mt: 1.25, color: "text.secondary", overflowWrap: "anywhere" }}>“{offer.message}”</Typography>
             )}
             {offer.status === "pending" && onAccept && (
-                <Stack direction="row" spacing={1} sx={{ mt: 1.5, justifyContent: "flex-end" }}>
+                <Stack direction="row" spacing={1} useFlexGap sx={{ mt: 1.5, justifyContent: "flex-end", flexWrap: "wrap" }}>
+                    {onChat && <ChatButton unread={unread} onClick={onChat} />}
                     <Button color="inherit" startIcon={<CloseRoundedIcon />} onClick={onDecline} disabled={busy}>
                         {t("driverApp.offer.decline", "Decline")}
                     </Button>
@@ -240,6 +279,7 @@ export default function RideDetailsPage() {
     const [actionError, setActionError] = useState("");
     const [cancelOpen, setCancelOpen] = useState(false);
     const [rateOpen, setRateOpen] = useState(false);
+    const [chatWith, setChatWith] = useState(null); // client: { driverId, name }
 
     const load = useCallback(async () => {
         try {
@@ -260,7 +300,27 @@ export default function RideDetailsPage() {
         })();
     }, [load]);
 
-    useDriverLive(load, { match: (payload) => payload.requestId === id, pollMs: isLive(request) ? 15000 : 0, enabled: Boolean(request) });
+    // Live position of the taxi (client): updated from the events, without reloading the page.
+    const [live, setLive] = useState(null);
+    const [liveSource, setLiveSource] = useState(null);
+    if (request && liveSource !== request) {
+        setLiveSource(request);
+        setLive(request.live || null);
+    }
+    useDriverLive(
+        (payload) => {
+            if (payload.type === "ride:location") setLive(payload.live || null);
+            else if (payload.type !== "chat:message") load();
+        },
+        { match: (payload) => payload.requestId === id || payload.type === "poll", pollMs: isLive(request) ? 15000 : 0, enabled: Boolean(request) }
+    );
+    // Chosen driver: share the position with the client while the ride goes on.
+    const sharing = useLiveSharing(request?.id, request?.role === "chosen" && rideGoingOn(request));
+
+    // The client's conversations with drivers (unread counts on the prices).
+    const isClient = request?.role === "client";
+    const { threads, reload: reloadThreads } = useRideThreads(id, Boolean(isClient));
+    const unreadOf = (driverId) => threads.find((thread) => thread.driverId === driverId)?.unread || 0;
 
     const seconds = useCountdown(request?.status === "open" ? request.expiresAt : null);
     // The countdown ran out: read the new status.
@@ -307,6 +367,10 @@ export default function RideDetailsPage() {
     const canCancel = request.status === "open" || (request.status === "accepted" && ["accepted", "onTheWay", "arrived"].includes(request.rideStatus));
     const finished = request.rideStatus === "completed";
     const backPath = role === "client" ? "/driver/rides" : "/driver/requests";
+    const parcel = isParcel(request);
+    // Drivers who wrote without sending a price (yet).
+    const offerDrivers = new Set((request.offers || []).map((offer) => offer.driver?.id));
+    const otherThreads = threads.filter((thread) => !offerDrivers.has(thread.driverId) && thread.driverId !== request.driver?.id);
 
     return (
         <Box component="main" sx={{ ...pagePaddingSx, maxWidth: 980, mx: "auto" }}>
@@ -318,7 +382,13 @@ export default function RideDetailsPage() {
             <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5} sx={{ alignItems: { sm: "center" }, justifyContent: "space-between", mb: 2 }}>
                 <Box>
                     <Typography variant="h5" sx={{ fontWeight: 800 }}>
-                        {role === "client" ? t("driverApp.ride.titleClient", "Your taxi request") : t("driverApp.ride.titleDriver", "Ride request")}
+                        {parcel
+                            ? role === "client"
+                                ? t("driverApp.parcel.titleClient", "Your parcel")
+                                : t("driverApp.parcel.titleDriver", "Parcel to carry")
+                            : role === "client"
+                              ? t("driverApp.ride.titleClient", "Your taxi request")
+                              : t("driverApp.ride.titleDriver", "Ride request")}
                     </Typography>
                     <Typography variant="body2" sx={{ color: "text.secondary" }}>{formatDateTime(request.createdAt, lang)}</Typography>
                 </Box>
@@ -347,6 +417,14 @@ export default function RideDetailsPage() {
                                 </Typography>
                             </Stack>
                             {!pending.length && <LinearProgress color="warning" sx={{ borderRadius: 2, mb: 1.5 }} />}
+                            {!pending.length && request.driversReached === 0 && (
+                                <Alert severity="warning" sx={{ mb: 1.5 }}>
+                                    {t("driverApp.offer.noDriver", "No taxi driver of {{city}} is on the app yet. Keep the request open, share the app with taxi drivers you know, or try a shared trip.", { city: request.pickup.city })}
+                                </Alert>
+                            )}
+                            {!pending.length && request.driversReached > 0 && (
+                                <Chip size="small" color="info" variant="outlined" sx={{ mb: 1 }} label={t("driverApp.offer.reached", "Sent to {{count}} taxi driver(s)", { count: request.driversReached })} />
+                            )}
                             {!pending.length && (
                                 <Typography variant="body2" sx={{ color: "text.secondary" }}>
                                     {request.when === "now"
@@ -360,11 +438,30 @@ export default function RideDetailsPage() {
                                         key={offer.id}
                                         offer={offer}
                                         busy={busy}
+                                        unread={unreadOf(offer.driver?.id)}
+                                        onChat={offer.driver ? () => setChatWith({ driverId: offer.driver.id, name: fullName(offer.driver) }) : null}
                                         onAccept={() => act(() => axiosInstance.post(`/driver/requests/${request.id}/offers/${offer.id}/accept`))}
                                         onDecline={() => act(() => axiosInstance.post(`/driver/requests/${request.id}/offers/${offer.id}/decline`))}
                                     />
                                 ))}
                             </Stack>
+                            {otherThreads.length > 0 && (
+                                <Box sx={{ mt: 2 }}>
+                                    <Typography variant="subtitle2" sx={{ mb: 1 }}>{t("driverApp.chat.otherDrivers", "Drivers who wrote to you")}</Typography>
+                                    <Stack spacing={1}>
+                                        {otherThreads.map((thread) => (
+                                            <Paper key={thread.driverId} variant="outlined" sx={{ p: 1.25, borderRadius: 2, display: "flex", alignItems: "center", gap: 1.25 }}>
+                                                <DriverAvatar person={{ firstName: thread.name, profileImage: thread.profileImage }} size={36} />
+                                                <Box sx={{ flex: 1, minWidth: 0 }}>
+                                                    <Typography sx={{ fontWeight: 700 }} noWrap>{thread.name}</Typography>
+                                                    <Typography variant="caption" sx={{ color: "text.secondary" }} noWrap component="div">{thread.last?.text}</Typography>
+                                                </Box>
+                                                <ChatButton unread={thread.unread} onClick={() => setChatWith({ driverId: thread.driverId, name: thread.name })} />
+                                            </Paper>
+                                        ))}
+                                    </Stack>
+                                </Box>
+                            )}
                         </Card>
                     )}
 
@@ -408,8 +505,23 @@ export default function RideDetailsPage() {
                                     <ContactButtons contact={request.contact} />
                                 </Box>
                             )}
+                            <Box sx={{ mt: 1 }}>
+                                <ChatButton unread={unreadOf(request.driver.id)} onClick={() => setChatWith({ driverId: request.driver.id, name: fullName(request.driver) })} />
+                            </Box>
+                            {request.confirmation && (
+                                <Alert severity={request.confirmation.confirmed ? "success" : "info"} icon={request.confirmation.confirmed ? <VerifiedRoundedIcon /> : undefined} sx={{ mt: 1.5 }}>
+                                    {request.confirmation.confirmed
+                                        ? t("driverApp.booking.confirmedText", "Your driver confirmed he will be there on {{date}}.", { date: formatDateTime(request.scheduledAt, lang) })
+                                        : t("driverApp.booking.waitingText", "Booked for {{date}}. Your driver will confirm before; you both get a reminder 30 minutes before.", { date: formatDateTime(request.scheduledAt, lang) })}
+                                </Alert>
+                            )}
                             <Divider sx={{ my: 2 }} />
                             <RideStepper request={request} />
+                            {rideGoingOn(request) && (
+                                <Box sx={{ mt: 2 }}>
+                                    <RideLiveMap request={request} live={live} />
+                                </Box>
+                            )}
                             {request.rideStatus === "cancelled" && (
                                 <Alert severity="warning" sx={{ mt: 1 }} action={
                                     <Button color="inherit" onClick={() => act(async () => {
@@ -447,7 +559,14 @@ export default function RideDetailsPage() {
                                 </Stack>
                             )}
                             {request.status === "open" ? (
-                                <OfferForm request={request} onSaved={load} />
+                                <Stack spacing={2.5}>
+                                    <OfferForm request={request} onSaved={load} />
+                                    <Divider />
+                                    <Box>
+                                        <Typography sx={{ fontWeight: 800, mb: 1 }}>{t("driverApp.chat.withClient", "Talk with the client")}</Typography>
+                                        <RideChat requestId={request.id} height={240} />
+                                    </Box>
+                                </Stack>
                             ) : (
                                 <Alert severity="info">
                                     {request.status === "accepted"
@@ -474,8 +593,29 @@ export default function RideDetailsPage() {
                                     <ContactButtons contact={request.contact} />
                                 </Box>
                             )}
+                            {request.confirmation && (
+                                <Box sx={{ mt: 2 }}>
+                                    {request.confirmation.confirmed ? (
+                                        <Alert severity="success" icon={<VerifiedRoundedIcon />}>
+                                            {t("driverApp.booking.youConfirmed", "You confirmed this booking. Be there on {{date}}.", { date: formatDateTime(request.scheduledAt, lang) })}
+                                        </Alert>
+                                    ) : (
+                                        <Alert severity="warning">
+                                            {t("driverApp.booking.confirmAsk", "Booked for {{date}}: confirm to your client that you will be there.", { date: formatDateTime(request.scheduledAt, lang) })}
+                                            {request.confirmation.canConfirm && (
+                                                <Box sx={{ mt: 1 }}>
+                                                    <Button size="small" color="success" variant="contained" startIcon={<VerifiedRoundedIcon />} disabled={busy} onClick={() => act(() => axiosInstance.post(`/driver/requests/${request.id}/confirm`))}>
+                                                        {t("driverApp.booking.confirm", "I will be there")}
+                                                    </Button>
+                                                </Box>
+                                            )}
+                                        </Alert>
+                                    )}
+                                </Box>
+                            )}
                             <Divider sx={{ my: 2 }} />
                             <RideStepper request={request} />
+                            <SharingChip sharing={sharing} />
                             {NEXT_STEP[request.rideStatus] && (
                                 <Button
                                     fullWidth
@@ -486,7 +626,9 @@ export default function RideDetailsPage() {
                                     disabled={busy}
                                     onClick={() => act(() => axiosInstance.patch(`/driver/requests/${request.id}/status`, { status: NEXT_STEP[request.rideStatus] }))}
                                 >
-                                    {t(`driverApp.next.${NEXT_STEP[request.rideStatus]}`, stepLabel(t, NEXT_STEP[request.rideStatus]))}
+                                    {parcel
+                                        ? t(`driverApp.parcelNext.${NEXT_STEP[request.rideStatus]}`, stepLabel(t, NEXT_STEP[request.rideStatus], "parcel"))
+                                        : t(`driverApp.next.${NEXT_STEP[request.rideStatus]}`, stepLabel(t, NEXT_STEP[request.rideStatus]))}
                                 </Button>
                             )}
                             {request.rideStatus === "cancelled" && (
@@ -499,6 +641,12 @@ export default function RideDetailsPage() {
                                     {t("driverApp.rate.client", "Rate the client")}
                                 </Button>
                             )}
+                            {request.rideStatus !== "cancelled" && (
+                                <Box sx={{ mt: 2.5 }}>
+                                    <Typography sx={{ fontWeight: 800, mb: 1 }}>{t("driverApp.chat.withClient", "Talk with the client")}</Typography>
+                                    <RideChat requestId={request.id} height={220} />
+                                </Box>
+                            )}
                         </Card>
                     )}
                 </Stack>
@@ -507,7 +655,24 @@ export default function RideDetailsPage() {
                 <Stack spacing={2.5} sx={{ minWidth: 0 }}>
                     <Card>
                         <RideSummary request={request} showMapLinks={role === "chosen"} />
+                        {/* Where the client waits (the client's live map already shows it during the ride). */}
+                        {!(role === "client" && rideGoingOn(request)) && (
+                            <Box sx={{ mt: 2 }}>
+                                <PlacesMap
+                                    places={[
+                                        { ...request.pickup, color: "#16A34A", label: parcel ? t("driverApp.parcel.collectAt", "Collect the parcel at") : t("driverApp.ride.from", "Pickup"), pin: true },
+                                        { ...request.destination, color: "#DC2626", label: parcel ? t("driverApp.parcel.deliverTo", "Deliver to") : t("driverApp.ride.to", "Destination") },
+                                    ]}
+                                />
+                            </Box>
+                        )}
                     </Card>
+                    {role === "client" && request.driver && (
+                        <ReportButton role="driver" userId={request.driver.userId} name={[request.driver.firstName, request.driver.lastName].filter(Boolean).join(" ")} rideId={request.id} />
+                    )}
+                    {(role === "chosen" || role === "driver") && request.client?.id && (
+                        <ReportButton role="client" userId={request.client.id} name={request.client.name} rideId={request.id} />
+                    )}
                     {canCancel && (role === "client" || role === "chosen") && (
                         <Button color="error" variant="outlined" onClick={() => setCancelOpen(true)} disabled={busy}>
                             {request.status === "open" ? t("driverApp.ride.cancelRequest", "Cancel my request") : t("driverApp.ride.cancelRide", "Cancel the ride")}
@@ -527,6 +692,14 @@ export default function RideDetailsPage() {
                     setCancelOpen(false);
                     act(() => axiosInstance.post(`/driver/requests/${request.id}/cancel`, { reason: request.status === "open" ? "changedMind" : reason }));
                 }}
+            />
+            <RideChatDialog
+                open={Boolean(chatWith)}
+                requestId={request.id}
+                driverId={chatWith?.driverId}
+                name={chatWith?.name || ""}
+                onRead={reloadThreads}
+                onClose={() => setChatWith(null)}
             />
             <RateDialog
                 open={rateOpen}

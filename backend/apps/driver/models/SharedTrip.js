@@ -25,6 +25,11 @@ const sharedTripSchema = new mongoose.Schema(
         fromCity: { type: String, required: true, trim: true, index: true },
         toCity: { type: String, required: true, trim: true, index: true },
         meetingPoint: { type: String, default: "", trim: true, maxlength: 200 },
+        // Exact meeting point on the map (pin set by the driver), shown to the clients.
+        meetingLocation: {
+            lat: { type: Number, default: null },
+            lng: { type: Number, default: null },
+        },
         departureAt: { type: Date, required: true, index: true },
         places: { type: Number, required: true, min: 1, max: 8 }, // places offered to clients
         pricePerPerson: { type: Number, required: true, min: 1 },

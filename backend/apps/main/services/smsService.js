@@ -285,3 +285,16 @@ export async function resendVerificationSms({ sessionId }) {
                 : undefined,
     };
 }
+
+/**
+ * Send a plain text SMS (alerts of the services, e.g. a new taxi request).
+ * `key` makes the send idempotent (the same key is sent once).
+ */
+export async function sendTextSms({ to, message, key = "" }) {
+    const recipient = normalizePhoneNumber(to);
+    const idempotencyKey = createHash("sha256").update(`text-sms:${key || message}:${recipient}`).digest("hex");
+    const result = await envoiSmsRequest("/messages", { to: recipient, message: String(message || "").slice(0, 480) }, { "Idempotency-Key": idempotencyKey });
+    return { sent: true, messageId: result.id || result.message_id, status: result.status || "queued", channel: "sms" };
+}
+
+export const isSmsConfigured = () => Boolean(process.env.ENVOISMS_API_KEY);

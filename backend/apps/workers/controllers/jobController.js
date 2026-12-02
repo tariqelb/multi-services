@@ -587,7 +587,7 @@ export async function setMyJobAlerts(req, res) {
         if (body.email !== undefined) update["jobAlerts.email"] = Boolean(body.email);
         if (!Object.keys(update).length) return res.status(400).json({ success: false, message: "Nothing to change." });
 
-        const profile = await WorkerProfile.findOneAndUpdate({ userId: req.user.userId }, { $set: update }, { new: true }).lean();
+        const profile = await WorkerProfile.findOneAndUpdate({ userId: req.user.userId }, { $set: update }, { returnDocument: "after" }).lean();
         if (!profile) return res.status(404).json({ success: false, message: "Publish your worker profile first." });
         return res.status(200).json({ success: true, jobAlerts: profile.jobAlerts });
     } catch (error) {

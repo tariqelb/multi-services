@@ -122,7 +122,7 @@ export async function saveWorkerReview(req, res) {
         const review = await WorkerReview.findOneAndUpdate(
             { reviewer: reviewerId, reviewedUser: userId },
             { $set: data, $setOnInsert: { reviewer: reviewerId, reviewedUser: userId } },
-            { upsert: true, new: true, runValidators: true }
+            { upsert: true, returnDocument: "after", runValidators: true }
         )
             .populate("reviewer", REVIEWER_FIELDS)
             .lean();

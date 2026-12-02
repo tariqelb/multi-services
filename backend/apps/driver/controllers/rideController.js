@@ -17,6 +17,12 @@
 //   POST   /api/driver/requests/:id/offers/:offerId/decline  client
 //   PATCH  /api/driver/requests/:id/status             { status }  driver: onTheWay, arrived, started, completed
 //   POST   /api/driver/requests/:id/review             { rating, comment }  after the ride, both ways
+//   POST   /api/driver/requests/:id/confirm            chosen driver: "I will be there" (scheduled ride)
+//   chat between the client and each driver: controllers/rideChatController.js
+//
+// A request is a taxi ride (service "ride") or a parcel carried by a taxi
+// going that way (service "parcel": what, the pickup place, the recipient).
+// Only drivers who accept parcels receive parcel requests.
 //
 // Who receives a request: active drivers of the pickup city
 //   - inside the city: drivers working in the city; "now": online ones, within
@@ -34,15 +40,19 @@ import { OWNER_CONTACT_FIELDS, contactFromOwner } from "../../main/utils/ownerCo
 import { getSuspendedUserIds, isPublisherSuspended } from "../../main/services/accountStatus.js";
 import { LIMITS, RIDE_NEXT } from "../utils/driverOptions.js";
 import { buildOffer, buildReview, buildRideRequest, readCancelReason, requestExpiry } from "../utils/driverValidation.js";
-import { cityRegex, distanceKm, sameCity } from "../utils/geo.js";
+import { areaCondition, cleanPoint, distanceKm, sameArea } from "../utils/geo.js";
+import { sendExternalDriverAlerts } from "../services/driverExternalAlerts.js";
+import { refuseIfBlocked } from "../services/taxiBlocks.js";
 import { isId, isOnline, ratingsFor, sameUser, toDriverView } from "./driverProfileController.js";
 import {
     emitUpdate,
     notifyCancelled,
+    notifyDriverNear,
     notifyNewOffer,
     notifyNewRequest,
     notifyOfferAccepted,
     notifyOfferDeclined,
+    notifyRideConfirmed,
     notifyRideStatus,
 } from "../services/rideNotifier.js";
 
@@ -61,44 +71,60 @@ export const effectiveStatus = (request, now = new Date()) => (request.status ==
    Matching drivers <-> requests (pure, tested)
 -------------------------------------------------- */
 
-/** MongoDB filter of the drivers who should receive a request. */
-export function driversForRequestFilter(request, now = new Date()) {
-    const filter = { status: "active", userId: { $ne: request.clientId }, baseCity: cityRegex(request.pickup.city) };
-    if (request.directDriverId) return { ...filter, _id: request.directDriverId };
+/**
+ * MongoDB filter of the drivers who can receive a request: active drivers
+ * working in the pickup city or its metro area (Agadir, Inezgane, Aït Melloul...).
+ *   onlineOnly: only the drivers online now.
+ */
+export function driversForRequestFilter(request, now = new Date(), { onlineOnly = request.when === "now" } = {}) {
+    const filter = { status: "active", userId: { $ne: request.clientId }, baseCity: areaCondition(request.pickup.city) };
+    const parcels = request.service === "parcel" ? { acceptsParcels: { $ne: false } } : {};
+    if (request.directDriverId) return { status: "active", userId: { $ne: request.clientId }, _id: request.directDriverId, ...parcels };
+    Object.assign(filter, parcels);
 
     if (request.kind === "intercity") {
         filter.serviceArea = { $in: ["intercity", "both"] };
-        filter.$or = [{ intercityCities: cityRegex(request.destination.city) }, { intercityCities: { $size: 0 } }];
+        filter.$or = [{ intercityCities: areaCondition(request.destination.city) }, { intercityCities: { $size: 0 } }];
     } else {
         filter.serviceArea = { $in: ["city", "both"] };
     }
-    if (request.when === "now") {
+    if (onlineOnly) {
         filter.online = true;
         filter.lastSeenAt = { $gte: new Date(now.getTime() - LIMITS.onlineStaleHours * 3600000) };
     }
     return filter;
 }
 
-/** City rides now: keep drivers near the pickup when both positions are known. */
-export function nearbyDrivers(request, drivers = []) {
+/** A driver's position, when it is recent enough to say where he is. */
+export const freshDriverPoint = (driver, now = new Date()) =>
+    driver?.location?.lat != null && driver.locationUpdatedAt && now.getTime() - new Date(driver.locationUpdatedAt).getTime() <= LIMITS.driverLocationFreshMinutes * 60000
+        ? driver.location
+        : null;
+
+/** City rides now: keep drivers near the pickup when both positions are known (and recent). */
+export function nearbyDrivers(request, drivers = [], now = new Date()) {
     const pickup = request.pickup?.lat != null ? request.pickup : null;
     if (request.kind !== "city" || request.when !== "now" || !pickup || request.directDriverId) return drivers;
     return drivers.filter((driver) => {
-        const distance = distanceKm(pickup, driver.location?.lat != null ? driver.location : null);
+        const distance = distanceKm(pickup, freshDriverPoint(driver, now));
         return distance === null || distance <= LIMITS.nearbyKm;
     });
 }
+
+/** Drivers to alert (notification, sound, WhatsApp) for a request: parcel alerts can be off. Pure. */
+export const alertedDrivers = (request, drivers = []) => (request?.service === "parcel" ? drivers.filter((driver) => driver.alerts?.parcels !== false) : drivers);
 
 /** Can this driver answer this request? (pure; same rules as the filter above, without "online") */
 export function driverCanAnswer(profile, request) {
     if (!profile || profile.status !== "active" || !request) return false;
     if (sameUser(profile.userId, request.clientId)) return false;
+    if (request.service === "parcel" && profile.acceptsParcels === false) return false;
     if (request.directDriverId) return String(request.directDriverId) === String(profile._id);
-    if (!sameCity(profile.baseCity, request.pickup?.city)) return false;
+    if (!sameArea(profile.baseCity, request.pickup?.city)) return false;
     if (request.kind === "intercity") {
         if (!["intercity", "both"].includes(profile.serviceArea)) return false;
         const cities = profile.intercityCities || [];
-        return !cities.length || cities.some((city) => sameCity(city, request.destination?.city));
+        return !cities.length || cities.some((city) => sameArea(city, request.destination?.city));
     }
     return ["city", "both"].includes(profile.serviceArea);
 }
@@ -109,15 +135,16 @@ export function requestsForDriverFilter(profile, now = new Date()) {
     if (["city", "both"].includes(profile.serviceArea)) kinds.push({ kind: "city" });
     if (["intercity", "both"].includes(profile.serviceArea)) {
         const cities = profile.intercityCities || [];
-        kinds.push(cities.length ? { kind: "intercity", "destination.city": { $in: cities.map(cityRegex) } } : { kind: "intercity" });
+        kinds.push(cities.length ? { kind: "intercity", "destination.city": { $in: cities.flatMap((city) => areaCondition(city).$in) } } : { kind: "intercity" });
     }
     return {
         status: "open",
         expiresAt: { $gt: now },
         clientId: { $ne: profile.userId },
+        ...(profile.acceptsParcels === false ? { service: { $ne: "parcel" } } : {}),
         $or: [
             { directDriverId: profile._id },
-            { directDriverId: null, "pickup.city": cityRegex(profile.baseCity), $or: kinds.length ? kinds : [{ _id: null }] },
+            { directDriverId: null, "pickup.city": areaCondition(profile.baseCity), $or: kinds.length ? kinds : [{ _id: null }] },
         ],
     };
 }
@@ -151,11 +178,60 @@ export function toOfferView(offer, { driver = null, rating = null, now = new Dat
  * A request as one person sees it.
  *   viewer: "client" | "driver" (a driver answering) | "chosen" (the driver of the accepted ride)
  */
-export function toRequestView(request, { viewer = "client", now = new Date(), client = null, offers = null, myOffer = null, driver = null, contact = null, offersCount = null } = {}) {
+/**
+ * Live position of the driver for the client: while the ride is going on and
+ * the position is fresh. distanceKm: to the pickup (before), to the destination (in the taxi).
+ */
+export function liveLocationView(request, now = new Date()) {
+    const location = request.driverLocation;
+    if (request.status !== "accepted" || !LIVE_STEPS.includes(request.rideStatus) || location?.lat == null || !location.at) return null;
+    if (now.getTime() - new Date(location.at).getTime() > LIMITS.locationFreshMinutes * 60000) return null;
+    const target = request.rideStatus === "started" ? request.destination : request.pickup;
+    const distance = target?.lat != null ? distanceKm(location, target) : null;
+    return {
+        lat: location.lat,
+        lng: location.lng,
+        heading: location.heading ?? null,
+        at: location.at,
+        distanceKm: distance,
+        // Rough minutes at 25 km/h in town, 70 km/h between cities.
+        etaMinutes: distance === null ? null : Math.max(1, Math.round((distance / (request.kind === "intercity" ? 70 : 25)) * 60)),
+    };
+}
+
+export const LIVE_STEPS = ["accepted", "onTheWay", "arrived", "started"];
+
+/**
+ * The parcel as one person sees it: the recipient's phone only for the client
+ * and the chosen driver (while the ride is on).
+ */
+export function parcelView(request, { mine = false, chosen = false } = {}) {
+    if (request.service !== "parcel" || !request.parcel) return null;
+    const parcel = request.parcel;
+    return {
+        size: parcel.size || "small",
+        description: parcel.description || "",
+        fragile: Boolean(parcel.fragile),
+        pickupNote: parcel.pickupNote || "",
+        recipientName: parcel.recipientName || "",
+        ...(mine || chosen ? { recipientPhone: parcel.recipientPhone || "" } : {}),
+    };
+}
+
+/** Scheduled ride with a driver: is he asked to confirm, did he confirm? */
+export function confirmationView(request) {
+    if (request.when !== "scheduled" || request.status !== "accepted" || !request.driverId) return null;
+    return { confirmed: Boolean(request.driverConfirmedAt), confirmedAt: request.driverConfirmedAt || null, canConfirm: !request.driverConfirmedAt && request.rideStatus === "accepted" };
+}
+
+export function toRequestView(request, { viewer = "client", now = new Date(), client = null, offers = null, myOffer = null, driver = null, contact = null, offersCount = null, live = null } = {}) {
     const mine = viewer === "client";
     const chosen = viewer === "chosen";
     return {
         id: String(request._id),
+        service: request.service || "ride",
+        parcel: parcelView(request, { mine, chosen }),
+        confirmation: confirmationView(request),
         kind: request.kind,
         pickup: request.pickup,
         destination: request.destination,
@@ -177,12 +253,14 @@ export function toRequestView(request, { viewer = "client", now = new Date(), cl
         role: viewer,
         isMine: mine,
         rated: mine ? Boolean(request.clientRated) : chosen ? Boolean(request.driverRated) : false,
+        ...(mine ? { driversReached: (request.notifiedDrivers || []).length } : {}),
         client: client ? { id: String(client._id), name: shortName(client), profileImage: client.profileImage || "", rating: client.rating || null } : null,
         ...(offers ? { offers } : {}),
         ...(offersCount !== null ? { offersCount } : {}),
         ...(myOffer ? { myOffer } : {}),
         ...(driver ? { driver } : {}),
         ...(contact ? { contact } : {}),
+        ...(live ? { live } : {}),
     };
 }
 
@@ -206,15 +284,35 @@ async function clientRatings(userIds) {
    Client: ask for a taxi
 -------------------------------------------------- */
 
-/** Find the drivers of a request, save them on it and notify them. */
+/**
+ * Find the drivers of a request, save them on it and notify them.
+ *   now:    the online drivers near the pickup; when none is online, every
+ *           driver of the area is told (a client is waiting: go online).
+ *   later:  every driver of the area.
+ */
 export async function dispatchRequest(request, io, now = new Date()) {
     const suspended = await getSuspendedUserIds();
-    const filter = driversForRequestFilter(request, now);
-    if (suspended.length) filter.userId = { $ne: request.clientId, $nin: suspended };
-    const candidates = await DriverProfile.find(filter).select("userId location online lastSeenAt").limit(MAX_RECIPIENTS).lean();
-    const drivers = nearbyDrivers(request, candidates);
+    const find = async (onlineOnly) => {
+        const filter = driversForRequestFilter(request, now, { onlineOnly });
+        if (suspended.length) filter.userId = { $ne: request.clientId, $nin: suspended };
+        return DriverProfile.find(filter).select("userId location locationUpdatedAt online lastSeenAt alerts").limit(MAX_RECIPIENTS).lean();
+    };
+
+    let drivers = nearbyDrivers(request, await find(request.when === "now" && !request.directDriverId), now);
+    let offline = false;
+    if (!drivers.length && request.when === "now" && !request.directDriverId) {
+        drivers = await find(false);
+        offline = drivers.length > 0;
+    }
     await RideRequest.updateOne({ _id: request._id }, { $set: { notifiedDrivers: drivers.map((driver) => driver._id) } });
-    notifyNewRequest({ io, request, drivers });
+    console.log(
+        `[Driver] Request ${request._id} (${request.kind}, ${request.when}, ${request.pickup?.city} -> ${request.destination?.city}) sent to ${drivers.length} driver(s)${offline ? " (none online: all drivers of the area)" : ""}.`
+    );
+    // Parcels: the drivers who turned parcel alerts off still see them in their list, without alert.
+    const alerted = alertedDrivers(request, drivers);
+    notifyNewRequest({ io, request, drivers: alerted, offline });
+    // WhatsApp / SMS for the drivers who turned them on (never blocks the request).
+    sendExternalDriverAlerts(request, alerted, { now }).catch((error) => console.error("[Driver] External alerts failed:", error.message));
     return drivers.length;
 }
 
@@ -223,6 +321,7 @@ export async function createRideRequest(req, res) {
         const now = new Date();
         const { data, errors } = buildRideRequest(req.body || {}, now);
         if (Object.keys(errors).length) return badRequest(res, errors);
+        if (await refuseIfBlocked(res, req.user.userId, "client")) return undefined;
 
         // Sent to one driver only (from his profile).
         let directDriverId = null;
@@ -266,6 +365,8 @@ export async function repostRideRequest(req, res) {
             passengers: old.passengers,
             luggage: old.luggage,
             note: old.note,
+            service: old.service || "ride",
+            parcel: old.parcel || undefined,
             // A scheduled ride whose time passed (or is too close) becomes "now".
             when: old.when === "scheduled" && new Date(old.scheduledAt).getTime() > now.getTime() + LIMITS.minScheduleMinutes * 60000 ? "scheduled" : "now",
             scheduledAt: old.scheduledAt,
@@ -325,8 +426,8 @@ export async function listRequestsForMe(req, res) {
         if (!profile) return res.status(200).json({ success: true, profile: null, requests: [] });
 
         const candidates = await RideRequest.find(requestsForDriverFilter(profile, now)).sort({ createdAt: -1 }).limit(100).lean();
-        // City rides now: near me only, when both positions are known.
-        const here = profile.location?.lat != null ? profile.location : null;
+        // City rides now: near me only, when both positions are known (and mine is recent).
+        const here = freshDriverPoint(profile, now);
         const requests = candidates.filter((request) => {
             if (request.directDriverId || request.kind !== "city" || request.when !== "now" || !here || request.pickup?.lat == null) return true;
             return distanceKm(here, request.pickup) <= LIMITS.nearbyKm;
@@ -344,7 +445,16 @@ export async function listRequestsForMe(req, res) {
 
         return res.status(200).json({
             success: true,
-            profile: { id: String(profile._id), online: isOnline(profile, now), hasLocation: profile.location?.lat != null, status: profile.status, serviceArea: profile.serviceArea, baseCity: profile.baseCity },
+            profile: {
+                id: String(profile._id),
+                online: isOnline(profile, now),
+                hasLocation: profile.location?.lat != null,
+                status: profile.status,
+                serviceArea: profile.serviceArea,
+                baseCity: profile.baseCity,
+                acceptsParcels: profile.acceptsParcels !== false,
+                parcelAlerts: profile.alerts?.parcels !== false,
+            },
             requests: visible.map((request) => {
                 const client = clientOf.get(String(request.clientId));
                 const offer = offerOf.get(String(request._id));
@@ -416,6 +526,7 @@ export async function getRideRequest(req, res) {
                 success: true,
                 request: toRequestView(request, {
                     viewer: "client",
+                    live: liveLocationView(request, now),
                     now,
                     offers: offers
                         .filter((offer) => drivers.has(String(offer.driverId)))
@@ -500,7 +611,7 @@ export async function withdrawOffer(req, res) {
         const offer = await RideOffer.findOneAndUpdate(
             { requestId: req.params.id, driverUserId: req.user.userId, status: "pending" },
             { $set: { status: "withdrawn", answeredAt: new Date() } },
-            { new: true }
+            { returnDocument: "after" }
         ).lean();
         if (!offer) return res.status(404).json({ success: false, message: "No price to withdraw." });
         const request = await RideRequest.findById(req.params.id).select("clientId").lean();
@@ -538,7 +649,7 @@ export async function acceptOffer(req, res) {
                     "statusTimes.accepted": now,
                 },
             },
-            { new: true }
+            { returnDocument: "after" }
         ).lean();
         if (!accepted) return res.status(409).json({ success: false, code: "CLOSED", message: "This request is closed." });
 
@@ -562,7 +673,7 @@ export async function declineOffer(req, res) {
         const offer = await RideOffer.findOneAndUpdate(
             { _id: req.params.offerId, requestId: request._id, status: "pending" },
             { $set: { status: "declined", answeredAt: new Date() } },
-            { new: true }
+            { returnDocument: "after" }
         ).lean();
         if (!offer) return res.status(404).json({ success: false, message: "This price is no longer available." });
         notifyOfferDeclined({ io: ioOf(req), request, offer });
@@ -590,7 +701,7 @@ export async function setRideStatus(req, res) {
         const updated = await RideRequest.findOneAndUpdate(
             { _id: request._id, rideStatus: request.rideStatus },
             { $set: { rideStatus: next, [`statusTimes.${next}`]: now } },
-            { new: true }
+            { returnDocument: "after" }
         ).lean();
         if (!updated) return res.status(409).json({ success: false, message: "The ride changed, refresh the page." });
         if (next === "completed") await DriverProfile.updateOne({ _id: request.driverId }, { $inc: { completedRides: 1 } });
@@ -621,7 +732,7 @@ export async function cancelRideRequest(req, res) {
         const by = isClient ? "client" : "driver";
         const update = { status: "cancelled", cancelledBy: by, cancelReason: readCancelReason(req.body?.reason), [`statusTimes.cancelled`]: now };
         if (status === "accepted") update.rideStatus = "cancelled";
-        const updated = await RideRequest.findOneAndUpdate({ _id: request._id, status: request.status, rideStatus: request.rideStatus }, { $set: update }, { new: true }).lean();
+        const updated = await RideRequest.findOneAndUpdate({ _id: request._id, status: request.status, rideStatus: request.rideStatus }, { $set: update }, { returnDocument: "after" }).lean();
         if (!updated) return res.status(409).json({ success: false, message: "The ride changed, refresh the page." });
 
         const pending = await RideOffer.find({ requestId: request._id, status: "pending" }).select("driverUserId").lean();
@@ -660,5 +771,83 @@ export async function reviewRide(req, res) {
         if (error?.code === 11000) return res.status(409).json({ success: false, message: "You already rated this ride." });
         console.error("[Driver] Review error:", error);
         return res.status(500).json({ success: false, message: "Unable to save your rating." });
+    }
+}
+
+/* --------------------------------------------------
+   Live position of the chosen driver
+-------------------------------------------------- */
+
+/** Distance (m) from the driver to the pickup when the client should be told, or null. */
+export function nearPickupMeters(request, point) {
+    if (!["accepted", "onTheWay"].includes(request?.rideStatus) || request.nearAlertAt) return null;
+    const distance = distanceKm(point, request.pickup);
+    if (distance === null) return null;
+    const meters = distance * 1000;
+    return meters <= LIMITS.nearAlertMeters ? meters : null;
+}
+
+/** Once per ride: "your taxi is less than 500 m away" (the update is atomic). */
+async function alertIfNear(io, request, point, now) {
+    const meters = nearPickupMeters(request, point);
+    if (meters === null) return;
+    const result = await RideRequest.updateOne({ _id: request._id, nearAlertAt: null }, { $set: { nearAlertAt: now } });
+    if (result?.modifiedCount === 0) return;
+    notifyDriverNear({ io, request, meters: Math.round(meters) });
+}
+
+/** PATCH /requests/:id/location { lat, lng, heading }  — the chosen driver, during the ride. */
+export async function updateRideLocation(req, res) {
+    try {
+        if (!isId(req.params.id)) return notFound(res);
+        const point = cleanPoint(req.body);
+        if (!point) return res.status(400).json({ success: false, message: "Invalid position." });
+        const heading = Number(req.body?.heading);
+        const now = new Date();
+        const location = { ...point, heading: Number.isFinite(heading) ? Math.round(heading) % 360 : null, at: now };
+
+        const request = await RideRequest.findOneAndUpdate(
+            { _id: req.params.id, driverUserId: req.user.userId, status: "accepted", rideStatus: { $in: LIVE_STEPS } },
+            { $set: { driverLocation: location } },
+            { returnDocument: "after" }
+        ).lean();
+        if (!request) return res.status(409).json({ success: false, code: "NOT_LIVE", message: "This ride is not going on." });
+
+        // The driver is on a ride: keep him seen (and his position for nearby requests).
+        DriverProfile.updateOne({ userId: req.user.userId }, { $set: { lastSeenAt: now, location: point, locationUpdatedAt: now } }).catch(() => {});
+        emitUpdate(ioOf(req), [request.clientId], { type: "ride:location", requestId: String(request._id), live: liveLocationView(request, now) });
+        await alertIfNear(ioOf(req), request, point, now);
+        return res.status(200).json({ success: true });
+    } catch (error) {
+        console.error("[Driver] Location error:", error);
+        return res.status(500).json({ success: false, message: "Unable to share your position." });
+    }
+}
+
+/* --------------------------------------------------
+   Scheduled ride: the chosen driver confirms ahead
+-------------------------------------------------- */
+
+/** POST /requests/:id/confirm — the chosen driver: "I will be there". The client is told. */
+export async function confirmScheduledRide(req, res) {
+    try {
+        if (!isId(req.params.id)) return notFound(res);
+        const now = new Date();
+        const confirmed = await RideRequest.findOneAndUpdate(
+            { _id: req.params.id, driverUserId: req.user.userId, when: "scheduled", status: "accepted", rideStatus: "accepted", driverConfirmedAt: null },
+            { $set: { driverConfirmedAt: now } },
+            { returnDocument: "after" }
+        ).lean();
+        if (!confirmed) {
+            const request = await RideRequest.findById(req.params.id).select("driverUserId driverConfirmedAt").lean();
+            if (!request || !sameUser(request.driverUserId, req.user.userId)) return notFound(res);
+            if (request.driverConfirmedAt) return res.status(200).json({ success: true, confirmedAt: request.driverConfirmedAt });
+            return res.status(409).json({ success: false, message: "This ride cannot be confirmed now." });
+        }
+        notifyRideConfirmed({ io: ioOf(req), request: confirmed });
+        return res.status(200).json({ success: true, confirmedAt: confirmed.driverConfirmedAt });
+    } catch (error) {
+        console.error("[Driver] Confirm error:", error);
+        return res.status(500).json({ success: false, message: "Unable to confirm this ride." });
     }
 }

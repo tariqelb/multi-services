@@ -33,3 +33,42 @@ export const cityRegex = (city) => new RegExp(`^${escapeRegex(String(city || "")
 export const sameCity = (a, b) =>
     String(a || "").trim().normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase() ===
     String(b || "").trim().normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+
+/* --------------------------------------------------
+   Metro areas: towns that make one taxi area
+   (a driver of Agadir also serves Inezgane, Aït Melloul...)
+-------------------------------------------------- */
+
+const fold = (value) =>
+    String(value || "")
+        .trim()
+        .normalize("NFD")
+        .replace(/[̀-ͯ]/g, "")
+        .toLowerCase();
+
+// Names as in the city list of the app (frontend src/data/moroccanCities.js).
+export const METRO_AREAS = [
+    ["Agadir", "Inezgane", "Aït Melloul", "Dcheira El Jihadia", "Drargua", "Lqliaa"],
+    ["Casablanca", "Mohammedia", "Ain Harrouda", "Bouskoura", "Dar Bouazza (Tamaris)", "Lahraouyine", "Bni Yakhlef"],
+    ["Rabat", "Sale", "Temara", "Skhirat"],
+    ["Tetouan", "Martil", "M'diq", "Fnideq"],
+    ["Kenitra", "Mehdya", "Sidi Taibi"],
+    ["Nador", "Beni Ansar"],
+    ["Al Hoceima", "Imzouren"],
+];
+
+/** Every town of the area of a city (the city alone when it has no area). */
+export function areaCities(city) {
+    const key = fold(city);
+    if (!key) return [];
+    const area = METRO_AREAS.find((cities) => cities.some((item) => fold(item) === key));
+    return area ? [...area] : [String(city).trim()];
+}
+
+/** Same town or same metro area. */
+export const sameArea = (a, b) => areaCities(a).some((city) => fold(city) === fold(b));
+
+/** MongoDB condition: a city field in the area of `city` (accents and case ignored). */
+export function areaCondition(city) {
+    return { $in: areaCities(city).flatMap((item) => [cityRegex(item), cityRegex(fold(item))]) };
+}

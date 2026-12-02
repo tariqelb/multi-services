@@ -15,6 +15,7 @@ import { Alert, Avatar, Box, Button, Card, CardContent, Chip, CircularProgress, 
 import HomeWorkOutlined from "@mui/icons-material/HomeWorkOutlined";
 import DirectionsCarOutlined from "@mui/icons-material/DirectionsCarOutlined";
 import EngineeringOutlined from "@mui/icons-material/EngineeringOutlined";
+import LocalTaxiOutlined from "@mui/icons-material/LocalTaxiOutlined";
 import FeedbackOutlined from "@mui/icons-material/FeedbackOutlined";
 import DashboardCustomizeOutlined from "@mui/icons-material/DashboardCustomizeOutlined";
 import ReviewsOutlined from "@mui/icons-material/ReviewsOutlined";
@@ -92,6 +93,23 @@ const ACCOUNT_SERVICES = [
             ["account.counts.materials", "Material listings", s.materials],
             ["account.counts.wanted", "Wanted ads", s.wanted],
             ["account.counts.portfolio", "Portfolio items", (s.portfolioArticles || 0) + (s.portfolioVideos || 0)],
+        ],
+    },
+    {
+        id: "driver",
+        icon: LocalTaxiOutlined,
+        color: "#CA8A04",
+        titleKey: "account.services.driver",
+        title: "Taxi Driver",
+        reviewsPath: "/driver/reviews?tab=mine",
+        links: [
+            { path: "/driver/me", labelKey: "topbar.myProfile", label: "My Profile" },
+            { path: "/driver/publications", labelKey: "topbar.myPublication", label: "My Publication" },
+        ],
+        counts: (s) => [
+            ["account.counts.completedRides", "Rides driven", s.completedRides],
+            ["account.counts.sharedTrips", "Shared trips", s.sharedTrips],
+            ["account.counts.rideRequests", "Taxi requests", s.rideRequests],
         ],
     },
 ];

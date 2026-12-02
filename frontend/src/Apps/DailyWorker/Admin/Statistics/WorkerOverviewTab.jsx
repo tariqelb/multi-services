@@ -9,6 +9,7 @@ import { useTranslation } from "react-i18next";
 import { Box, Stack, Typography } from "@mui/material";
 import {
     AssignmentOutlined,
+    BookmarkAddedOutlined,
     DashboardOutlined,
     EngineeringOutlined,
     ForumOutlined,
@@ -45,6 +46,7 @@ const KPIS = [
     { key: "contacts", label: "Calls & WhatsApp", icon: <PhoneInTalkOutlined />, color: "#16A34A" },
     { key: "searches", label: "Searches", icon: <ManageSearchOutlined />, color: "#9333EA" },
     { key: "externalClicks", label: "Other websites opened", icon: <OpenInNewOutlined />, color: "#EA580C" },
+    { key: "saves", label: "Profiles saved", icon: <BookmarkAddedOutlined />, color: "#0D9488" },
     { key: "newWorkers", label: "New worker profiles", icon: <EngineeringOutlined />, color: "#0D9488" },
     { key: "newJobs", label: "Job requests", icon: <AssignmentOutlined />, color: "#0891B2" },
     { key: "newResponses", label: "Workers interested", icon: <ForumOutlined />, color: "#16A34A" },
@@ -81,7 +83,7 @@ export default function WorkerOverviewTab() {
 
             <ErrorBanner error={error} />
 
-            <KpiGrid columns={5}>
+            <KpiGrid columns={4}>
                 {KPIS.map((item) => (
                     <StatCard
                         key={item.key}

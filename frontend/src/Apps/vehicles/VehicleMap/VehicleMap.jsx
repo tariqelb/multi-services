@@ -14,6 +14,8 @@ import { Alert, Box, CircularProgress, Typography } from "@mui/material";
 
 import VehicleMapCard from "./VehicleMapCard";
 import "../../Property/FindByMap/findByMap.css";
+import MapAreaToolbar from "../../../Components/MapArea/MapAreaToolbar";
+import useMapArea from "../../../Components/MapArea/useMapArea";
 
 maplibregl.setWorkerUrl(workerUrl);
 
@@ -51,13 +53,14 @@ function LegendItem({ color, square, dashed, label }) {
     );
 }
 
-export default function VehicleMap({ vehicles = [], onVehicleClick }) {
+export default function VehicleMap({ vehicles = [], area = null, onAreaChange, emptyText = "", onVehicleClick }) {
     const { t } = useTranslation();
     const containerRef = useRef(null);
     const mapRef = useRef(null);
     const markersRef = useRef([]);
     const clickRef = useRef(onVehicleClick);
     const [mapLoaded, setMapLoaded] = useState(false);
+    const { drawing, startDrawing, cancelDrawing } = useMapArea(mapRef, mapLoaded, area, onAreaChange);
     const [mapError, setMapError] = useState("");
 
     useEffect(() => {
@@ -200,11 +203,14 @@ export default function VehicleMap({ vehicles = [], onVehicleClick }) {
             markersRef.current.push(item);
         });
 
-        if (vehicles.length === 1) map.flyTo({ center: bounds.getCenter(), zoom: 13, duration: 700 });
-        else map.fitBounds(bounds, { padding: 70, maxZoom: 13, duration: 700 });
+        // With a search area the map stays on the area (useMapArea).
+        if (!area) {
+            if (vehicles.length === 1) map.flyTo({ center: bounds.getCenter(), zoom: 13, duration: 700 });
+            else map.fitBounds(bounds, { padding: 70, maxZoom: 13, duration: 700 });
+        }
 
         return clear;
-    }, [mapLoaded, vehicles, t]);
+    }, [mapLoaded, area, vehicles, t]);
 
     if (!MAPTILER_API_KEY) return <Alert severity="warning">{t("findMap.map.missingApiKey", "The map key is missing.")}</Alert>;
 
@@ -227,6 +233,15 @@ export default function VehicleMap({ vehicles = [], onVehicleClick }) {
             )}
 
             <Box ref={containerRef} sx={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} />
+
+            {mapLoaded && onAreaChange && (
+                <MapAreaToolbar area={area} onAreaChange={onAreaChange} drawing={drawing} onStartDrawing={startDrawing} onCancelDrawing={cancelDrawing} count={area ? vehicles.length : undefined} />
+            )}
+            {mapLoaded && area && !vehicles.length && !drawing && (
+                <Box sx={{ position: "absolute", left: "50%", top: "50%", transform: "translate(-50%, -50%)", zIndex: 2, bgcolor: "#fff", borderRadius: 2, boxShadow: 3, px: 2.5, py: 1.5, textAlign: "center", maxWidth: "80%" }}>
+                    <Typography sx={{ fontWeight: 700 }}>{emptyText}</Typography>
+                </Box>
+            )}
 
             <Box className="property-map-legend">
                 <LegendItem color={CAR_COLOR} label={t("vehiclesApp.map.legendCars", "Cars ({{count}})", { count: counts.cars })} />

@@ -8,8 +8,10 @@ import { reviewSummary } from "../../main/services/userReviews.js";
 import DriverProfile from "../models/DriverProfile.js";
 import DriverReview from "../models/DriverReview.js";
 import RideOffer from "../models/RideOffer.js";
+import RideMessage from "../models/RideMessage.js";
 import RideRequest from "../models/RideRequest.js";
 import SharedTrip from "../models/SharedTrip.js";
+import DriverFavorite from "../models/DriverFavorite.js";
 import { removeDriverProfile } from "../controllers/driverProfileController.js";
 
 const toObjectId = (id) => new mongoose.Types.ObjectId(String(id));
@@ -73,6 +75,8 @@ export async function onUserDeleted(userId) {
     await RideRequest.updateMany({ clientId: id, status: "open" }, { $set: { status: "cancelled", cancelledBy: "system" } });
     await RideOffer.updateMany({ driverUserId: id, status: "pending" }, { $set: { status: "withdrawn" } });
     await DriverReview.deleteMany({ $or: [{ reviewer: id }, { reviewedUser: id }] });
+    await DriverFavorite.deleteMany({ $or: [{ userId: id }, ...(profile ? [{ driverId: profile._id }] : [])] });
+    await RideMessage.deleteMany({ $or: [{ clientId: id }, { driverUserId: id }] });
     if (profile) await removeDriverProfile(profile);
 }
 

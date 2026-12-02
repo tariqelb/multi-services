@@ -65,6 +65,7 @@ import HomeWorkOutlinedIcon from "@mui/icons-material/HomeWorkOutlined";
 import DirectionsCarOutlinedIcon from "@mui/icons-material/DirectionsCarOutlined";
 import TravelExploreOutlinedIcon from "@mui/icons-material/TravelExploreOutlined";
 import { trackWorkerContact } from "../statsTracking";
+import SaveWorkerButton from "../Saved/SaveWorkerButton";
 
 const waLink = (number) => `https://wa.me/${String(number).replace(/\D/g, "")}`;
 
@@ -333,6 +334,8 @@ export default function WorkerDetailsPage() {
                 </Typography>
                 <Stack spacing={1.25} sx={{ mt: 1 }}>
                     <ContactButtons contact={worker.contact} t={t} onContact={(channel) => !worker.isOwner && trackWorkerContact("worker", worker.id, channel)} />
+                    {/* Save for later: the profile goes to "Saved profiles". */}
+                    {!worker.isOwner && <SaveWorkerButton workerId={worker.id} variant="button" />}
                 </Stack>
                 <Stack direction="row" spacing={1} sx={{ mt: 2, color: "text.secondary", alignItems: "flex-start" }}>
                     <InfoOutlinedIcon sx={{ fontSize: 18, mt: 0.25 }} />

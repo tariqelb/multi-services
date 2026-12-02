@@ -37,6 +37,8 @@ import ContactButtons from "../Components/ContactButtons";
 import DriverAvatar from "../Components/DriverAvatar";
 import RateDialog from "../Components/RateDialog";
 import RatingLine from "../Components/RatingLine";
+import PlacesMap from "../Components/PlacesMap";
+import ReportButton from "../Components/ReportButton";
 import useDriverLive from "../useDriverLive";
 import { carText, cityName, formatDateTime, fullName, langOf, money } from "../driverFormat";
 
@@ -181,6 +183,9 @@ export default function TripDetailsPage() {
                                             )}
                                         </Stack>
                                         {passenger.contact && <Box sx={{ mt: 1 }}><ContactButtons contact={passenger.contact} size="small" /></Box>}
+                                        <Box sx={{ mt: 0.5 }}>
+                                            <ReportButton role="client" userId={passenger.userId} name={passenger.name} tripId={trip.id} size="small" fullWidth={false} />
+                                        </Box>
                                     </Paper>
                                 ))}
                                 {!trip.passengers?.length && <Typography sx={{ color: "text.secondary" }}>{t("driverApp.trips.noPassenger", "No passenger yet. Travellers see your trip in the search.")}</Typography>}
@@ -190,6 +195,22 @@ export default function TripDetailsPage() {
                 </Stack>
 
                 <Stack spacing={2.5} sx={{ minWidth: 0 }}>
+                    {trip.meetingLocation && (
+                        <Paper variant="outlined" sx={{ p: 2, borderRadius: "16px" }}>
+                            <Typography sx={{ fontWeight: 800, mb: 1 }}>{t("driverApp.trips.meetingOnMap", "Meeting point on the map")}</Typography>
+                            <PlacesMap places={[{ ...trip.meetingLocation, color: "#16A34A", label: trip.meetingPoint || t("driverApp.trips.meetingPoint", "Meeting point"), pin: true }]} legend={false} height={230} />
+                            <Typography
+                                component="a"
+                                variant="body2"
+                                href={`https://www.google.com/maps?q=${trip.meetingLocation.lat},${trip.meetingLocation.lng}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                sx={{ color: "primary.main", display: "inline-block", mt: 1, fontWeight: 600 }}
+                            >
+                                {t("driverApp.ride.openMap", "Open in Google Maps")}
+                            </Typography>
+                        </Paper>
+                    )}
                     {trip.driver && (
                         <Paper variant="outlined" onClick={() => navigate(`/driver/${trip.driverId}`)} sx={{ p: 2, borderRadius: "16px", cursor: "pointer" }}>
                             <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
@@ -201,6 +222,9 @@ export default function TripDetailsPage() {
                                 </Box>
                             </Stack>
                         </Paper>
+                    )}
+                    {!trip.isDriver && joined && trip.driver && (
+                        <ReportButton role="driver" userId={trip.driver.userId} name={fullName(trip.driver)} tripId={trip.id} />
                     )}
                     {trip.isDriver && (
                         <Stack spacing={1}>

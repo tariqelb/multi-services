@@ -11,6 +11,7 @@ import TravelExploreOutlinedIcon from "@mui/icons-material/TravelExploreOutlined
 import AddLocationAltOutlinedIcon from "@mui/icons-material/AddLocationAltOutlined";
 
 import axiosInstance from "../../../api/axiosInstance";
+import { insideArea } from "../../../Components/MapArea/areaGeometry";
 import PageHeader from "../../../Components/ui/PageHeader";
 import { pagePaddingSx } from "../../../Components/ui/PageContainer";
 import { FilterGrid, FilterPanel, FilterSelect } from "../../../Components/ui/FilterKit";
@@ -35,6 +36,8 @@ export default function WorkersMapPage() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
     const [filters, setFilters] = useState(DEFAULT_FILTERS);
+    // Search area drawn on the map or "near me" (see Components/MapArea).
+    const [area, setArea] = useState(null);
 
     useEffect(() => {
         let cancelled = false;
@@ -78,6 +81,7 @@ export default function WorkersMapPage() {
     const shown = useMemo(
         () =>
             workers.filter((worker) => {
+                if (!insideArea(worker.location, area)) return false;
                 if (filters.trade !== ALL && !worker.trades.some((offer) => tradeKey(offer) === filters.trade)) return false;
                 if (filters.city !== ALL && !sameCity(worker.baseCity, filters.city)) return false;
                 if (filters.place !== ALL && worker.kind !== filters.place) return false;
@@ -86,7 +90,7 @@ export default function WorkersMapPage() {
                 if (filters.availability === "urgent" && !worker.acceptsUrgent) return false;
                 return true;
             }),
-        [workers, filters],
+        [workers, filters, area],
     );
 
     const activeCount = Object.keys(DEFAULT_FILTERS).filter((key) => filters[key] !== DEFAULT_FILTERS[key]).length;
@@ -151,13 +155,13 @@ export default function WorkersMapPage() {
                 <Box className="find-map-message">
                     <Alert severity="error">{error}</Alert>
                 </Box>
-            ) : shown.length === 0 ? (
+            ) : shown.length === 0 && !area ? (
                 <Box className="find-map-message">
                     <Typography sx={{ fontWeight: 600 }}>{t("workersApp.map.emptyTitle", "No worker on the map")}</Typography>
                     <Typography sx={{ color: "text.secondary" }}>{t("workersApp.map.emptySubtitle", "Try another trade or city.")}</Typography>
                 </Box>
             ) : (
-                <WorkerMap workers={shown} options={options} onWorkerClick={openWorker} />
+                <WorkerMap workers={shown} area={area} onAreaChange={setArea} emptyText={t("workersApp.map.emptyArea", "No worker in this area. Draw a bigger area or clear it.")} options={options} onWorkerClick={openWorker} />
             )}
 
             <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5} sx={{ alignItems: { sm: "center" }, justifyContent: "space-between", mt: 2 }}>

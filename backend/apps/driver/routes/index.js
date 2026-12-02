@@ -9,7 +9,19 @@
 //   GET    /api/driver/drivers/:id             public profile
 //   /api/driver/requests/...                   ride requests and price offers (see controllers/rideController.js)
 //   GET    /api/driver/rides/driving           rides I drive
+//   PATCH  /api/driver/requests/:id/location   live position of the chosen driver (during the ride)
+//   POST   /api/driver/requests/:id/confirm    scheduled ride: the chosen driver confirms ahead
+//   GET/POST /api/driver/requests/:id/chat     client <-> driver messages (see controllers/rideChatController.js)
+//   PATCH  /api/driver/me/alerts               { sound, whatsapp, sms }  how I am alerted of new requests
+//   GET    /api/driver/me/stats                my rides, earnings, accepted prices
+//   GET    /api/driver/me/publications         counters: my trips, requests, bookings, rides, ratings
+//   PUT / DELETE /api/driver/favorites/:driverId   my favourite drivers (GET /drivers?favorites=true)
 //   /api/driver/trips/...                      shared city to city trips (see controllers/tripController.js)
+//   GET    /api/driver/reviews/ranking         taxi drivers ranked by their ratings
+//   GET    /api/driver/reviews/mine            my ratings: received (as driver, as client) and given
+//   GET    /api/driver/drivers/map             online taxis around ?lat&lng&radius (or ?city), approximate places
+//   POST   /api/driver/reports                 report a taxi driver or a client
+//   /api/driver/admin/...                      statistics, reports, blocking (admin, see controllers/admin/taxiAdminController.js)
 //   GET    /api/driver/health                  service check
 
 import { Router } from "express";
@@ -24,13 +36,20 @@ import {
     getDriverOptions,
     getMyDriverProfile,
     listDrivers,
+    listTaxiMap,
     saveMyDriverProfile,
+    getMyStats,
+    getMyPublications,
+    listMyReviews,
+    setFavorite,
+    setMyAlerts,
     setMyOnline,
     setMyVisibility,
 } from "../controllers/driverProfileController.js";
 import {
     acceptOffer,
     cancelRideRequest,
+    confirmScheduledRide,
     createRideRequest,
     declineOffer,
     getRideRequest,
@@ -41,6 +60,7 @@ import {
     reviewRide,
     sendOffer,
     setRideStatus,
+    updateRideLocation,
     withdrawOffer,
 } from "../controllers/rideController.js";
 import {
@@ -56,7 +76,23 @@ import {
     setTripStatus,
     updateTrip,
 } from "../controllers/tripController.js";
+import { createReport } from "../controllers/reportController.js";
+import { getRideChat, sendRideMessage } from "../controllers/rideChatController.js";
+import {
+    createBlock,
+    getTaxiStatistics,
+    getTaxiStatisticsSection,
+    listBlocks,
+    listReports,
+    removeBlock,
+    searchPeople,
+    updateReport,
+} from "../controllers/admin/taxiAdminController.js";
+import adminAccess from "../../main/middleware/adminAccessMiddleware.js";
 import { LIMITS } from "../utils/driverOptions.js";
+import { reviewRankingHandler } from "../../main/services/reviewRanking.js";
+import DriverReview from "../models/DriverReview.js";
+import DriverProfile from "../models/DriverProfile.js";
 
 const router = Router();
 
@@ -86,11 +122,48 @@ router.get("/me", authMiddleware, getMyDriverProfile);
 router.put("/me", authMiddleware, withCarImages, saveMyDriverProfile);
 router.patch("/me/online", authMiddleware, setMyOnline);
 router.patch("/me/visibility", authMiddleware, setMyVisibility);
+router.patch("/me/alerts", authMiddleware, setMyAlerts);
+router.get("/me/stats", authMiddleware, getMyStats);
+router.get("/me/publications", authMiddleware, getMyPublications);
+
+// Favourite drivers (client)
+router.put("/favorites/:driverId", authMiddleware, setFavorite);
+router.delete("/favorites/:driverId", authMiddleware, setFavorite);
 router.delete("/me", authMiddleware, deleteMyDriverProfile);
 
+// Reviews page: taxi drivers ranked by their clients' ratings (?q, page).
+router.get(
+    "/reviews/ranking",
+    searchLimiter,
+    reviewRankingHandler({
+        Model: DriverReview,
+        reviewMatch: { role: "driver" },
+        publisherIds: () => DriverProfile.distinct("userId"),
+        profileIdsOf: async (userIds) => new Map((await DriverProfile.find({ userId: { $in: userIds } }).select("userId").lean()).map((p) => [String(p.userId), p._id])),
+        log: "[Driver]",
+    })
+);
+// My reviews: received as a driver and as a client, and the ones I gave.
+router.get("/reviews/mine", authMiddleware, listMyReviews);
+
 // Drivers
-router.get("/drivers", searchLimiter, listDrivers);
+router.get("/drivers", searchLimiter, optionalAuthMiddleware, listDrivers);
+router.get("/drivers/map", searchLimiter, optionalAuthMiddleware, listTaxiMap);
 router.get("/drivers/:id", optionalAuthMiddleware, getDriver);
+
+// Reports (a user) and the admin pages
+const reportLimiter = createRateLimiter({ name: "driver-reports", windowMs: 60 * 60 * 1000, max: 10, key: (req) => req.user?.userId, message: "Too many reports. Please try later." });
+router.post("/reports", authMiddleware, reportLimiter, createReport);
+const statistics = [authMiddleware, adminAccess("taxiStatistics")];
+const moderation = [authMiddleware, adminAccess("taxiModeration")];
+router.get("/admin/statistics", ...statistics, getTaxiStatistics);
+router.get("/admin/statistics/:section", ...statistics, getTaxiStatisticsSection);
+router.get("/admin/reports", ...moderation, listReports);
+router.patch("/admin/reports/:id", ...moderation, updateReport);
+router.get("/admin/blocks", ...moderation, listBlocks);
+router.post("/admin/blocks", ...moderation, createBlock);
+router.delete("/admin/blocks/:id", ...moderation, removeBlock);
+router.get("/admin/people", ...moderation, searchPeople);
 
 // Ride requests and offers (the fixed paths before /:id)
 router.post("/requests", authMiddleware, requestLimiter, createRideRequest);
@@ -105,7 +178,16 @@ router.delete("/requests/:id/offers/mine", authMiddleware, withdrawOffer);
 router.post("/requests/:id/offers/:offerId/accept", authMiddleware, acceptOffer);
 router.post("/requests/:id/offers/:offerId/decline", authMiddleware, declineOffer);
 router.patch("/requests/:id/status", authMiddleware, setRideStatus);
+// Live position of the chosen driver during the ride (every few seconds).
+const locationLimiter = createRateLimiter({ name: "driver-location", windowMs: 60 * 1000, max: 30, key: (req) => req.user?.userId, message: "Too many position updates." });
+router.patch("/requests/:id/location", authMiddleware, locationLimiter, updateRideLocation);
 router.post("/requests/:id/review", authMiddleware, reviewRide);
+// Scheduled ride: the chosen driver confirms ahead.
+router.post("/requests/:id/confirm", authMiddleware, confirmScheduledRide);
+// Chat between the client and each driver about a request (price, time, parcel...).
+const chatLimiter = createRateLimiter({ name: "driver-chat", windowMs: 60 * 1000, max: 20, key: (req) => req.user?.userId, message: "Too many messages. Please wait a moment." });
+router.get("/requests/:id/chat", authMiddleware, getRideChat);
+router.post("/requests/:id/chat", authMiddleware, chatLimiter, sendRideMessage);
 
 // Shared city to city trips
 router.get("/trips", searchLimiter, optionalAuthMiddleware, listTrips);

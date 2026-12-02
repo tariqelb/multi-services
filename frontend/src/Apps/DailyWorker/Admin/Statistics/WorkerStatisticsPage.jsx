@@ -2,12 +2,13 @@
 //
 // Admin › Daily worker › Statistics (/admin/daily-worker/statistics): the same
 // layout as Vehicles › Statistics, for workers, job requests, the material
-// market and the worker profiles of other websites. API: /api/workers/admin/statistics/*.
+// market, saved profiles and the worker profiles of other websites. API: /api/workers/admin/statistics/*.
 
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Box } from "@mui/material";
 import {
+    BookmarksOutlined,
     DashboardOutlined,
     EngineeringOutlined,
     GroupsOutlined,
@@ -29,6 +30,7 @@ import WorkerOverviewTab from "./WorkerOverviewTab";
 import WorkerDemandTab from "./WorkerDemandTab";
 import WorkerMarketTab from "./WorkerMarketTab";
 import WorkerEventStatsTab from "./WorkerEventStatsTab";
+import WorkerSavedTab from "./WorkerSavedTab";
 import useStatLabels from "./useStatLabels";
 
 const API = "/workers/admin/statistics";
@@ -45,6 +47,7 @@ export default function WorkerStatisticsPage() {
         { value: "market", label: t("workerStats.tabs.market", "Material market"), icon: <StorefrontOutlined /> },
         { value: "views", label: t("workerStats.tabs.views", "Page views"), icon: <MouseOutlined /> },
         { value: "contacts", label: t("workerStats.tabs.contacts", "Calls & WhatsApp"), icon: <PhoneInTalkOutlined /> },
+        { value: "saved", label: t("workerStats.tabs.saved", "Saved profiles"), icon: <BookmarksOutlined /> },
         { value: "external", label: t("workerStats.tabs.external", "Other websites"), icon: <OpenInNewOutlined /> },
     ];
 
@@ -101,6 +104,7 @@ export default function WorkerStatisticsPage() {
                     rateLabel={t("workerStats.contacts.rate", "Calls per view")}
                 />
             )}
+            {tab === "saved" && <WorkerSavedTab />}
             {tab === "external" && (
                 <WorkerEventStatsTab
                     url={`${API}/external-clicks`}

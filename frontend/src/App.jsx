@@ -83,7 +83,9 @@ import SparePartDetailsPage from "./Apps/vehicles/SpareParts/SparePartDetailsPag
 import DailyWorkerDescription from "./Apps/DailyWorker/Components/Descriprion/Description";
 import DeliveryManDescription from "./Apps/DelivryMan/Components/Descriprion/Description";
 import DriverDescription from "./Apps/Driver/Components/Descriprion/Description";
+import TransporterDescription from "./Apps/Transporter/TransporterDescription";
 import DriversPage from "./Apps/Driver/List/DriversPage";
+import DriverAlerts from "./Apps/Driver/Components/DriverAlerts";
 import RequestRidePage from "./Apps/Driver/Rides/RequestRidePage";
 import MyRidesPage from "./Apps/Driver/Rides/MyRidesPage";
 import RideDetailsPage from "./Apps/Driver/Rides/RideDetailsPage";
@@ -94,6 +96,14 @@ import DriverDetailsPage from "./Apps/Driver/Profile/DriverDetailsPage";
 import TripsPage from "./Apps/Driver/Trips/TripsPage";
 import TripForm from "./Apps/Driver/Trips/TripForm";
 import TripDetailsPage from "./Apps/Driver/Trips/TripDetailsPage";
+import MyTaxiPublications from "./Apps/Driver/Profile/MyTaxiPublications";
+import TaxiReviewsPage from "./Apps/Driver/Reviews/TaxiReviewsPage";
+import WorkerReviewsPage from "./Apps/DailyWorker/Reviews/WorkerReviewsPage";
+import SavedWorkersPage from "./Apps/DailyWorker/Saved/SavedWorkersPage";
+import TaxiMapPage from "./Apps/Driver/List/TaxiMapPage";
+import FavoriteDriversPage from "./Apps/Driver/Profile/FavoriteDriversPage";
+import TaxiStatisticsPage from "./Apps/Driver/Admin/TaxiStatisticsPage";
+import TaxiModerationPage from "./Apps/Driver/Admin/TaxiModerationPage";
 import ServicesCompaniesDescription from "./Apps/Services&Companies/Components/Description/Description";
 
 
@@ -274,12 +284,19 @@ function DashboardLayout() {
         },
         {
             prefix: "/driver",
-            title: "Driver",
+            title: "Taxi Driver",
             // No "Description" entry: the Driver About page is in the dashboard sidebar.
             descriptionPath: "",
             translationKey: "driver",
             items: DRIVER_NAV,
             itemsFirst: true,
+        },
+        {
+            // Coming soon: luggage, furniture and goods moved by truck, van or triporteur.
+            prefix: "/transporter",
+            title: "Transporter",
+            descriptionPath: "/transporter/description",
+            translationKey: "transporter",
         },
         {
             prefix: "/services-companies",
@@ -305,6 +322,8 @@ function DashboardLayout() {
             }}
         >
             <VisitTracker />
+            {/* Taxi: new requests, prices, "your taxi is here" — on every page */}
+            <DriverAlerts />
 
             <TopBar
                 sidebarOpen={sidebarOpen}
@@ -768,6 +787,22 @@ const router = createBrowserRouter([
                 ),
             },
             {
+                path: "/admin/driver/statistics",
+                element: (
+                    <AdminRoute section="taxiStatistics">
+                        <TaxiStatisticsPage />
+                    </AdminRoute>
+                ),
+            },
+            {
+                path: "/admin/driver/moderation",
+                element: (
+                    <AdminRoute section="taxiModeration">
+                        <TaxiModerationPage />
+                    </AdminRoute>
+                ),
+            },
+            {
                 path: "/admin/daily-worker/statistics",
                 element: (
                     <AdminRoute section="workerStatistics">
@@ -921,6 +956,8 @@ const router = createBrowserRouter([
             { path: "/daily-worker/materials/wanted/:id", element: <WantedDetails /> },
             { path: "/daily-worker/materials/wanted/:id/edit", element: <WantedForm /> },
             { path: "/daily-worker/publications", element: <MyWorkerPublications /> },
+            { path: "/daily-worker/reviews", element: <WorkerReviewsPage /> },
+            { path: "/daily-worker/saved", element: <SavedWorkersPage /> },
             { path: "/daily-worker/materials/new", element: <MaterialForm /> },
             { path: "/daily-worker/materials/mine", element: <MyMaterials /> },
             { path: "/daily-worker/materials/:id", element: <MaterialDetails /> },
@@ -936,17 +973,27 @@ const router = createBrowserRouter([
             },
             // Driver (taxi): fixed paths first, /driver/:id last.
             { path: "/driver", element: <DriversPage /> },
-            { path: "/driver/request", element: <RequestRidePage /> },
+            { path: "/driver/map", element: <TaxiMapPage /> },
+            { path: "/driver/favorites", element: <FavoriteDriversPage /> },
+            { path: "/driver/request", element: <RequestRidePage key="ride" /> },
+            { path: "/driver/parcel", element: <RequestRidePage key="parcel" service="parcel" /> },
+            { path: "/driver/parcels", element: <DriverRequestsPage key="parcels" parcelsOnly /> },
             { path: "/driver/rides", element: <MyRidesPage /> },
             { path: "/driver/rides/:id", element: <RideDetailsPage /> },
-            { path: "/driver/requests", element: <DriverRequestsPage /> },
+            { path: "/driver/requests", element: <DriverRequestsPage key="requests" /> },
             { path: "/driver/publish", element: <DriverProfileForm /> },
             { path: "/driver/me", element: <MyDriverProfile /> },
+            { path: "/driver/publications", element: <MyTaxiPublications /> },
+            { path: "/driver/reviews", element: <TaxiReviewsPage /> },
             { path: "/driver/trips", element: <TripsPage /> },
             { path: "/driver/trips/new", element: <TripForm /> },
             { path: "/driver/trips/:id", element: <TripDetailsPage /> },
             { path: "/driver/trips/:id/edit", element: <TripForm /> },
             { path: "/driver/:id", element: <DriverDetailsPage /> },
+            {
+                path: "/transporter/description",
+                element: <TransporterDescription />,
+            },
             {
                 path: "/services-companies/description",
                 element: <ServicesCompaniesDescription />,

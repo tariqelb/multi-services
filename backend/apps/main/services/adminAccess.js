@@ -33,6 +33,9 @@ export const ADMIN_SECTIONS = [
     { id: "workerStatistics", group: "dailyWorker" },
     { id: "workerPublications", group: "dailyWorker" },
     { id: "workerExternalProfiles", group: "dailyWorker" },
+    // Taxi driver
+    { id: "taxiStatistics", group: "driver" },
+    { id: "taxiModeration", group: "driver" },
 ];
 
 export const ROLES = ["client", "member", "admin"];

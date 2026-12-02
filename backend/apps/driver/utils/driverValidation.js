@@ -1,8 +1,8 @@
 // backend/apps/driver/utils/driverValidation.js
 // Reading and checking the forms of the Driver service (pure, tested).
 
-import { CANCEL_REASONS, CAR_COLORS, CONTACT_PREFERENCES, LANGUAGES, LIMITS, RIDE_KINDS, SERVICE_AREAS } from "./driverOptions.js";
-import { cleanPoint, distanceKm, sameCity } from "./geo.js";
+import { CANCEL_REASONS, CAR_COLORS, CONTACT_PREFERENCES, LANGUAGES, LIMITS, PARCEL_SIZES, RIDE_KINDS, SERVICE_AREAS } from "./driverOptions.js";
+import { cleanPoint, distanceKm, sameArea, sameCity } from "./geo.js";
 
 const text = (value, max) => String(value ?? "").trim().slice(0, max);
 const int = (value) => {
@@ -53,6 +53,8 @@ export function buildDriverProfile(body = {}) {
         contactPreference: CONTACT_PREFERENCES.includes(body.contactPreference) ? body.contactPreference : "both",
         baseCity,
         serviceArea: serviceArea || "city",
+        // Parcels sent by clients (on by default; false = no parcel request).
+        acceptsParcels: body.acceptsParcels !== false && body.acceptsParcels !== "false",
         intercityCities,
         taxiNumber: text(body.taxiNumber, 20),
         car: {
@@ -103,21 +105,54 @@ export function buildRideRequest(body = {}, now = new Date()) {
     }
     if (passengers < 1 || passengers > LIMITS.maxPassengers) errors.passengers = `Passengers: 1 to ${LIMITS.maxPassengers}.`;
 
-    // Inside the city or to another city: from the two cities.
-    const kind = pickup.city && destination.city && !sameCity(pickup.city, destination.city) ? "intercity" : "city";
+    // A parcel: the driver must know where to collect it and who receives it.
+    const service = body.service === "parcel" ? "parcel" : "ride";
+    const parcel = service === "parcel" ? readParcel(body.parcel, errors) : null;
+    if (parcel) {
+        if (!pickup.address && pickup.lat == null) errors["pickup.address"] = "Say where the driver collects the parcel (address or pin on the map).";
+        if (!destination.address && destination.lat == null) errors["destination.address"] = "Say where the parcel goes (address or pin on the map).";
+    }
+
+    // Inside the city (or its metro area: Agadir - Inezgane...) or to another city.
+    const kind = pickup.city && destination.city && !sameArea(pickup.city, destination.city) ? "intercity" : "city";
 
     const data = {
+        service,
+        parcel,
         kind: RIDE_KINDS.includes(kind) ? kind : "city",
         pickup,
         destination,
         distanceKm: distanceKm(pickup.lat != null ? pickup : null, destination.lat != null ? destination : null),
         when,
         scheduledAt,
-        passengers,
-        luggage: body.luggage === true || body.luggage === "true",
+        passengers: parcel ? 1 : passengers,
+        luggage: !parcel && (body.luggage === true || body.luggage === "true"),
         note: text(body.note, 300),
     };
     return { data, errors };
+}
+
+/** Phone number: digits, an optional "+", 9 to 15 digits. */
+export const cleanPhone = (value) => {
+    const phone = String(value ?? "").replace(/[\s.()-]/g, "");
+    return /^\+?\d{9,15}$/.test(phone) ? phone : "";
+};
+
+/** The parcel of a "send a parcel" request. */
+export function readParcel(value = {}, errors = {}) {
+    const parcel = value && typeof value === "object" ? value : {};
+    const data = {
+        size: PARCEL_SIZES.includes(parcel.size) ? parcel.size : "small",
+        description: text(parcel.description, 200),
+        fragile: parcel.fragile === true || parcel.fragile === "true",
+        pickupNote: text(parcel.pickupNote, 200),
+        recipientName: text(parcel.recipientName, 80),
+        recipientPhone: cleanPhone(parcel.recipientPhone),
+    };
+    if (data.description.length < 3) errors["parcel.description"] = "Say what you send (a bag, documents, a box...).";
+    if (!data.recipientName) errors["parcel.recipientName"] = "Who receives the parcel?";
+    if (!data.recipientPhone) errors["parcel.recipientPhone"] = "Enter the phone number of the person who receives it.";
+    return data;
 }
 
 /** When a request stops waiting for offers. */
@@ -173,6 +208,7 @@ export function buildSharedTrip(body = {}, now = new Date()) {
             places,
             pricePerPerson,
             meetingPoint: text(body.meetingPoint, 200),
+            meetingLocation: cleanPoint(body.meetingLocation) || { lat: null, lng: null },
             luggage: body.luggage !== false && body.luggage !== "false",
             note: text(body.note, 300),
         },

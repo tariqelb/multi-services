@@ -35,6 +35,7 @@ import { ADMIN_GROUPS, adminItemForPath, useAdminAccess } from "./adminSections"
 import AutoStoriesOutlined from "@mui/icons-material/AutoStoriesOutlined";
 import HandymanOutlined from "@mui/icons-material/HandymanOutlined";
 import PersonSearchOutlined from "@mui/icons-material/PersonSearchOutlined";
+import GavelOutlined from "@mui/icons-material/GavelOutlined";
 import { DeliveryRiderSvgIcon } from "../ui/icons/DeliveryRiderIcon";
 
 const ICONS = {
@@ -57,6 +58,7 @@ const ICONS = {
     portfolio: AutoStoriesOutlined,
     materials: HandymanOutlined,
     wanted: PersonSearchOutlined,
+    moderation: GavelOutlined,
 };
 
 export default function AdminSidebar({ sidebarOpen, setSidebarOpen }) {

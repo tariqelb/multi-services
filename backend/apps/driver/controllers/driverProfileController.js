@@ -20,9 +20,15 @@ import { createImageUpload } from "../../main/middleware/imageUpload.js";
 import { OWNER_CONTACT_FIELDS, contactFromOwner } from "../../main/utils/ownerContact.js";
 import { hideSuspended, isHiddenForRequester, isRequesterAdmin } from "../../main/services/accountStatus.js";
 import { reviewSummary } from "../../main/services/userReviews.js";
-import { CANCEL_REASONS, CAR_COLORS, CONTACT_PREFERENCES, LANGUAGES, LIMITS, SERVICE_AREAS } from "../utils/driverOptions.js";
+import { CANCEL_REASONS, CAR_COLORS, CONTACT_PREFERENCES, LANGUAGES, LIMITS, PARCEL_SIZES, SERVICE_AREAS } from "../utils/driverOptions.js";
 import { buildDriverProfile, normalize } from "../utils/driverValidation.js";
-import { cityRegex, cleanPoint, escapeRegex, roughPoint } from "../utils/geo.js";
+import { areaCondition, cleanPoint, distanceKm, escapeRegex, roughPoint } from "../utils/geo.js";
+import DriverFavorite from "../models/DriverFavorite.js";
+import RideOffer from "../models/RideOffer.js";
+import RideRequest from "../models/RideRequest.js";
+import { getUserWhatsApp } from "../../main/utils/whatsapp.js";
+import { smsAlertsEnabled, whatsappAlertsEnabled } from "../services/driverExternalAlerts.js";
+import { BLOCKED_MESSAGES, refuseIfBlocked } from "../services/taxiBlocks.js";
 
 export const carImages = createImageUpload({ folder: "multi-services/driver-cars", field: "carImages", maxFiles: LIMITS.maxCarImages });
 
@@ -54,6 +60,14 @@ export async function ratingsFor(userIds = [], { Model = DriverReview } = {}) {
    Views
 -------------------------------------------------- */
 
+/** How a driver is alerted (sound, WhatsApp, SMS, parcel requests). */
+export const alertsView = (profile) => ({
+    sound: profile?.alerts?.sound !== false,
+    whatsapp: Boolean(profile?.alerts?.whatsapp),
+    sms: Boolean(profile?.alerts?.sms),
+    parcels: profile?.alerts?.parcels !== false,
+});
+
 /** Public card / page view. No plate (only for the client of an accepted ride). */
 export function toDriverView(profile, { owner = null, now = new Date(), mine = false, rating = null } = {}) {
     if (!profile) return null;
@@ -69,6 +83,7 @@ export function toDriverView(profile, { owner = null, now = new Date(), mine = f
         baseCity: profile.baseCity,
         serviceArea: profile.serviceArea,
         intercityCities: profile.intercityCities || [],
+        acceptsParcels: profile.acceptsParcels !== false,
         taxiNumber: profile.taxiNumber || "",
         car: {
             make: profile.car?.make || "",
@@ -88,7 +103,13 @@ export function toDriverView(profile, { owner = null, now = new Date(), mine = f
         rating: rating || { ...EMPTY_RATING },
         createdAt: profile.createdAt,
         updatedAt: profile.updatedAt,
-        ...(mine ? { switchedOnline: Boolean(profile.online), lastSeenAt: profile.lastSeenAt } : {}),
+        ...(mine
+            ? {
+                  switchedOnline: Boolean(profile.online),
+                  lastSeenAt: profile.lastSeenAt,
+                  alerts: alertsView(profile),
+              }
+            : {}),
     };
 }
 
@@ -105,6 +126,7 @@ export const getDriverOptions = (req, res) =>
             carColors: CAR_COLORS,
             contactPreferences: CONTACT_PREFERENCES,
             cancelReasons: CANCEL_REASONS,
+            parcelSizes: PARCEL_SIZES,
             limits: LIMITS,
         },
     });
@@ -133,6 +155,11 @@ export const getMyDriverProfile = async (req, res) => {
                 verified: contact.contactVerified,
                 canPublish: Boolean(contact.contactVerified.phone || contact.contactVerified.whatsapp),
             },
+            // Ways to alert the driver of new requests outside the app.
+            alertChannels: {
+                whatsapp: whatsappAlertsEnabled() && Boolean(user && getUserWhatsApp(user).verified),
+                sms: smsAlertsEnabled() && Boolean(user?.phoneVerified && user?.phoneNumber),
+            },
         });
     } catch (error) {
         console.error("[Driver] Mine error:", error);
@@ -160,6 +187,7 @@ export const saveMyDriverProfile = async (req, res) => {
 
         const { data, errors } = buildDriverProfile(body);
         if (Object.keys(errors).length) return badRequest(res, errors);
+        if (await refuseIfBlocked(res, req.user.userId, "driver")) return undefined;
 
         const user = await User.findById(req.user.userId).select(OWNER_CONTACT_FIELDS).lean();
         if (!user) return res.status(404).json({ success: false, message: "Account not found." });
@@ -205,8 +233,12 @@ export const setMyOnline = async (req, res) => {
         if (point) Object.assign(update, { location: point, locationUpdatedAt: new Date() });
         if (!online) Object.assign(update, { location: { lat: null, lng: null }, locationUpdatedAt: null });
 
-        const profile = await DriverProfile.findOneAndUpdate({ userId: req.user.userId }, { $set: update }, { new: true }).lean();
+        const profile = await DriverProfile.findOneAndUpdate({ userId: req.user.userId }, { $set: update }, { returnDocument: "after" }).lean();
         if (!profile) return res.status(404).json({ success: false, message: "Publish your driver profile first." });
+        if (online && profile.status === "blocked") {
+            await DriverProfile.updateOne({ _id: profile._id }, { $set: { online: false } });
+            return res.status(403).json({ success: false, code: "TAXI_BLOCKED", message: BLOCKED_MESSAGES.driver });
+        }
         if (online && profile.status !== "active") {
             return res.status(400).json({ success: false, message: "Your profile is hidden: show it again to go online." });
         }
@@ -221,8 +253,12 @@ export const setMyVisibility = async (req, res) => {
     try {
         const status = req.body?.status === "hidden" ? "hidden" : "active";
         const update = status === "hidden" ? { status, online: false } : { status };
-        const profile = await DriverProfile.findOneAndUpdate({ userId: req.user.userId }, { $set: update }, { new: true }).lean();
-        if (!profile) return res.status(404).json({ success: false, message: "Driver profile not found." });
+        // A profile blocked by an admin stays blocked.
+        const profile = await DriverProfile.findOneAndUpdate({ userId: req.user.userId, status: { $ne: "blocked" } }, { $set: update }, { returnDocument: "after" }).lean();
+        if (!profile) {
+            if (await DriverProfile.exists({ userId: req.user.userId, status: "blocked" })) return res.status(403).json({ success: false, code: "TAXI_BLOCKED", message: BLOCKED_MESSAGES.driver });
+            return res.status(404).json({ success: false, message: "Driver profile not found." });
+        }
         return res.status(200).json({ success: true, status: profile.status });
     } catch (error) {
         console.error("[Driver] Visibility error:", error);
@@ -234,6 +270,7 @@ export const setMyVisibility = async (req, res) => {
 export async function removeDriverProfile(profile) {
     if (!profile) return;
     await DriverProfile.deleteOne({ _id: profile._id });
+    await DriverFavorite.deleteMany({ driverId: profile._id });
     await SharedTrip.updateMany({ driverId: profile._id, status: { $in: ["open", "full"] } }, { $set: { status: "cancelled" } });
     if (profile.carImages?.length) carImages.deleteImages(profile.carImages).catch(() => {});
 }
@@ -262,7 +299,7 @@ export function buildDriverListQuery(query = {}, now = new Date()) {
     const and = [];
 
     const city = String(query.city || "").trim().slice(0, 60);
-    if (city) filter.baseCity = cityRegex(city);
+    if (city) filter.baseCity = areaCondition(city); // the city and its metro area
 
     const area = String(query.area || "");
     if (area === "city") filter.serviceArea = { $in: ["city", "both"] };
@@ -272,7 +309,7 @@ export function buildDriverListQuery(query = {}, now = new Date()) {
     const toCity = String(query.toCity || "").trim().slice(0, 60);
     if (toCity) {
         filter.serviceArea = { $in: ["intercity", "both"] };
-        and.push({ $or: [{ intercityCities: cityRegex(toCity) }, { intercityCities: { $size: 0 } }] });
+        and.push({ $or: [{ intercityCities: areaCondition(toCity) }, { intercityCities: { $size: 0 } }] });
     }
 
     if (query.online === "true" || query.online === "1") {
@@ -308,7 +345,14 @@ export const listDrivers = async (req, res) => {
         const page = Math.max(1, Number.parseInt(req.query.page, 10) || 1);
         const limit = Math.min(MAX_LIMIT, Math.max(1, Number.parseInt(req.query.limit, 10) || 12));
         const sort = LIST_SORTS[req.query.sort] || LIST_SORTS.online;
-        const match = await hideSuspended(buildDriverListQuery(req.query, now));
+        const filter = buildDriverListQuery(req.query, now);
+        const viewerId = req.user?.userId || null;
+        const favorites = viewerId ? await favoriteIdsOf(viewerId) : new Set();
+        if (req.query.favorites === "true" || req.query.favorites === "1") {
+            if (!viewerId) return res.status(200).json({ success: true, drivers: [], pagination: { page, limit, total: 0, totalPages: 1 } });
+            filter._id = { $in: [...favorites].map((id) => new mongoose.Types.ObjectId(id)) };
+        }
+        const match = await hideSuspended(filter);
         const fresh = new Date(now.getTime() - LIMITS.onlineStaleHours * 3600000);
 
         const [result] = await DriverProfile.aggregate([
@@ -340,7 +384,7 @@ export const listDrivers = async (req, res) => {
         const ratings = await ratingsFor(rows.map((row) => row.userId));
         return res.status(200).json({
             success: true,
-            drivers: rows.map((row) => toDriverView(row, { owner: row.owner?.[0], now, rating: ratings.get(String(row.userId)) })),
+            drivers: rows.map((row) => ({ ...toDriverView(row, { owner: row.owner?.[0], now, rating: ratings.get(String(row.userId)) }), isFavorite: favorites.has(String(row._id)) })),
             pagination: { page, limit, total, totalPages: Math.max(1, Math.ceil(total / limit)) },
         });
     } catch (error) {
@@ -352,6 +396,77 @@ export const listDrivers = async (req, res) => {
 /* --------------------------------------------------
    Public profile
 -------------------------------------------------- */
+
+/* --------------------------------------------------
+   Taxi map: online taxis around a place (approximate)
+-------------------------------------------------- */
+
+const MAP_LIMIT = 300;
+const MAP_RADIUS = { default: 10, max: 30 };
+
+/** Query of the online taxis with a recent position, around `point` or in `city`. */
+export function taxiMapQuery({ point = null, city = "", radiusKm = MAP_RADIUS.default } = {}, now = new Date()) {
+    const filter = {
+        status: "active",
+        online: true,
+        lastSeenAt: { $gte: new Date(now.getTime() - LIMITS.onlineStaleHours * 3600000) },
+        locationUpdatedAt: { $gte: new Date(now.getTime() - LIMITS.driverLocationFreshMinutes * 60000) },
+        "location.lat": { $ne: null },
+    };
+    if (point) {
+        // Box around the point (1° latitude ≈ 111 km); the exact distance is checked after.
+        const dLat = radiusKm / 111;
+        const dLng = radiusKm / (111 * Math.cos((point.lat * Math.PI) / 180));
+        filter["location.lat"] = { $gte: point.lat - dLat, $lte: point.lat + dLat };
+        filter["location.lng"] = { $gte: point.lng - dLng, $lte: point.lng + dLng };
+    } else if (city) {
+        filter.baseCity = areaCondition(city);
+    }
+    return filter;
+}
+
+/**
+ * GET /drivers/map?lat&lng&radius=10 | ?city=Agadir
+ * Online taxis with a recent position. Never the exact place: each taxi is
+ * shown on a point rounded to ~1 km, with a rounded distance.
+ */
+export const listTaxiMap = async (req, res) => {
+    try {
+        const now = new Date();
+        const point = cleanPoint({ lat: req.query.lat, lng: req.query.lng });
+        const radiusKm = Math.min(MAP_RADIUS.max, Math.max(1, Number(req.query.radius) || MAP_RADIUS.default));
+        const city = String(req.query.city || "").trim().slice(0, 80);
+        const filter = await hideSuspended(taxiMapQuery({ point, city, radiusKm }, now));
+
+        const rows = await DriverProfile.find(filter).select("-searchText").limit(MAP_LIMIT).lean();
+        const near = point ? rows.filter((row) => (distanceKm(point, row.location) ?? Infinity) <= radiusKm) : rows;
+        const [owners, ratings] = await Promise.all([
+            User.find({ _id: { $in: near.map((row) => row.userId) } }).select("profileImage").lean(),
+            ratingsFor(near.map((row) => row.userId)),
+        ]);
+        const ownerOf = new Map(owners.map((owner) => [String(owner._id), owner]));
+        const viewerId = req.user?.userId ? String(req.user.userId) : "";
+
+        const drivers = near
+            .map((row) => {
+                const view = toDriverView(row, { owner: ownerOf.get(String(row.userId)), now, rating: ratings.get(String(row.userId)) });
+                const exact = point ? distanceKm(point, row.location) : null;
+                return {
+                    ...view,
+                    area: roughPoint(row.location),
+                    // Rounded to 0.5 km: close enough to choose, never the exact place.
+                    approxDistanceKm: exact === null ? null : Math.max(0.5, Math.round(exact * 2) / 2),
+                    isMe: String(row.userId) === viewerId,
+                };
+            })
+            .sort((a, b) => (a.approxDistanceKm ?? 999) - (b.approxDistanceKm ?? 999));
+
+        return res.status(200).json({ success: true, center: point, radiusKm: point ? radiusKm : null, drivers });
+    } catch (error) {
+        console.error("[Driver] Taxi map error:", error);
+        return res.status(500).json({ success: false, message: "Unable to load the taxis around you." });
+    }
+};
 
 export const getDriver = async (req, res) => {
     try {
@@ -380,6 +495,7 @@ export const getDriver = async (req, res) => {
             driver: {
                 ...toDriverView(profile, { owner, now, rating: { average: reviews.averageRating, count: reviews.totalReviews } }),
                 isOwner,
+                isFavorite: Boolean(req.user?.userId && (await DriverFavorite.exists({ userId: req.user.userId, driverId: profile._id }))),
                 reviews,
                 trips: trips.map((trip) => ({
                     id: String(trip._id),
@@ -407,4 +523,206 @@ export const getDriver = async (req, res) => {
 const DriverReviewForDriver = {
     aggregate: (pipeline) => DriverReview.aggregate([{ $match: { role: "driver" } }, ...pipeline]),
     find: (filter) => DriverReview.find({ ...filter, role: "driver" }),
+};
+
+/* --------------------------------------------------
+   Alert settings
+-------------------------------------------------- */
+
+/** PATCH /me/alerts { sound, whatsapp, sms } */
+export const setMyAlerts = async (req, res) => {
+    try {
+        const body = req.body || {};
+        const update = {};
+        for (const key of ["sound", "whatsapp", "sms", "parcels"]) {
+            if (typeof body[key] === "boolean") update[`alerts.${key}`] = body[key];
+        }
+        // Receive parcel requests at all (also in the profile form).
+        if (typeof body.acceptsParcels === "boolean") update.acceptsParcels = body.acceptsParcels;
+        if (!Object.keys(update).length) return res.status(400).json({ success: false, message: "Nothing to change." });
+        const profile = await DriverProfile.findOneAndUpdate({ userId: req.user.userId }, { $set: update }, { returnDocument: "after" }).lean();
+        if (!profile) return res.status(404).json({ success: false, message: "Publish your driver profile first." });
+        return res.status(200).json({ success: true, alerts: alertsView(profile), acceptsParcels: profile.acceptsParcels !== false });
+    } catch (error) {
+        console.error("[Driver] Alerts error:", error);
+        return res.status(500).json({ success: false, message: "Unable to save your alert settings." });
+    }
+};
+
+/* --------------------------------------------------
+   Favourite drivers (client)
+-------------------------------------------------- */
+
+export async function favoriteIdsOf(userId) {
+    const rows = await DriverFavorite.find({ userId }).select("driverId").lean();
+    return new Set(rows.map((row) => String(row.driverId)));
+}
+
+/** PUT /favorites/:driverId (add) — DELETE (remove) */
+export const setFavorite = async (req, res) => {
+    try {
+        if (!isId(req.params.driverId)) return res.status(400).json({ success: false, message: "Invalid driver." });
+        if (req.method === "DELETE") {
+            await DriverFavorite.deleteOne({ userId: req.user.userId, driverId: req.params.driverId });
+            return res.status(200).json({ success: true, isFavorite: false });
+        }
+        const profile = await DriverProfile.findById(req.params.driverId).select("userId status").lean();
+        if (!profile || profile.status !== "active") return res.status(404).json({ success: false, message: "Driver not found." });
+        if (sameUser(profile.userId, req.user.userId)) return res.status(400).json({ success: false, message: "This is your own profile." });
+        await DriverFavorite.updateOne({ userId: req.user.userId, driverId: profile._id }, { $setOnInsert: { userId: req.user.userId, driverId: profile._id } }, { upsert: true });
+        return res.status(200).json({ success: true, isFavorite: true });
+    } catch (error) {
+        console.error("[Driver] Favorite error:", error);
+        return res.status(500).json({ success: false, message: "Unable to change your favourites." });
+    }
+};
+
+/* --------------------------------------------------
+   My statistics (driver)
+-------------------------------------------------- */
+
+const startOfDay = (date) => {
+    const day = new Date(date);
+    day.setUTCHours(0, 0, 0, 0);
+    return day;
+};
+
+/** Earnings and activity of a driver (pure: from his rides and offers). Exported for tests. */
+export function driverStats({ rides = [], offers = [], tripsCompleted = [], now = new Date() }) {
+    const today = startOfDay(now);
+    const week = new Date(today.getTime() - 6 * 86400000);
+    const month = new Date(today.getTime() - 29 * 86400000);
+    const done = rides.filter((ride) => ride.rideStatus === "completed");
+    const doneAt = (ride) => new Date(ride.statusTimes?.completed || ride.updatedAt || ride.createdAt);
+    const sum = (list) => list.reduce((total, ride) => total + (Number(ride.price) || 0), 0);
+    const tripIncome = (list) => list.reduce((total, trip) => total + (trip.pricePerPerson || 0) * (trip.passengers || []).reduce((count, passenger) => count + (passenger.places || 1), 0), 0);
+    const inRange = (from) => done.filter((ride) => doneAt(ride) >= from);
+    const tripsIn = (from) => tripsCompleted.filter((trip) => new Date(trip.departureAt) >= from);
+
+    // Last 14 days, for the chart.
+    const days = Array.from({ length: 14 }, (_, index) => {
+        const day = new Date(today.getTime() - (13 - index) * 86400000);
+        const next = new Date(day.getTime() + 86400000);
+        const list = done.filter((ride) => doneAt(ride) >= day && doneAt(ride) < next);
+        return { date: day.toISOString().slice(0, 10), rides: list.length, earnings: sum(list) };
+    });
+
+    const answered = offers.filter((offer) => ["accepted", "declined", "expired"].includes(offer.status));
+    const accepted = offers.filter((offer) => offer.status === "accepted").length;
+    const cancelledByMe = rides.filter((ride) => ride.rideStatus === "cancelled" && ride.cancelledBy === "driver").length;
+
+    return {
+        today: { rides: inRange(today).length, earnings: sum(inRange(today)) },
+        week: { rides: inRange(week).length, earnings: sum(inRange(week)) + tripIncome(tripsIn(week)) },
+        month: { rides: inRange(month).length, earnings: sum(inRange(month)) + tripIncome(tripsIn(month)) },
+        total: { rides: done.length, earnings: sum(done) + tripIncome(tripsCompleted), trips: tripsCompleted.length },
+        offers: { sent: offers.length, accepted, acceptRate: answered.length ? Math.round((accepted / answered.length) * 100) : null },
+        averagePrice: done.length ? Math.round(sum(done) / done.length) : null,
+        cancelledByMe,
+        days,
+    };
+}
+
+export const getMyStats = async (req, res) => {
+    try {
+        const profile = await DriverProfile.findOne({ userId: req.user.userId }).select("_id userId").lean();
+        if (!profile) return res.status(404).json({ success: false, message: "Publish your driver profile first." });
+        const [rides, offers, tripsCompleted, ratings] = await Promise.all([
+            RideRequest.find({ driverUserId: profile.userId }).select("price rideStatus cancelledBy statusTimes updatedAt createdAt").lean(),
+            RideOffer.find({ driverId: profile._id }).select("status").lean(),
+            SharedTrip.find({ driverId: profile._id, status: "completed" }).select("pricePerPerson passengers.places departureAt").lean(),
+            ratingsFor([profile.userId]),
+        ]);
+        return res.status(200).json({ success: true, stats: { ...driverStats({ rides, offers, tripsCompleted }), rating: ratings.get(String(profile.userId)) || { ...EMPTY_RATING } } });
+    } catch (error) {
+        console.error("[Driver] Stats error:", error);
+        return res.status(500).json({ success: false, message: "Unable to load your statistics." });
+    }
+};
+
+/* --------------------------------------------------
+   My reviews (Reviews page, "Mine" tab)
+-------------------------------------------------- */
+
+const reviewView = (review, userOf) => {
+    const other = userOf.get(String(review.reviewer)) || userOf.get(String(review.reviewedUser)) || null;
+    return {
+        id: String(review._id),
+        rating: review.rating,
+        comment: review.comment || "",
+        role: review.role,
+        rideId: review.rideId ? String(review.rideId) : "",
+        tripId: review.tripId ? String(review.tripId) : "",
+        createdAt: review.createdAt,
+        person: other ? { id: String(other._id), firstName: other.firstName || "", lastName: other.lastName ? `${String(other.lastName).charAt(0)}.` : "", profileImage: other.profileImage || "" } : null,
+    };
+};
+
+export const listMyReviews = async (req, res) => {
+    try {
+        const me = new mongoose.Types.ObjectId(String(req.user.userId));
+        const [received, given] = await Promise.all([
+            DriverReview.find({ reviewedUser: me }).sort({ createdAt: -1 }).limit(100).lean(),
+            DriverReview.find({ reviewer: me }).sort({ createdAt: -1 }).limit(100).lean(),
+        ]);
+        const ids = [...received.map((review) => review.reviewer), ...given.map((review) => review.reviewedUser)];
+        const users = await User.find({ _id: { $in: ids } }).select("firstName lastName profileImage").lean();
+        const reviewers = new Map(users.map((user) => [String(user._id), user]));
+        const summary = (list) => ({
+            averageRating: list.length ? Math.round((list.reduce((sum, review) => sum + review.rating, 0) / list.length) * 10) / 10 : 0,
+            totalReviews: list.length,
+        });
+        const asDriver = received.filter((review) => review.role === "driver");
+        const asClient = received.filter((review) => review.role === "client");
+        return res.status(200).json({
+            success: true,
+            asDriver: { ...summary(asDriver), reviews: asDriver.map((review) => reviewView({ ...review, reviewedUser: null }, reviewers)) },
+            asClient: { ...summary(asClient), reviews: asClient.map((review) => reviewView({ ...review, reviewedUser: null }, reviewers)) },
+            given: given.map((review) => reviewView({ ...review, reviewer: null }, reviewers)),
+        });
+    } catch (error) {
+        console.error("[Driver] My reviews error:", error);
+        return res.status(500).json({ success: false, message: "Unable to load your reviews." });
+    }
+};
+
+/* --------------------------------------------------
+   My publications (counters of "My profile" and "My publications")
+-------------------------------------------------- */
+
+export const getMyPublications = async (req, res) => {
+    try {
+        const me = new mongoose.Types.ObjectId(String(req.user.userId));
+        const now = new Date();
+        const profile = await DriverProfile.findOne({ userId: me }).select("_id views completedRides status").lean();
+        const [trips, upcomingTrips, requests, activeRequests, bookings, driven, user, rating, asClient, favorites] = await Promise.all([
+            SharedTrip.countDocuments({ driverUserId: me }),
+            SharedTrip.countDocuments({ driverUserId: me, status: { $in: ["open", "full"] }, departureAt: { $gt: now } }),
+            RideRequest.countDocuments({ clientId: me }),
+            RideRequest.countDocuments({
+                clientId: me,
+                $or: [{ status: "open", expiresAt: { $gt: now } }, { status: "accepted", rideStatus: { $in: ["accepted", "onTheWay", "arrived", "started"] } }],
+            }),
+            SharedTrip.countDocuments({ "passengers.userId": me }),
+            RideRequest.countDocuments({ driverUserId: me, rideStatus: "completed" }),
+            User.findById(me).select("profileImage").lean(),
+            ratingsFor([me]),
+            DriverReview.aggregate([{ $match: { reviewedUser: me, role: "client" } }, { $group: { _id: null, average: { $avg: "$rating" }, count: { $sum: 1 } } }]),
+            // My favourite drivers (the heart).
+            DriverFavorite.countDocuments({ userId: me }),
+        ]);
+        const driverRating = rating.get(String(me)) || { ...EMPTY_RATING };
+        return res.status(200).json({
+            success: true,
+            user: { id: String(me), profileImage: user?.profileImage || "" },
+            hasProfile: Boolean(profile),
+            profileId: profile ? String(profile._id) : "",
+            counts: { trips, upcomingTrips, requests, activeRequests, bookings, driven, favorites, views: profile?.views || 0 },
+            rating: { averageRating: driverRating.average, totalReviews: driverRating.count },
+            clientRating: asClient[0] ? { averageRating: Math.round(asClient[0].average * 10) / 10, totalReviews: asClient[0].count } : { averageRating: 0, totalReviews: 0 },
+        });
+    } catch (error) {
+        console.error("[Driver] Publications error:", error);
+        return res.status(500).json({ success: false, message: "Unable to load your publications." });
+    }
 };

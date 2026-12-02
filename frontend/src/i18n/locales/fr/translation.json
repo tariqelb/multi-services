@@ -44,40 +44,47 @@
     },
     "middleContent": {
         "overview": "Tableau de bord et aperçu des services",
-        "subtitle": "Sélectionnez une catégorie de services ci-dessous pour gérer les annonces et les demandes.",
+        "subtitle": "Choisissez un service. Immobilier, Véhicules, Travailleur journalier et Chauffeur de taxi sont ouverts ; Transporteur, Livreur et Services et entreprises arrivent bientôt.",
         "comingSoon": "Bientôt disponible",
         "services": {
             "properties": {
                 "title": "Immobilier",
-                "description": "Acheter, vendre et louer des biens immobiliers",
-                "details": "Découvrez des milliers de biens immobiliers résidentiels et commerciaux vérifiés, disponibles à l'achat, à la vente ou à la location dans votre région."
+                "description": "Acheter, vendre et louer",
+                "details": "Maisons et terrains à vendre ou à louer, locations meublées, colocation, hôtels et riads, en liste ou sur une carte, avec des alertes."
             },
             "cars": {
                 "title": "Véhicules",
                 "description": "Acheter, vendre et louer des véhicules",
-                "details": "Parcourez une large sélection de voitures, camions et SUV neufs ou d'occasion, avec des prix transparents et un contact direct avec les propriétaires."
+                "details": "Voitures, motos, vélos et pièces détachées, par des particuliers et des professionnels, en contact direct."
             },
             "services": {
-                "title": "Services",
-                "description": "Trouver des entreprises et des bureaux",
-                "details": "Contactez des professionnels locaux qualifiés, des bureaux, des agences et des entreprises prêts à répondre aux besoins de vos projets."
+                "title": "Services et entreprises",
+                "description": "Trouvez des professionnels et des entreprises",
+                "details": "Professionnels, agences et entreprises près de chez vous, avec leurs services et leurs avis, à contacter directement."
             },
             "deliveryMan": {
                 "title": "Livreur",
-                "description": "Engager un livreur",
-                "details": "Réservez des coursiers et livreurs fiables pour transporter rapidement et en toute sécurité vos colis et effectuer vos courses locales."
+                "description": "Envoyez un colis avec un livreur",
+                "details": "Les livreurs de votre ville transportent vos colis, courses et documents rapidement, à l'heure qui vous convient."
             },
             "transporter": {
                 "title": "Transporteur",
-                "description": "Réserver un service de transport",
-                "details": "Trouvez des camions, des véhicules de déménagement et des prestataires logistiques pour faciliter vos déménagements et livraisons de marchandises."
+                "description": "Déplacez vos bagages et marchandises",
+                "details": "Camion, camionnette ou triporteur : quelqu'un emmène vos bagages, meubles ou marchandises d'un endroit à un autre, en ville ou vers une autre ville."
             },
             "driver": {
-                "title": "Chauffeur",
-                "description": "Engager un chauffeur personnel",
-                "details": "Engagez des chauffeurs professionnels pour vos déplacements quotidiens, événements spéciaux, voyages ou trajets privés."
+                "title": "Chauffeur de taxi",
+                "description": "Demandez un taxi, le chauffeur propose son prix",
+                "details": "Indiquez départ et destination : les chauffeurs de taxi de votre ville envoient leur prix et vous choisissez. Aussi des trajets partagés de ville à ville."
+            },
+            "dailyWorker": {
+                "title": "Travailleur journalier",
+                "description": "Trouvez un travailleur pour une journée ou une mission",
+                "details": "Plombiers, électriciens, peintres, maçons et plus près de chez vous, notés par leurs clients. Publiez une mission, louez ou vendez du matériel."
             }
-        }
+        },
+        "comingSoonTitle": "Bientôt disponibles",
+        "comingSoonSubtitle": "Ouvrez une carte pour voir ce que proposera chaque service."
     },
     "login": {
         "welcome": "Bienvenue sur votre application qui vous permet d'effectuer plusieurs tâches au même endroit.",
@@ -1846,10 +1853,114 @@
         "totalTime": "{{time}} au total",
         "trend": "Trafic dans le temps",
         "trendDescription": "Sessions et visiteurs uniques",
-        "uniqueVisitors": "Visiteurs uniques"
+        "uniqueVisitors": "Visiteurs uniques",
+        "allServices": "Tous les services",
+        "byService": "Visites par service",
+        "byServiceDescription": "Pages vues de chaque service. Cliquez sur un service pour voir ses pages.",
+        "pagesOf": "Pages de {{service}}",
+        "pagesTitle": "Pages",
+        "serviceFilter": "Service",
+        "serviceLine": "{{visitors}} visiteurs · {{sessions}} sessions · moy. {{time}}",
+        "serviceTrend": "Pages vues par service",
+        "serviceTrendDescription": "Les services les plus visités dans le temps",
+        "services": {
+            "property": "Immobilier",
+            "vehicles": "Véhicules",
+            "dailyWorker": "Travailleur journalier",
+            "taxiDriver": "Chauffeur de taxi",
+            "transporter": "Transporteur",
+            "deliveryMan": "Livreur",
+            "servicesCompanies": "Services et entreprises",
+            "dashboard": "Tableau de bord et compte",
+            "admin": "Administration",
+            "info": "À propos, contact, mentions",
+            "auth": "Connexion et inscription",
+            "other": "Autre"
+        },
+        "pages": {
+            "overview": "Vue d'ensemble",
+            "myAccount": "Mon compte",
+            "aboutService": "À propos d'un service",
+            "settings": "Paramètres",
+            "notifications": "Notifications",
+            "feedback": "Avis",
+            "profile": "Profil",
+            "properties": "Biens",
+            "publishProperty": "Publier un bien",
+            "editProperty": "Modifier un bien",
+            "property": "Un bien",
+            "furnished": "Locations meublées",
+            "furnishedItem": "Une location meublée",
+            "establishments": "Établissements",
+            "publishEstablishment": "Publier un établissement",
+            "establishment": "Un établissement",
+            "roommates": "Colocation",
+            "roommate": "Un colocataire",
+            "propertyMap": "Carte des biens",
+            "search": "Recherche",
+            "propertyReviews": "Avis",
+            "postRequest": "Publier une demande",
+            "requestsBoard": "Tableau des demandes",
+            "request": "Une demande",
+            "myPublications": "Mes publications",
+            "saved": "Enregistrés",
+            "alerts": "Alertes",
+            "externalListings": "Autres sites",
+            "knowledge": "Centre de connaissances",
+            "vehicles": "Véhicules",
+            "motos": "Motos et vélos",
+            "vehiclesMap": "Carte des véhicules",
+            "vehiclesSearch": "Recherche",
+            "publishVehicle": "Publier un véhicule",
+            "parts": "Pièces détachées",
+            "vehicleReviews": "Avis",
+            "vehicleRequests": "Demandes",
+            "vehicleExternal": "Autres sites",
+            "vehicleMine": "Mon espace",
+            "vehicleSeller": "Un vendeur",
+            "vehiclesDescription": "Présentation",
+            "vehicle": "Un véhicule",
+            "workers": "Trouver un travailleur",
+            "workerSearch": "Recherche",
+            "workersMap": "Carte des travailleurs",
+            "workerExternal": "Autres sites",
+            "publishWorker": "Publier mon profil",
+            "workerMine": "Mon profil de travailleur",
+            "workerReviews": "Avis",
+            "workerDescription": "Présentation",
+            "jobs": "Missions",
+            "materials": "Marché du matériel",
+            "worker": "Un travailleur",
+            "taxiDrivers": "Chauffeurs de taxi",
+            "taxiMap": "Taxis sur la carte",
+            "askTaxi": "Demander un taxi",
+            "myRides": "Mes courses",
+            "ride": "Une course",
+            "rideRequests": "Demandes de course (chauffeurs)",
+            "favoriteDrivers": "Chauffeurs favoris",
+            "trips": "Trajets partagés",
+            "postTrip": "Publier un trajet",
+            "trip": "Un trajet partagé",
+            "driverMine": "Mon profil de chauffeur",
+            "taxiReviews": "Avis",
+            "taxiDescription": "Présentation",
+            "taxiDriver": "Un chauffeur de taxi",
+            "transporter": "Présentation",
+            "deliveryMan": "Présentation",
+            "servicesCompanies": "Présentation",
+            "about": "À propos",
+            "contact": "Contact",
+            "privacy": "Confidentialité",
+            "terms": "Conditions",
+            "login": "Connexion / inscription",
+            "admin": "Administration",
+            "savedWorkers": "Profils enregistrés",
+            "sendParcel": "Envoyer un colis",
+            "parcelRequests": "Demandes de colis (chauffeurs)"
+        }
     },
     "footer": {
-        "description": "Une plateforme, des possibilités infinies. Découvrez des biens immobiliers, des véhicules, des services professionnels et des solutions du quotidien au même endroit.",
+        "description": "Une seule plateforme pour le quotidien au Maroc : immobilier, véhicules, travailleurs journaliers et taxis aujourd'hui ; transport, livraison et entreprises bientôt.",
         "socialProfile": "Visitez notre profil {{platform}}",
         "explore": "Explorer",
         "ourServices": "Nos services",
@@ -1859,15 +1970,23 @@
             "browseProperties": "Parcourir les biens immobiliers",
             "savedProperties": "Biens immobiliers enregistrés",
             "myPublications": "Mes annonces",
-            "publishAd": "Publier une annonce",
+            "publishAd": "Publier un bien",
             "myProfile": "Mon profil",
             "settings": "Paramètres",
             "sendFeedback": "Envoyer un commentaire",
             "browseRoommates": "Trouver des colocataires",
             "browseEstablishments": "Découvrir les établissements",
-            "findOnMap": "Explorer la carte",
+            "findOnMap": "Biens sur la carte",
             "alerts": "Mes alertes",
-            "publishEstablishment": "Publier un établissement"
+            "publishEstablishment": "Publier un établissement",
+            "myAccount": "Mon compte",
+            "vehiclesMap": "Véhicules sur la carte",
+            "workersMap": "Travailleurs sur la carte",
+            "taxiMap": "Taxis sur la carte",
+            "askTaxi": "Demander un taxi",
+            "publishVehicle": "Publier un véhicule",
+            "publishWorker": "Publier mon profil de travailleur",
+            "publishDriver": "Publier mon profil de chauffeur"
         },
         "services": {
             "realEstate": "Immobilier",
@@ -1877,13 +1996,21 @@
             "furnishedRentals": "Locations meublées",
             "roommates": "Trouver un colocataire",
             "establishments": "Hôtels et établissements",
-            "exploreMap": "Explorer la carte"
+            "exploreMap": "Explorer la carte",
+            "property": "Immobilier",
+            "vehicles": "Véhicules",
+            "dailyWorker": "Travailleur journalier",
+            "taxiDriver": "Chauffeur de taxi",
+            "transporter": "Transporteur",
+            "deliveryMan": "Livreur",
+            "servicesCompanies": "Services et entreprises"
         },
         "location": "Maroc",
         "rightsReserved": "Tous droits réservés.",
         "motto": "Conçu pour faciliter votre quotidien.",
         "madeWithCare": "Fait avec soin ♥",
-        "publishing": "Publication"
+        "publishing": "Publication",
+        "soon": "Bientôt"
     },
     "adminContactActions": {
         "title": "Actions de contact des clients",
@@ -4195,7 +4322,8 @@
             "legendApproximate": "Centre-ville, sans position exacte ({{count}})",
             "approximateNote": "Position approximative (centre-ville)",
             "viewDetails": "Voir les détails",
-            "markerLabel": "Voir {{title}}"
+            "markerLabel": "Voir {{title}}",
+            "emptyArea": "Aucun véhicule dans cette zone. Dessinez une zone plus grande ou effacez-la."
         },
         "alerts": {
             "title": "Alertes véhicules",
@@ -4553,7 +4681,7 @@
             "vehicles": "Véhicules",
             "dailyWorker": "Travailleur journalier",
             "deliveryMan": "Livreur",
-            "driver": "Chauffeur",
+            "driver": "Chauffeur de taxi",
             "servicesCompanies": "Services & entreprises"
         },
         "items": {
@@ -4958,9 +5086,10 @@
         "aboutServicesCompanies": "À propos de Services & Entreprises",
         "aboutDailyWorker": "À propos de Travail journalier",
         "aboutDeliveryMan": "À propos de Livraison",
-        "aboutDriver": "À propos de Chauffeur",
+        "aboutDriver": "À propos de Chauffeur de taxi",
         "aboutAccount": "Barre du haut & mon compte",
-        "myAccount": "Mon compte"
+        "myAccount": "Mon compte",
+        "aboutTransporter": "À propos de Transporteur"
     },
     "aboutServices": {
         "open": "Ouvrir",
@@ -5132,12 +5261,81 @@
         },
         "dailyWorker": {
             "title": "À propos de Travail journalier",
-            "intro": "Des missions à la journée et temporaires, pour ceux qui cherchent du travail et ceux qui ont besoin d'aide.",
-            "soon": "Ce service n'est pas encore disponible. Vous pourrez publier une mission à la journée ou en trouver une près de chez vous, selon vos compétences et vos disponibilités.",
+            "intro": "Des travailleurs pour une journée ou une mission (plombiers, électriciens, peintres, maçons...), un marché du matériel, et des missions pour ceux qui travaillent.",
             "highlights": {
-                "one": "Trouvez du travail à la journée ou temporaire près de chez vous.",
-                "two": "Travaillez selon vos compétences et votre emploi du temps.",
-                "three": "Entrez en contact avec des personnes et entreprises qui cherchent des travailleurs."
+                "one": "Trouvez un travailleur par métier et ville, dans la liste, la recherche ou sur la carte, et appelez-le directement.",
+                "two": "Publiez une mission : les travailleurs du métier et de la ville sont prévenus et vous contactent.",
+                "three": "Travailleurs : publiez votre profil et vos photos de travaux, recevez des missions et des avis ; vendez ou louez votre matériel."
+            },
+            "sidebarSubtitle": "Cliquez sur l'icône casque de la barre principale pour ouvrir la barre latérale Travail journalier. Voici ce que fait chaque entrée.",
+            "entries": {
+                "findWorker": {
+                    "what": "Les travailleurs près de chez vous par métier, avec leur note et leur disponibilité.",
+                    "how": "Choisissez un métier et une ville, ouvrez un travailleur pour voir ses photos et avis, puis appelez-le ou écrivez-lui sur WhatsApp."
+                },
+                "search": {
+                    "what": "Une recherche de travailleurs, avec filtres et résultats sur une carte.",
+                    "how": "Tapez un métier ou un nom et réglez les filtres."
+                },
+                "map": {
+                    "what": "Une carte avec les travailleurs près de chez vous.",
+                    "how": "Déplacez et zoomez sur votre zone, cliquez sur un marqueur pour ouvrir le travailleur."
+                },
+                "external": {
+                    "what": "Des profils de travailleurs trouvés sur d'autres sites.",
+                    "how": "Ouvrez-en un pour le voir sur son site."
+                },
+                "materials": {
+                    "what": "Outils et matériel à vendre ou à louer, et annonces de recherche.",
+                    "how": "Filtrez par catégorie et ville, puis contactez le propriétaire."
+                },
+                "publish": {
+                    "what": "Le formulaire pour publier votre profil de travailleur.",
+                    "how": "Choisissez vos métiers, votre ville, vos disponibilités et ajoutez des photos de vos travaux, puis publiez."
+                },
+                "postJob": {
+                    "what": "Publiez une mission à faire.",
+                    "how": "Indiquez le métier, la ville, la date et décrivez la mission : les travailleurs concernés sont prévenus."
+                },
+                "sellMaterial": {
+                    "what": "Vendez ou louez vos outils et votre matériel.",
+                    "how": "Ajoutez l'article, son prix et des photos, puis publiez."
+                },
+                "wantMaterial": {
+                    "what": "Cherchez le matériel dont vous avez besoin.",
+                    "how": "Dites ce qu'il vous faut : les propriétaires peuvent vous faire une offre."
+                },
+                "mine": {
+                    "what": "Votre profil de travailleur, vos compteurs et vos avis.",
+                    "how": "Modifiez, masquez ou supprimez votre profil et réglez vos alertes de missions."
+                },
+                "jobsForMe": {
+                    "what": "Les missions publiées pour vos métiers et votre ville.",
+                    "how": "Ouvrez une mission et contactez le client."
+                },
+                "myJobs": {
+                    "what": "Les missions que vous avez publiées.",
+                    "how": "Modifiez-les, clôturez-les ou supprimez-les."
+                },
+                "myMaterials": {
+                    "what": "Vos annonces de matériel.",
+                    "how": "Modifiez-les, marquez-les vendues ou louées, et répondez aux demandes."
+                },
+                "reviews": {
+                    "what": "Les travailleurs les mieux notés.",
+                    "how": "Cherchez un travailleur par son nom et ouvrez son profil."
+                },
+                "saved": {
+                    "what": "Les profils de travailleurs enregistrés pour plus tard.",
+                    "how": "Touchez le signet sur la carte ou la page d'un travailleur ; retrouvez-le ici pour le rappeler. Votre propre profil est dans le menu de la barre du haut."
+                }
+            },
+            "menu": {
+                "profile": "Votre profil de travailleur, vos compteurs et avis.",
+                "notification": "Toutes les notifications : missions pour vous, offres sur votre matériel, avis.",
+                "publication": "Votre profil, matériel, annonces de recherche, missions et portfolio sur une page.",
+                "feedback": "Signalez un bug, un problème avec un utilisateur, ou envoyez une idée.",
+                "settings": "Votre compte : profil, mot de passe, téléphone et notifications."
             }
         },
         "deliveryMan": {
@@ -5151,13 +5349,70 @@
             }
         },
         "driver": {
-            "title": "À propos de Chauffeur",
-            "intro": "Des trajets dont vous fixez le prix avec le chauffeur.",
-            "soon": "Ce service n'est pas encore disponible. Vous indiquerez votre point de départ et votre destination, recevrez des offres de chauffeurs et choisirez celle qui vous convient.",
+            "title": "À propos de Chauffeur de taxi",
+            "intro": "Des courses en taxi où le chauffeur propose son prix et vous choisissez, et des trajets partagés de ville à ville.",
             "highlights": {
-                "one": "Indiquez votre point de départ et votre destination.",
-                "two": "Recevez et comparez les offres des chauffeurs.",
-                "three": "Mettez-vous d'accord sur le prix avant le trajet."
+                "one": "Indiquez départ et destination : les chauffeurs de taxi de votre ville (Grand Agadir, Grand Casablanca...) sont prévenus et envoient leur prix.",
+                "two": "Acceptez l'offre qui vous convient, suivez votre taxi sur la carte, puis notez la course.",
+                "three": "Chauffeurs : publiez votre profil, passez en ligne et répondez aux demandes ; publiez des trajets partagés pour remplir votre taxi."
+            },
+            "sidebarSubtitle": "Cliquez sur l'icône taxi de la barre principale pour ouvrir la barre latérale Chauffeur de taxi. Voici ce que fait chaque entrée.",
+            "entries": {
+                "drivers": {
+                    "what": "Les chauffeurs de taxi de votre ville avec leur taxi, leur note et s'ils sont en ligne.",
+                    "how": "Ouvrez un chauffeur pour voir son profil et ses avis, l'appeler ou l'ajouter à vos favoris."
+                },
+                "ask": {
+                    "what": "Le formulaire pour demander un taxi maintenant ou plus tard.",
+                    "how": "Choisissez départ et destination (ou votre position), le nombre de passagers, puis envoyez. Les chauffeurs répondent avec un prix ; acceptez celui qui vous convient."
+                },
+                "myRides": {
+                    "what": "Vos demandes de taxi et vos courses, en cours ou passées.",
+                    "how": "Ouvrez une course pour voir les offres, le chauffeur sur la carte, annuler ou la noter à la fin."
+                },
+                "trips": {
+                    "what": "Les trajets partagés de ville à ville publiés par les chauffeurs de taxi.",
+                    "how": "Filtrez par départ, destination et date, puis réservez vos places."
+                },
+                "requests": {
+                    "what": "Pour les chauffeurs : les demandes des clients de votre zone.",
+                    "how": "Passez en ligne, puis envoyez votre prix sur une demande. Vous êtes prévenu dès qu'un client demande un taxi."
+                },
+                "postTrip": {
+                    "what": "Pour les chauffeurs : publiez un trajet de ville à ville avec des places libres.",
+                    "how": "Choisissez les villes, la date et l'heure, les places et le prix par place, puis publiez."
+                },
+                "myProfile": {
+                    "what": "Votre profil de chauffeur : votre taxi, votre activité, vos trajets et avis.",
+                    "how": "Modifiez votre profil, masquez-le, réglez vos alertes de demandes et voyez vos gains."
+                },
+                "reviews": {
+                    "what": "Les chauffeurs les mieux notés, et les avis que vous avez reçus et donnés.",
+                    "how": "Cherchez un chauffeur par son nom ; l'onglet « Mes avis » montre vos notes en tant que chauffeur et client."
+                },
+                "map": {
+                    "what": "Une carte en direct des taxis en ligne autour de vous (positions approximatives).",
+                    "how": "Utilisez votre position ou une ville, touchez un taxi puis « Demander ce chauffeur » : votre demande va à lui seul."
+                },
+                "favorites": {
+                    "what": "Les chauffeurs enregistrés avec le cœur, ceux en ligne d'abord.",
+                    "how": "Touchez le cœur sur la carte ou la page d'un chauffeur pour l'ajouter ; « Demander ce chauffeur » lui envoie votre demande à lui seul."
+                },
+                "parcel": {
+                    "what": "Envoyer un colis avec un taxi qui va dans cette direction, en ville ou vers une autre ville.",
+                    "how": "Indiquez où le chauffeur le récupère, où il va, ce que c'est et qui le reçoit. Les chauffeurs répondent avec un prix et peuvent vous écrire ; acceptez-en un et suivez le colis jusqu'à la livraison."
+                },
+                "parcelRequests": {
+                    "what": "Pour les chauffeurs : les colis que les clients veulent envoyer avec un taxi qui va dans cette direction.",
+                    "how": "Ouvrez un colis, voyez où le récupérer et où il va, envoyez votre prix ou écrivez au client. Les nouveaux colis sonnent avec leur propre sonnerie ; activez-la ou non dans les réglages d'alertes."
+                }
+            },
+            "menu": {
+                "profile": "Votre profil de chauffeur, votre activité et vos avis.",
+                "notification": "Toutes les notifications : nouvelles demandes, offres sur votre demande, étapes de la course, réservations et avis.",
+                "publication": "Vos trajets partagés, vos demandes de taxi, vos réservations et vos courses effectuées.",
+                "feedback": "Signalez un bug, un problème avec un chauffeur ou un client, ou envoyez une idée.",
+                "settings": "Votre compte : profil, mot de passe, téléphone et notifications."
             }
         },
         "account": {
@@ -5210,6 +5465,16 @@
                 "feedback": "Envoyer une idée, un problème ou un signalement sur toute l'application.",
                 "settings": "Informations personnelles, mot de passe, langue, notifications, réseaux sociaux, profil public.",
                 "help": "Cette page : comment fonctionnent la barre du haut et les menus."
+            }
+        },
+        "transporter": {
+            "title": "À propos de Transporteur",
+            "intro": "Des personnes avec un camion, une camionnette ou un triporteur qui déplacent vos bagages, meubles et marchandises.",
+            "soon": "Ce service n'est pas encore disponible. Vous décrirez quoi déplacer, d'où vers où et quand ; les transporteurs de votre ville enverront leur prix et vous choisirez, comme pour le service Chauffeur de taxi.",
+            "highlights": {
+                "one": "Déplacer bagages, meubles, électroménager ou marchandises, en ville ou de ville à ville.",
+                "two": "Choisir le véhicule adapté : camion, camionnette, pick-up ou triporteur.",
+                "three": "Les transporteurs envoient leur prix ; vous comparez leurs avis et choisissez."
             }
         }
     },
@@ -6346,7 +6611,9 @@
             "myMaterials": "Mon matériel",
             "sellMaterial": "Vendre ou louer du matériel",
             "wantMaterial": "Chercher du matériel",
-            "search": "Recherche"
+            "search": "Recherche",
+            "reviews": "Avis",
+            "saved": "Profils enregistrés"
         },
         "sort": {
             "available": "Disponibles d'abord",
@@ -6598,7 +6865,8 @@
             "viewProfile": "Voir le profil",
             "markerLabel": "Voir {{name}}",
             "legendWorkshops": "Atelier, boutique ou garage ({{count}})",
-            "legendAreas": "Zone approximative ({{count}})"
+            "legendAreas": "Zone approximative ({{count}})",
+            "emptyArea": "Aucun travailleur dans cette zone. Dessinez une zone plus grande ou effacez-la."
         },
         "publications": {
             "error": "Impossible de charger vos publications.",
@@ -6704,6 +6972,23 @@
             "saleAndRent": "Vente ou location",
             "forRent": "À louer",
             "forSale": "À vendre"
+        },
+        "reviewsPage": {
+            "ranked": "{{count}} travailleurs notés, les meilleurs d'abord",
+            "search": "Trouver un travailleur",
+            "subtitle": "Voyez comment plombiers, électriciens, peintres et autres travailleurs sont notés par leurs clients avant de les appeler.",
+            "title": "Avis sur les travailleurs"
+        },
+        "saved": {
+            "add": "Enregistrer ce profil",
+            "count": "{{count}} profils",
+            "emptyText": "Touchez le signet sur la carte ou la page d'un travailleur pour le garder ici : un plombier, un électricien ou un peintre à rappeler.",
+            "emptyTitle": "Aucun profil enregistré",
+            "loadFailed": "Impossible de charger vos profils enregistrés.",
+            "remove": "Retirer des profils enregistrés",
+            "savedShort": "Enregistré",
+            "subtitle": "Les travailleurs enregistrés pour plus tard. Appelez-les quand vous en avez besoin.",
+            "title": "Profils enregistrés"
         }
     },
     "workerExternal": {
@@ -6809,7 +7094,8 @@
         "services": {
             "property": "Immobilier",
             "vehicles": "Véhicules",
-            "workers": "Artisans"
+            "workers": "Artisans",
+            "driver": "Chauffeur de taxi"
         },
         "counts": {
             "properties": "Biens",
@@ -6824,7 +7110,10 @@
             "trades": "Métiers proposés",
             "materials": "Annonces de matériel",
             "wanted": "Annonces de recherche",
-            "portfolio": "Éléments du portfolio"
+            "portfolio": "Éléments du portfolio",
+            "completedRides": "Courses effectuées",
+            "sharedTrips": "Trajets partagés",
+            "rideRequests": "Demandes de taxi"
         },
         "stats": {
             "services": "Services utilisés",
@@ -6898,7 +7187,8 @@
             "market": "Marché du matériel",
             "views": "Pages consultées",
             "contacts": "Appels et WhatsApp",
-            "external": "Autres sites"
+            "external": "Autres sites",
+            "saved": "Profils enregistrés"
         },
         "overview": {
             "title": "Vue d'ensemble des artisans",
@@ -6924,7 +7214,8 @@
             "newJobs": "Demandes de travaux",
             "newResponses": "Artisans intéressés",
             "newPublications": "Matériel et annonces de recherche",
-            "newReviews": "Avis"
+            "newReviews": "Avis",
+            "saves": "Profils enregistrés"
         },
         "funnel": {
             "visitors": "Visiteurs",
@@ -7043,6 +7334,19 @@
             "expired": "Expirée",
             "buy": "Achat",
             "rent": "Location"
+        },
+        "saved": {
+            "byUsers": "{{count}} utilisateurs",
+            "inactive": "Hors ligne",
+            "mostSaved": "Travailleurs les plus enregistrés",
+            "perSaver": "{{value}} profils par utilisateur",
+            "profilesSaved": "Travailleurs différents enregistrés",
+            "savers": "Utilisateurs qui ont enregistré",
+            "saves": "Profils enregistrés",
+            "subtitle": "Profils de travailleurs enregistrés pour plus tard avec le signet : ceux que les clients veulent rappeler.",
+            "title": "Profils enregistrés",
+            "totalNow": "Enregistrés au total",
+            "totalNowHint": "Tous les profils enregistrés aujourd'hui, toutes périodes"
         }
     },
     "searchMap": {
@@ -7059,7 +7363,8 @@
             "confirm": "Confirmer",
             "failed": "Une erreur est survenue. Veuillez réessayer.",
             "keep": "Garder",
-            "later": "Plus tard"
+            "later": "Plus tard",
+            "close": "Fermer"
         },
         "area": {
             "both": "En ville et de ville à ville",
@@ -7084,7 +7389,8 @@
         "card": {
             "ac": "Clim",
             "goesTo": "Va à : {{cities}}",
-            "seats": "{{count}} places"
+            "seats": "{{count}} places",
+            "new": "Nouveau"
         },
         "colors": {
             "beige": "Beige",
@@ -7156,7 +7462,8 @@
             "taxiNumber": "Numéro du taxi",
             "title": "Devenez chauffeur de taxi sur MultiServices",
             "where": "Où je roule",
-            "year": "Année"
+            "year": "Année",
+            "acceptsParcels": "Je transporte aussi des colis (les clients envoient un petit paquet avec moi)"
         },
         "languages": {
             "amazigh": "Amazigh",
@@ -7200,7 +7507,31 @@
             "publicPage": "Voir ma page publique",
             "requestsText": "Passez en ligne et envoyez vos prix.",
             "show": "Afficher mon profil",
-            "tripsText": "Publiez un trajet entre villes et remplissez votre taxi."
+            "tripsText": "Publiez un trajet entre villes et remplissez votre taxi.",
+            "badge": "Chauffeur de taxi · {{city}}",
+            "deleted": "Votre profil de chauffeur est supprimé.",
+            "manage": "Profil de chauffeur",
+            "noProfile": "Pas encore de profil de chauffeur",
+            "shownNotice": "Votre profil est de nouveau visible.",
+            "stats": {
+                "active": "{{count}} en cours",
+                "bookings": "Trajets réservés",
+                "driven": "Courses effectuées",
+                "requests": "Mes demandes de taxi",
+                "reviews": "Avis",
+                "trips": "Trajets partagés",
+                "upcoming": "{{count}} à venir",
+                "views": "Visites de ma page",
+                "favorites": "Chauffeurs favoris"
+            },
+            "tabs": {
+                "bookings": "Trajets réservés ({{count}})",
+                "driven": "Courses effectuées ({{count}})",
+                "requests": "Mes demandes de taxi ({{count}})",
+                "reviews": "Avis ({{count}})",
+                "trips": "Mes trajets partagés ({{count}})",
+                "favorites": "Chauffeurs favoris ({{count}})"
+            }
         },
         "nav": {
             "ask": "Demander un taxi",
@@ -7211,7 +7542,12 @@
             "postTrip": "Publier un trajet",
             "publish": "Publier mon profil de chauffeur",
             "requests": "Demandes de course",
-            "trips": "Trajets partagés"
+            "trips": "Trajets partagés",
+            "reviews": "Avis",
+            "map": "Taxis sur la carte",
+            "favorites": "Mes chauffeurs favoris",
+            "parcel": "Envoyer un colis",
+            "parcelRequests": "Demandes de colis"
         },
         "next": {
             "arrived": "Je suis arrivé au point de départ",
@@ -7241,7 +7577,9 @@
             "waitingLaterHint": "Les chauffeurs de {{city}} ont reçu votre réservation. Les prix apparaissent ici au fur et à mesure.",
             "withdraw": "Retirer",
             "youWereDeclined": "Le client a refusé votre prix.",
-            "yourPrice": "Votre prix pour cette course"
+            "yourPrice": "Votre prix pour cette course",
+            "noDriver": "Aucun chauffeur de taxi de {{city}} n'est encore sur l'application. Gardez la demande ouverte, partagez l'application avec des chauffeurs que vous connaissez ou essayez un trajet partagé.",
+            "reached": "Envoyée à {{count}} chauffeur(s) de taxi"
         },
         "offline": "Hors ligne",
         "online": "En ligne",
@@ -7253,7 +7591,10 @@
             "locating": "Localisation...",
             "myLocation": "Ma position",
             "onMap": "Choisir sur la carte",
-            "pointSet": "Lieu exact choisi"
+            "pointSet": "Lieu exact choisi",
+            "dragHint": "Déplacez l'épingle ou touchez la carte pour corriger l'endroit.",
+            "pin": "Déplacez l'épingle",
+            "tapMap": "Touchez la carte là où vous êtes"
         },
         "rate": {
             "client": "Noter le client",
@@ -7303,7 +7644,11 @@
             "swap": "Inverser départ et destination",
             "title": "Demander un taxi",
             "titleDirect": "Demander une course à {{name}}",
-            "when": "Quand ?"
+            "when": "Quand ?",
+            "askAll": "Demander à tous les chauffeurs",
+            "directHint": "Seul {{name}} reçoit cette demande.",
+            "laterHint2": "Les chauffeurs envoient leur prix et peuvent vous écrire jusqu'à 15 minutes avant. Le chauffeur choisi confirme à l'avance, et vous recevez tous les deux un rappel.",
+            "submitHint2": "Les chauffeurs vous envoient leur prix et peuvent vous écrire. Leur téléphone n'apparaît qu'après avoir accepté une offre."
         },
         "requestStatus": {
             "accepted": "Chauffeur choisi",
@@ -7336,11 +7681,34 @@
             "toggle": "En ligne",
             "youAreOffline": "Vous êtes hors ligne",
             "youAreOnline": "Vous êtes en ligne",
-            "yourPrice": "Votre prix : {{price}}"
+            "yourPrice": "Votre prix : {{price}}",
+            "approxPickup": "Point de départ exact non indiqué",
+            "listView": "Liste",
+            "mapHint": "Numéros verts : où attendent les clients (même ordre que la liste). En pointillés : seule la ville est connue. Bleu : vous.",
+            "mapView": "Carte",
+            "openRequest": "Ouvrir",
+            "you": "Vous",
+            "kinds": {
+                "all": "Toutes",
+                "now": "Maintenant",
+                "parcel": "Colis",
+                "scheduled": "Réservées"
+            }
         },
         "reviews": {
             "count": "{{count}} avis",
-            "none": "Aucun avis pour l'instant."
+            "none": "Aucun avis pour l'instant.",
+            "asClient": "En tant que client",
+            "asDriver": "En tant que chauffeur de taxi",
+            "given": "Notes que j'ai données",
+            "loadFailed": "Impossible de charger vos avis.",
+            "noneGiven": "Vous n'avez encore noté personne.",
+            "ranked": "{{count}} chauffeurs de taxi notés, les meilleurs d'abord",
+            "search": "Trouver un chauffeur de taxi",
+            "subtitle": "Les chauffeurs de taxi notés par leurs clients après chaque course. Choisissez un chauffeur de confiance.",
+            "tabBest": "Meilleurs chauffeurs",
+            "tabMine": "Mes avis",
+            "title": "Avis taxi"
         },
         "ride": {
             "askAgain": "Redemander",
@@ -7386,7 +7754,7 @@
             "started": "Dans le taxi"
         },
         "topbar": {
-            "title": "Taxi"
+            "title": "Chauffeur de taxi"
         },
         "trips": {
             "badge": "Trajet partagé",
@@ -7458,7 +7826,529 @@
             "title": "Trajets partagés entre villes",
             "to": "Vers",
             "total": "Total : {{price}}",
-            "youJoined": "Vous avez réservé {{count}} place(s)"
+            "youJoined": "Vous avez réservé {{count}} place(s)",
+            "meetingMapHint": "Les voyageurs voient cet endroit sur une carte. Touchez la carte ou déplacez l'épingle.",
+            "meetingOnMap": "Point de rendez-vous sur la carte",
+            "tapMeeting": "Touchez la carte au point de rendez-vous"
+        },
+        "alertSettings": {
+            "allow": "Autoriser les notifications",
+            "allowed": "Autorisées",
+            "blocked": "Bloquées dans les réglages du navigateur",
+            "close": "Fermer",
+            "failed": "Impossible d'enregistrer vos réglages d'alerte.",
+            "notReady": "Activez le son et les notifications de cet appareil pour ne jamais manquer un client.",
+            "open": "Réglages",
+            "ready": "Cet appareil sonne et affiche une notification pour chaque nouvelle demande.",
+            "sms": "SMS pour chaque nouvelle demande",
+            "smsHint": "Envoyé seulement si aucun message WhatsApp n'a été envoyé. Au plus un toutes les 5 minutes.",
+            "smsOff": "Indisponible pour le moment (numéro de téléphone vérifié nécessaire).",
+            "sound": "Son et vibration sur cet appareil",
+            "system": "Notifications de cet appareil",
+            "systemHint": "Affichées même quand l'application est en arrière-plan (navigateur ouvert).",
+            "test": "Tester le son",
+            "title": "Alertes de demandes",
+            "unsupported": "Indisponible sur ce navigateur",
+            "whatsapp": "Message WhatsApp pour chaque nouvelle demande",
+            "whatsappHint": "Utile quand l'application est fermée. Au plus un message toutes les 5 minutes.",
+            "whatsappOff": "Nécessite un numéro WhatsApp vérifié (Paramètres).",
+            "acceptsParcels": "Je transporte des colis",
+            "acceptsParcelsHint": "Les clients de votre ville envoient un colis avec un taxi qui va dans cette direction. Désactivé : vous ne recevez pas les demandes de colis.",
+            "parcelAlerts": "Notification et sonnerie pour les colis",
+            "parcelAlertsHint": "Une sonnerie à part, différente des demandes de course. Désactivé : les colis restent dans votre liste, sans alerte.",
+            "parcelsTitle": "Demandes de colis",
+            "testParcel": "Tester la sonnerie colis"
+        },
+        "alerts": {
+            "arrived": "Votre taxi est là !",
+            "completed": "Course terminée : notez votre chauffeur",
+            "newOffer": "Nouveau prix pour votre demande de taxi",
+            "newRequest": "Nouvelle demande de taxi : envoyez votre prix",
+            "offerAccepted": "Votre prix a été accepté ! Allez chez le client.",
+            "offerDeclined": "Le client a refusé votre prix.",
+            "onTheWay": "Votre taxi est en route",
+            "requestCancelled": "Une course a été annulée.",
+            "requestClosed": "Le client a choisi un autre chauffeur.",
+            "requestExpired": "Aucun taxi accepté à temps : vous pouvez redemander.",
+            "see": "Voir",
+            "title": "MultiServices Taxi",
+            "tripJoined": "Un voyageur a rejoint votre trajet partagé",
+            "tripLeft": "Un voyageur a quitté votre trajet partagé",
+            "tripUpdate": "Un de vos trajets partagés a changé",
+            "driverNear": "Votre taxi est à moins de 500 m : préparez-vous !",
+            "newParcel": "Nouveau colis à transporter : envoyez votre prix",
+            "newBooking": "Nouvelle course réservée : envoyez votre prix"
+        },
+        "favorites": {
+            "add": "Ajouter à mes favoris",
+            "askOne": "Ou demandez à l'un de vos chauffeurs favoris :",
+            "filter": "Mes favoris",
+            "remove": "Retirer de mes favoris",
+            "count": "{{count}} chauffeurs",
+            "emptyText": "Touchez le cœur sur un chauffeur que vous avez apprécié : vous le retrouverez ici et pourrez le demander directement la prochaine fois.",
+            "emptyTitle": "Pas encore de chauffeur favori",
+            "find": "Trouver des chauffeurs",
+            "loadFailed": "Impossible de charger vos chauffeurs favoris.",
+            "subtitle": "Les chauffeurs que vous avez enregistrés avec le cœur. Demandez l'un d'eux directement : la demande va à lui seul.",
+            "title": "Mes chauffeurs favoris"
+        },
+        "live": {
+            "denied": "Position bloquée : autorisez la localisation pour ce site afin que le client puisse vous suivre",
+            "on": "Position en direct",
+            "sharing": "Votre position est partagée avec le client",
+            "sharingWaiting": "Récupération de votre position…",
+            "taxi": "Votre taxi",
+            "title": "Suivez votre taxi",
+            "toDestination": "{{km}} km jusqu'à la destination · ≈ {{min}} min",
+            "toPickup": "À {{km}} km de vous · ≈ {{min}} min",
+            "unavailable": "Position indisponible sur cet appareil",
+            "waiting": "En attente de la position du chauffeur…"
+        },
+        "stats": {
+            "accepted": "Prix acceptés",
+            "averagePrice": "Course moyenne",
+            "cancelled": "Courses que j'ai annulées",
+            "chart": "Gains des 14 derniers jours",
+            "month": "30 derniers jours",
+            "note": "Calculé avec les prix des courses terminées dans l'application (et vos trajets partagés). Payé en espèces : l'application ne prend pas de commission.",
+            "rating": "Note",
+            "sent": "{{count}} prix envoyés",
+            "title": "Mon activité",
+            "today": "Aujourd'hui",
+            "total": "Depuis le début",
+            "trips": "{{count}} trajets partagés",
+            "week": "7 derniers jours"
+        },
+        "publications": {
+            "error": "Impossible de charger vos publications.",
+            "manage": "Gérer mon profil",
+            "subtitle": "Vos trajets partagés, vos demandes de taxi et les courses que vous avez effectuées."
+        },
+        "reviewsCount": "{{count}} avis",
+        "map": {
+            "about": "À environ {{km}} km de vous",
+            "ask": "Demander",
+            "askAll": "Demander un taxi : les chauffeurs de votre ville sont prévenus",
+            "count": "{{count}} en ligne",
+            "listTitle": "Les plus proches d'abord",
+            "loadFailed": "Impossible de charger les taxis autour de vous.",
+            "locateFailed": "Votre position n'est pas disponible : autorisez la localisation dans votre navigateur ou choisissez une ville.",
+            "none": "Aucun taxi en ligne ici pour le moment.",
+            "orCity": "Ou choisissez une ville",
+            "privacy": "Les positions sont approximatives (environ 1 km) pour protéger les chauffeurs. Seuls les chauffeurs en ligne ayant partagé leur position apparaissent.",
+            "profile": "Voir son profil",
+            "refresh": "Actualiser",
+            "subtitle": "Les chauffeurs de taxi en ligne près de vous, en direct. Touchez un taxi pour demander ce chauffeur directement.",
+            "title": "Taxis autour de vous",
+            "updated": "Mis à jour à {{time}}"
+        },
+        "report": {
+            "client": "Signaler ce client",
+            "clientTitle": "Signaler {{name}}",
+            "close": "Fermer",
+            "comment": "Détails (facultatif)",
+            "driver": "Signaler ce chauffeur",
+            "driverTitle": "Signaler {{name}}",
+            "failed": "Impossible d'envoyer votre signalement.",
+            "intro": "Que s'est-il passé ? La personne ne saura pas qui l'a signalée.",
+            "send": "Envoyer le signalement",
+            "sent": "Merci. Notre équipe vérifie chaque signalement et peut bloquer la personne du service Taxi.",
+            "sentShort": "Signalé",
+            "theClient": "le client",
+            "theDriver": "le chauffeur",
+            "reasons": {
+                "dangerousDriving": "Conduite dangereuse",
+                "rude": "Impoli ou agressif",
+                "overcharged": "A demandé plus que le prix convenu",
+                "noShow": "N'est pas venu",
+                "carCondition": "Taxi en mauvais état ou différent de celui affiché",
+                "harassment": "Harcèlement ou comportement inapproprié",
+                "fakeProfile": "Faux profil ou pas chauffeur de taxi",
+                "didNotPay": "N'a pas payé",
+                "fakeRequest": "Fausse demande",
+                "other": "Autre chose"
+            }
+        },
+        "booking": {
+            "booked": "Réservé",
+            "confirm": "Je serai là",
+            "confirmAsk": "Réservé pour le {{date}} : confirmez à votre client que vous serez là.",
+            "confirmed": "Confirmé par le chauffeur",
+            "confirmedText": "Votre chauffeur a confirmé qu'il sera là le {{date}}.",
+            "notConfirmed": "En attente de la confirmation du chauffeur",
+            "waitingText": "Réservé pour le {{date}}. Votre chauffeur confirmera avant ; vous recevrez tous les deux un rappel 30 minutes avant.",
+            "youConfirmed": "Vous avez confirmé cette réservation. Soyez là le {{date}}."
+        },
+        "chat": {
+            "empty": "Aucun message. Parlez du prix, de l'heure ou du lieu de rendez-vous.",
+            "failed": "Impossible d'envoyer votre message.",
+            "otherDrivers": "Chauffeurs qui vous ont écrit",
+            "placeholder": "Écrire un message…",
+            "send": "Envoyer",
+            "with": "Messages avec {{name}}",
+            "withClient": "Discuter avec le client",
+            "write": "Messages"
+        },
+        "parcel": {
+            "collectAt": "Récupérer le colis à",
+            "deliverTo": "Livrer à",
+            "description": "Qu'envoyez-vous ?",
+            "descriptionPlaceholder": "ex. des papiers dans une enveloppe, un sac de vêtements, des clés",
+            "fragile": "Fragile, à manipuler avec soin",
+            "fragileShort": "Fragile",
+            "from": "Où le chauffeur récupère le colis",
+            "fromHint": "Le lieu exact : rue, boutique, immeuble... ou un repère sur la carte.",
+            "modeParcel": "Envoyer un colis",
+            "modeRide": "Une course pour moi",
+            "pickupNote": "Où exactement le récupérer (facultatif)",
+            "pickupNotePlaceholder": "ex. la pharmacie à côté de la mosquée, demander Ahmed",
+            "pickupNoteShort": "Où le récupérer :",
+            "recipient": "Destinataire :",
+            "recipientName": "Qui le reçoit",
+            "recipientPhone": "Téléphone du destinataire",
+            "recipientPhoneHint": "Visible uniquement par le chauffeur choisi.",
+            "route": "D'où à où",
+            "rules": "Pas d'argent, d'objets de valeur, de médicaments ni d'objets interdits. Le chauffeur peut regarder le colis avant de le prendre.",
+            "section": "Le colis",
+            "size": "Taille",
+            "sizes": {
+                "large": "Grand (grand carton, dans le coffre)",
+                "medium": "Moyen (un sac)",
+                "small": "Petit (enveloppe, petite boîte)"
+            },
+            "sizeShort": {
+                "small": "Petit colis",
+                "medium": "Colis moyen",
+                "large": "Grand colis"
+            },
+            "submit": "Trouver un chauffeur",
+            "subtitle": "Un taxi qui va dans cette direction transporte votre colis, dans votre ville ou vers une autre ville. Indiquez où le chauffeur le récupère et qui le reçoit ; les chauffeurs répondent avec leur prix.",
+            "title": "Envoyer un colis",
+            "titleClient": "Votre colis",
+            "titleDirect": "Envoyer un colis avec {{name}}",
+            "titleDriver": "Colis à transporter",
+            "to": "Où va le colis"
+        },
+        "parcelSteps": {
+            "accepted": "Chauffeur choisi",
+            "onTheWay": "En route pour le colis",
+            "arrived": "Au lieu de retrait",
+            "started": "Colis récupéré",
+            "completed": "Livré",
+            "cancelled": "Annulé"
+        },
+        "parcelNext": {
+            "onTheWay": "J'arrive pour le colis",
+            "arrived": "Je suis au lieu de retrait",
+            "started": "J'ai le colis",
+            "completed": "Colis livré"
+        },
+        "parcels": {
+            "current": "Colis que je transporte",
+            "empty": "Aucun colis en attente pour le moment",
+            "emptyHistory": "Aucun colis transporté pour l'instant.",
+            "newOne": "Nouvelle demande de colis !",
+            "off": "Vous ne transportez pas de colis : activez « Je transporte des colis » dans les réglages d'alertes ci-dessous pour les recevoir.",
+            "open": "Colis en attente d'un chauffeur ({{count}})",
+            "subtitle": "Les clients envoient un colis avec un taxi qui va dans cette direction, dans votre ville ou vers une autre ville. Envoyez votre prix ; le client choisit.",
+            "tabHistory": "Historique de mes colis",
+            "tabNow": "Colis et livraisons en cours",
+            "title": "Demandes de colis"
         }
+    },
+    "mapArea": {
+        "cancel": "Annuler",
+        "clear": "Effacer la zone",
+        "distance": "Distance",
+        "draw": "Dessiner une zone",
+        "drawHint": "Appuyez et dessinez autour de l'endroit voulu, puis relâchez.",
+        "locationDenied": "Autorisez la localisation dans votre navigateur pour chercher près de vous.",
+        "nearMe": "Près de moi",
+        "nearMeKm": "Près de moi · {{km}} km",
+        "noGeolocation": "Votre navigateur ne peut pas donner votre position.",
+        "redraw": "Redessiner",
+        "withinKm": "Dans un rayon de {{km}} km"
+    },
+    "taxiAdmin": {
+        "alreadyBlocked": "Bloqué",
+        "asClient": "En tant que client",
+        "asDriver": "En tant que chauffeur",
+        "block": "Bloquer",
+        "blockClient": "Bloquer ce client",
+        "blockDriver": "Bloquer ce chauffeur",
+        "blockFailed": "Impossible de bloquer cette personne.",
+        "blockTitle": "Bloquer du service Taxi",
+        "blocked": "Bloqué du service Taxi.",
+        "blockedBy": "par {{name}}",
+        "blockedClient": "Bloqué comme client",
+        "blockedDriver": "Bloqué comme chauffeur",
+        "by": "Par",
+        "clientEffect": "Il ne peut plus demander de taxi ni réserver un trajet partagé ; ses demandes en cours sont annulées.",
+        "close": "Fermer",
+        "dismiss": "Rejeter",
+        "driverEffect": "Son profil de chauffeur est masqué et bloqué, ses prix sont retirés et ses trajets partagés à venir sont annulés.",
+        "findHint": "Nom, e-mail ou téléphone",
+        "findTitle": "Bloquer quelqu'un",
+        "hasDriverProfile": "Chauffeur de taxi · {{city}}",
+        "loadFailed": "Impossible de charger.",
+        "navItem": "Signalements et blocages",
+        "noBlock": "Personne n'est bloqué.",
+        "noReport": "Aucun signalement ici.",
+        "nobody": "Personne trouvée.",
+        "note": "Note de l'équipe",
+        "reason": "Motif (pour l'équipe)",
+        "reopen": "Rouvrir",
+        "reported": "Signalé",
+        "reportedClient": "Concerne un client",
+        "reportedDriver": "Concerne un chauffeur",
+        "resolve": "Traité",
+        "ride": "Course {{id}}",
+        "saveFailed": "Impossible d'enregistrer.",
+        "subtitle": "Ce que les utilisateurs signalent sur les chauffeurs et les clients, et qui est bloqué du service Taxi.",
+        "tabBlocks": "Bloqués",
+        "tabReports": "Signalements",
+        "times": "Signalé {{count}} fois",
+        "title": "Signalements et blocages Taxi",
+        "trip": "Trajet partagé",
+        "unblock": "Débloquer",
+        "unblockHint": "Un chauffeur débloqué retrouve son profil masqué : il le rend visible depuis Mon profil.",
+        "status": {
+            "open": "Ouverts",
+            "resolved": "Traités",
+            "dismissed": "Rejetés",
+            "all": "Tous"
+        }
+    },
+    "taxiStats": {
+        "acceptRate": "Demandes avec un taxi",
+        "byCityChart": "Demandes par ville",
+        "cityTable": "Courses par ville",
+        "hours": "Quand les clients demandent un taxi",
+        "kpis": {
+            "blocked": "{{count}} bloqués · {{reports}} signalements ouverts",
+            "completed": "Courses terminées",
+            "onlineNow": "Chauffeurs en ligne",
+            "requests": "Demandes de taxi",
+            "unmet": "Sans taxi à temps",
+            "noDriver": "Aucun chauffeur dans la ville",
+            "cancelled": "Annulées",
+            "offers": "Prix envoyés par les chauffeurs",
+            "newDrivers": "Nouveaux profils de chauffeurs",
+            "sharedTrips": "Trajets partagés publiés",
+            "reports": "Signalements",
+            "favorites": "Chauffeurs ajoutés aux favoris",
+            "messages": "Messages",
+            "parcels": "Demandes de colis",
+            "scheduled": "Courses réservées"
+        },
+        "noData": "Aucune demande de taxi sur cette période.",
+        "noDriverRate": "Aucun chauffeur dans la ville",
+        "noRoutes": "Aucune demande entre villes.",
+        "noUnmet": "Chaque demande a trouvé un taxi.",
+        "note": "« Sans taxi à temps » : la demande a expiré sans prix accepté. « Aucun chauffeur dans la ville » : aucun chauffeur de cette zone n'est sur l'application. Places réservées en trajets partagés : {{seats}}.",
+        "offersPerRequest": "{{count}} prix par demande en moyenne",
+        "other": "Autres",
+        "overview": "Vue d'ensemble",
+        "overviewHint": "Les demandes de la période et ce qu'elles sont devenues.",
+        "prices": {
+            "average": "prix moyen accepté · {{count}} courses",
+            "city": "En ville",
+            "intercity": "De ville à ville",
+            "max": "Le plus haut",
+            "min": "Le plus bas",
+            "perKm": "Par km",
+            "title": "Prix acceptés",
+            "subtitle": "Les prix acceptés par les clients : en ville, entre villes et colis, par ville.",
+            "byCity": "Prix moyen par ville",
+            "compared": "Demandes avec plusieurs prix",
+            "offersWhenCompared": "Prix par demande comparée",
+            "parcel": "Colis",
+            "spread": "Écart entre les prix",
+            "spreadHint": "prix le plus haut moins le plus bas, en moyenne"
+        },
+        "rates": "Comment finissent les demandes",
+        "routeLine": "{{count}} avec un taxi",
+        "routes": "Trajets entre villes demandés",
+        "subtitle": "Demandes de taxi, prix, courses par ville et la demande restée sans taxi.",
+        "table": {
+            "city": "Ville",
+            "completed": "Terminées",
+            "drivers": "Chauffeurs (en ligne)",
+            "price": "Prix moyen",
+            "requests": "Demandes",
+            "unmet": "Sans taxi",
+            "unmetRate": "% sans taxi"
+        },
+        "title": "Statistiques Taxi",
+        "trend": "Demandes, courses et demande non satisfaite",
+        "unmetCities": "Où les clients attendent en vain",
+        "unmetCitiesHint": "Villes qui ont besoin de plus de chauffeurs sur l'application.",
+        "unmetLine": "{{requests}} demandes · {{drivers}} chauffeurs ({{online}} en ligne)",
+        "unmetRate": "Sans taxi à temps",
+        "unmetShort": "Sans réponse",
+        "status": {
+            "completed": "Terminées",
+            "acceptedNotFinished": "Acceptées, non terminées",
+            "expired": "Sans taxi à temps",
+            "cancelled": "Annulées"
+        },
+        "chat": {
+            "acceptRate": "Demandes avec messages qui ont trouvé un chauffeur",
+            "conversations": "Conversations",
+            "effect": "Discuter aide-t-il ?",
+            "perConversation": "{{value}} messages chacune",
+            "requestsLine": "{{count}} demandes avec messages, {{accepted}} ont trouvé un chauffeur.",
+            "subtitle": "Clients et chauffeurs qui discutent avant la course, et les chauffeurs que les clients gardent.",
+            "title": "Messages et chauffeurs favoris",
+            "trend": "Messages dans le temps"
+        },
+        "favorites": {
+            "hidden": "Profil masqué",
+            "most": "Chauffeurs les plus favoris",
+            "none": "Aucun chauffeur ajouté aux favoris sur cette période.",
+            "savers": "Clients avec favoris",
+            "total": "{{count}} favoris au total",
+            "summary": "favoris au total · {{savers}} clients ont ajouté {{drivers}} chauffeurs sur la période",
+            "title": "Chauffeurs favoris"
+        },
+        "parcels": {
+            "acceptRate": "Colis avec un chauffeur",
+            "acceptedLine": "{{count}} avec un chauffeur",
+            "averagePrice": "Prix moyen",
+            "delivered": "Colis livrés",
+            "fragileLine": "{{count}} fragiles",
+            "intercity": "Vers une autre ville",
+            "none": "Aucun colis sur cette période.",
+            "routeLine": "{{count}} avec un chauffeur",
+            "routes": "Où vont les colis",
+            "sizes": "Tailles des colis",
+            "subtitle": "Clients qui envoient un colis avec un taxi allant dans cette direction, en ville ou vers une autre ville.",
+            "title": "Colis par taxi",
+            "trend": "Demandes de colis dans le temps",
+            "deliveredRate": "Livrés (parmi ceux avec chauffeur)",
+            "rates": "Ce que deviennent les colis",
+            "unmetRate": "Pas de chauffeur à temps"
+        },
+        "scheduled": {
+            "acceptRate": "Réservations avec un chauffeur",
+            "completed": "Courses réservées terminées",
+            "confirmRate": "Confirmées par le chauffeur",
+            "confirmed": "Confirmées par le chauffeur",
+            "confirmedLine": "sur {{count}} avec un chauffeur",
+            "driverCancelled": "{{count}} annulées par le chauffeur",
+            "hours": "{{value}} h",
+            "hoursChart": "Réservées pour quelle heure",
+            "lead": "Réservées à l'avance",
+            "rates": "Réservations",
+            "subtitle": "Aéroport, gare, tôt le matin : courses réservées à l'avance, confirmées par le chauffeur.",
+            "title": "Courses réservées",
+            "none": "Aucune réservation sur cette période.",
+            "places": "Où vont les courses réservées",
+            "trend": "Réservations dans le temps",
+            "unmetRate": "Aucun chauffeur pour la réservation"
+        },
+        "subtitle2": "Demandes de taxi, colis, réservations, prix, villes et chauffeurs : ce que les clients demandent et ce qu'ils trouvent.",
+        "tabs": {
+            "overview": "Vue d'ensemble",
+            "demand": "Demande par ville",
+            "prices": "Prix",
+            "parcels": "Colis",
+            "scheduled": "Courses réservées",
+            "community": "Messages et favoris",
+            "drivers": "Chauffeurs"
+        },
+        "overviewTab": {
+            "title": "Vue d'ensemble taxi",
+            "subtitle": "Demandes, courses, colis et réservations de la période, et les chauffeurs en ligne.",
+            "funnel": "De la demande à la course",
+            "mix": "Ce que demandent les clients",
+            "seats": "Places réservées (trajets partagés)",
+            "trend": "Demandes, courses, colis et réservations"
+        },
+        "funnel": {
+            "requests": "Demandes",
+            "accepted": "Chauffeur choisi",
+            "completed": "Terminées"
+        },
+        "mix": {
+            "rideNow": "Courses immédiates",
+            "scheduled": "Courses réservées",
+            "parcels": "Colis"
+        },
+        "offersPerRequestShort": "Prix par demande",
+        "demand": {
+            "title": "Demande par ville",
+            "subtitle": "Où les clients demandent un taxi, où aucun taxi ne répond, et les trajets entre villes.",
+            "kinds": "En ville ou vers une autre ville"
+        },
+        "community": {
+            "ratingLine": "Chauffeurs {{drivers}} · clients {{clients}}",
+            "reviews": "Notes données"
+        },
+        "drivers": {
+            "title": "Chauffeurs de taxi",
+            "subtitle": "Nouveaux chauffeurs, qui est en ligne, où ils roulent et les plus actifs.",
+            "active": "Chauffeurs publiés",
+            "answering": "Chauffeurs ayant envoyé des prix",
+            "areas": "Où travaillent les chauffeurs",
+            "none": "Aucune course prise sur cette période.",
+            "note": "Gains : prix des courses terminées sur la période (payés au chauffeur en espèces).",
+            "offerAcceptRate": "Prix acceptés par les clients",
+            "offersLine": "{{count}} prix envoyés",
+            "onlineRate": "En ligne maintenant",
+            "parcelRate": "Transportent des colis",
+            "photoRate": "Avec photos du taxi",
+            "profiles": "Profils des chauffeurs",
+            "top": "Chauffeurs les plus actifs",
+            "topLine": "{{completed}} terminées · {{parcels}} colis · {{earnings}} MAD",
+            "totalLine": "{{count}} profils au total",
+            "trend": "Nouveaux profils de chauffeurs dans le temps"
+        }
+    },
+    "mainSidebar": {
+        "main": "MultiServices",
+        "property": "Immobilier",
+        "vehicles": "Véhicules",
+        "daily-worker": "Travailleur journalier",
+        "driver": "Chauffeur de taxi",
+        "transporter": "Transporteur",
+        "delivery-man": "Livreur",
+        "services-companies": "Services et entreprises"
+    },
+    "transporter": {
+        "sidebar": {
+            "description": "Description"
+        },
+        "brand": "MultiServices / Transporteur",
+        "soon": "Bientôt disponible",
+        "heroTitle": "Vos bagages et marchandises, d'un endroit à l'autre",
+        "heroDescription": "Un déménagement, un canapé à ramener, des marchandises pour votre magasin ou des bagages à la gare : trouvez près de chez vous quelqu'un avec un camion, une camionnette ou un triporteur, et choisissez le prix qui vous convient.",
+        "sectionTitle": "Ce que vous pourrez faire",
+        "features": {
+            "moving": {
+                "title": "Déménagement et meubles",
+                "description": "Déménager ou déplacer quelques meubles, avec ou sans aide pour porter."
+            },
+            "vehicles": {
+                "title": "Camion, camionnette ou pick-up",
+                "description": "Choisissez la taille qu'il vous faut, de la petite camionnette au camion."
+            },
+            "cityToCity": {
+                "title": "En ville ou entre villes",
+                "description": "Dans votre ville, ou vers une autre ville du Maroc."
+            },
+            "goods": {
+                "title": "Marchandises et bagages",
+                "description": "Marchandises de magasin, matériaux, sacs et cartons, emmenés où vous voulez."
+            },
+            "triporteur": {
+                "title": "Triporteur pour les petits trajets",
+                "description": "Un triporteur pour les petites charges dans le quartier, rapide et pas cher."
+            }
+        },
+        "meanwhileTitle": "En attendant",
+        "meanwhileText": "Pour une petite charge, un chauffeur de taxi peut vous emmener avec vos bagages, et le service Travailleur journalier propose des personnes pour vous aider à porter.",
+        "sharedTrips": "Voir les trajets partagés",
+        "dailyWorker": "Trouver un travailleur"
     }
 }

@@ -8,6 +8,7 @@ import {
     CarFront,
     HardHat,
     CarTaxiFront,
+    Truck,
     Building2,
     ShieldCheck,
 } from "lucide-react";
@@ -66,10 +67,18 @@ const services = [
     },
     {
         id: "driver",
-        label: "Driver",
+        label: "Taxi Driver",
         path: "/driver",
         icon: CarTaxiFront,
         paths: ["/driver"],
+    },
+    {
+        // Coming soon: luggage and goods moved by truck, van or triporteur.
+        id: "transporter",
+        label: "Transporter",
+        path: "/transporter/description",
+        icon: Truck,
+        paths: ["/transporter"],
     },
     {
         id: "delivery-man",
@@ -154,13 +163,14 @@ export default function MainSideBar() {
                 {services.map((service) => {
                     const Icon = service.icon;
                     const active = isServiceActive(service);
+                    const label = t(`mainSidebar.${service.id}`, service.label);
 
                     return (
                         <button
                             key={service.id}
                             type="button"
-                            title={service.label}
-                            aria-label={service.label}
+                            title={label}
+                            aria-label={label}
                             aria-current={active ? "page" : undefined}
                             onClick={() => navigate(service.path)}
                             className={`
@@ -201,7 +211,7 @@ export default function MainSideBar() {
                                     md:block
                                 "
                             >
-                                {service.label}
+                                {label}
                             </span>
                         </button>
                     );

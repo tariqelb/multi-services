@@ -24,6 +24,7 @@ const driverProfileSchema = new mongoose.Schema(
         serviceArea: { type: String, enum: SERVICE_AREAS, default: "city", index: true },
         // Cities he drives to from his city (intercity / both).
         intercityCities: { type: [String], default: [] },
+        acceptsParcels: { type: Boolean, default: true }, // receives "send a parcel" requests
 
         // Taxi
         taxiNumber: { type: String, default: "", trim: true }, // number painted on the taxi
@@ -45,7 +46,17 @@ const driverProfileSchema = new mongoose.Schema(
         location: { type: pointSchema, default: () => ({}) },
         locationUpdatedAt: { type: Date, default: null },
 
-        status: { type: String, enum: ["active", "hidden"], default: "active", index: true },
+        // How the driver is alerted of new ride requests, besides the app
+        // notification: sound on this device, WhatsApp, SMS (when available).
+        alerts: {
+            sound: { type: Boolean, default: true },
+            whatsapp: { type: Boolean, default: false },
+            sms: { type: Boolean, default: false },
+            parcels: { type: Boolean, default: true }, // notification + ring tone for parcel requests
+        },
+        lastExternalAlertAt: { type: Date, default: null }, // last WhatsApp / SMS alert (not more than one per few minutes)
+
+        status: { type: String, enum: ["active", "hidden", "blocked"], default: "active", index: true }, // "blocked": by an admin (see TaxiBlock)
         completedRides: { type: Number, default: 0 },
         views: { type: Number, default: 0 },
         searchText: { type: String, default: "" },
