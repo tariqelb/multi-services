@@ -44,6 +44,7 @@ import { PART_CATEGORY_STYLES, compatibilityLabel } from "./sparePartOptions";
 import VisitProfileButton from "../../../Components/Profile/VisitProfileButton";
 import { trackVehicleContact, trackVehicleView } from "../statsTracking";
 import { useFlashState, useGoBack } from "../../../Components/navigation/navHistory";
+import DealButton from "../../../Components/Reviews/DealButton";
 
 const waLink = (number) => `https://wa.me/${String(number).replace(/\D/g, "")}`;
 const yes = (t, value) => (value ? t("vehiclesApp.details.yes", "Yes") : null);
@@ -325,6 +326,9 @@ function SparePartDetails({ id }) {
                 ) : null}
 
                 {!part.isOwner && (part.contactHidden || !contact) && <SavePartButton part={part} sx={{ mt: 2 }} />}
+
+                {/* Bought it: the seller confirms, then both can leave a verified review. */}
+                {!part.isOwner && publisherId && <DealButton service="vehicles" itemType="part" itemId={part._id} kind="sale" ownerId={publisherId} ownerName={publisherName} sx={{ mt: 2 }} />}
 
                 {part.isOwner && (
                     <Button fullWidth sx={{ mt: 2 }} variant="outlined" startIcon={<EditRoundedIcon />} onClick={() => navigate(`/vehicles/parts/${part._id}/edit`)}>

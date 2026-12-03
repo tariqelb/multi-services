@@ -19,6 +19,8 @@ import PublicVisibilitySettings from "./PublicVisibilitySettings";
 import SocialLinksSettings from "./SocialLinksSettings";
 // Taxi drivers only: ride and parcel request alerts (ring tones, WhatsApp, SMS).
 import AlertSettings from "../../Apps/Driver/Components/AlertSettings";
+// Transporters only: new transport request alerts (ring tone, WhatsApp).
+import TransporterAlertSettings from "../../Apps/Transporter/Components/TransporterAlertSettings";
 
 const emptyProfile = {
     firstName: "",
@@ -693,6 +695,8 @@ export default function SettingsPage() {
                 />
 
                 <AlertSettings hideWithoutProfile defaultOpen sx={{ mb: 0 }} />
+
+                <TransporterAlertSettings />
 
                 {/* What visitors see on my public profiles */}
                 <PublicVisibilitySettings />

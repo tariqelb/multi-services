@@ -23,6 +23,7 @@ import SettingsOutlined from "@mui/icons-material/SettingsOutlined";
 import NotificationsOutlined from "@mui/icons-material/NotificationsOutlined";
 import ArrowForwardRounded from "@mui/icons-material/ArrowForwardRounded";
 import StarRounded from "@mui/icons-material/StarRounded";
+import LocalShippingOutlined from "@mui/icons-material/LocalShippingOutlined";
 
 import axiosInstance from "../../api/axiosInstance";
 import { pagePaddingSx } from "../ui/PageContainer";
@@ -110,6 +111,23 @@ const ACCOUNT_SERVICES = [
             ["account.counts.completedRides", "Rides driven", s.completedRides],
             ["account.counts.sharedTrips", "Shared trips", s.sharedTrips],
             ["account.counts.rideRequests", "Taxi requests", s.rideRequests],
+        ],
+    },
+    {
+        id: "transporter",
+        icon: LocalShippingOutlined,
+        color: "#0891B2",
+        titleKey: "account.services.transporter",
+        title: "Transporter",
+        reviewsPath: "/transporter/me",
+        links: [
+            { path: "/transporter/me", labelKey: "topbar.myProfile", label: "My Profile" },
+            { path: "/transporter/my-requests", labelKey: "transporterApp.nav.myRequests", label: "My transport requests" },
+        ],
+        counts: (s) => [
+            ["account.counts.completedJobs", "Transports done", s.completedJobs],
+            ["account.counts.transportRequests", "Transport requests", s.transportRequests],
+            ["account.counts.profileViews", "Profile views", s.views],
         ],
     },
 ];

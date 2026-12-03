@@ -21,7 +21,7 @@ import { getProfile } from "../../../redux/actions/profile/profileAction";
 import PublicProfileHeader from "../PublicProfile/components/PublicProfileHeader";
 import PublicProfileStats from "../PublicProfile/components/PublicProfileStats";
 import PublicProfileTabs from "../PublicProfile/components/PublicProfileTabs";
-import ReviewsTab from "../PublicProfile/components/ReviewsTab";
+import MyReviewsPanel from "../../../Components/Reviews/MyReviewsPanel";
 
 import DisplayProfile from "./DisplayProfile";
 import { MySocialLinksCard } from "../../../Components/Profile/SocialLinks";
@@ -79,11 +79,6 @@ export default function ProfileContent() {
         ...(profile?.statistics || {}),
     });
 
-    const [reviews, setReviews] = useState([]);
-    const [reviewsPage, setReviewsPage] = useState(1);
-    const [reviewsHasMore, setReviewsHasMore] = useState(false);
-    const [reviewsLoading, setReviewsLoading] = useState(false);
-    const [reviewsError, setReviewsError] = useState("");
     const [reviewRating, setReviewRating] = useState(0);
     const [totalReviews, setTotalReviews] = useState(0);
 
@@ -97,102 +92,25 @@ export default function ProfileContent() {
     // Load reviews received by this user
     // --------------------------------------------------
 
-    const loadReviews = useCallback(
-        async (page = 1, append = false) => {
-            if (!userId) return;
-
-            setReviewsLoading(true);
-            setReviewsError("");
-
-            try {
-                const response = await axiosInstance.get(
-                    `/property/profiles/${userId}/reviews`,
-                    {
-                        params: {
-                            page,
-                            limit: 20,
-                        },
-                    }
-                );
-
-                const data = response.data || {};
-                const newReviews = data.reviews || [];
-                const pagination = data.pagination || {};
-
-                setReviews((previous) =>
-                    append
-                        ? [...previous, ...newReviews]
-                        : newReviews
-                );
-
-                setReviewsPage(
-                    Number(pagination.currentPage) || page
-                );
-
-                setReviewsHasMore(
-                    pagination.hasNextPage ??
-                    pagination.hasMore ??
-                    (
-                        Number(pagination.currentPage || page) <
-                        Number(pagination.totalPages || page)
-                    )
-                );
-
-                const average = Number(
-                    data.rating?.average ??
-                    data.rating?.averageRating ??
-                    data.averageRating ??
-                    0
-                );
-
-                const count = Number(
-                    data.rating?.totalReviews ??
-                    data.rating?.count ??
-                    data.totalReviews ??
-                    pagination.totalReviews ??
-                    newReviews.length
-                );
-
-                setReviewRating(average);
-                setTotalReviews(count);
-
-                setStatistics((previous) => ({
-                    ...previous,
-                    totalReviews: count,
-                }));
-            } catch (error) {
-                console.error("Error loading profile reviews:", error);
-
-                setReviewsError(
-                    error.response?.data?.message ||
-                    t("publicProfile.errors.reviews", {
-                        defaultValue: "Unable to load reviews.",
-                    })
-                );
-            } finally {
-                setReviewsLoading(false);
-            }
-        },
-        [userId, t]
-    );
+    // Shared reviews (/api/reviews/property/...): the rating of the header.
+    const loadReviews = useCallback(async () => {
+        if (!userId) return;
+        try {
+            const { data } = await axiosInstance.get(`/reviews/property/users/${userId}`, { params: { limit: 1 } });
+            const count = Number(data.summary?.totalReviews) || 0;
+            setReviewRating(Number(data.summary?.averageRating) || 0);
+            setTotalReviews(count);
+            setStatistics((previous) => ({ ...previous, totalReviews: count }));
+        } catch (error) {
+            console.error("Error loading the rating:", error);
+        }
+    }, [userId]);
 
     useEffect(() => {
-        if (!userId) return;
-
-        setReviews([]);
-        setReviewsPage(1);
-        setReviewsHasMore(false);
-        setReviewRating(0);
-        setTotalReviews(0);
-
-        loadReviews(1, false);
-    }, [userId, loadReviews]);
-
-    const handleLoadMoreReviews = () => {
-        if (!reviewsLoading && reviewsHasMore) {
-            loadReviews(reviewsPage + 1, true);
-        }
-    };
+        (async () => {
+            await loadReviews();
+        })();
+    }, [loadReviews]);
 
     // --------------------------------------------------
     // Publication statistics
@@ -337,26 +255,7 @@ export default function ProfileContent() {
                     {activeTab === "portfolio" && <PortfolioSection api="/property/portfolio" mine />}
 
                     {/* Reviews received */}
-                    {activeTab === 3 && (
-                        <ReviewsTab
-                            reviews={reviews}
-                            rating={reviewRating}
-                            totalReviews={totalReviews}
-                            reviewForm={{
-                                rating: 0,
-                                comment: "",
-                            }}
-                            setReviewForm={() => {}}
-                            submitting={false}
-                            loading={reviewsLoading}
-                            error={reviewsError}
-                            success=""
-                            onSubmit={(event) => event.preventDefault()}
-                            hasMore={reviewsHasMore}
-                            onLoadMore={handleLoadMoreReviews}
-                            canReview={false}
-                        />
-                    )}
+                    {activeTab === 3 && <MyReviewsPanel service="property" />}
                 </Box>
             </Stack>
         </Container>

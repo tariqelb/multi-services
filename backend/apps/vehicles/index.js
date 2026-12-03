@@ -18,8 +18,9 @@ import {
     userListDefaults,
     userActivity,
 } from "./services/userHooks.js";
+import { vehicleReviewAdapter } from "./services/reviewAdapter.js";
 
-registerService("vehicles", { userListDefaults, userActivity, getUserListStats, getUserDetailStats, onUserDeleted, getPublishingActivity, getListingSummary, getUserReviews });
+registerService("vehicles", { userListDefaults, userActivity, getUserListStats, getUserDetailStats, onUserDeleted, getPublishingActivity, getListingSummary, getUserReviews, reviews: vehicleReviewAdapter });
 
 export default {
     name: "vehicles",

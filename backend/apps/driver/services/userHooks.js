@@ -4,9 +4,10 @@
 
 import mongoose from "mongoose";
 
-import { reviewSummary } from "../../main/services/userReviews.js";
+import { serviceReviewSummary } from "../../main/services/userReviews.js";
 import DriverProfile from "../models/DriverProfile.js";
-import DriverReview from "../models/DriverReview.js";
+import { deleteReviewsOfUser, scopedReviews } from "../../main/services/reviews/reviewCore.js";
+import { portfolio } from "../controllers/portfolio/portfolioController.js";
 import RideOffer from "../models/RideOffer.js";
 import RideMessage from "../models/RideMessage.js";
 import RideRequest from "../models/RideRequest.js";
@@ -47,7 +48,7 @@ export async function getUserDetailStats(userId) {
         RideRequest.countDocuments({ clientId: id }),
         RideRequest.countDocuments({ driverUserId: id, rideStatus: "completed" }),
         SharedTrip.countDocuments({ driverUserId: id }),
-        DriverReview.countDocuments({ reviewedUser: id }),
+        scopedReviews("driver", {}).countDocuments({ reviewedUser: id }),
     ]);
     return {
         driver: {
@@ -74,11 +75,12 @@ export async function onUserDeleted(userId) {
     // His open requests are cancelled; his pending prices withdrawn.
     await RideRequest.updateMany({ clientId: id, status: "open" }, { $set: { status: "cancelled", cancelledBy: "system" } });
     await RideOffer.updateMany({ driverUserId: id, status: "pending" }, { $set: { status: "withdrawn" } });
-    await DriverReview.deleteMany({ $or: [{ reviewer: id }, { reviewedUser: id }] });
+    await deleteReviewsOfUser(id, "driver");
+    await portfolio.deleteUserItems(id);
     await DriverFavorite.deleteMany({ $or: [{ userId: id }, ...(profile ? [{ driverId: profile._id }] : [])] });
     await RideMessage.deleteMany({ $or: [{ clientId: id }, { driverUserId: id }] });
     if (profile) await removeDriverProfile(profile);
 }
 
 /** Reviews this user received in the Driver service (My account > Reviews). */
-export const getUserReviews = (userId, options) => reviewSummary(DriverReview, userId, options);
+export const getUserReviews = (userId, options) => serviceReviewSummary("driver", userId, options);

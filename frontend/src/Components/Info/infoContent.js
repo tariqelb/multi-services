@@ -15,7 +15,7 @@ const content = {
         onThisPage: "On this page",
         about: {
             title: "About MultiServices",
-            subtitle: "One platform in Morocco for everyday needs: a home, a vehicle, a worker, a taxi, and soon transport, delivery and companies.",
+            subtitle: "One platform in Morocco for everyday needs: a home, a vehicle, a worker, a taxi, a transporter, and soon delivery and companies.",
             sections: [
                 {
                     heading: "What we do",
@@ -31,7 +31,7 @@ const content = {
                         "Vehicles: cars, motos, bikes and spare parts for sale or rent, from private sellers and professionals.",
                         "Daily Worker: plumbers, electricians, painters, masons and more, rated by their clients. Post a job, rent or sell material.",
                         "Taxi Driver: ask for a taxi, drivers of your city send their price and you choose. Live map, shared trips from city to city, reviews.",
-                        "Transporter (coming soon): move your luggage, furniture or goods from place to place with a truck, a van or a triporteur.",
+                        "Transporter: move your luggage, furniture or goods inside your city or to another city. Choose a transporter by his vehicle and capacity, or post a request and compare the prices.",
                         "Delivery Man (coming soon): send a package or goods with a delivery person of your city.",
                         "Services & Companies (coming soon): find local professionals, agencies and companies, with their reviews.",
                     ],
@@ -57,7 +57,7 @@ const content = {
                 {
                     heading: "What comes next",
                     paragraphs: [
-                        "Transporter, Delivery Man and Services & Companies are being prepared on the same platform, with the same account. Their presentation pages are already online.",
+                        "Delivery Man and Services & Companies are being prepared on the same platform, with the same account. Their presentation pages are already online.",
                     ],
                 },
             ],
@@ -242,7 +242,7 @@ const content = {
         onThisPage: "Sur cette page",
         about: {
             title: "À propos de MultiServices",
-            subtitle: "Une seule plateforme au Maroc pour le quotidien : un logement, un véhicule, un travailleur, un taxi, et bientôt le transport, la livraison et les entreprises.",
+            subtitle: "Une seule plateforme au Maroc pour le quotidien : un logement, un véhicule, un travailleur, un taxi, un transporteur, et bientôt la livraison et les entreprises.",
             sections: [
                 {
                     heading: "Ce que nous faisons",
@@ -258,7 +258,7 @@ const content = {
                         "Véhicules : voitures, motos, vélos et pièces détachées à vendre ou à louer, par des particuliers et des professionnels.",
                         "Travailleur journalier : plombiers, électriciens, peintres, maçons et plus, notés par leurs clients. Publiez une mission, louez ou vendez du matériel.",
                         "Chauffeur de taxi : demandez un taxi, les chauffeurs de votre ville envoient leur prix et vous choisissez. Carte en direct, trajets partagés entre villes, avis.",
-                        "Transporteur (bientôt) : déplacez vos bagages, meubles ou marchandises d'un endroit à un autre en camion, camionnette ou triporteur.",
+                        "Transporteur : déplacez vos bagages, meubles ou marchandises dans votre ville ou vers une autre ville. Choisissez un transporteur selon son véhicule et sa capacité, ou publiez une demande et comparez les prix.",
                         "Livreur (bientôt) : envoyez un colis ou des marchandises avec un livreur de votre ville.",
                         "Services et entreprises (bientôt) : trouvez des professionnels, agences et entreprises près de vous, avec leurs avis.",
                     ],
@@ -284,7 +284,7 @@ const content = {
                 {
                     heading: "Et ensuite",
                     paragraphs: [
-                        "Transporteur, Livreur et Services et entreprises sont en préparation sur la même plateforme, avec le même compte. Leurs pages de présentation sont déjà en ligne.",
+                        "Livreur et Services et entreprises sont en préparation sur la même plateforme, avec le même compte. Leurs pages de présentation sont déjà en ligne.",
                     ],
                 },
             ],
@@ -428,7 +428,7 @@ const content = {
         onThisPage: "في هذه الصفحة",
         about: {
             title: "عن MultiServices",
-            subtitle: "منصة واحدة في المغرب لحاجيات الحياة اليومية: سكن، مركبة، عامل، طاكسي، وقريباً النقل والتوصيل والشركات.",
+            subtitle: "منصة واحدة في المغرب لحاجيات الحياة اليومية: سكن، مركبة، عامل، طاكسي، ناقل، وقريباً التوصيل والشركات.",
             sections: [
                 {
                     heading: "ماذا نفعل",
@@ -444,7 +444,7 @@ const content = {
                         "المركبات: سيارات ودراجات نارية وهوائية وقطع غيار للبيع أو الكراء، من الخواص والمهنيين.",
                         "العامل اليومي: سباكون وكهربائيون وصباغون وبناؤون وغيرهم، يقيّمهم زبناؤهم. انشر مهمة، أكرِ أو بِع معدات.",
                         "سائق الطاكسي: اطلب طاكسي، يرسل سائقو مدينتك ثمنهم وتختار أنت. خريطة مباشرة، رحلات مشتركة بين المدن، تقييمات.",
-                        "الناقل (قريباً): انقل أمتعتك أو أثاثك أو بضائعك من مكان إلى آخر بشاحنة أو سيارة نقل أو تريبورتور.",
+                        "الناقل: انقل أمتعتك أو أثاثك أو بضائعك داخل مدينتك أو إلى مدينة أخرى. اختر ناقلاً حسب مركبته وحمولتها، أو انشر طلباً وقارن الأثمنة.",
                         "عامل التوصيل (قريباً): أرسل طرداً أو بضائع مع عامل توصيل من مدينتك.",
                         "الخدمات والشركات (قريباً): ابحث عن مهنيين ووكالات وشركات قربك، مع تقييماتهم.",
                     ],
@@ -470,7 +470,7 @@ const content = {
                 {
                     heading: "ما القادم",
                     paragraphs: [
-                        "الناقل وعامل التوصيل والخدمات والشركات قيد التحضير على نفس المنصة وبنفس الحساب. صفحات تقديمها متاحة الآن.",
+                        "عامل التوصيل والخدمات والشركات قيد التحضير على نفس المنصة وبنفس الحساب. صفحات تقديمها متاحة الآن.",
                     ],
                 },
             ],

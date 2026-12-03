@@ -36,6 +36,8 @@ import AutoStoriesOutlined from "@mui/icons-material/AutoStoriesOutlined";
 import HandymanOutlined from "@mui/icons-material/HandymanOutlined";
 import PersonSearchOutlined from "@mui/icons-material/PersonSearchOutlined";
 import GavelOutlined from "@mui/icons-material/GavelOutlined";
+import ReviewsOutlined from "@mui/icons-material/ReviewsOutlined";
+import LocalShippingOutlined from "@mui/icons-material/LocalShippingOutlined";
 import { DeliveryRiderSvgIcon } from "../ui/icons/DeliveryRiderIcon";
 
 const ICONS = {
@@ -45,6 +47,7 @@ const ICONS = {
     dailyWorker: EngineeringOutlined,
     deliveryMan: DeliveryRiderSvgIcon,
     driver: LocalTaxiOutlined,
+    transporter: LocalShippingOutlined,
     servicesCompanies: BusinessOutlined,
     users: PeopleAltOutlined,
     visits: VisibilityOutlined,
@@ -59,6 +62,7 @@ const ICONS = {
     materials: HandymanOutlined,
     wanted: PersonSearchOutlined,
     moderation: GavelOutlined,
+    reviews: ReviewsOutlined,
 };
 
 export default function AdminSidebar({ sidebarOpen, setSidebarOpen }) {

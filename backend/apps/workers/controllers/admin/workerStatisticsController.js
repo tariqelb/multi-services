@@ -21,7 +21,7 @@ import WorkerMaterialRequest from "../../models/WorkerMaterialRequest.js";
 import WorkerMaterialWanted from "../../models/WorkerMaterialWanted.js";
 import WorkerMaterialOffer from "../../models/WorkerMaterialOffer.js";
 import WorkerPortfolioItem from "../../models/WorkerPortfolioItem.js";
-import WorkerReview from "../../models/WorkerReview.js";
+import { scopedReviews } from "../../../main/services/reviews/reviewCore.js";
 import WorkerExternalProfile from "../../models/WorkerExternalProfile.js";
 import WorkerStatEvent from "../../models/WorkerStatEvent.js";
 import WorkerSaved from "../../models/WorkerSaved.js";
@@ -105,7 +105,7 @@ export const getWorkerOverview = handle("overview", async (window) => {
         countPair(WorkerJobResponse, window, "createdAt", { decision: "interested" }),
         countPair(WorkerMaterial, window, "createdAt"),
         countPair(WorkerMaterialWanted, window, "createdAt"),
-        countPair(WorkerReview, window, "createdAt"),
+        countPair(scopedReviews("workers"), window, "createdAt"),
         countUnique(WorkerStatEvent, eventMatch(window, "view"), "$visitorKey"),
         countUnique(WorkerStatEvent, eventMatch(window, "contact"), "$visitorKey"),
         inventory(),
@@ -227,10 +227,10 @@ export const getWorkerActivity = handle("activity", async (window) => {
         countPair(WorkerJobResponse, window, "createdAt", { decision: "interested" }),
         countPair(WorkerPortfolioItem, window, "createdAt", { type: "article" }),
         countPair(WorkerPortfolioItem, window, "createdAt", { type: "video" }),
-        countPair(WorkerReview, window, "createdAt"),
+        countPair(scopedReviews("workers"), window, "createdAt"),
         answeredJobs(window),
         countUnique(WorkerPortfolioItem, current(), "$userId"),
-        WorkerReview.aggregate([{ $match: current() }, { $group: { _id: null, average: { $avg: "$rating" } } }]),
+        scopedReviews("workers").aggregate([{ $match: current() }, { $group: { _id: null, average: { $avg: "$rating" } } }]),
         topValues(WorkerJobRequest, { ...current(), ...notEmpty("city") }, "city"),
         topValues(WorkerJobRequest, { ...current(), ...notEmpty("trade") }, "trade"),
         topArrayValues(WorkerProfile, current(), "trades"),

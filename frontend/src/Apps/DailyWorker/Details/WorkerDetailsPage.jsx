@@ -46,7 +46,8 @@ import PortfolioSection from "../../../Components/Profile/Portfolio/PortfolioSec
 import { buildEmbedUrl } from "../../../Components/MapPicker/mapLinkUtils";
 import WorkerAvatar from "../Components/WorkerAvatar";
 import WorkerOfferDetails from "./WorkerOfferDetails";
-import WorkerReviews from "../Components/WorkerReviews";
+import ProfileReviews from "../../../Components/Reviews/ProfileReviews";
+import DealButton from "../../../Components/Reviews/DealButton";
 import ReviewsOutlinedIcon from "@mui/icons-material/ReviewsOutlined";
 import { langOf, tradeName, useWorkerOptions } from "../workerOptions";
 import {
@@ -306,7 +307,10 @@ export default function WorkerDetailsPage() {
 
             <Box id="reviews" sx={{ scrollMarginTop: 96 }}>
                 <DetailsSection title={t("workersApp.reviews.title", "Reviews")} icon={<ReviewsOutlinedIcon />}>
-                    <WorkerReviews userId={worker.userId} readOnly={worker.isOwner} onRatingChange={setRating} />
+                    <Stack spacing={2}>
+                        {!worker.isOwner && <DealButton service="workers" itemType="hire" itemId={worker.id} kind="job" ownerId={worker.userId} ownerName={name} />}
+                        <ProfileReviews service="workers" userId={worker.userId} name={name} readOnly={worker.isOwner} onSummary={setRating} />
+                    </Stack>
                 </DetailsSection>
             </Box>
 

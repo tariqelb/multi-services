@@ -27,13 +27,7 @@ import {
     restoreVehicleAlert,
 } from "../controllers/vehicleAlertController.js";
 
-import {
-    createVehicleUserReview,
-    getVehiclePublicProfile,
-    getVehicleProfilePublications,
-    getVehicleReviewRanking,
-    getVehicleUserReviews,
-} from "../controllers/vehicleProfileController.js";
+import { getVehiclePublicProfile, getVehicleProfilePublications } from "../controllers/vehicleProfileController.js";
 
 import { getSavedVehicleIds, getSavedVehicles, saveVehicle, unsaveVehicle } from "../controllers/savedVehicleController.js";
 
@@ -57,12 +51,9 @@ router.get("/saved/ids", authMiddleware, getSavedVehicleIds);
 router.post("/:id/save", authMiddleware, saveVehicle);
 router.delete("/:id/save", authMiddleware, unsaveVehicle);
 
-// Publisher profiles and reviews.
-router.get("/reviews/users", searchLimiter, getVehicleReviewRanking);
+// Publisher profiles (reviews: shared, /api/reviews/vehicles/...).
 router.get("/profiles/:userId", getVehiclePublicProfile);
 router.get("/profiles/:userId/vehicles", getVehicleProfilePublications);
-router.get("/profiles/:userId/reviews", getVehicleUserReviews);
-router.post("/profiles/:userId/reviews", authMiddleware, createVehicleUserReview);
 
 router.post("/", authMiddleware, vehicleImages.middleware, createVehicle);
 

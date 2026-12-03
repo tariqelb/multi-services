@@ -48,6 +48,7 @@ import { STATUS_TONES, formatVehiclePrice, formatCity, formatDate, formatNumber,
 import VisitProfileButton from "../../../Components/Profile/VisitProfileButton";
 import { trackVehicleContact, trackVehicleView } from "../statsTracking";
 import { useFlashState, useGoBack } from "../../../Components/navigation/navHistory";
+import DealButton from "../../../Components/Reviews/DealButton";
 
 const yesNo = (t, value) => (value ? t("vehiclesApp.details.yes", "Yes") : null);
 const waLink = (number) => `https://wa.me/${String(number).replace(/\D/g, "")}`;
@@ -326,6 +327,11 @@ function VehicleDetails({ id }) {
 
                 {/* No contact shown (inactive): the save button stays in this card. */}
                 {!vehicle.isOwner && (vehicle.contactHidden || !contact) && <SaveVehicleButton vehicle={vehicle} sx={{ mt: 2 }} />}
+
+                {/* Rented or bought it: the publisher confirms, then both can leave a verified review. */}
+                {!vehicle.isOwner && publisherId && (
+                    <DealButton service="vehicles" itemType="vehicle" itemId={vehicle._id} kind={vehicle.listingType === "rent" ? "rent" : "sale"} ownerId={publisherId} ownerName={publisherName} sx={{ mt: 2 }} />
+                )}
 
                 {vehicle.isOwner && (
                     <Button fullWidth sx={{ mt: 2 }} variant="outlined" startIcon={<EditRoundedIcon />} onClick={() => navigate(`/vehicles/${vehicle._id}/edit`)}>

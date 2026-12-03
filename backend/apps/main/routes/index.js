@@ -22,6 +22,8 @@ import feedbackRouter from "./feedbackRouter.js";
 import accountRouter from "./accountRouter.js";
 import adminRouter from "./adminRouter.js";
 import emailTestRouter from "./emailTestRouter.js";
+import reviewRouter from "./reviewRouter.js";
+import dealRouter from "./dealRouter.js";
 
 const router = Router();
 
@@ -32,6 +34,8 @@ router.use("/profile", profileRouter);
 router.use("/notifications", notificationRouter);
 // Feedback and reports about the whole application.
 router.use("/feedback", feedbackRouter);
+router.use("/reviews", reviewRouter);
+router.use("/deals", dealRouter);
 // My account: every service at a glance, reviews received everywhere.
 router.use("/account", accountRouter);
 router.use("/dashboard", adminRouter);

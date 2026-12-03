@@ -43,6 +43,7 @@ import {
     SellOutlined,
     PersonSearchOutlined,
     NearMeOutlined,
+    WorkHistoryOutlined,
     MoveToInboxOutlined,
     ReceiptLongOutlined,
     ForkRightOutlined,
@@ -97,6 +98,10 @@ const ITEM_ICONS = {
     sharedTrips: ForkRightOutlined,
     postTrip: AddRoadOutlined,
     driverProfile: ManageAccountsOutlined,
+    // Transporter
+    transporter: LocalShippingOutlined,
+    jobs: WorkHistoryOutlined,
+    transporterProfile: ManageAccountsOutlined,
 };
 
 import { useLocation, useNavigate } from "react-router-dom";

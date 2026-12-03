@@ -22,7 +22,8 @@ import getImageUrl from "../../../utils/getImageUrl";
 import ContactButtons from "../Components/ContactButtons";
 import DriverAvatar from "../Components/DriverAvatar";
 import RatingLine from "../Components/RatingLine";
-import ReviewsList from "../Components/ReviewsList";
+import ProfileReviews from "../../../Components/Reviews/ProfileReviews";
+import UserPortfolio from "../../../Components/Profile/Portfolio/UserPortfolio";
 import FavoriteButton from "../Components/FavoriteButton";
 import ReportButton from "../Components/ReportButton";
 import { areaLabel, carText, cityName, formatDateTime, fullName, languageLabel, langOf, money } from "../driverFormat";
@@ -125,8 +126,9 @@ export default function DriverDetailsPage() {
                             </Typography>
                         )}
                     </Section>
+                    <UserPortfolio api="/driver/portfolio" userId={driver.userId} title={t("driverApp.details.portfolio", "Portfolio")} />
                     <Section title={t("driverApp.details.reviews", "Ratings of clients")} icon={<StarRoundedIcon sx={{ color: "#F59E0B" }} />}>
-                        <ReviewsList summary={driver.reviews} />
+                        <ProfileReviews service="driver" userId={driver.userId} name={fullName(driver)} readOnly={driver.isOwner} />
                     </Section>
                 </Stack>
                 <Stack spacing={2.5} sx={{ minWidth: 0 }}>

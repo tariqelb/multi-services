@@ -18,7 +18,7 @@ import SavedListing from "../../models/SavedListing.js";
 import PropertyRequest from "../../models/PropertyRequest.js";
 import PropertyRequestResponse from "../../models/PropertyRequestResponse.js";
 import PropertyPortfolioItem from "../../models/PropertyPortfolioItem.js";
-import Review from "../../models/Review.js";
+import { scopedReviews } from "../../../main/services/reviews/reviewCore.js";
 
 import { currentMatch, getRangeWindow, rate } from "../../../main/utils/analytics.js";
 import {
@@ -92,11 +92,11 @@ export const getPropertyActivityAnalytics = async (req, res) => {
             countPair(PropertyRequestResponse, window, "createdAt"),
             countPair(PropertyPortfolioItem, window, "createdAt", { type: "article" }),
             countPair(PropertyPortfolioItem, window, "createdAt", { type: "video" }),
-            countPair(Review, window, "createdAt"),
+            countPair(scopedReviews("property"), window, "createdAt"),
             countUnique(PropertyRequestResponse, current(), "$requestId"),
             PropertyRequest.countDocuments(current()),
             countUnique(PropertyPortfolioItem, current(), "$userId"),
-            Review.aggregate([{ $match: current() }, { $group: { _id: null, average: { $avg: "$rating" } } }]),
+            scopedReviews("property").aggregate([{ $match: current() }, { $group: { _id: null, average: { $avg: "$rating" } } }]),
             topValues(PropertyRequest, current(), "city"),
             topValues(PropertyRequest, current(), "transaction"),
             topValues(RoommateListing, current(), "city"),

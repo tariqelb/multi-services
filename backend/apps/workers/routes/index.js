@@ -22,8 +22,7 @@
 //   GET    /api/workers/admin/wanted     admin review of wanted ads (DELETE /:id)
 //   GET    /api/workers/admin/statistics/:tab   Daily worker › Statistics (overview, activity, demand, market, views, external-clicks, contacts, saved)
 //   POST   /api/workers/stats/contact    call / WhatsApp button pressed
-//   GET    /api/workers/reviews/ranking  workers ranked by their reviews (?q, page)
-//   GET    /api/workers/reviews/:userId  reviews of a worker (PUT add/change mine, DELETE mine)
+//   reviews: shared, /api/reviews/workers/... (main)
 //   DELETE /api/workers/admin/reviews/:id  admin moderation
 //   GET    /api/workers/me/publications  "My publications" page summary
 //   GET    /api/workers/admin/publications        admin review (DELETE /:id)
@@ -36,9 +35,6 @@
 
 import { getWorkersMap } from "../controllers/workerMapController.js";
 import { searchWorkerService } from "../controllers/workerSearchController.js";
-import { reviewRankingHandler } from "../../main/services/reviewRanking.js";
-import WorkerReview from "../models/WorkerReview.js";
-import WorkerProfile from "../models/WorkerProfile.js";
 import { Router } from "express";
 
 import externalProfileRouter from "./externalProfileRouter.js";
@@ -104,7 +100,7 @@ import {
     updateWanted,
     wantedImages,
 } from "../controllers/materialWantedController.js";
-import { deleteAdminWorkerReview, deleteMyWorkerReview, listWorkerReviews, saveWorkerReview } from "../controllers/workerReviewController.js";
+import { deleteAdminWorkerReview } from "../controllers/workerReviewController.js";
 import { getMyPublications } from "../controllers/myPublicationsController.js";
 import { trackContact } from "../controllers/statsTrackingController.js";
 import {
@@ -154,21 +150,7 @@ router.delete("/me", authMiddleware, createDeleteMine({ deletePortfolio: portfol
 router.patch("/me/job-alerts", authMiddleware, setMyJobAlerts);
 router.get("/me/publications", authMiddleware, getMyPublications);
 
-// Reviews of workers
-// Reviews page: workers ranked by their reviews (?q, page). Before /reviews/:userId.
-router.get(
-    "/reviews/ranking",
-    searchLimiter,
-    reviewRankingHandler({
-        Model: WorkerReview,
-        publisherIds: () => WorkerProfile.distinct("userId"),
-        profileIdsOf: async (userIds) => new Map((await WorkerProfile.find({ userId: { $in: userIds } }).select("userId").lean()).map((p) => [String(p.userId), p._id])),
-        log: "[Workers]",
-    })
-);
-router.get("/reviews/:userId", optionalAuthMiddleware, listWorkerReviews);
-router.put("/reviews/:userId", authMiddleware, saveWorkerReview);
-router.delete("/reviews/:userId", authMiddleware, deleteMyWorkerReview);
+// Reviews: shared (/api/reviews/workers/...).
 
 // Job requests (clients post, matching workers answer). Logged-in users only.
 router.post("/jobs", authMiddleware, jobMedia.middleware, createJobRequest);

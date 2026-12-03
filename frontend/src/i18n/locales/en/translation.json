@@ -44,7 +44,7 @@
     },
     "middleContent": {
         "overview": "Services Dashboard And Overview",
-        "subtitle": "Choose a service. Property, Vehicles, Daily Worker and Taxi Driver are open; Transporter, Delivery Man and Services & Companies are coming soon.",
+        "subtitle": "Choose a service. Property, Vehicles, Daily Worker, Taxi Driver and Transporter are open; Delivery Man and Services & Companies are coming soon.",
         "comingSoon": "Coming Soon",
         "services": {
             "properties": {
@@ -1864,11 +1864,21 @@
             "admin": "Admin",
             "savedWorkers": "Saved profiles",
             "sendParcel": "Send a parcel",
-            "parcelRequests": "Parcel requests (drivers)"
+            "parcelRequests": "Parcel requests (drivers)",
+            "transporters": "Transporters",
+            "transporterRequest": "Post a transport request",
+            "transporterBoard": "Requests for me (transporters)",
+            "myTransportRequests": "My transport requests",
+            "transportRequest": "A transport request",
+            "savedTransporters": "Saved transporters",
+            "transporterJobs": "My jobs (transporters)",
+            "transporterMine": "My transporter profile",
+            "transporterProfile": "A transporter",
+            "transporterReviews": "Reviews (transporters)"
         }
     },
     "footer": {
-        "description": "One platform for everyday life in Morocco: property, vehicles, daily workers and taxis today; transport, delivery and companies soon.",
+        "description": "One platform for everyday life in Morocco: property, vehicles, daily workers, taxis and transporters today; delivery and companies soon.",
         "socialProfile": "Visit our {{platform}} profile",
         "explore": "Explore",
         "ourServices": "Our Services",
@@ -4682,7 +4692,8 @@
             "dailyWorker": "Daily Worker",
             "deliveryMan": "Delivery Man",
             "driver": "Taxi Driver",
-            "servicesCompanies": "Services & Companies"
+            "servicesCompanies": "Services & Companies",
+            "transporter": "Transporter"
         },
         "items": {
             "users": "Users",
@@ -5469,12 +5480,55 @@
         },
         "transporter": {
             "title": "About Transporter",
-            "intro": "People with a truck, a van or a triporteur who move your luggage, furniture and goods.",
+            "intro": "People with a tricycle, a van or a truck who move your luggage, furniture and goods, inside your city or to another city.",
             "soon": "This service is not available yet. You will describe what to move, from where to where and when; transporters of your city send their price and you choose, like the Taxi Driver service.",
             "highlights": {
-                "one": "Move luggage, furniture, appliances or goods, in the city or from city to city.",
-                "two": "Choose the vehicle that fits: truck, van, pickup or triporteur.",
-                "three": "Transporters send their price; you compare their reviews and choose."
+                "one": "Find a transporter by city, vehicle, capacity in kg and what he moves, or post your request: matching transporters send their price.",
+                "two": "Compare prices, ratings and vehicles, write to them, accept one and follow your transport step by step.",
+                "three": "Transporters: publish your vehicle, keep your alerts on, answer requests with your price and do the job."
+            },
+            "sidebarSubtitle": "Find a transporter or post a request; transporters: your requests and your jobs.",
+            "entries": {
+                "transporters": {
+                    "what": "Every transporter: vehicle, capacity, what he moves, where he works, starting price and ratings.",
+                    "how": "Filter by city (or from a city to another), vehicle, weight, what to move, helpers or available now; open a profile to call him or ask him directly."
+                },
+                "request": {
+                    "what": "Post what you need to move, from where to where and when.",
+                    "how": "Give the floors and the lift, the weight and size, the helpers you need and, if you want, a budget. Transporters with the right vehicle are notified and send their price."
+                },
+                "myRequests": {
+                    "what": "Your requests: the prices received, the chosen transporter, the steps of the job.",
+                    "how": "Compare the prices, write to a transporter, accept one: his phone appears. Follow the transport until it is delivered, then rate him."
+                },
+                "saved": {
+                    "what": "The transporters you saved for later.",
+                    "how": "Tap the bookmark on a transporter's card or page; find him here and ask him again."
+                },
+                "board": {
+                    "what": "For transporters: the open requests that match your city, vehicle and services.",
+                    "how": "Mark yourself available, open a request and send your price, your date and your helpers. Choose your ring tone and WhatsApp alerts in Settings."
+                },
+                "jobs": {
+                    "what": "For transporters: the transports you do, and your history.",
+                    "how": "Update each step (on the way, loading, on the road, delivered) so the client follows; call or write to him."
+                },
+                "me": {
+                    "what": "Your transporter profile: your vehicle, availability, counters, activity and reviews.",
+                    "how": "Edit your vehicle, switch “Available now”, see your earnings, hide your profile when you stop. Request alerts are in Settings."
+                },
+                "reviews": {
+                    "what": "Transporters ranked by their clients' ratings, and your own reviews.",
+                    "how": "Search a transporter and see his rating before you ask him. In “My reviews”: what you received as a transporter or a client, and what you gave."
+                }
+            },
+            "menu": {
+                "profile": "Your transporter profile: vehicle, availability, counters, activity and reviews.",
+                "publication": "Your transport requests and their prices.",
+                "saved": "The transporters you saved for later.",
+                "notification": "Every notification: new requests, prices received, the steps of your transport and messages.",
+                "feedback": "Report a bug, a problem with a transporter or a client, or send an idea.",
+                "settings": "Your account: profile, password, phone, notifications and transporter request alerts."
             }
         }
     },
@@ -5654,7 +5708,10 @@
         "deleted": "Deleted. The user's profile no longer shows it.",
         "deleteError": "Unable to delete this item.",
         "loadError": "Unable to load the portfolio items.",
-        "unknownUser": "Deleted account"
+        "unknownUser": "Deleted account",
+        "driverTitle": "Taxi Driver Portfolio Reviews",
+        "transporterTitle": "Transporter Portfolio Reviews",
+        "workersTitle": "Daily Worker Portfolio Reviews"
     },
     "activityStats": {
         "answeredRate": "Requests with at least one reply",
@@ -6662,7 +6719,9 @@
                 "cancelTitle": "Cancel this request?",
                 "confirmText": "Interested workers are told the job is cancelled.",
                 "confirm": "Yes",
-                "edit": "Edit the request"
+                "edit": "Edit the request",
+                "rate": "Rate the workers",
+                "rateClient": "Rate the client"
             },
             "statusHint": {
                 "open": "Workers can still answer. Choose one below, or mark the request when you found someone.",
@@ -7089,7 +7148,8 @@
             "property": "Property",
             "vehicles": "Vehicles",
             "workers": "Daily worker",
-            "driver": "Taxi Driver"
+            "driver": "Taxi Driver",
+            "transporter": "Transporter"
         },
         "counts": {
             "properties": "Properties",
@@ -7107,7 +7167,10 @@
             "portfolio": "Portfolio items",
             "completedRides": "Rides driven",
             "sharedTrips": "Shared trips",
-            "rideRequests": "Taxi requests"
+            "rideRequests": "Taxi requests",
+            "completedJobs": "Transports done",
+            "profileViews": "Profile views",
+            "transportRequests": "Transport requests"
         },
         "stats": {
             "services": "Services used",
@@ -7424,7 +7487,8 @@
             "anyCity": "Drives to any city.",
             "reviews": "Ratings of clients",
             "trips": "Shared trips",
-            "noTrips": "No shared trip planned."
+            "noTrips": "No shared trip planned.",
+            "portfolio": "Portfolio"
         },
         "nav": {
             "drivers": "Taxi drivers",
@@ -7561,7 +7625,8 @@
                 "requests": "My taxi requests ({{count}})",
                 "reviews": "Reviews ({{count}})",
                 "trips": "My shared trips ({{count}})",
-                "favorites": "Favourite drivers ({{count}})"
+                "favorites": "Favourite drivers ({{count}})",
+                "portfolio": "Portfolio"
             }
         },
         "list": {
@@ -8344,5 +8409,839 @@
         "meanwhileText": "For a small load, a taxi driver can take you and your luggage, and the Daily Worker service has people to help you carry.",
         "sharedTrips": "See the shared trips",
         "dailyWorker": "Find a worker"
+    },
+    "transporterAdmin": {
+        "accountSuspended": "account suspended",
+        "all": "All",
+        "cancel": "Cancel",
+        "cancelConfirm": "Cancel this request?",
+        "city": "City",
+        "client": "Client",
+        "failed": "Unable to load.",
+        "jobs": "Jobs",
+        "navItem": "Transporters & requests",
+        "none": "Nothing found.",
+        "offers": "Prices",
+        "reached": "{{count}} reached",
+        "request": "Request",
+        "search": "Search a name, a company, a city",
+        "searchButton": "Search",
+        "searchRequests": "City or description",
+        "status": "Status",
+        "statuses": {
+            "active": "Shown",
+            "blocked": "Blocked",
+            "hidden": "Hidden"
+        },
+        "subtitle": "Hide or block a transporter, follow and cancel transport requests.",
+        "tabs": {
+            "requests": "Transport requests",
+            "transporters": "Transporters"
+        },
+        "title": "Transporters and requests",
+        "transporter": "Transporter",
+        "vehicle": "Vehicle",
+        "withTransporter": "With a transporter"
+    },
+    "transporterApp": {
+        "actions": {
+            "back": "Back",
+            "cancel": "Cancel",
+            "close": "Close",
+            "keep": "Keep it",
+            "later": "Later"
+        },
+        "alertSettings": {
+            "allow": "Allow",
+            "blocked": "Notifications are blocked in your browser settings.",
+            "failed": "Unable to save your alert settings.",
+            "requests": "Notify me of new requests",
+            "requestsHint": "Requests that match your city, vehicle and services. Off: you still see them on the requests page.",
+            "sound": "Ring tone and vibration on this device",
+            "system": "Allow notifications to be told even when this tab is in the background.",
+            "test": "Test the ring tone",
+            "title": "Request alerts",
+            "whatsapp": "WhatsApp message for each new request",
+            "whatsappHint": "Useful when the app is closed. At most one message every 5 minutes.",
+            "whatsappOff": "Verify your WhatsApp number in Settings to turn it on.",
+            "titleFull": "Transporter: request alerts"
+        },
+        "alerts": {
+            "see": "See",
+            "title": "MultiServices Transporter",
+            "newRequest": "New transport request: send your price",
+            "offerAccepted": "Your price was accepted! Call the client.",
+            "offerDeclined": "The client declined your price.",
+            "requestCancelled": "A transport was cancelled.",
+            "newOffer": "New price for your transport request",
+            "requestExpired": "Your transport request closed: you can post it again.",
+            "newMessage": "New message about a transport",
+            "onTheWay": "Your transporter is on the way",
+            "loading": "Your things are being loaded",
+            "onTheRoad": "Your things are on the road",
+            "delivered": "Delivered: rate your transporter"
+        },
+        "areas": {
+            "city": "Inside the city",
+            "intercity": "City to city",
+            "both": "Inside the city and city to city"
+        },
+        "availableNow": "Available now",
+        "banner": {
+            "badge": "Transporter",
+            "description": "A move, furniture, goods or materials: choose a transporter with the right vehicle, or post your request and transporters send you their price.",
+            "publish": "I have a vehicle: publish my profile",
+            "request": "Post a transport request",
+            "title": "Move Anything, Inside the City or to Another City"
+        },
+        "board": {
+            "availableTitle": "You are available",
+            "empty": "No request for you right now. Keep your alerts on: you will hear the next one.",
+            "failed": "Unable to load the requests.",
+            "hidden": "Your profile is hidden or blocked: you do not receive requests.",
+            "matching": "Requests from {{city}} for up to {{weight}}.",
+            "newOne": "New request!",
+            "noProfile": "Publish your vehicle first to receive transport requests.",
+            "notAvailableTitle": "You are not marked as available",
+            "priceSent": "Price sent: {{price}}",
+            "sendPrice": "Send a price",
+            "subtitle": "Clients who need a vehicle like yours. Send your price; the client chooses.",
+            "title": "Requests for me",
+            "kinds": {
+                "all": "All",
+                "city": "Inside the city",
+                "intercity": "City to city",
+                "direct": "Asked to me"
+            }
+        },
+        "cancel": {
+            "confirm": "Cancel",
+            "title": "Cancel this transport?"
+        },
+        "card": {
+            "from": "From {{price}}",
+            "helpers": "{{count}} helpers"
+        },
+        "chat": {
+            "empty": "No message yet. Ask about the price, the date, the floors or the items.",
+            "failed": "Unable to send your message.",
+            "otherTransporters": "Transporters who wrote to you",
+            "placeholder": "Write a message…",
+            "send": "Send",
+            "with": "Messages with {{name}}",
+            "withClient": "Talk with the client",
+            "write": "Messages"
+        },
+        "currency": "MAD",
+        "details": {
+            "about": "About",
+            "anyCity": "Goes to any city",
+            "ask": "Ask this transporter",
+            "askHint": "Your request goes to him only; he answers with his price. Or post it to every transporter of your city.",
+            "cancel": "Cancel the transport",
+            "cancelled": "This transport was cancelled.",
+            "cancelledByClient": "Cancelled by the client.",
+            "cancelledByTransporter": "Cancelled by the transporter.",
+            "capacity": "Carries up to {{value}}",
+            "edit": "Edit my profile",
+            "extras": "He also does",
+            "goesTo": "Goes to: {{cities}}",
+            "helpers": "{{count}} helpers to load",
+            "notFound": "Transporter not found.",
+            "offers": "Prices received ({{count}})",
+            "openUntil": "Open for prices until {{date}}.",
+            "reached": "Your request was sent to {{count}} transporters. Their prices appear here.",
+            "reachedNone": "No transporter matches your request yet. It stays open: new transporters can still see it.",
+            "repost": "Post it again",
+            "requestNotFound": "Request not found.",
+            "reviews": "Ratings of clients",
+            "services": "What he moves",
+            "titleClient": "My transport",
+            "titleTransporter": "Transport request",
+            "vehicle": "The vehicle",
+            "waiting": "Waiting for the transporters' prices… You will be told at once.",
+            "yourJob": "Your job",
+            "yourTransporter": "Your transporter",
+            "portfolio": "Portfolio"
+        },
+        "form": {
+            "addPhotos": "Add photos of your vehicle",
+            "badge": "Transporter",
+            "baseCity": "My city",
+            "baseCityHint": "You receive the requests of clients in this city.",
+            "bio": "A few words for your clients (optional)",
+            "bioHint": "e.g. Moves in Agadir and to Marrakech for 8 years, careful with furniture.",
+            "browse": "Choose photos",
+            "capacity": "It carries up to",
+            "capacityHint": "The weight you can load (1 t = 1000 kg).",
+            "company": "Company name (optional)",
+            "contactBoth": "Call me or send a WhatsApp",
+            "contactCall": "Call me only",
+            "contactPreference": "Clients can",
+            "contactRequired": "Verify your phone or WhatsApp number in Settings before publishing: clients need a way to reach you.",
+            "contactWhatsapp": "WhatsApp only",
+            "editTitle": "My transporter profile",
+            "extras": "I also do",
+            "failed": "Unable to save your transporter profile.",
+            "features": "My vehicle has",
+            "firstName": "First name",
+            "helpers": "Helpers who load with me",
+            "helpersHint": "0 if you load alone.",
+            "intercityCities": "Cities I go to",
+            "intercityHint": "Leave empty if you go to any city.",
+            "lastName": "Last name",
+            "lastNameHint": "Clients see only the first letter.",
+            "loadFailed": "Unable to load your transporter profile.",
+            "mainPhoto": "Main",
+            "make": "Make",
+            "me": "About me",
+            "model": "Model",
+            "photoRules": "Photos: JPG, PNG or WEBP, 5 MB max.",
+            "photos": "Photos of my vehicle (recommended)",
+            "photosHint": "Up to {{max}} photos · JPG, PNG or WEBP · 5 MB max",
+            "plate": "Plate number",
+            "plateHint": "Shown only to the client who accepted your price.",
+            "priceFrom": "Starting price (optional)",
+            "priceUnit": "Per",
+            "publish": "Publish",
+            "publishTitle": "Publish your profile",
+            "removePhoto": "Remove",
+            "save": "Save",
+            "saveTitle": "Save your changes",
+            "saving": "Saving...",
+            "services": "What I move",
+            "settings": "Settings",
+            "submitHint": "Then open “Requests for me” to see the clients who need a vehicle.",
+            "subtitle": "Clients look for a vehicle to move their things, or post a request; you answer with your price. Describe your vehicle and what you move.",
+            "title": "Publish my vehicle on MultiServices",
+            "vehicle": "My vehicle",
+            "vehicleType": "Type of vehicle",
+            "volume": "Volume (optional)",
+            "where": "Where I work",
+            "year": "Year"
+        },
+        "jobs": {
+            "current": "In progress",
+            "empty": "No job here yet.",
+            "history": "History",
+            "subtitle": "The transports you do: update each step so the client follows.",
+            "title": "My jobs"
+        },
+        "kg": "{{value}} kg",
+        "list": {
+            "allAreas": "All transporters",
+            "any": "Any",
+            "city": "City",
+            "clear": "Clear",
+            "count": "{{count}} transporters",
+            "covered": "Covered vehicle",
+            "empty": "No transporter matches these filters",
+            "emptyHint": "Post your request anyway: the transporters of your city receive it and send their price.",
+            "error": "Unable to load the transporters.",
+            "filters": "Find a transporter",
+            "fromCity": "From",
+            "minKg": "Carries at least",
+            "saved": "My saved",
+            "search": "Search",
+            "searchPlaceholder": "Name, company, vehicle… e.g. Isuzu, Amrani Transport",
+            "service": "To move",
+            "sort": "Sort by",
+            "sortAvailable": "Available first",
+            "sortCapacity": "Biggest vehicles",
+            "sortJobs": "Most jobs",
+            "sortNewest": "Newest",
+            "sortPrice": "Lowest starting price",
+            "title": "Transporters",
+            "toCity": "To",
+            "vehicle": "Vehicle",
+            "withHelpers": "With helpers"
+        },
+        "me": {
+            "actionFailed": "Something went wrong, try again.",
+            "activeJobs": "Jobs in progress",
+            "availableHint": "Clients see you first. It turns off by itself after 12 hours.",
+            "blocked": "Blocked by the team",
+            "delete": "Delete",
+            "deleteText": "Clients will no longer see you and your pending prices are withdrawn. Your past jobs and ratings stay.",
+            "deleteTitle": "Delete my transporter profile?",
+            "edit": "Edit",
+            "hidden": "Hidden",
+            "hide": "Hide my profile",
+            "jobsDone": "Jobs delivered",
+            "loadFailed": "Unable to load your transporter space.",
+            "myRequests": "My transport requests",
+            "noProfileText": "Publish your vehicle: clients of your city find you, and you receive their transport requests to send your price. Free.",
+            "noProfileTitle": "You have a tricycle, a van or a truck?",
+            "pendingOffers": "My prices waiting",
+            "publicPage": "My public page",
+            "publish": "Publish my vehicle",
+            "saved": "Saved transporters",
+            "show": "Show my profile",
+            "subtitle": "Your profile, your availability, your requests and your jobs.",
+            "title": "My transporter space",
+            "views": "{{count}} views",
+            "visible": "Visible to clients",
+            "badge": "Transporter · {{city}}",
+            "blockedText": "Your transporter profile is blocked by the team: clients do not see you. Contact us from Feedback.",
+            "deleteProfile": "Delete my transporter profile",
+            "deleted": "Your transporter profile is deleted.",
+            "hiddenText": "Your profile is hidden: clients do not see you and you receive no request.",
+            "manage": "Transporter profile",
+            "noProfile": "No transporter profile yet",
+            "notAvailable": "Not available",
+            "seePublicPage": "See my public page",
+            "shownNotice": "Your profile is visible again.",
+            "stats": {
+                "open": "{{count}} waiting for prices",
+                "reviews": "Reviews",
+                "views": "Visits on my page"
+            },
+            "tabs": {
+                "jobs": "Jobs I do ({{count}})",
+                "requests": "My transport requests ({{count}})",
+                "reviews": "Reviews ({{count}})",
+                "saved": "Saved transporters ({{count}})",
+                "portfolio": "Portfolio"
+            }
+        },
+        "myRequests": {
+            "current": "In progress",
+            "done": "Finished and closed",
+            "empty": "Nothing here.",
+            "failed": "Unable to load your requests.",
+            "new": "New request",
+            "open": "Waiting for prices",
+            "subtitle": "Compare the prices, choose a transporter and follow your transport.",
+            "title": "My transport requests"
+        },
+        "nav": {
+            "board": "Requests for me",
+            "jobs": "My jobs",
+            "me": "My transporter profile",
+            "myRequests": "My transport requests",
+            "request": "Post a request",
+            "saved": "Saved transporters",
+            "transporters": "Transporters",
+            "reviews": "Reviews"
+        },
+        "offer": {
+            "accept": "Accept this price",
+            "availableAt": "I can come on",
+            "budget": "The client's budget: {{price}}.",
+            "closed": "This request is closed: the client chose another transporter, or it ended.",
+            "decline": "Decline",
+            "declined": "Declined",
+            "failed": "Unable to send your price.",
+            "helpers": "Helpers included",
+            "message": "Message (optional)",
+            "messageHint": "e.g. Blankets and straps included",
+            "price": "My price",
+            "send": "Send my price",
+            "sent": "Your price was sent: {{price}}. You can change it until the client chooses.",
+            "title": "Send your price",
+            "update": "Change my price",
+            "wasDeclined": "The client declined your price.",
+            "withdraw": "Withdraw my price"
+        },
+        "place": {
+            "basement": "Basement",
+            "floor": "Floor",
+            "floorN": "Floor {{count}}",
+            "ground": "Ground floor",
+            "hasLift": "There is a lift",
+            "lift": "lift",
+            "noLift": "no lift"
+        },
+        "rate": {
+            "client": "Rate the client",
+            "comment": "Comment (optional)",
+            "failed": "Unable to save your rating.",
+            "send": "Send",
+            "title": "Rate this transport",
+            "transporter": "Rate the transporter"
+        },
+        "rating": {
+            "jobs": "{{count}} jobs",
+            "new": "New"
+        },
+        "request": {
+            "asap": "As soon as possible",
+            "asapHint": "Your request stays open 6 hours. Each transporter says when he can come.",
+            "budget": "My budget (optional)",
+            "budgetHint": "Transporters see it; they still send their own price.",
+            "budgetShort": "Budget {{price}}",
+            "date": "Date and time",
+            "dateHint": "Transporters can answer until one hour before.",
+            "description": "Describe what to move",
+            "descriptionHint": "e.g. A fridge, a washing machine, 2 beds, a wardrobe and about 15 boxes",
+            "destination": "Where to deliver",
+            "details": "Help and budget",
+            "direct": "Asked to you",
+            "directInfo": "This request goes to {{name}} only.",
+            "extras": "I also need",
+            "failed": "Unable to post your request.",
+            "flexible": "The date is flexible",
+            "flexibleShort": "flexible",
+            "from": "From",
+            "helpers": "Helpers to load",
+            "helpersN": "{{count}} helpers",
+            "helpersNeeded": "{{count}} helpers needed",
+            "intercityInfo": "City to city: transporters of both cities who make this trip receive your request.",
+            "lowest": "from {{price}}",
+            "noHelpers": "No, I load myself",
+            "note": "Note for the transporter (optional)",
+            "noteHint": "e.g. Narrow street, park in front of the pharmacy",
+            "noteShort": "Note:",
+            "offersCount": "{{count}} prices",
+            "onDate": "On a date",
+            "pickup": "Where to load",
+            "route": "From where to where",
+            "sending": "Sending...",
+            "size": "How much",
+            "submit": "Find a transporter",
+            "submitHint": "Transporters send you their price and can write to you. Their phone appears once you accept one.",
+            "submitTitle": "No price to set",
+            "subtitle": "Say what to move, from where to where and when. Transporters with the right vehicle send you their price; you choose one, or none.",
+            "title": "Post a transport request",
+            "titleDirect": "Ask {{name}} to move your things",
+            "to": "To",
+            "vehicle": "Vehicle wanted",
+            "vehicleHint": "“Any” reaches more transporters.",
+            "weight": "Approximate weight (optional)",
+            "weightHint": "Only vehicles that carry it receive the request.",
+            "what": "What to move",
+            "when": "When"
+        },
+        "reviews": {
+            "count": "{{count}} ratings",
+            "none": "No rating yet.",
+            "asClient": "As a client",
+            "asTransporter": "As a transporter",
+            "given": "Ratings I gave",
+            "loadFailed": "Unable to load your reviews.",
+            "noneGiven": "You have not rated anyone yet.",
+            "ranked": "{{count}} rated transporters, best first",
+            "search": "Find a transporter",
+            "subtitle": "Transporters rated by their clients after each job. Choose a transporter you can trust.",
+            "tabBest": "Best transporters",
+            "tabMine": "My reviews",
+            "title": "Transporter reviews"
+        },
+        "saved": {
+            "add": "Save for later",
+            "browse": "Find a transporter",
+            "empty": "No saved transporter yet",
+            "emptyHint": "Tap the bookmark on a transporter to keep him here.",
+            "remove": "Remove from saved",
+            "savedShort": "Saved",
+            "title": "Saved transporters"
+        },
+        "status": {
+            "cancelled": "Cancelled",
+            "expired": "Closed (no price accepted)",
+            "open": "Waiting for prices"
+        },
+        "steps": {
+            "delivered": "Delivered",
+            "accepted": "Transporter chosen",
+            "onTheWay": "On the way",
+            "loading": "Loading",
+            "onTheRoad": "On the road",
+            "cancelled": "Cancelled"
+        },
+        "tons": "{{value}} t",
+        "topbar": {
+            "title": "Transporter"
+        },
+        "vehicles": {
+            "tricycle": "Tricycle (triporteur)",
+            "car": "Car / small utility",
+            "pickup": "Pickup",
+            "van": "Van",
+            "smallTruck": "Small truck",
+            "truck": "Truck",
+            "bigTruck": "Big truck / semi-trailer",
+            "flatbed": "Flatbed (plateau)",
+            "tow": "Tow truck (dépanneuse)"
+        },
+        "features": {
+            "covered": "Covered (bâché)",
+            "refrigerated": "Refrigerated",
+            "tailLift": "Tail lift",
+            "crane": "Crane",
+            "straps": "Straps and blankets"
+        },
+        "services": {
+            "houseMove": "House move",
+            "furniture": "Furniture",
+            "appliances": "Appliances",
+            "goods": "Goods and merchandise",
+            "materials": "Building materials",
+            "farm": "Farm produce",
+            "officeMove": "Office move",
+            "parcels": "Parcels and luggage",
+            "rubbish": "Rubbish removal",
+            "vehicles": "Cars and motorbikes",
+            "other": "Other"
+        },
+        "extras": {
+            "helpers": "Helpers to load",
+            "disassembly": "Take apart and put back furniture",
+            "packing": "Packing",
+            "storage": "Storage"
+        },
+        "units": {
+            "trip": "per trip",
+            "hour": "per hour",
+            "day": "per day",
+            "km": "per km"
+        },
+        "loads": {
+            "few": "A few items",
+            "small": "Small load (a tricycle or a car)",
+            "medium": "Medium load (a van)",
+            "large": "Large load (a truck)",
+            "full": "A full house"
+        },
+        "next": {
+            "onTheWay": "I am on my way",
+            "loading": "Loading started",
+            "onTheRoad": "On the road",
+            "delivered": "Delivered"
+        },
+        "reasons": {
+            "changedPlans": "My plans changed",
+            "foundOther": "I found another solution",
+            "tooExpensive": "Too expensive",
+            "dateChanged": "The date changed",
+            "transporterLate": "The transporter is late",
+            "vehicleProblem": "Vehicle problem",
+            "clientAbsent": "The client is not there",
+            "other": "Other reason"
+        },
+        "alertsSummary": {
+            "change": "Alert settings",
+            "off": "off",
+            "on": "on",
+            "offTitle": "New requests: notifications are off",
+            "onTitle": "New requests: you are notified",
+            "sound": "Ring tone"
+        },
+        "stats": {
+            "accepted": "Prices accepted",
+            "averagePrice": "Average job",
+            "cancelled": "Jobs I cancelled",
+            "chart": "Earnings of the last 14 days",
+            "intercity": "{{count}} city to city",
+            "month": "Last 30 days",
+            "note": "From the accepted prices of the jobs you delivered in the app. Paid directly by the client: the app does not take a commission.",
+            "rating": "Rating",
+            "sent": "{{count}} prices sent",
+            "title": "My activity",
+            "today": "Today",
+            "total": "Since the start",
+            "week": "Last 7 days"
+        }
+    },
+    "transporterStats": {
+        "demand": {
+            "asap": "As soon as possible",
+            "averageKg": "Average weight: {{value}} kg",
+            "categories": "Requests by category",
+            "cities": "Requests by city",
+            "citiesHint": "In red: requests without a transporter or a price accepted.",
+            "cityLine": "{{accepted}} with a transporter · {{unmet}} not answered",
+            "helpersRate": "Need helpers",
+            "hours": "When clients post",
+            "kinds": "Inside the city or to another city",
+            "loads": "The loads",
+            "noRoutes": "No city to city request.",
+            "routeLine": "{{count}} with a transporter",
+            "routes": "City to city routes",
+            "sizes": "How much they move",
+            "upstairsRate": "Upstairs (floor 1 or more)",
+            "title": "What clients move",
+            "subtitle": "Categories, cities, routes between cities, loads and hours of the requests."
+        },
+        "kpis": {
+            "available": "Transporters available now",
+            "blocked": "{{count}} blocked",
+            "delivered": "Delivered",
+            "deliveredValue": "Value of the deliveries",
+            "deliveredValueHint": "Accepted prices of the delivered jobs",
+            "newTransporters": "New transporters",
+            "offers": "Prices sent",
+            "requests": "Transport requests",
+            "unmet": "No price accepted in time",
+            "accepted": "With a transporter",
+            "noTransporter": "No transporter for it",
+            "messages": "Messages",
+            "saves": "Transporters saved",
+            "reviews": "Ratings given",
+            "cancelled": "Cancelled"
+        },
+        "none": "Nothing in this period.",
+        "overview": {
+            "acceptRate": "Requests with a transporter",
+            "funnel": "From request to delivery",
+            "noTransporterRate": "No transporter for it at all",
+            "offersPerRequest": "{{value}} prices per request on average",
+            "status": "How requests end",
+            "trend": "Requests, prices and deliveries",
+            "unmetRate": "No price accepted in time",
+            "title": "Transporter overview",
+            "subtitle": "Requests, prices and deliveries of the period, and the transporters available now."
+        },
+        "prices": {
+            "acceptedWithBudget": "Accepted price (with a budget)",
+            "average": "average accepted price · {{count}} jobs",
+            "averageShort": "Average price",
+            "budget": "Average budget given",
+            "budgetJobs": "{{count}} jobs with a budget",
+            "byCategory": "Average accepted price by category",
+            "compared": "Requests with several prices",
+            "max": "Highest",
+            "min": "Lowest",
+            "spread": "Gap between the prices",
+            "spreadHint": "highest minus lowest price, on average",
+            "title": "Prices",
+            "subtitle": "The prices clients accepted, by kind and category, and how prices compete."
+        },
+        "subtitle": "Transport requests, prices, cities, vehicles and transporters: what clients move and what they find.",
+        "tabs": {
+            "demand": "Demand",
+            "overview": "Overview",
+            "prices": "Prices",
+            "transporters": "Transporters"
+        },
+        "title": "Transporter statistics",
+        "transporters": {
+            "active": "Published transporters",
+            "areas": "Where they work",
+            "availableRate": "Available now",
+            "capacity": "Total capacity",
+            "count": "Transporters",
+            "helpersRate": "With helpers",
+            "mostSaved": "Most saved transporters",
+            "noJobs": "No job in this period.",
+            "noSaves": "No transporter saved in this period.",
+            "photosRate": "With photos of the vehicle",
+            "profiles": "Profiles",
+            "savers": "{{count}} clients",
+            "saversTotal": "{{count}} clients saved transporters in this period",
+            "services": "What they move",
+            "top": "Most active transporters",
+            "topLine": "{{delivered}} delivered · {{earnings}} MAD",
+            "total": "{{count}} profiles in total",
+            "trend": "New transporters over time",
+            "vehicles": "Vehicles",
+            "title": "Transporters",
+            "subtitle": "Who publishes a vehicle, which vehicles, what they move, the most active."
+        },
+        "funnel": {
+            "requests": "Requests",
+            "accepted": "A transporter chosen",
+            "delivered": "Delivered"
+        },
+        "statuses": {
+            "delivered": "Delivered",
+            "acceptedNotFinished": "With a transporter, not delivered yet",
+            "expired": "No price accepted in time",
+            "cancelled": "Cancelled"
+        }
+    },
+    "reviews": {
+        "actionFailed": "Something went wrong. Please try again.",
+        "admin": {
+            "all": "All",
+            "hidden": "Hidden",
+            "hide": "Hide",
+            "keep": "Keep (clear the reports)",
+            "kind": "Kind",
+            "navItem": "Reviews",
+            "none": "No review here.",
+            "reason": "Report",
+            "reported": "Reported",
+            "reportedOnly": "Reported only",
+            "reports": "{{count}} reports",
+            "search": "Words in the comment",
+            "service": "Service",
+            "show": "Show again",
+            "status": "Status",
+            "subtitle": "The reviews of every service. Check the reported ones, hide or delete what breaks the rules.",
+            "title": "Reviews",
+            "visible": "Visible",
+            "services": {
+                "property": "Property",
+                "vehicles": "Vehicles",
+                "workers": "Daily worker",
+                "driver": "Taxi driver",
+                "transporter": "Transporter"
+            }
+        },
+        "asClient": "As a client",
+        "cancel": "Cancel",
+        "change": "Change",
+        "count": "{{count}} reviews",
+        "deal": {
+            "askText": "{{name}} will be asked to confirm. Then you can rate each other, and your review shows as verified.",
+            "confirmed": "Deal confirmed. How was it?",
+            "declined": "The owner did not confirm this deal.",
+            "hint": "Tell us: once the owner confirms, you can both leave a verified review.",
+            "note": "A note for the owner (optional)",
+            "notePlaceholder": "e.g. Rented in March for 2 weeks",
+            "owner": "the owner",
+            "ownerCap": "The owner",
+            "pending": "Waiting for {{name}} to confirm your deal.",
+            "rated": "Thank you for your review!",
+            "send": "Send",
+            "title": "Made a deal here?",
+            "action": {
+                "rent": "I rented it",
+                "sale": "I bought it",
+                "job": "I hired this worker"
+            }
+        },
+        "delete": "Delete",
+        "deleted": "Your review is deleted.",
+        "edited": "edited",
+        "given": "Reviews I gave",
+        "loadFailed": "Unable to load the reviews.",
+        "more": "More reviews",
+        "none": "No review yet.",
+        "noneGiven": "You have not rated anyone yet.",
+        "noneMine": "No review yet. Ask your clients to rate you after each deal.",
+        "pendingDeal": "{{subject}} with {{name}}: how was it?",
+        "profileCount": "{{count}} on the profile",
+        "profileReview": "Profile review",
+        "published": "Thank you! Your review is published.",
+        "rateNow": "Rate",
+        "reason": {
+            "noContact": "You can review this profile after you contacted this person or made a deal together.",
+            "notProvider": "This person has no profile to review here yet."
+        },
+        "reply": "Answer",
+        "replyDelete": "Delete my answer",
+        "replyEdit": "Change my answer",
+        "replyPlaceholder": "Thank the client, or explain what happened, politely.",
+        "replySend": "Publish my answer",
+        "replyTitle": "Answer",
+        "report": "Report",
+        "reportSend": "Send",
+        "reportText": "Insults, personal information, a fake review or a review about someone else: tell us what is wrong.",
+        "reportTitle": "Report this review",
+        "reported": "Thank you. The team will check this review.",
+        "saveFailed": "Unable to save your review.",
+        "signIn": "Sign in",
+        "signInHint": "Sign in to review this profile.",
+        "signInMine": "Sign in to see your reviews and rate your deals.",
+        "tabs": {
+            "mine": "My reviews",
+            "toReview": "To review"
+        },
+        "toReview": {
+            "client": "client",
+            "confirm": "Confirm",
+            "confirmed": "Confirmed. You can now rate each other.",
+            "declared": "Waiting for the owner's confirmation",
+            "decline": "Not true",
+            "declined": "Not confirmed",
+            "declinedNotice": "Declined.",
+            "empty": "Nothing to rate for now",
+            "emptyHint": "After each finished deal (ride, job, rent…) you can rate the other person here, for 60 days.",
+            "title": "Rate your last deals",
+            "toConfirm": "Clients say they made a deal with you",
+            "waiting": "Waiting",
+            "withdraw": "Remove",
+            "withdrawn": "Removed."
+        },
+        "updated": "Your review is changed.",
+        "verified": "Verified",
+        "verifiedCount": "{{count}} after a deal",
+        "write": {
+            "clientTitle": "Rate the client {{name}}",
+            "comment": "Your review",
+            "commentHint": "3 characters at least. No phone numbers or insults.",
+            "commentOptional": "A few words (optional)",
+            "dealTitle": "Rate {{name}}",
+            "details": "Details (optional)",
+            "editTitle": "Change your review",
+            "placeholder": "What went well, what could be better…",
+            "profileHint": "Your overall opinion of this person, once. You can change it later. Each deal can also be rated on its own.",
+            "profileTitle": "Your review of {{name}}",
+            "publish": "Publish",
+            "save": "Save",
+            "stars": "Your rating"
+        },
+        "writeButton": "Write a review",
+        "writeHint": "One overall review per profile. Each deal (ride, job, rent…) can also be rated.",
+        "writeTitle": "You know this person? Leave a review",
+        "filters": {
+            "all": "All",
+            "deal": "Verified",
+            "profile": "Profile"
+        },
+        "criteria": {
+            "communication": "Communication",
+            "accuracy": "As described",
+            "value": "Value for money",
+            "reliability": "Reliability",
+            "quality": "Quality of the work",
+            "punctuality": "Punctuality",
+            "driving": "Driving",
+            "cleanliness": "Cleanliness",
+            "care": "Care of the goods"
+        },
+        "subjects": {
+            "ride": "Ride",
+            "trip": "Shared trip",
+            "transport": "Transport",
+            "job": "Job",
+            "deal": "Deal",
+            "rent": "Rent",
+            "sale": "Sale"
+        },
+        "services": {
+            "property": {
+                "title": "Property reviews",
+                "subtitle": "Owners and agencies rated by the people who rented or bought from them.",
+                "best": "Best publishers",
+                "provider": "As a publisher",
+                "search": "Find a publisher",
+                "ranked": "{{count}} rated publishers, best first"
+            },
+            "vehicles": {
+                "title": "Vehicle reviews",
+                "subtitle": "Sellers, renters and dealers rated by their clients.",
+                "best": "Best sellers and renters",
+                "provider": "As a seller or renter",
+                "search": "Find a seller",
+                "ranked": "{{count}} rated sellers, best first"
+            },
+            "workers": {
+                "title": "Daily worker reviews",
+                "subtitle": "Workers rated by the clients they worked for.",
+                "best": "Best workers",
+                "provider": "As a worker",
+                "search": "Find a worker",
+                "ranked": "{{count}} rated workers, best first"
+            },
+            "driver": {
+                "title": "Taxi reviews",
+                "subtitle": "Taxi drivers rated by their clients after each ride. Choose a driver you can trust.",
+                "best": "Best taxi drivers",
+                "provider": "As a taxi driver",
+                "search": "Find a taxi driver",
+                "ranked": "{{count}} rated taxi drivers, best first"
+            },
+            "transporter": {
+                "title": "Transporter reviews",
+                "subtitle": "Transporters rated by their clients after each job. Choose a transporter you can trust.",
+                "best": "Best transporters",
+                "provider": "As a transporter",
+                "search": "Find a transporter",
+                "ranked": "{{count}} rated transporters, best first"
+            }
+        }
     }
 }

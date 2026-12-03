@@ -33,7 +33,7 @@ const services = [
     { label: "vehicles", icon: <DirectionsCarRounded />, path: "/vehicles" },
     { label: "dailyWorker", icon: <EngineeringRounded />, path: "/daily-worker" },
     { label: "taxiDriver", icon: <LocalTaxiRounded />, path: "/driver" },
-    { label: "transporter", icon: <LocalShippingRounded />, path: "/transporter/description", soon: true },
+    { label: "transporter", icon: <LocalShippingRounded />, path: "/transporter" },
     { label: "deliveryMan", icon: <DeliveryRiderSvgIcon />, path: "/delivery-man/description", soon: true },
     { label: "servicesCompanies", icon: <BusinessCenterRounded />, path: "/services-companies/description", soon: true },
 ];

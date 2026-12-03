@@ -1,7 +1,6 @@
 // src/Apps/vehicles/Profile/vehicleProfileShared.jsx
 // What the vehicle profile pages share: tabs, the
-// business badge and the reviews loader (same API shape as the property
-// profiles, at /vehicles/profiles/:userId/reviews).
+// business badge and the rating loader (shared reviews, /api/reviews/vehicles/users/:userId).
 
 import { useCallback, useState } from "react";
 import DirectionsCarOutlined from "@mui/icons-material/DirectionsCarOutlined";
@@ -83,15 +82,16 @@ export function useVehicleReviews(userId, t) {
             setLoading(true);
             setError("");
             try {
-                const { data } = await axiosInstance.get(`/vehicles/profiles/${userId}/reviews`, {
+                // Shared reviews (/api/reviews/vehicles/...).
+                const { data } = await axiosInstance.get(`/reviews/vehicles/users/${userId}`, {
                     params: { page: nextPage, limit: REVIEWS_PER_PAGE },
                 });
                 const list = data.reviews || [];
                 setReviews((previous) => (append ? [...previous, ...list] : list));
-                setPage(Number(data.pagination?.currentPage) || nextPage);
+                setPage(Number(data.pagination?.page) || nextPage);
                 setHasMore(Boolean(data.pagination?.hasMore));
-                setRating(Number(data.rating?.averageRating) || 0);
-                setTotal(Number(data.rating?.totalReviews) || 0);
+                setRating(Number(data.summary?.averageRating) || 0);
+                setTotal(Number(data.summary?.totalReviews) || 0);
             } catch (requestError) {
                 setError(requestError.response?.data?.message || t("publicProfile.errors.reviews", "Unable to load reviews."));
             } finally {

@@ -1,16 +1,18 @@
 // backend/apps/main/services/userReviews.js
 //
 // Reviews a user received in one service, for "My account > Reviews".
-// Every service keeps its own review model with the same shape
-// ({ reviewer, reviewedUser, rating, comment, createdAt }); each one
-// registers getUserReviews (see serviceRegistry.js) with this helper:
+// Every service registers getUserReviews (see serviceRegistry.js) with:
 //
-//   getUserReviews: (userId, options) => reviewSummary(VehicleReview, userId, options)
+//   getUserReviews: (userId, options) => serviceReviewSummary("vehicles", userId, options)
+//
+// reviewSummary(Model, ...) works on any model with { reviewedUser, rating, comment }.
 //
 // -> { averageRating, totalReviews, distribution: { 5: n, ... }, reviews: [latest] }
 // The reviewer is shown as "First L." (like the public profiles).
 
 import mongoose from "mongoose";
+
+import { scopedReviews } from "./reviews/reviewCore.js";
 
 const REVIEWER_FIELDS = "firstName lastName profileImage";
 
@@ -62,4 +64,13 @@ export async function reviewSummary(Model, userId, { limit = 5 } = {}) {
             reviewer: reviewerView(review.reviewer),
         })),
     };
+}
+
+/**
+ * Same summary from the shared reviews (main/models/UserReview.js): the
+ * reviews a user received as a provider in one service.
+ *   getUserReviews: (userId, options) => serviceReviewSummary("vehicles", userId, options)
+ */
+export async function serviceReviewSummary(service, userId, options = {}) {
+    return reviewSummary(scopedReviews(service, { role: options.role || "provider" }), userId, options);
 }

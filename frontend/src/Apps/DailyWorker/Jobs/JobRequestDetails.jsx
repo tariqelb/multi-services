@@ -40,6 +40,7 @@ import MicRoundedIcon from "@mui/icons-material/MicRounded";
 import PhoneRoundedIcon from "@mui/icons-material/PhoneRounded";
 import WhatsAppIcon from "@mui/icons-material/WhatsApp";
 import CheckCircleRoundedIcon from "@mui/icons-material/CheckCircleRounded";
+import StarOutlineRoundedIcon from "@mui/icons-material/StarOutlineRounded";
 import DoneAllRoundedIcon from "@mui/icons-material/DoneAllRounded";
 import ReplayRoundedIcon from "@mui/icons-material/ReplayRounded";
 import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
@@ -182,6 +183,7 @@ function ResponseCard({ response, options, canChoose, onChoose, busy, highlighte
 const emptyAnswer = () => ({ message: "", price: "", priceType: "job", availableFrom: "" });
 
 function WorkerPanel({ request, onAnswered }) {
+    const navigate = useNavigate();
     const { t, i18n } = useTranslation();
     const lang = langOf(i18n);
     const mine = request.myResponse;
@@ -215,6 +217,11 @@ function WorkerPanel({ request, onAnswered }) {
         const client = request.client || {};
         return (
             <SidebarCard>
+                {request.status === "completed" && (
+                    <Button fullWidth variant="contained" color="warning" startIcon={<StarOutlineRoundedIcon />} onClick={() => navigate("/daily-worker/reviews?tab=toReview")} sx={{ mb: 2 }}>
+                        {t("workersApp.jobs.actions.rateClient", "Rate the client")}
+                    </Button>
+                )}
                 <Alert severity="success" icon={<CheckCircleRoundedIcon />} sx={{ mb: 2 }}>
                     {t("workersApp.jobs.response.chosenText", "{{name}} chose you for this job. Call to agree on the details.", { name: fullName(client) })}
                 </Alert>
@@ -361,6 +368,12 @@ function StatusPanel({ request, onStatus, onDelete, busy }) {
             </Box>
             <Typography variant="body2" sx={{ color: "text.secondary", mb: 2 }}>{hint}</Typography>
             <Stack spacing={1}>
+                {/* Job done: rate the chosen workers (shared reviews, "To review"). */}
+                {request.status === "completed" && (request.chosenCount || 0) > 0 && (
+                    <Button variant="contained" color="warning" startIcon={<StarOutlineRoundedIcon />} onClick={() => navigate("/daily-worker/reviews?tab=toReview")}>
+                        {t("workersApp.jobs.actions.rate", "Rate the workers")}
+                    </Button>
+                )}
                 {request.status === "open" && (
                     <Button variant="outlined" startIcon={<EditRoundedIcon />} disabled={busy} onClick={() => navigate(`/daily-worker/jobs/${request.id}/edit`)}>
                         {t("workersApp.jobs.actions.edit", "Edit the request")}

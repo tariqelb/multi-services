@@ -19,6 +19,7 @@
 //   /api/driver/trips/...                      shared city to city trips (see controllers/tripController.js)
 //   GET    /api/driver/reviews/ranking         taxi drivers ranked by their ratings
 //   GET    /api/driver/reviews/mine            my ratings: received (as driver, as client) and given
+//   /api/driver/portfolio/...                   articles and videos (mine, user/:userId; admin: /admin/portfolio)
 //   GET    /api/driver/drivers/map             online taxis around ?lat&lng&radius (or ?city), approximate places
 //   POST   /api/driver/reports                 report a taxi driver or a client
 //   /api/driver/admin/...                      statistics, reports, blocking (admin, see controllers/admin/taxiAdminController.js)
@@ -91,9 +92,10 @@ import {
 import adminAccess from "../../main/middleware/adminAccessMiddleware.js";
 import { LIMITS } from "../utils/driverOptions.js";
 import { reviewRankingHandler } from "../../main/services/reviewRanking.js";
-import DriverReview from "../models/DriverReview.js";
+import UserReview from "../../main/models/UserReview.js";
 import DriverProfile from "../models/DriverProfile.js";
 
+import { portfolio, portfolioImages } from "../controllers/portfolio/portfolioController.js";
 const router = Router();
 
 // Asking for a taxi notifies drivers: a few requests per minute at most.
@@ -136,8 +138,8 @@ router.get(
     "/reviews/ranking",
     searchLimiter,
     reviewRankingHandler({
-        Model: DriverReview,
-        reviewMatch: { role: "driver" },
+        Model: UserReview,
+        reviewMatch: { service: "driver", role: "provider", status: "visible" },
         publisherIds: () => DriverProfile.distinct("userId"),
         profileIdsOf: async (userIds) => new Map((await DriverProfile.find({ userId: { $in: userIds } }).select("userId").lean()).map((p) => [String(p.userId), p._id])),
         log: "[Driver]",
@@ -201,5 +203,28 @@ router.post("/trips/:id/join", authMiddleware, joinTrip);
 router.post("/trips/:id/leave", authMiddleware, leaveTrip);
 router.delete("/trips/:id/passengers/:passengerId", authMiddleware, removePassenger);
 router.post("/trips/:id/review", authMiddleware, reviewTrip);
+
+// Portfolio: articles with photos and YouTube videos (same rules as the other services).
+const withPortfolioImages = (req, res, next) =>
+    portfolioImages.middleware(req, res, (error) =>
+        error
+            ? res.status(400).json({
+                  success: false,
+                  message:
+                      error.code === "LIMIT_FILE_SIZE"
+                          ? "Each photo can be up to 5 MB."
+                          : error.code === "LIMIT_FILE_COUNT" || error.code === "LIMIT_UNEXPECTED_FILE"
+                            ? "An article can have up to 4 photos."
+                            : error.message,
+              })
+            : next()
+    );
+router.get("/portfolio/mine", authMiddleware, portfolio.getMine);
+router.get("/portfolio/user/:userId", portfolio.getUserPortfolio);
+router.post("/portfolio", authMiddleware, withPortfolioImages, portfolio.create);
+router.put("/portfolio/:id", authMiddleware, withPortfolioImages, portfolio.update);
+router.delete("/portfolio/:id", authMiddleware, portfolio.remove);
+router.get("/admin/portfolio", ...moderation, portfolio.adminList);
+router.delete("/admin/portfolio/:id", ...moderation, portfolio.adminDelete);
 
 export default router;

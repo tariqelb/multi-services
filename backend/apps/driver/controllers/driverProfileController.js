@@ -13,13 +13,14 @@
 import mongoose from "mongoose";
 
 import DriverProfile from "../models/DriverProfile.js";
-import DriverReview from "../models/DriverReview.js";
 import SharedTrip from "../models/SharedTrip.js";
 import User from "../../main/models/User.js";
 import { createImageUpload } from "../../main/middleware/imageUpload.js";
 import { OWNER_CONTACT_FIELDS, contactFromOwner } from "../../main/utils/ownerContact.js";
 import { hideSuspended, isHiddenForRequester, isRequesterAdmin } from "../../main/services/accountStatus.js";
-import { reviewSummary } from "../../main/services/userReviews.js";
+import UserReview from "../../main/models/UserReview.js";
+import { serviceReviewSummary } from "../../main/services/userReviews.js";
+import { ratingsMap, shortPerson, toReviewView } from "../../main/services/reviews/reviewCore.js";
 import { CANCEL_REASONS, CAR_COLORS, CONTACT_PREFERENCES, LANGUAGES, LIMITS, PARCEL_SIZES, SERVICE_AREAS } from "../utils/driverOptions.js";
 import { buildDriverProfile, normalize } from "../utils/driverValidation.js";
 import { areaCondition, cleanPoint, distanceKm, escapeRegex, roughPoint } from "../utils/geo.js";
@@ -46,15 +47,8 @@ export const isOnline = (profile, now = new Date()) =>
 
 export const EMPTY_RATING = { average: 0, count: 0 };
 
-export async function ratingsFor(userIds = [], { Model = DriverReview } = {}) {
-    const ids = [...new Set(userIds.map(String))].filter(isId).map((id) => new mongoose.Types.ObjectId(id));
-    if (!ids.length) return new Map();
-    const rows = await Model.aggregate([
-        { $match: { reviewedUser: { $in: ids }, role: "driver" } },
-        { $group: { _id: "$reviewedUser", average: { $avg: "$rating" }, count: { $sum: 1 } } },
-    ]);
-    return new Map(rows.map((row) => [String(row._id), { average: Math.round(row.average * 10) / 10, count: row.count }]));
-}
+/** Map(userId -> { average, count }) of the reviews received as a driver (shared reviews). */
+export const ratingsFor = (userIds = [], role = "provider") => ratingsMap("driver", userIds, role);
 
 /* --------------------------------------------------
    Views
@@ -483,7 +477,7 @@ export const getDriver = async (req, res) => {
         const now = new Date();
         const [owner, reviews, trips] = await Promise.all([
             User.findById(profile.userId).select(OWNER_CONTACT_FIELDS).lean(),
-            reviewSummary(DriverReviewForDriver, profile.userId, { limit: 10 }),
+            serviceReviewSummary("driver", profile.userId, { limit: 10 }),
             SharedTrip.find({ driverId: profile._id, status: { $in: ["open", "full"] }, departureAt: { $gt: now } }).sort({ departureAt: 1 }).limit(10).lean(),
         ]);
         if (!owner) return res.status(404).json({ success: false, message: "Driver not found." });
@@ -519,11 +513,6 @@ export const getDriver = async (req, res) => {
     }
 };
 
-// Reviews received as a driver only (clients' ratings), for the public page.
-const DriverReviewForDriver = {
-    aggregate: (pipeline) => DriverReview.aggregate([{ $match: { role: "driver" } }, ...pipeline]),
-    find: (filter) => DriverReview.find({ ...filter, role: "driver" }),
-};
 
 /* --------------------------------------------------
    Alert settings
@@ -644,41 +633,30 @@ export const getMyStats = async (req, res) => {
    My reviews (Reviews page, "Mine" tab)
 -------------------------------------------------- */
 
-const reviewView = (review, userOf) => {
-    const other = userOf.get(String(review.reviewer)) || userOf.get(String(review.reviewedUser)) || null;
-    return {
-        id: String(review._id),
-        rating: review.rating,
-        comment: review.comment || "",
-        role: review.role,
-        rideId: review.rideId ? String(review.rideId) : "",
-        tripId: review.tripId ? String(review.tripId) : "",
-        createdAt: review.createdAt,
-        person: other ? { id: String(other._id), firstName: other.firstName || "", lastName: other.lastName ? `${String(other.lastName).charAt(0)}.` : "", profileImage: other.profileImage || "" } : null,
-    };
+// Same answer as before, from the shared reviews (main/models/UserReview.js).
+const legacyView = (review, person) => {
+    const view = toReviewView(review, { person });
+    return { ...view, rideId: view.subject?.type === "ride" ? view.subject.id : "", tripId: view.subject?.type === "trip" ? view.subject.id : "", person, role: review.role === "provider" ? "driver" : "client" };
 };
 
 export const listMyReviews = async (req, res) => {
     try {
         const me = new mongoose.Types.ObjectId(String(req.user.userId));
         const [received, given] = await Promise.all([
-            DriverReview.find({ reviewedUser: me }).sort({ createdAt: -1 }).limit(100).lean(),
-            DriverReview.find({ reviewer: me }).sort({ createdAt: -1 }).limit(100).lean(),
+            UserReview.find({ service: "driver", status: "visible", reviewedUser: me }).populate("reviewer", "firstName lastName profileImage").sort({ createdAt: -1 }).limit(100).lean(),
+            UserReview.find({ service: "driver", reviewer: me }).populate("reviewedUser", "firstName lastName profileImage").sort({ createdAt: -1 }).limit(100).lean(),
         ]);
-        const ids = [...received.map((review) => review.reviewer), ...given.map((review) => review.reviewedUser)];
-        const users = await User.find({ _id: { $in: ids } }).select("firstName lastName profileImage").lean();
-        const reviewers = new Map(users.map((user) => [String(user._id), user]));
         const summary = (list) => ({
             averageRating: list.length ? Math.round((list.reduce((sum, review) => sum + review.rating, 0) / list.length) * 10) / 10 : 0,
             totalReviews: list.length,
         });
-        const asDriver = received.filter((review) => review.role === "driver");
+        const asDriver = received.filter((review) => review.role === "provider");
         const asClient = received.filter((review) => review.role === "client");
         return res.status(200).json({
             success: true,
-            asDriver: { ...summary(asDriver), reviews: asDriver.map((review) => reviewView({ ...review, reviewedUser: null }, reviewers)) },
-            asClient: { ...summary(asClient), reviews: asClient.map((review) => reviewView({ ...review, reviewedUser: null }, reviewers)) },
-            given: given.map((review) => reviewView({ ...review, reviewer: null }, reviewers)),
+            asDriver: { ...summary(asDriver), reviews: asDriver.map((review) => legacyView(review, shortPerson(review.reviewer))) },
+            asClient: { ...summary(asClient), reviews: asClient.map((review) => legacyView(review, shortPerson(review.reviewer))) },
+            given: given.map((review) => legacyView(review, shortPerson(review.reviewedUser))),
         });
     } catch (error) {
         console.error("[Driver] My reviews error:", error);
@@ -707,7 +685,7 @@ export const getMyPublications = async (req, res) => {
             RideRequest.countDocuments({ driverUserId: me, rideStatus: "completed" }),
             User.findById(me).select("profileImage").lean(),
             ratingsFor([me]),
-            DriverReview.aggregate([{ $match: { reviewedUser: me, role: "client" } }, { $group: { _id: null, average: { $avg: "$rating" }, count: { $sum: 1 } } }]),
+            ratingsFor([me], "client"),
             // My favourite drivers (the heart).
             DriverFavorite.countDocuments({ userId: me }),
         ]);
@@ -719,7 +697,7 @@ export const getMyPublications = async (req, res) => {
             profileId: profile ? String(profile._id) : "",
             counts: { trips, upcomingTrips, requests, activeRequests, bookings, driven, favorites, views: profile?.views || 0 },
             rating: { averageRating: driverRating.average, totalReviews: driverRating.count },
-            clientRating: asClient[0] ? { averageRating: Math.round(asClient[0].average * 10) / 10, totalReviews: asClient[0].count } : { averageRating: 0, totalReviews: 0 },
+            clientRating: asClient.get(String(me)) ? { averageRating: asClient.get(String(me)).average, totalReviews: asClient.get(String(me)).count } : { averageRating: 0, totalReviews: 0 },
         });
     } catch (error) {
         console.error("[Driver] Publications error:", error);

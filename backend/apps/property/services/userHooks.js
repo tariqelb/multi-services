@@ -5,7 +5,7 @@
 
 import mongoose from "mongoose";
 
-import { reviewSummary } from "../../main/services/userReviews.js";
+import { serviceReviewSummary } from "../../main/services/userReviews.js";
 
 import Property from "../models/Property.js";
 import SavedProperty from "../models/SavedProperty.js";
@@ -18,7 +18,7 @@ import Feedback from "../../main/models/Feedback.js";
 import PropertyRequest from "../models/PropertyRequest.js";
 import PropertyRequestResponse from "../models/PropertyRequestResponse.js";
 import RoommateAlert from "../models/RoommateAlert.js";
-import Review from "../models/Review.js";
+import { deleteReviewsOfUser, scopedReviews } from "../../main/services/reviews/reviewCore.js";
 import PropertyPortfolioItem from "../models/PropertyPortfolioItem.js";
 
 import { deletePropertyImages } from "../middleware/propertyUpload.js";
@@ -149,7 +149,7 @@ export async function getUserDetailStats(id) {
         countKinds(PropertyRequest, "userId", userId, { total: {}, active: { status: "active" } }),
         PropertyRequestResponse.countDocuments({ responderId: userId }),
         countKinds(PropertyPortfolioItem, "userId", userId, { articles: { type: "article" }, videos: { type: "video" } }),
-        Review.aggregate([
+        scopedReviews("property").aggregate([
             { $match: { reviewedUser: userId } },
             { $group: { _id: null, count: { $sum: 1 }, average: { $avg: "$rating" } } },
         ]),
@@ -191,6 +191,8 @@ export async function getUserDetailStats(id) {
 
 /** Account deletion: the user's properties, their images, saves and alerts. */
 export async function onUserDeleted(userId) {
+    // Reviews written and received in Property.
+    await deleteReviewsOfUser(userId, "property");
     // Portfolio: articles, videos and their photos.
     await portfolio.deleteUserItems(userId);
     const properties = await Property.find({ userId }).select("_id images");
@@ -275,4 +277,4 @@ export async function getListingSummary({ kind, id, ownerId }) {
 }
 
 /** Reviews this user received in the property service (My account > Reviews). */
-export const getUserReviews = (userId, options) => reviewSummary(Review, userId, options);
+export const getUserReviews = (userId, options) => serviceReviewSummary("property", userId, options);

@@ -35,6 +35,7 @@ import VehicleAlertsPage from "./Apps/vehicles/VehicleAlerts/VehicleAlertsPage";
 import MyVehicleProfile from "./Apps/vehicles/Profile/MyVehicleProfile";
 import VehiclePublicProfile from "./Apps/vehicles/Profile/VehiclePublicProfile";
 import PortfolioReview from "./Components/Admin/PortfolioReview";
+import ReviewsModerationPage from "./Components/Admin/ReviewsModerationPage";
 import VehicleStatisticsPage from "./Apps/vehicles/Admin/Statistics/VehicleStatisticsPage";
 // Daily worker service
 import WorkersPage from "./Apps/DailyWorker/List/WorkersPage";
@@ -83,7 +84,18 @@ import SparePartDetailsPage from "./Apps/vehicles/SpareParts/SparePartDetailsPag
 import DailyWorkerDescription from "./Apps/DailyWorker/Components/Descriprion/Description";
 import DeliveryManDescription from "./Apps/DelivryMan/Components/Descriprion/Description";
 import DriverDescription from "./Apps/Driver/Components/Descriprion/Description";
-import TransporterDescription from "./Apps/Transporter/TransporterDescription";
+import TransportersPage from "./Apps/Transporter/List/TransportersPage";
+import TransporterDetailsPage from "./Apps/Transporter/Profile/TransporterDetailsPage";
+import TransporterProfileForm from "./Apps/Transporter/Profile/TransporterProfileForm";
+import MyTransporterPage from "./Apps/Transporter/Profile/MyTransporterPage";
+import RequestTransportPage from "./Apps/Transporter/Requests/RequestTransportPage";
+import MyTransportRequestsPage from "./Apps/Transporter/Requests/MyTransportRequestsPage";
+import TransportRequestPage from "./Apps/Transporter/Requests/TransportRequestPage";
+import TransportBoardPage from "./Apps/Transporter/Requests/TransportBoardPage";
+import TransporterReviewsPage from "./Apps/Transporter/Reviews/TransporterReviewsPage";
+import TransporterAlerts from "./Apps/Transporter/Components/TransporterAlerts";
+import TransporterStatisticsPage from "./Apps/Transporter/Admin/TransporterStatisticsPage";
+import TransporterAdminPage from "./Apps/Transporter/Admin/TransporterAdminPage";
 import DriversPage from "./Apps/Driver/List/DriversPage";
 import DriverAlerts from "./Apps/Driver/Components/DriverAlerts";
 import RequestRidePage from "./Apps/Driver/Rides/RequestRidePage";
@@ -174,7 +186,7 @@ import PublicationsReviewSection from "./Apps/Property/PublicationReviews/Public
 import FeedbackSection from "./Components/Admin/FeedbackReviews/FeedbackSection";
 
 import ServiceSidebar from "./Components/Home/ServiceSidebar";
-import { DRIVER_NAV, VEHICLE_NAV, WORKER_NAV } from "./Components/Home/serviceNavigation";
+import { DRIVER_NAV, TRANSPORTER_NAV, VEHICLE_NAV, WORKER_NAV } from "./Components/Home/serviceNavigation";
 import { DASHBOARD_NAV, isDashboardPath } from "./Components/Dashboard/dashboardNavigation";
 import AboutServicePage from "./Components/Dashboard/About/AboutServicePage";
 import AdminSidebar from "./Components/Admin/AdminSidebar";
@@ -292,11 +304,14 @@ function DashboardLayout() {
             itemsFirst: true,
         },
         {
-            // Coming soon: luggage, furniture and goods moved by truck, van or triporteur.
+            // Luggage, furniture and goods moved by a tricycle, a van or a truck.
             prefix: "/transporter",
             title: "Transporter",
-            descriptionPath: "/transporter/description",
+            // No "Description" entry: the Transporter About page is in the dashboard sidebar.
+            descriptionPath: "",
             translationKey: "transporter",
+            items: TRANSPORTER_NAV,
+            itemsFirst: true,
         },
         {
             prefix: "/services-companies",
@@ -324,6 +339,8 @@ function DashboardLayout() {
             <VisitTracker />
             {/* Taxi: new requests, prices, "your taxi is here" — on every page */}
             <DriverAlerts />
+            {/* Transporter: new requests, prices, job steps — on every page */}
+            <TransporterAlerts />
 
             <TopBar
                 sidebarOpen={sidebarOpen}
@@ -795,6 +812,46 @@ const router = createBrowserRouter([
                 ),
             },
             {
+                path: "/admin/transporter/statistics",
+                element: (
+                    <AdminRoute section="transporterStatistics">
+                        <TransporterStatisticsPage />
+                    </AdminRoute>
+                ),
+            },
+            {
+                path: "/admin/reviews",
+                element: (
+                    <AdminRoute section="reviewsModeration">
+                        <ReviewsModerationPage />
+                    </AdminRoute>
+                ),
+            },
+            {
+                path: "/admin/driver/portfolio",
+                element: (
+                    <AdminRoute section="taxiModeration">
+                        <PortfolioReview service="driver" api="/driver/admin/portfolio" section="taxiModeration" profilePath={(id) => `/admin/users/${id}`} />
+                    </AdminRoute>
+                ),
+            },
+            {
+                path: "/admin/transporter/portfolio",
+                element: (
+                    <AdminRoute section="transporterModeration">
+                        <PortfolioReview service="transporter" api="/transporter/admin/portfolio" section="transporterModeration" profilePath={(id) => `/admin/users/${id}`} />
+                    </AdminRoute>
+                ),
+            },
+            {
+                path: "/admin/transporter/moderation",
+                element: (
+                    <AdminRoute section="transporterModeration">
+                        <TransporterAdminPage />
+                    </AdminRoute>
+                ),
+            },
+            {
                 path: "/admin/driver/moderation",
                 element: (
                     <AdminRoute section="taxiModeration">
@@ -990,10 +1047,19 @@ const router = createBrowserRouter([
             { path: "/driver/trips/:id", element: <TripDetailsPage /> },
             { path: "/driver/trips/:id/edit", element: <TripForm /> },
             { path: "/driver/:id", element: <DriverDetailsPage /> },
-            {
-                path: "/transporter/description",
-                element: <TransporterDescription />,
-            },
+            // Transporter: fixed paths first, /transporter/:id last.
+            { path: "/transporter", element: <TransportersPage key="all" /> },
+            { path: "/transporter/description", element: <Navigate to="/about-services/transporter" replace /> },
+            { path: "/transporter/saved", element: <TransportersPage key="saved" savedOnly /> },
+            { path: "/transporter/request", element: <RequestTransportPage /> },
+            { path: "/transporter/my-requests", element: <MyTransportRequestsPage /> },
+            { path: "/transporter/requests/:id", element: <TransportRequestPage /> },
+            { path: "/transporter/board", element: <TransportBoardPage key="board" /> },
+            { path: "/transporter/jobs", element: <TransportBoardPage key="jobs" jobs /> },
+            { path: "/transporter/publish", element: <TransporterProfileForm /> },
+            { path: "/transporter/me", element: <MyTransporterPage /> },
+            { path: "/transporter/reviews", element: <TransporterReviewsPage /> },
+            { path: "/transporter/:id", element: <TransporterDetailsPage /> },
             {
                 path: "/services-companies/description",
                 element: <ServicesCompaniesDescription />,

@@ -11,6 +11,7 @@
 //       onUserDeleted: async (userId) => { ... },          // remove the user's data in this service
 //       getUserReviews: async (userId, { limit }) => ({ averageRating, totalReviews, distribution, reviews }),
 //                                                           // reviews received (My account > Reviews)
+//       reviews: { ... },                                   // the shared reviews (main/services/reviews/reviewAdapter.md)
 //   });
 
 const services = new Map();
@@ -21,6 +22,11 @@ export function registerService(name, hooks = {}) {
 
 export function getRegisteredServices() {
     return [...services.keys()];
+}
+
+/** What the shared review system needs from a service (see reviews/reviewAdapter.md), or null. */
+export function getReviewAdapter(name) {
+    return services.get(name)?.reviews || null;
 }
 
 const hooksWith = (key) => [...services.entries()].filter(([, hooks]) => typeof hooks[key] === "function");

@@ -73,10 +73,10 @@ const services = [
         paths: ["/driver"],
     },
     {
-        // Coming soon: luggage and goods moved by truck, van or triporteur.
+        // Luggage, furniture and goods moved by a tricycle, a van or a truck.
         id: "transporter",
         label: "Transporter",
-        path: "/transporter/description",
+        path: "/transporter",
         icon: Truck,
         paths: ["/transporter"],
     },

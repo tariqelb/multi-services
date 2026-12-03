@@ -16,13 +16,16 @@
 //   POST   /api/driver/trips/:id/review          { rating, comment, userId? }  after the trip
 
 import DriverProfile from "../models/DriverProfile.js";
-import DriverReview from "../models/DriverReview.js";
+import UserReview from "../../main/models/UserReview.js";
+import { buildReviewInput, saveDealReview } from "../../main/services/reviews/reviewCore.js";
+import { notifyNewReview } from "../../main/services/reviews/reviewNotifier.js";
+import { tripTarget } from "../services/reviewAdapter.js";
 import SharedTrip from "../models/SharedTrip.js";
 import User from "../../main/models/User.js";
 import { OWNER_CONTACT_FIELDS, contactFromOwner } from "../../main/utils/ownerContact.js";
 import { hideSuspended, isPublisherSuspended } from "../../main/services/accountStatus.js";
 import { LIMITS } from "../utils/driverOptions.js";
-import { buildReview, buildSharedTrip } from "../utils/driverValidation.js";
+import { buildSharedTrip } from "../utils/driverValidation.js";
 import { areaCondition } from "../utils/geo.js";
 import { isId, ratingsFor, sameUser, toDriverView } from "./driverProfileController.js";
 import { notifyTripJoined, notifyTripLeft, notifyTripPassengers } from "../services/rideNotifier.js";
@@ -337,7 +340,7 @@ export async function getTrip(req, res) {
         if (isDriver) {
             const users = await User.find({ _id: { $in: (trip.passengers || []).map((passenger) => passenger.userId) } }).select(OWNER_CONTACT_FIELDS).lean();
             const userOf = new Map(users.map((user) => [String(user._id), user]));
-            const reviews = await DriverReview.find({ tripId: trip._id, reviewer: viewerId }).select("reviewedUser").lean();
+            const reviews = await UserReview.find({ service: "driver", kind: "deal", "subject.type": "trip", "subject.id": trip._id, reviewer: viewerId }).select("reviewedUser").lean();
             const reviewed = new Set(reviews.map((review) => String(review.reviewedUser)));
             passengers = (trip.passengers || []).map((passenger) => {
                 const user = userOf.get(String(passenger.userId));
@@ -355,7 +358,7 @@ export async function getTrip(req, res) {
             });
         } else if (isPassenger) {
             if (live) contact = contactOf(await User.findById(trip.driverUserId).select(OWNER_CONTACT_FIELDS).lean());
-            rated = { driver: Boolean(await DriverReview.exists({ tripId: trip._id, reviewer: viewerId })) };
+            rated = { driver: Boolean(await UserReview.exists({ service: "driver", kind: "deal", "subject.type": "trip", "subject.id": trip._id, reviewer: viewerId })) };
         }
 
         return res.status(200).json({ success: true, trip: toTripView(trip, { now, driver: drivers.get(String(trip.driverId)), viewerId, passengers, contact, rated }) });
@@ -368,22 +371,18 @@ export async function getTrip(req, res) {
 export async function reviewTrip(req, res) {
     try {
         if (!isId(req.params.id)) return notFound(res);
-        const { data, errors } = buildReview(req.body || {});
-        if (Object.keys(errors).length) return badRequest(res, errors);
         const trip = await SharedTrip.findById(req.params.id).lean();
         if (!trip || trip.status !== "completed") return res.status(400).json({ success: false, message: "You can rate after the trip." });
+        const target = tripTarget(trip, req.user.userId, req.body?.userId);
+        if (!target) {
+            if (sameUser(trip.driverUserId, req.user.userId)) return res.status(400).json({ success: false, message: "Choose a passenger to rate." });
+            return notFound(res);
+        }
+        const { data, errors } = buildReviewInput(req.body || {}, { service: "driver", kind: "deal", role: target.role });
+        if (Object.keys(errors).length) return badRequest(res, errors);
 
-        const isDriver = sameUser(trip.driverUserId, req.user.userId);
-        const isPassenger = (trip.passengers || []).some((passenger) => sameUser(passenger.userId, req.user.userId));
-        let reviewedUser;
-        if (isPassenger) reviewedUser = trip.driverUserId;
-        else if (isDriver) {
-            const target = (trip.passengers || []).find((passenger) => sameUser(passenger.userId, req.body?.userId));
-            if (!target) return res.status(400).json({ success: false, message: "Choose a passenger to rate." });
-            reviewedUser = target.userId;
-        } else return notFound(res);
-
-        await DriverReview.create({ tripId: trip._id, reviewer: req.user.userId, reviewedUser, role: isPassenger ? "driver" : "client", ...data });
+        const review = await saveDealReview({ service: "driver", subject: { type: "trip", id: trip._id, title: target.title, link: target.link }, reviewer: req.user.userId, reviewedUser: target.reviewedUser, role: target.role, data });
+        notifyNewReview({ io: req.app?.get?.("io"), review, path: "/driver/reviews" });
         return res.status(201).json({ success: true });
     } catch (error) {
         if (error?.code === 11000) return res.status(409).json({ success: false, message: "You already rated." });

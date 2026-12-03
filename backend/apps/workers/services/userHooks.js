@@ -5,7 +5,7 @@
 
 import mongoose from "mongoose";
 
-import { reviewSummary } from "../../main/services/userReviews.js";
+import { serviceReviewSummary } from "../../main/services/userReviews.js";
 
 import WorkerProfile from "../models/WorkerProfile.js";
 import WorkerPortfolioItem from "../models/WorkerPortfolioItem.js";
@@ -20,7 +20,7 @@ import { removeMaterial } from "../controllers/materialController.js";
 import WorkerMaterialWanted from "../models/WorkerMaterialWanted.js";
 import WorkerMaterialOffer from "../models/WorkerMaterialOffer.js";
 import WorkerStatEvent from "../models/WorkerStatEvent.js";
-import WorkerReview from "../models/WorkerReview.js";
+import { deleteReviewsOfUser, scopedReviews } from "../../main/services/reviews/reviewCore.js";
 import { removeWanted } from "../controllers/materialWantedController.js";
 
 const toObjectId = (id) => new mongoose.Types.ObjectId(String(id));
@@ -83,7 +83,7 @@ export async function getUserDetailStats(userId) {
         WorkerPortfolioItem.countDocuments({ userId: toObjectId(userId), type: "video" }),
         WorkerMaterial.countDocuments({ userId: toObjectId(userId) }),
         WorkerMaterialWanted.countDocuments({ userId: toObjectId(userId) }),
-        WorkerReview.countDocuments({ reviewedUser: toObjectId(userId) }),
+        scopedReviews("workers").countDocuments({ reviewedUser: toObjectId(userId) }),
     ]);
     return {
         workers: {
@@ -115,7 +115,7 @@ export async function onUserDeleted(userId) {
     const ads = await WorkerMaterialWanted.find({ userId }).lean();
     for (const ad of ads) await removeWanted(ad);
     await WorkerMaterialOffer.deleteMany({ sellerId: userId });
-    await WorkerReview.deleteMany({ $or: [{ reviewer: userId }, { reviewedUser: userId }] });
+    await deleteReviewsOfUser(userId, "workers");
     await portfolio.deleteUserItems(userId);
     const profiles = await WorkerProfile.find({ userId }).select("workplace.images").lean();
     for (const profile of profiles) await deleteWorkplaceImages(profile);
@@ -125,4 +125,4 @@ export async function onUserDeleted(userId) {
 }
 
 /** Reviews this user received in the workers service (My account > Reviews). */
-export const getUserReviews = (userId, options) => reviewSummary(WorkerReview, userId, options);
+export const getUserReviews = (userId, options) => serviceReviewSummary("workers", userId, options);

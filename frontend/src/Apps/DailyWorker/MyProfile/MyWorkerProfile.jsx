@@ -58,7 +58,7 @@ import { MySocialLinksCard } from "../../../Components/Profile/SocialLinks";
 import { PersonalInfoCard, ProfileHeaderCard, StatGrid } from "../../../Components/Profile/Summary/ProfileSummary";
 import { fullNameOf, useMyProfile } from "../../../Components/Profile/Summary/useMyProfile";
 import WorkerAvatar from "../Components/WorkerAvatar";
-import WorkerReviews from "../Components/WorkerReviews";
+import MyReviewsPanel from "../../../Components/Reviews/MyReviewsPanel";
 import MyMaterials from "../Materials/MyMaterials";
 import MyJobRequests from "../Jobs/MyJobRequests";
 import JobAlertsPanel from "./JobAlertsPanel";
@@ -434,7 +434,7 @@ export default function MyWorkerProfile() {
                                 {t("workersApp.publications.portfolioNeedsProfile", "Publish your worker profile to add photos and videos of your work.")}
                             </Typography>
                         ))}
-                    {tab === "reviews" && (summary?.user?.id || account?._id) && <WorkerReviews userId={summary?.user?.id || account._id} readOnly />}
+                    {tab === "reviews" && <MyReviewsPanel service="workers" />}
                 </Box>
             </Stack>
         </Box>

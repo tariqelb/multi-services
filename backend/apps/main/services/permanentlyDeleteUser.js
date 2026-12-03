@@ -2,6 +2,8 @@
 
 import User from "../models/User.js";
 import Notification from "../models/Notification.js";
+import ServiceDeal from "../models/ServiceDeal.js";
+import { deleteReviewsOfUser } from "./reviews/reviewCore.js";
 
 import { deleteUserData } from "./serviceRegistry.js";
 
@@ -25,6 +27,10 @@ export async function permanentlyDeleteUser(userId) {
 
     // Each service removes the user's data (listings, images, alerts, saved items, requests...).
     await deleteUserData(userId);
+
+    // Shared reviews (every service) and deals with this user.
+    await deleteReviewsOfUser(userId);
+    await ServiceDeal.deleteMany({ $or: [{ clientId: userId }, { providerId: userId }] });
 
     // Delete notifications received by this user.
     await Notification.deleteMany({

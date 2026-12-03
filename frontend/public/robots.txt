@@ -4,7 +4,7 @@ Allow: /about
 Allow: /contact
 Allow: /privacy
 Allow: /terms
-Allow: /og-image.png
+Allow: /og-image.jpg
 Disallow: /
 
 Sitemap: https://multi-services-frontend.vercel.app/sitemap.xml

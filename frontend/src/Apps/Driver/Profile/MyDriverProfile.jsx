@@ -8,7 +8,7 @@
 //   - what is special to taxi drivers: request alerts, online, hide, delete;
 //   - my activity (earnings, rides);
 //   - tabs: rides I drove · shared trips · my taxi requests · trips I booked ·
-//     favourite drivers · reviews
+//     favourite drivers · reviews (shared MyReviewsPanel) · portfolio
 //     (?tab=<name> opens one).
 // Without a driver profile the page still shows my account, my requests and
 // bookings, with a "Become a taxi driver" call.
@@ -54,14 +54,16 @@ import { PersonalInfoCard, ProfileHeaderCard, StatGrid } from "../../../Componen
 import { useMyProfile } from "../../../Components/Profile/Summary/useMyProfile";
 import AlertSettings from "../Components/AlertSettings";
 import DriverAvatar from "../Components/DriverAvatar";
-import ReviewsList from "../Components/ReviewsList";
+import MyReviewsPanel from "../../../Components/Reviews/MyReviewsPanel";
+import PortfolioSection from "../../../Components/Profile/Portfolio/PortfolioSection";
+import PhotoLibraryOutlinedIcon from "@mui/icons-material/PhotoLibraryOutlined";
 import DriverStats from "./DriverStats";
 import MyTaxiList from "./MyTaxiLists";
 import FavoriteDriversList from "./FavoriteDriversList";
 import FavoriteBorderRoundedIcon from "@mui/icons-material/FavoriteBorderRounded";
 import { areaLabel, carText, cityName, langOf } from "../driverFormat";
 
-const TABS = ["driven", "trips", "requests", "bookings", "favorites", "reviews"];
+const TABS = ["driven", "trips", "requests", "bookings", "favorites", "reviews", "portfolio"];
 
 function Panel({ children, sx }) {
     return (
@@ -184,7 +186,6 @@ export default function MyDriverProfile() {
 
     const [profile, setProfile] = useState(null);
     const [summary, setSummary] = useState(null);
-    const [reviews, setReviews] = useState(null);
     const [loading, setLoading] = useState(true);
     const [notice, setNotice] = useState(null);
 
@@ -202,19 +203,6 @@ export default function MyDriverProfile() {
         })();
     }, [load]);
 
-    // Reviews tab: my ratings as a driver (and as a client).
-    useEffect(() => {
-        if (tab !== "reviews" || reviews) return undefined;
-        let cancelled = false;
-        axiosInstance
-            .get("/driver/reviews/mine")
-            .then(({ data }) => !cancelled && setReviews(data))
-            .catch(() => !cancelled && setReviews({ asDriver: { reviews: [] }, asClient: { reviews: [] } }));
-        return () => {
-            cancelled = true;
-        };
-    }, [tab, reviews]);
-
     const open = (value) => setParams(value === "driven" ? {} : { tab: value }, { replace: true });
 
     if (loading || (accountLoading && !account?.firstName && !account?.email)) {
@@ -231,8 +219,6 @@ export default function MyDriverProfile() {
     const rating = summary?.rating || { averageRating: 0, totalReviews: 0 };
     const user = { ...account, profileImage: account?.profileImage || summary?.user?.profileImage };
     const hidden = profile && profile.status !== "active";
-    const asSummary = (group) =>
-        group ? { averageRating: group.averageRating || 0, totalReviews: group.totalReviews || 0, reviews: (group.reviews || []).map((review) => ({ ...review, reviewer: review.person })) } : null;
 
     const tabs = [
         { value: "driven", icon: <RouteRoundedIcon />, label: t("driverApp.me.tabs.driven", "Rides I drove ({{count}})", { count: counts.driven || 0 }) },
@@ -241,6 +227,7 @@ export default function MyDriverProfile() {
         { value: "bookings", icon: <EventSeatRoundedIcon />, label: t("driverApp.me.tabs.bookings", "Trips I booked ({{count}})", { count: counts.bookings || 0 }) },
         { value: "favorites", icon: <FavoriteBorderRoundedIcon />, label: t("driverApp.me.tabs.favorites", "Favourite drivers ({{count}})", { count: counts.favorites || 0 }) },
         { value: "reviews", icon: <ReviewsOutlinedIcon />, label: t("driverApp.me.tabs.reviews", "Reviews ({{count}})", { count: rating.totalReviews || 0 }) },
+        ...(profile ? [{ value: "portfolio", icon: <PhotoLibraryOutlinedIcon />, label: t("driverApp.me.tabs.portfolio", "Portfolio") }] : []),
     ];
 
     return (
@@ -345,22 +332,9 @@ export default function MyDriverProfile() {
 
                 <Box role="tabpanel">
                     {tab === "reviews" ? (
-                        reviews ? (
-                            <Stack spacing={2.5}>
-                                <Panel>
-                                    <Typography sx={{ fontWeight: 800, mb: 1.5 }}>{t("driverApp.reviews.asDriver", "As a taxi driver")}</Typography>
-                                    <ReviewsList summary={asSummary(reviews.asDriver)} />
-                                </Panel>
-                                <Panel>
-                                    <Typography sx={{ fontWeight: 800, mb: 1.5 }}>{t("driverApp.reviews.asClient", "As a client")}</Typography>
-                                    <ReviewsList summary={asSummary(reviews.asClient)} />
-                                </Panel>
-                            </Stack>
-                        ) : (
-                            <Stack sx={{ alignItems: "center", py: 5 }}>
-                                <CircularProgress />
-                            </Stack>
-                        )
+                        <MyReviewsPanel service="driver" />
+                    ) : tab === "portfolio" && profile ? (
+                        <PortfolioSection api="/driver/portfolio" mine />
                     ) : tab === "favorites" ? (
                         <FavoriteDriversList />
                     ) : (

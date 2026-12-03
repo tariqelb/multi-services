@@ -15,13 +15,14 @@ import {
     userListDefaults,
     userActivity,
 } from "./services/userHooks.js";
+import { propertyReviewAdapter } from "./services/reviewAdapter.js";
 
 import { startExternalListingsCollectionJob } from "./jobs/externalListingsCollectionJob.js";
 import { startExternalListingsAvailabilityJob } from "./jobs/externalListingsAvailabilityJob.js";
 import { startListingExpiryJob } from "./jobs/listingExpiryJob.js";
 import { startRequestJobs } from "./jobs/requestJobs.js";
 
-registerService("property", { userListDefaults, userActivity, getUserListStats, getUserDetailStats, onUserDeleted, getPublishingActivity, getListingSummary, getUserReviews });
+registerService("property", { userListDefaults, userActivity, getUserListStats, getUserDetailStats, onUserDeleted, getPublishingActivity, getListingSummary, getUserReviews, reviews: propertyReviewAdapter });
 
 export default {
     name: "property",

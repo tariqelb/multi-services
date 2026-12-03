@@ -16,7 +16,7 @@ import { pagePaddingSx } from "../../../Components/ui/PageContainer";
 import VehicleProfileHeader from "./components/VehicleProfileHeader";
 import VehicleProfileStats from "./components/VehicleProfileStats";
 import VehicleProfileTabs from "./components/VehicleProfileTabs";
-import VehicleReviewsTab from "./components/VehicleReviewsTab";
+import ProfileReviews from "../../../Components/Reviews/ProfileReviews";
 
 import VehiclePublicationsTab from "./VehiclePublicationsTab";
 import PublicContactCard from "../../../Components/Profile/PublicContactCard";
@@ -25,7 +25,6 @@ import PortfolioSection from "../../../Components/Profile/Portfolio/PortfolioSec
 import { PROFILE_TABS, REQUESTS_TAB, REVIEWS_TAB, dealerBadge, profileTabs, useVehicleReviews } from "./vehicleProfileShared";
 import { useGoBack } from "../../../Components/navigation/navHistory";
 
-const EMPTY_FORM = { rating: 0, comment: "" };
 
 export default function VehiclePublicProfile() {
     const { userId } = useParams();
@@ -45,9 +44,6 @@ export default function VehiclePublicProfile() {
     const [error, setError] = useState("");
     const [activeTab, setActiveTab] = useState(requestedTab);
 
-    const [reviewForm, setReviewForm] = useState(EMPTY_FORM);
-    const [submitting, setSubmitting] = useState(false);
-    const [success, setSuccess] = useState("");
     const reviews = useVehicleReviews(userId, t);
 
     // Portfolio (articles and videos): first tab when the user has some.
@@ -81,8 +77,6 @@ export default function VehiclePublicProfile() {
         }
         setShownKey(`${userId}|${requestedTab}`);
         setActiveTab(requestedTab);
-        setReviewForm(EMPTY_FORM);
-        setSuccess("");
     }
 
     useEffect(() => {
@@ -105,32 +99,6 @@ export default function VehiclePublicProfile() {
     useEffect(() => {
         loadReviews(1, false);
     }, [loadReviews]);
-
-    const submitReview = async (event) => {
-        event.preventDefault();
-        const rating = Number(reviewForm.rating);
-        const comment = reviewForm.comment.trim();
-
-        if (!rating || rating < 1 || rating > 5) return reviews.setError(t("publicProfile.errors.ratingRequired"));
-        if (comment.length < 3 || comment.length > 1000) return reviews.setError(t("publicProfile.errors.commentLength"));
-
-        setSubmitting(true);
-        reviews.setError("");
-        setSuccess("");
-        try {
-            const { data } = await axiosInstance.post(`/vehicles/profiles/${userId}/reviews`, { rating, comment });
-            setReviewForm(EMPTY_FORM);
-            setSuccess(t("publicProfile.reviews.submitSuccess"));
-            setProfile((previous) =>
-                previous ? { ...previous, statistics: { ...previous.statistics, totalReviews: data.rating?.totalReviews ?? previous.statistics?.totalReviews } } : previous,
-            );
-            await loadReviews(1, false);
-        } catch (requestError) {
-            reviews.setError(requestError.response?.data?.message || t("publicProfile.errors.submitReview"));
-        } finally {
-            setSubmitting(false);
-        }
-    };
 
     if (loading && !profile) {
         return (
@@ -159,7 +127,6 @@ export default function VehiclePublicProfile() {
     const isMe = Boolean(currentUserId) && String(currentUserId) === String(userId);
     // ?tab=requests while the requests are hidden: first tab.
     const tabShown = activeTab === REQUESTS_TAB && profile.showRequests !== true ? 0 : activeTab;
-    const hasPublications = (statistics?.totalVehicles || 0) + (statistics?.totalMotos || 0) + (statistics?.totalParts || 0) > 0;
 
     return (
         <Container maxWidth={false} disableGutters sx={pagePaddingSx}>
@@ -191,32 +158,7 @@ export default function VehiclePublicProfile() {
                     {tabShown === 1 && <VehiclePublicationsTab userId={userId} category="moto" />}
                     {tabShown === 2 && <VehiclePublicationsTab userId={userId} category="part" />}
                     {tabShown === REVIEWS_TAB && (
-                        <Stack spacing={2}>
-                            {/* Reviews are for people who published at least one vehicle. */}
-                            {!isMe && currentUserId && !hasPublications && (
-                                <Alert severity="info">
-                                    {t("vehiclesApp.profile.reviewNeedsPublication", "You can leave a review once this person has published a vehicle, moto, bike or spare part.")}
-                                </Alert>
-                            )}
-                            {!currentUserId && (
-                                <Alert severity="info">{t("vehiclesApp.profile.loginToReview", "Log in to leave a review.")}</Alert>
-                            )}
-                            <VehicleReviewsTab
-                                reviews={reviews.reviews}
-                                rating={reviews.rating}
-                                totalReviews={reviews.total}
-                                reviewForm={reviewForm}
-                                setReviewForm={setReviewForm}
-                                submitting={submitting}
-                                loading={reviews.loading}
-                                error={reviews.error}
-                                success={success}
-                                onSubmit={submitReview}
-                                hasMore={reviews.hasMore}
-                                onLoadMore={reviews.loadMore}
-                                canReview={Boolean(currentUserId) && !isMe && hasPublications}
-                            />
-                        </Stack>
+                        <ProfileReviews service="vehicles" userId={userId} name={[user.firstName, user.lastName].filter(Boolean).join(" ")} readOnly={isMe} onSummary={() => loadReviews(1, false)} />
                     )}
                 </Box>
             </Stack>

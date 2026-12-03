@@ -101,8 +101,19 @@ const PAGES = [
     ["/driver/reviews", "taxiDriver", "taxiReviews", "Reviews"],
     ["/driver/description", "taxiDriver", "taxiDescription", "Presentation"],
     [`/driver/${ID}`, "taxiDriver", "taxiDriver", "A taxi driver"],
+    // Transporter
+    ["/transporter", "transporter", "transporters", "Transporters"],
+    ["/transporter/request", "transporter", "transporterRequest", "Post a transport request"],
+    ["/transporter/my-requests", "transporter", "myTransportRequests", "My transport requests"],
+    [`/transporter/requests/${ID}`, "transporter", "transportRequest", "A transport request"],
+    ["/transporter/saved", "transporter", "savedTransporters", "Saved transporters"],
+    ["/transporter/board", "transporter", "transporterBoard", "Requests for me (transporters)"],
+    ["/transporter/jobs", "transporter", "transporterJobs", "My jobs (transporters)"],
+    ["/transporter/(me|publish)", "transporter", "transporterMine", "My transporter profile"],
+    ["/transporter/reviews", "transporter", "transporterReviews", "Reviews"],
+    ["/transporter/description", "transporter", "transporter", "Presentation"],
+    [`/transporter/${ID}`, "transporter", "transporterProfile", "A transporter"],
     // Coming soon
-    ["/transporter(/.*)?", "transporter", "transporter", "Presentation"],
     ["/delivery-man(/.*)?", "deliveryMan", "deliveryMan", "Presentation"],
     ["/services-companies(/.*)?", "servicesCompanies", "servicesCompanies", "Presentation"],
     // Info and log in

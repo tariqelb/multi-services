@@ -24,7 +24,7 @@ import PublicProfileTabs from "./components/PublicProfileTabs";
 import PropertyListingsTab from "./components/PropertyListingsTab";
 import RoommateListingsTab from "./components/RoommateListingsTab";
 import EstablishmentListingsTab from "./components/EstablishmentListingsTab";
-import ReviewsTab from "./components/ReviewsTab";
+import ProfileReviews from "../../../Components/Reviews/ProfileReviews";
 import PublicContactCard from "../../../Components/Profile/PublicContactCard";
 import PropertyRequestsList from "../Requests/PropertyRequestsList";
 import PortfolioSection from "../../../Components/Profile/Portfolio/PortfolioSection";
@@ -34,7 +34,6 @@ import { useGoBack } from "../../../Components/navigation/navHistory";
 const PROFILE_TABS = ["properties", "roommates", "establishments", "reviews", "requests"];
 
 const ITEMS_PER_PAGE = 12;
-const REVIEWS_PER_PAGE = 20;
 
 const initialStatistics = {
     totalProperties: 0,
@@ -96,12 +95,7 @@ export default function PublicProfile() {
         useState(false);
     const [establishmentsError, setEstablishmentsError] = useState("");
 
-    // Reviews
-    const [reviews, setReviews] = useState([]);
-    const [reviewsPage, setReviewsPage] = useState(1);
-    const [reviewsHasMore, setReviewsHasMore] = useState(false);
-    const [reviewsLoading, setReviewsLoading] = useState(false);
-    const [reviewsError, setReviewsError] = useState("");
+    // Rating (the reviews themselves: shared ProfileReviews in the Reviews tab)
     const [reviewRating, setReviewRating] = useState(0);
     const [totalReviews, setTotalReviews] = useState(0);
 
@@ -127,12 +121,6 @@ export default function PublicProfile() {
             cancelled = true;
         };
     }, [userId, askedTab]);
-    const [reviewForm, setReviewForm] = useState({
-        rating: 0,
-        comment: "",
-    });
-    const [submittingReview, setSubmittingReview] = useState(false);
-    const [reviewSuccess, setReviewSuccess] = useState("");
 
     // --------------------------------------------------
     // Profile
@@ -330,89 +318,18 @@ export default function PublicProfile() {
     // Reviews
     // --------------------------------------------------
 
-    const loadReviews = useCallback(
-        async (page = 1, append = false) => {
-            if (!userId) return;
-
-            setReviewsLoading(true);
-            setReviewsError("");
-
-            try {
-                const response = await axiosInstance.get(
-                    `/property/profiles/${userId}/reviews`,
-                    {
-                        params: {
-                            page,
-                            limit: REVIEWS_PER_PAGE,
-                        },
-                    }
-                );
-
-                const data = response.data;
-                const newReviews = data.reviews || [];
-
-                setReviews((previous) =>
-                    append
-                        ? [...previous, ...newReviews]
-                        : newReviews
-                );
-
-                const pagination = data.pagination || {};
-
-                setReviewsPage(
-                    Number(pagination.currentPage) || page
-                );
-
-                setReviewsHasMore(
-                    pagination.hasNextPage ??
-                        pagination.hasMore ??
-                        (Number(pagination.currentPage || page) <
-                            Number(pagination.totalPages || page))
-                );
-
-                setReviewRating(
-                    Number(
-                        data.rating?.average ??
-                            data.rating?.averageRating ??
-                            data.averageRating ??
-                            0
-                    )
-                );
-
-                setTotalReviews(
-                    Number(
-                        data.rating?.totalReviews ??
-                            data.rating?.count ??
-                            data.totalReviews ??
-                            pagination.totalReviews ??
-                            newReviews.length
-                    )
-                );
-
-                setStatistics((previous) => ({
-                    ...previous,
-                    totalReviews:
-                        Number(
-                            data.rating?.totalReviews ??
-                                data.rating?.count ??
-                                data.totalReviews ??
-                                pagination.totalReviews ??
-                                newReviews.length
-                        ) || 0,
-                }));
-            } catch (error) {
-                console.error("Error loading reviews:", error);
-
-                setReviewsError(
-                    error.response?.data?.message ||
-                        t("publicProfile.errors.reviews")
-                );
-            } finally {
-                setReviewsLoading(false);
-            }
-        },
-        [userId, t]
-    );
+    const loadReviews = useCallback(async () => {
+        if (!userId) return;
+        try {
+            // Shared reviews (/api/reviews/property/...): the rating of the header.
+            const { data } = await axiosInstance.get(`/reviews/property/users/${userId}`, { params: { limit: 1 } });
+            setReviewRating(Number(data.summary?.averageRating) || 0);
+            setTotalReviews(Number(data.summary?.totalReviews) || 0);
+            setStatistics((previous) => ({ ...previous, totalReviews: Number(data.summary?.totalReviews) || 0 }));
+        } catch (error) {
+            console.error("Error loading the rating:", error);
+        }
+    }, [userId]);
 
     // --------------------------------------------------
     // Initial loading
@@ -423,25 +340,18 @@ export default function PublicProfile() {
         setProperties([]);
         setRoommateListings([]);
         setEstablishments([]);
-        setReviews([]);
         setStatistics(initialStatistics);
 
         setPropertiesPage(1);
         setRoommatesPage(1);
         setEstablishmentsPage(1);
-        setReviewsPage(1);
 
         setActiveTab(requestedTab);
-
-        setReviewForm({
-            rating: 0,
-            comment: "",
-        });
 
         loadProfile();
         loadRoommateListings(1, false);
         loadEstablishments(1, false);
-        loadReviews(1, false);
+        loadReviews();
     }, [
         userId,
         requestedTab,
@@ -519,72 +429,6 @@ export default function PublicProfile() {
         }
     };
 
-    const handleLoadMoreReviews = () => {
-        if (!reviewsLoading && reviewsHasMore) {
-            loadReviews(reviewsPage + 1, true);
-        }
-    };
-
-    // --------------------------------------------------
-    // Review submission
-    // --------------------------------------------------
-
-    const handleSubmitReview = async (event) => {
-        event.preventDefault();
-
-        const rating = Number(reviewForm.rating);
-        const comment = reviewForm.comment.trim();
-
-        if (!rating || rating < 1 || rating > 5) {
-            setReviewsError(t("publicProfile.errors.ratingRequired"));
-            return;
-        }
-
-        if (comment.length < 3 || comment.length > 1000) {
-            setReviewsError(t("publicProfile.errors.commentLength"));
-            return;
-        }
-
-        setSubmittingReview(true);
-        setReviewsError("");
-        setReviewSuccess("");
-
-        try {
-            await axiosInstance.post(
-                `/property/profiles/${userId}/reviews`,
-                {
-                    rating,
-                    comment,
-                }
-            );
-
-            setReviewForm({
-                rating: 0,
-                comment: "",
-            });
-
-            setReviewSuccess(
-                t("publicProfile.reviews.submitSuccess")
-            );
-
-            // Refresh the first review page and its rating summary.
-            await loadReviews(1, false);
-        } catch (error) {
-            console.error("Error submitting review:", error);
-
-            setReviewsError(
-                error.response?.data?.message ||
-                    t("publicProfile.errors.submitReview")
-            );
-        } finally {
-            setSubmittingReview(false);
-        }
-    };
-
-    // --------------------------------------------------
-    // Navigation
-    // --------------------------------------------------
-
     const handleViewProperty = (id) => {
         if (id) navigate(`/properties/${id}`);
     };
@@ -635,9 +479,7 @@ export default function PublicProfile() {
 
     if (!user) return null;
 
-    const canReview =
-        Boolean(currentUserId) &&
-        String(currentUserId) !== String(userId);
+    const isMe = Boolean(currentUserId) && String(currentUserId) === String(userId);
 
     return (
         <Container maxWidth={false} disableGutters sx={pagePaddingSx}>
@@ -716,20 +558,15 @@ export default function PublicProfile() {
                     )}
 
                     {activeTab === 3 && (
-                        <ReviewsTab
-                            reviews={reviews}
-                            rating={reviewRating}
-                            totalReviews={totalReviews}
-                            reviewForm={reviewForm}
-                            setReviewForm={setReviewForm}
-                            submitting={submittingReview}
-                            loading={reviewsLoading}
-                            error={reviewsError}
-                            success={reviewSuccess}
-                            onSubmit={handleSubmitReview}
-                            hasMore={reviewsHasMore}
-                            onLoadMore={handleLoadMoreReviews}
-                            canReview={canReview}
+                        <ProfileReviews
+                            service="property"
+                            userId={userId}
+                            name={[user.firstName, user.lastName].filter(Boolean).join(" ")}
+                            readOnly={isMe}
+                            onSummary={(summary) => {
+                                setReviewRating(summary.averageRating);
+                                setTotalReviews(summary.totalReviews);
+                            }}
                         />
                     )}
                 </Box>

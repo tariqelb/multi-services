@@ -20,7 +20,7 @@ import VehicleProfileHeader from "./components/VehicleProfileHeader";
 import VehicleProfileStats from "./components/VehicleProfileStats";
 import VehicleProfileTabs from "./components/VehicleProfileTabs";
 import PortfolioSection from "../../../Components/Profile/Portfolio/PortfolioSection";
-import VehicleReviewsTab from "./components/VehicleReviewsTab";
+import MyReviewsPanel from "../../../Components/Reviews/MyReviewsPanel";
 import VehiclePersonalInfo from "./components/VehiclePersonalInfo";
 import { MySocialLinksCard } from "../../../Components/Profile/SocialLinks";
 
@@ -130,23 +130,7 @@ export default function MyVehicleProfile() {
                     {activeTab === REQUESTS_TAB && <VehicleRequestsList mode="mine" />}
                     {/* Articles and videos: add, edit, delete */}
                     {activeTab === "portfolio" && <PortfolioSection api="/vehicles/portfolio" mine />}
-                    {activeTab === REVIEWS_TAB && (
-                        <VehicleReviewsTab
-                            reviews={reviews.reviews}
-                            rating={reviews.rating}
-                            totalReviews={reviews.total}
-                            reviewForm={{ rating: 0, comment: "" }}
-                            setReviewForm={() => {}}
-                            submitting={false}
-                            loading={reviews.loading}
-                            error={reviews.error}
-                            success=""
-                            onSubmit={(event) => event.preventDefault()}
-                            hasMore={reviews.hasMore}
-                            onLoadMore={reviews.loadMore}
-                            canReview={false}
-                        />
-                    )}
+                    {activeTab === REVIEWS_TAB && <MyReviewsPanel service="vehicles" />}
                 </Box>
             </Stack>
         </Container>

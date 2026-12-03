@@ -27,7 +27,7 @@ import PageHeader from "../../../Components/ui/PageHeader";
 import { pagePaddingSx } from "../../../Components/ui/PageContainer";
 import PortfolioSection from "../../../Components/Profile/Portfolio/PortfolioSection";
 import WorkerAvatar from "../Components/WorkerAvatar";
-import WorkerReviews from "../Components/WorkerReviews";
+import MyReviewsPanel from "../../../Components/Reviews/MyReviewsPanel";
 import MyMaterials from "../Materials/MyMaterials";
 import MyJobRequests from "../Jobs/MyJobRequests";
 import { availabilityBadge, cityName, fullName } from "../workerFormat";
@@ -236,7 +236,7 @@ export default function MyWorkerPublications() {
                 ) : (
                     <Typography sx={{ color: "text.secondary" }}>{t("workersApp.publications.portfolioNeedsProfile", "Publish your worker profile to add photos and videos of your work.")}</Typography>
                 ))}
-            {tab === "reviews" && <WorkerReviews userId={user.id} readOnly />}
+            {tab === "reviews" && <MyReviewsPanel service="workers" />}
         </Box>
     );
 }

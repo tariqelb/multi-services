@@ -44,7 +44,7 @@
     },
     "middleContent": {
         "overview": "Tableau de bord et aperçu des services",
-        "subtitle": "Choisissez un service. Immobilier, Véhicules, Travailleur journalier et Chauffeur de taxi sont ouverts ; Transporteur, Livreur et Services et entreprises arrivent bientôt.",
+        "subtitle": "Choisissez un service. Immobilier, Véhicules, Travailleur journalier, Chauffeur de taxi et Transporteur sont ouverts ; Livreur et Services & Entreprises arrivent bientôt.",
         "comingSoon": "Bientôt disponible",
         "services": {
             "properties": {
@@ -1956,11 +1956,21 @@
             "admin": "Administration",
             "savedWorkers": "Profils enregistrés",
             "sendParcel": "Envoyer un colis",
-            "parcelRequests": "Demandes de colis (chauffeurs)"
+            "parcelRequests": "Demandes de colis (chauffeurs)",
+            "transporters": "Transporteurs",
+            "transporterRequest": "Publier une demande de transport",
+            "transporterBoard": "Demandes pour moi (transporteurs)",
+            "myTransportRequests": "Mes demandes de transport",
+            "transportRequest": "Une demande de transport",
+            "savedTransporters": "Transporteurs enregistrés",
+            "transporterJobs": "Mes transports (transporteurs)",
+            "transporterMine": "Mon profil transporteur",
+            "transporterProfile": "Un transporteur",
+            "transporterReviews": "Avis (transporteurs)"
         }
     },
     "footer": {
-        "description": "Une seule plateforme pour le quotidien au Maroc : immobilier, véhicules, travailleurs journaliers et taxis aujourd'hui ; transport, livraison et entreprises bientôt.",
+        "description": "Une seule plateforme pour la vie quotidienne au Maroc : immobilier, véhicules, travailleurs journaliers, taxis et transporteurs aujourd'hui ; livraison et entreprises bientôt.",
         "socialProfile": "Visitez notre profil {{platform}}",
         "explore": "Explorer",
         "ourServices": "Nos services",
@@ -4682,7 +4692,8 @@
             "dailyWorker": "Travailleur journalier",
             "deliveryMan": "Livreur",
             "driver": "Chauffeur de taxi",
-            "servicesCompanies": "Services & entreprises"
+            "servicesCompanies": "Services & entreprises",
+            "transporter": "Transporteur"
         },
         "items": {
             "users": "Utilisateurs",
@@ -5469,12 +5480,55 @@
         },
         "transporter": {
             "title": "À propos de Transporteur",
-            "intro": "Des personnes avec un camion, une camionnette ou un triporteur qui déplacent vos bagages, meubles et marchandises.",
+            "intro": "Des personnes avec un triporteur, une camionnette ou un camion qui transportent vos bagages, meubles et marchandises, dans votre ville ou vers une autre ville.",
             "soon": "Ce service n'est pas encore disponible. Vous décrirez quoi déplacer, d'où vers où et quand ; les transporteurs de votre ville enverront leur prix et vous choisirez, comme pour le service Chauffeur de taxi.",
             "highlights": {
-                "one": "Déplacer bagages, meubles, électroménager ou marchandises, en ville ou de ville à ville.",
-                "two": "Choisir le véhicule adapté : camion, camionnette, pick-up ou triporteur.",
-                "three": "Les transporteurs envoient leur prix ; vous comparez leurs avis et choisissez."
+                "one": "Trouvez un transporteur par ville, véhicule, capacité en kg et ce qu'il transporte, ou publiez votre demande : les transporteurs correspondants envoient leur prix.",
+                "two": "Comparez les prix, les notes et les véhicules, écrivez-leur, acceptez-en un et suivez votre transport étape par étape.",
+                "three": "Transporteurs : publiez votre véhicule, gardez vos alertes activées, répondez aux demandes avec votre prix et faites le transport."
+            },
+            "sidebarSubtitle": "Trouvez un transporteur ou publiez une demande ; transporteurs : vos demandes et vos transports.",
+            "entries": {
+                "transporters": {
+                    "what": "Tous les transporteurs : véhicule, capacité, ce qu'il transporte, où il travaille, prix de départ et notes.",
+                    "how": "Filtrez par ville (ou d'une ville à une autre), véhicule, poids, ce qu'il faut transporter, aides ou disponible maintenant ; ouvrez un profil pour l'appeler ou lui demander directement."
+                },
+                "request": {
+                    "what": "Publiez ce que vous devez transporter, d'où à où et quand.",
+                    "how": "Indiquez les étages et l'ascenseur, le poids et la taille, les aides nécessaires et, si vous voulez, un budget. Les transporteurs avec le bon véhicule sont avertis et envoient leur prix."
+                },
+                "myRequests": {
+                    "what": "Vos demandes : les prix reçus, le transporteur choisi, les étapes du transport.",
+                    "how": "Comparez les prix, écrivez à un transporteur, acceptez-en un : son téléphone apparaît. Suivez le transport jusqu'à la livraison, puis notez-le."
+                },
+                "saved": {
+                    "what": "Les transporteurs que vous avez enregistrés pour plus tard.",
+                    "how": "Touchez le marque-page sur la carte ou la page d'un transporteur ; retrouvez-le ici et redemandez-lui."
+                },
+                "board": {
+                    "what": "Pour les transporteurs : les demandes ouvertes qui correspondent à votre ville, votre véhicule et vos services.",
+                    "how": "Indiquez-vous disponible, ouvrez une demande et envoyez votre prix, votre date et vos aides. Choisissez la sonnerie et les alertes WhatsApp dans les Paramètres."
+                },
+                "jobs": {
+                    "what": "Pour les transporteurs : les transports que vous faites, et votre historique.",
+                    "how": "Mettez à jour chaque étape (en route, chargement, en transport, livré) pour que le client suive ; appelez-le ou écrivez-lui."
+                },
+                "me": {
+                    "what": "Votre profil transporteur : votre véhicule, votre disponibilité, vos compteurs, votre activité et vos avis.",
+                    "how": "Modifiez votre véhicule, activez « Disponible maintenant », voyez vos gains, masquez votre profil quand vous arrêtez. Les alertes des demandes sont dans les Paramètres."
+                },
+                "reviews": {
+                    "what": "Les transporteurs classés par les notes de leurs clients, et vos propres avis.",
+                    "how": "Cherchez un transporteur et voyez sa note avant de lui demander. Dans « Mes avis » : ce que vous avez reçu comme transporteur ou client, et ce que vous avez donné."
+                }
+            },
+            "menu": {
+                "profile": "Votre profil transporteur : véhicule, disponibilité, compteurs, activité et avis.",
+                "publication": "Vos demandes de transport et leurs prix.",
+                "saved": "Les transporteurs que vous avez enregistrés pour plus tard.",
+                "notification": "Toutes les notifications : nouvelles demandes, prix reçus, étapes de votre transport et messages.",
+                "feedback": "Signalez un bug, un problème avec un transporteur ou un client, ou envoyez une idée.",
+                "settings": "Votre compte : profil, mot de passe, téléphone, notifications et alertes des demandes de transport."
             }
         }
     },
@@ -5659,7 +5713,10 @@
         "deleted": "Supprimé. Le profil de l'utilisateur ne l'affiche plus.",
         "deleteError": "Impossible de supprimer cet élément.",
         "loadError": "Impossible de charger les éléments.",
-        "unknownUser": "Compte supprimé"
+        "unknownUser": "Compte supprimé",
+        "driverTitle": "Portfolios des chauffeurs de taxi",
+        "transporterTitle": "Portfolios des transporteurs",
+        "workersTitle": "Portfolios des travailleurs journaliers"
     },
     "activityStats": {
         "answeredRate": "Demandes avec au moins une réponse",
@@ -6642,7 +6699,9 @@
                 "deleteTitle": "Supprimer cette demande ?",
                 "filled": "J'ai trouvé mon artisan",
                 "reopen": "Rouvrir aux autres artisans",
-                "edit": "Modifier la demande"
+                "edit": "Modifier la demande",
+                "rate": "Noter les travailleurs",
+                "rateClient": "Noter le client"
             },
             "alerts": {
                 "daily": "Une fois par jour",
@@ -7095,7 +7154,8 @@
             "property": "Immobilier",
             "vehicles": "Véhicules",
             "workers": "Artisans",
-            "driver": "Chauffeur de taxi"
+            "driver": "Chauffeur de taxi",
+            "transporter": "Transporteur"
         },
         "counts": {
             "properties": "Biens",
@@ -7113,7 +7173,10 @@
             "portfolio": "Éléments du portfolio",
             "completedRides": "Courses effectuées",
             "sharedTrips": "Trajets partagés",
-            "rideRequests": "Demandes de taxi"
+            "rideRequests": "Demandes de taxi",
+            "completedJobs": "Transports effectués",
+            "profileViews": "Vues du profil",
+            "transportRequests": "Demandes de transport"
         },
         "stats": {
             "services": "Services utilisés",
@@ -7413,7 +7476,8 @@
             "notFound": "Chauffeur introuvable.",
             "reviews": "Avis des clients",
             "taxi": "Le taxi",
-            "trips": "Trajets partagés"
+            "trips": "Trajets partagés",
+            "portfolio": "Portfolio"
         },
         "form": {
             "ac": "Climatisation",
@@ -7530,7 +7594,8 @@
                 "requests": "Mes demandes de taxi ({{count}})",
                 "reviews": "Avis ({{count}})",
                 "trips": "Mes trajets partagés ({{count}})",
-                "favorites": "Chauffeurs favoris ({{count}})"
+                "favorites": "Chauffeurs favoris ({{count}})",
+                "portfolio": "Portfolio"
             }
         },
         "nav": {
@@ -8350,5 +8415,839 @@
         "meanwhileText": "Pour une petite charge, un chauffeur de taxi peut vous emmener avec vos bagages, et le service Travailleur journalier propose des personnes pour vous aider à porter.",
         "sharedTrips": "Voir les trajets partagés",
         "dailyWorker": "Trouver un travailleur"
+    },
+    "transporterAdmin": {
+        "accountSuspended": "compte suspendu",
+        "all": "Tous",
+        "cancel": "Annuler",
+        "cancelConfirm": "Annuler cette demande ?",
+        "city": "Ville",
+        "client": "Client",
+        "failed": "Chargement impossible.",
+        "jobs": "Transports",
+        "navItem": "Transporteurs et demandes",
+        "none": "Aucun résultat.",
+        "offers": "Prix",
+        "reached": "{{count}} contactés",
+        "request": "Demande",
+        "search": "Chercher un nom, une société, une ville",
+        "searchButton": "Chercher",
+        "searchRequests": "Ville ou description",
+        "status": "Statut",
+        "statuses": {
+            "active": "Visible",
+            "blocked": "Bloqué",
+            "hidden": "Masqué"
+        },
+        "subtitle": "Masquer ou bloquer un transporteur, suivre et annuler les demandes de transport.",
+        "tabs": {
+            "requests": "Demandes de transport",
+            "transporters": "Transporteurs"
+        },
+        "title": "Transporteurs et demandes",
+        "transporter": "Transporteur",
+        "vehicle": "Véhicule",
+        "withTransporter": "Avec un transporteur"
+    },
+    "transporterApp": {
+        "actions": {
+            "back": "Retour",
+            "cancel": "Annuler",
+            "close": "Fermer",
+            "keep": "La garder",
+            "later": "Plus tard"
+        },
+        "alertSettings": {
+            "allow": "Autoriser",
+            "blocked": "Les notifications sont bloquées dans les réglages de votre navigateur.",
+            "failed": "Impossible d'enregistrer vos réglages d'alertes.",
+            "requests": "M'avertir des nouvelles demandes",
+            "requestsHint": "Les demandes qui correspondent à votre ville, votre véhicule et vos services. Désactivé : vous les voyez quand même sur la page des demandes.",
+            "sound": "Sonnerie et vibration sur cet appareil",
+            "system": "Autorisez les notifications pour être averti même quand cet onglet est en arrière-plan.",
+            "test": "Tester la sonnerie",
+            "title": "Alertes des demandes",
+            "whatsapp": "Message WhatsApp pour chaque nouvelle demande",
+            "whatsappHint": "Utile quand l'application est fermée. Au plus un message toutes les 5 minutes.",
+            "whatsappOff": "Vérifiez votre numéro WhatsApp dans les Paramètres pour l'activer.",
+            "titleFull": "Transporteur : alertes des demandes"
+        },
+        "alerts": {
+            "see": "Voir",
+            "title": "MultiServices Transporteur",
+            "newRequest": "Nouvelle demande de transport : envoyez votre prix",
+            "offerAccepted": "Votre prix a été accepté ! Appelez le client.",
+            "offerDeclined": "Le client a refusé votre prix.",
+            "requestCancelled": "Un transport a été annulé.",
+            "newOffer": "Nouveau prix pour votre demande de transport",
+            "requestExpired": "Votre demande de transport est fermée : vous pouvez la republier.",
+            "newMessage": "Nouveau message à propos d'un transport",
+            "onTheWay": "Votre transporteur est en route",
+            "loading": "Vos affaires sont en cours de chargement",
+            "onTheRoad": "Vos affaires sont en route",
+            "delivered": "Livré : notez votre transporteur"
+        },
+        "areas": {
+            "city": "Dans la ville",
+            "intercity": "De ville à ville",
+            "both": "Dans la ville et de ville à ville"
+        },
+        "availableNow": "Disponible maintenant",
+        "banner": {
+            "badge": "Transporteur",
+            "description": "Un déménagement, des meubles, de la marchandise ou des matériaux : choisissez un transporteur avec le bon véhicule, ou publiez votre demande et les transporteurs vous envoient leur prix.",
+            "publish": "J'ai un véhicule : publier mon profil",
+            "request": "Publier une demande de transport",
+            "title": "Transportez tout, dans la ville ou vers une autre ville"
+        },
+        "board": {
+            "availableTitle": "Vous êtes disponible",
+            "empty": "Aucune demande pour vous pour le moment. Gardez vos alertes activées : vous entendrez la prochaine.",
+            "failed": "Impossible de charger les demandes.",
+            "hidden": "Votre profil est masqué ou bloqué : vous ne recevez pas de demandes.",
+            "matching": "Demandes de {{city}} jusqu'à {{weight}}.",
+            "newOne": "Nouvelle demande !",
+            "noProfile": "Publiez d'abord votre véhicule pour recevoir des demandes de transport.",
+            "notAvailableTitle": "Vous n'êtes pas indiqué disponible",
+            "priceSent": "Prix envoyé : {{price}}",
+            "sendPrice": "Envoyer un prix",
+            "subtitle": "Les clients qui ont besoin d'un véhicule comme le vôtre. Envoyez votre prix ; le client choisit.",
+            "title": "Demandes pour moi",
+            "kinds": {
+                "all": "Toutes",
+                "city": "Dans la ville",
+                "intercity": "De ville à ville",
+                "direct": "Demandées à moi"
+            }
+        },
+        "cancel": {
+            "confirm": "Annuler",
+            "title": "Annuler ce transport ?"
+        },
+        "card": {
+            "from": "À partir de {{price}}",
+            "helpers": "{{count}} aides"
+        },
+        "chat": {
+            "empty": "Aucun message pour l'instant. Demandez le prix, la date, les étages ou les objets.",
+            "failed": "Impossible d'envoyer votre message.",
+            "otherTransporters": "Transporteurs qui vous ont écrit",
+            "placeholder": "Écrivez un message…",
+            "send": "Envoyer",
+            "with": "Messages avec {{name}}",
+            "withClient": "Parler avec le client",
+            "write": "Messages"
+        },
+        "currency": "MAD",
+        "details": {
+            "about": "À propos",
+            "anyCity": "Va dans toutes les villes",
+            "ask": "Demander à ce transporteur",
+            "askHint": "Votre demande va à lui seul ; il répond avec son prix. Ou publiez-la à tous les transporteurs de votre ville.",
+            "cancel": "Annuler le transport",
+            "cancelled": "Ce transport a été annulé.",
+            "cancelledByClient": "Annulé par le client.",
+            "cancelledByTransporter": "Annulé par le transporteur.",
+            "capacity": "Transporte jusqu'à {{value}}",
+            "edit": "Modifier mon profil",
+            "extras": "Il fait aussi",
+            "goesTo": "Va à : {{cities}}",
+            "helpers": "{{count}} aides pour charger",
+            "notFound": "Transporteur introuvable.",
+            "offers": "Prix reçus ({{count}})",
+            "openUntil": "Ouverte aux prix jusqu'au {{date}}.",
+            "reached": "Votre demande a été envoyée à {{count}} transporteurs. Leurs prix apparaissent ici.",
+            "reachedNone": "Aucun transporteur ne correspond encore à votre demande. Elle reste ouverte : les nouveaux transporteurs peuvent encore la voir.",
+            "repost": "La republier",
+            "requestNotFound": "Demande introuvable.",
+            "reviews": "Notes des clients",
+            "services": "Ce qu'il transporte",
+            "titleClient": "Mon transport",
+            "titleTransporter": "Demande de transport",
+            "vehicle": "Le véhicule",
+            "waiting": "En attente des prix des transporteurs… Vous serez averti tout de suite.",
+            "yourJob": "Votre transport",
+            "yourTransporter": "Votre transporteur",
+            "portfolio": "Portfolio"
+        },
+        "form": {
+            "addPhotos": "Ajoutez des photos de votre véhicule",
+            "badge": "Transporteur",
+            "baseCity": "Ma ville",
+            "baseCityHint": "Vous recevez les demandes des clients de cette ville.",
+            "bio": "Quelques mots pour vos clients (facultatif)",
+            "bioHint": "ex. Déménagements à Agadir et vers Marrakech depuis 8 ans, soigneux avec les meubles.",
+            "browse": "Choisir des photos",
+            "capacity": "Il transporte jusqu'à",
+            "capacityHint": "Le poids que vous pouvez charger (1 t = 1000 kg).",
+            "company": "Nom de la société (facultatif)",
+            "contactBoth": "M'appeler ou m'envoyer un WhatsApp",
+            "contactCall": "M'appeler uniquement",
+            "contactPreference": "Les clients peuvent",
+            "contactRequired": "Vérifiez votre numéro de téléphone ou WhatsApp dans les Paramètres avant de publier : les clients doivent pouvoir vous joindre.",
+            "contactWhatsapp": "WhatsApp uniquement",
+            "editTitle": "Mon profil de transporteur",
+            "extras": "Je fais aussi",
+            "failed": "Impossible d'enregistrer votre profil de transporteur.",
+            "features": "Mon véhicule a",
+            "firstName": "Prénom",
+            "helpers": "Aides qui chargent avec moi",
+            "helpersHint": "0 si vous chargez seul.",
+            "intercityCities": "Villes où je vais",
+            "intercityHint": "Laissez vide si vous allez dans toutes les villes.",
+            "lastName": "Nom",
+            "lastNameHint": "Les clients ne voient que la première lettre.",
+            "loadFailed": "Impossible de charger votre profil de transporteur.",
+            "mainPhoto": "Principale",
+            "make": "Marque",
+            "me": "À propos de moi",
+            "model": "Modèle",
+            "photoRules": "Photos : JPG, PNG ou WEBP, 5 Mo max.",
+            "photos": "Photos de mon véhicule (recommandé)",
+            "photosHint": "Jusqu'à {{max}} photos · JPG, PNG ou WEBP · 5 Mo max",
+            "plate": "Numéro d'immatriculation",
+            "plateHint": "Visible uniquement par le client qui a accepté votre prix.",
+            "priceFrom": "Prix de départ (facultatif)",
+            "priceUnit": "Par",
+            "publish": "Publier",
+            "publishTitle": "Publiez votre profil",
+            "removePhoto": "Retirer",
+            "save": "Enregistrer",
+            "saveTitle": "Enregistrez vos modifications",
+            "saving": "Enregistrement...",
+            "services": "Ce que je transporte",
+            "settings": "Réglages",
+            "submitHint": "Ouvrez ensuite « Demandes pour moi » pour voir les clients qui ont besoin d'un véhicule.",
+            "subtitle": "Les clients cherchent un véhicule pour transporter leurs affaires, ou publient une demande ; vous répondez avec votre prix. Décrivez votre véhicule et ce que vous transportez.",
+            "title": "Publier mon véhicule sur MultiServices",
+            "vehicle": "Mon véhicule",
+            "vehicleType": "Type de véhicule",
+            "volume": "Volume (facultatif)",
+            "where": "Où je travaille",
+            "year": "Année"
+        },
+        "jobs": {
+            "current": "En cours",
+            "empty": "Aucun transport ici pour l'instant.",
+            "history": "Historique",
+            "subtitle": "Les transports que vous faites : mettez à jour chaque étape pour que le client suive.",
+            "title": "Mes transports"
+        },
+        "kg": "{{value}} kg",
+        "list": {
+            "allAreas": "Tous les transporteurs",
+            "any": "Tous",
+            "city": "Ville",
+            "clear": "Effacer",
+            "count": "{{count}} transporteurs",
+            "covered": "Véhicule couvert",
+            "empty": "Aucun transporteur ne correspond à ces filtres",
+            "emptyHint": "Publiez quand même votre demande : les transporteurs de votre ville la reçoivent et envoient leur prix.",
+            "error": "Impossible de charger les transporteurs.",
+            "filters": "Trouver un transporteur",
+            "fromCity": "De",
+            "minKg": "Transporte au moins",
+            "saved": "Mes enregistrés",
+            "search": "Chercher",
+            "searchPlaceholder": "Nom, société, véhicule… ex. Isuzu, Amrani Transport",
+            "service": "À transporter",
+            "sort": "Trier par",
+            "sortAvailable": "Disponibles d'abord",
+            "sortCapacity": "Plus gros véhicules",
+            "sortJobs": "Plus de transports",
+            "sortNewest": "Plus récents",
+            "sortPrice": "Prix de départ le plus bas",
+            "title": "Transporteurs",
+            "toCity": "Vers",
+            "vehicle": "Véhicule",
+            "withHelpers": "Avec aides"
+        },
+        "me": {
+            "actionFailed": "Un problème est survenu, réessayez.",
+            "activeJobs": "Transports en cours",
+            "availableHint": "Les clients vous voient en premier. Se désactive tout seul après 12 heures.",
+            "blocked": "Bloqué par l'équipe",
+            "delete": "Supprimer",
+            "deleteText": "Les clients ne vous verront plus et vos prix en attente sont retirés. Vos transports passés et vos notes restent.",
+            "deleteTitle": "Supprimer mon profil de transporteur ?",
+            "edit": "Modifier",
+            "hidden": "Masqué",
+            "hide": "Masquer mon profil",
+            "jobsDone": "Transports livrés",
+            "loadFailed": "Impossible de charger votre espace transporteur.",
+            "myRequests": "Mes demandes de transport",
+            "noProfileText": "Publiez votre véhicule : les clients de votre ville vous trouvent et vous recevez leurs demandes de transport pour envoyer votre prix. Gratuit.",
+            "noProfileTitle": "Vous avez un triporteur, une camionnette ou un camion ?",
+            "pendingOffers": "Mes prix en attente",
+            "publicPage": "Ma page publique",
+            "publish": "Publier mon véhicule",
+            "saved": "Transporteurs enregistrés",
+            "show": "Afficher mon profil",
+            "subtitle": "Votre profil, votre disponibilité, vos demandes et vos transports.",
+            "title": "Mon espace transporteur",
+            "views": "{{count}} vues",
+            "visible": "Visible par les clients",
+            "badge": "Transporteur · {{city}}",
+            "blockedText": "Votre profil de transporteur est bloqué par l'équipe : les clients ne vous voient pas. Contactez-nous depuis Avis.",
+            "deleteProfile": "Supprimer mon profil de transporteur",
+            "deleted": "Votre profil de transporteur est supprimé.",
+            "hiddenText": "Votre profil est masqué : les clients ne vous voient pas et vous ne recevez aucune demande.",
+            "manage": "Profil de transporteur",
+            "noProfile": "Pas encore de profil de transporteur",
+            "notAvailable": "Pas disponible",
+            "seePublicPage": "Voir ma page publique",
+            "shownNotice": "Votre profil est de nouveau visible.",
+            "stats": {
+                "open": "{{count}} en attente de prix",
+                "reviews": "Avis",
+                "views": "Visites de ma page"
+            },
+            "tabs": {
+                "jobs": "Mes transports ({{count}})",
+                "requests": "Mes demandes de transport ({{count}})",
+                "reviews": "Avis ({{count}})",
+                "saved": "Transporteurs enregistrés ({{count}})",
+                "portfolio": "Portfolio"
+            }
+        },
+        "myRequests": {
+            "current": "En cours",
+            "done": "Terminées et fermées",
+            "empty": "Rien ici.",
+            "failed": "Impossible de charger vos demandes.",
+            "new": "Nouvelle demande",
+            "open": "En attente de prix",
+            "subtitle": "Comparez les prix, choisissez un transporteur et suivez votre transport.",
+            "title": "Mes demandes de transport"
+        },
+        "nav": {
+            "board": "Demandes pour moi",
+            "jobs": "Mes transports",
+            "me": "Mon profil transporteur",
+            "myRequests": "Mes demandes de transport",
+            "request": "Publier une demande",
+            "saved": "Transporteurs enregistrés",
+            "transporters": "Transporteurs",
+            "reviews": "Avis"
+        },
+        "offer": {
+            "accept": "Accepter ce prix",
+            "availableAt": "Je peux venir le",
+            "budget": "Le budget du client : {{price}}.",
+            "closed": "Cette demande est fermée : le client a choisi un autre transporteur, ou elle est terminée.",
+            "decline": "Refuser",
+            "declined": "Refusé",
+            "failed": "Impossible d'envoyer votre prix.",
+            "helpers": "Aides incluses",
+            "message": "Message (facultatif)",
+            "messageHint": "ex. Couvertures et sangles incluses",
+            "price": "Mon prix",
+            "send": "Envoyer mon prix",
+            "sent": "Votre prix a été envoyé : {{price}}. Vous pouvez le modifier jusqu'à ce que le client choisisse.",
+            "title": "Envoyez votre prix",
+            "update": "Modifier mon prix",
+            "wasDeclined": "Le client a refusé votre prix.",
+            "withdraw": "Retirer mon prix"
+        },
+        "place": {
+            "basement": "Sous-sol",
+            "floor": "Étage",
+            "floorN": "Étage {{count}}",
+            "ground": "Rez-de-chaussée",
+            "hasLift": "Il y a un ascenseur",
+            "lift": "ascenseur",
+            "noLift": "sans ascenseur"
+        },
+        "rate": {
+            "client": "Noter le client",
+            "comment": "Commentaire (facultatif)",
+            "failed": "Impossible d'enregistrer votre note.",
+            "send": "Envoyer",
+            "title": "Notez ce transport",
+            "transporter": "Noter le transporteur"
+        },
+        "rating": {
+            "jobs": "{{count}} transports",
+            "new": "Nouveau"
+        },
+        "request": {
+            "asap": "Dès que possible",
+            "asapHint": "Votre demande reste ouverte 6 heures. Chaque transporteur indique quand il peut venir.",
+            "budget": "Mon budget (facultatif)",
+            "budgetHint": "Les transporteurs le voient ; ils envoient quand même leur propre prix.",
+            "budgetShort": "Budget {{price}}",
+            "date": "Date et heure",
+            "dateHint": "Les transporteurs peuvent répondre jusqu'à une heure avant.",
+            "description": "Décrivez ce qu'il faut transporter",
+            "descriptionHint": "ex. Un frigo, une machine à laver, 2 lits, une armoire et environ 15 cartons",
+            "destination": "Où livrer",
+            "details": "Aide et budget",
+            "direct": "Demandée à vous",
+            "directInfo": "Cette demande va uniquement à {{name}}.",
+            "extras": "J'ai aussi besoin de",
+            "failed": "Impossible de publier votre demande.",
+            "flexible": "La date est flexible",
+            "flexibleShort": "flexible",
+            "from": "De",
+            "helpers": "Aides pour charger",
+            "helpersN": "{{count}} aides",
+            "helpersNeeded": "{{count}} aides nécessaires",
+            "intercityInfo": "De ville à ville : les transporteurs des deux villes qui font ce trajet reçoivent votre demande.",
+            "lowest": "dès {{price}}",
+            "noHelpers": "Non, je charge moi-même",
+            "note": "Note pour le transporteur (facultatif)",
+            "noteHint": "ex. Rue étroite, se garer devant la pharmacie",
+            "noteShort": "Note :",
+            "offersCount": "{{count}} prix",
+            "onDate": "À une date",
+            "pickup": "Où charger",
+            "route": "D'où à où",
+            "sending": "Envoi...",
+            "size": "Quelle quantité",
+            "submit": "Trouver un transporteur",
+            "submitHint": "Les transporteurs vous envoient leur prix et peuvent vous écrire. Leur téléphone apparaît dès que vous en acceptez un.",
+            "submitTitle": "Aucun prix à fixer",
+            "subtitle": "Dites quoi transporter, d'où à où et quand. Les transporteurs avec le bon véhicule vous envoient leur prix ; vous en choisissez un, ou aucun.",
+            "title": "Publier une demande de transport",
+            "titleDirect": "Demander à {{name}} de transporter vos affaires",
+            "to": "Vers",
+            "vehicle": "Véhicule souhaité",
+            "vehicleHint": "« Tous » touche plus de transporteurs.",
+            "weight": "Poids approximatif (facultatif)",
+            "weightHint": "Seuls les véhicules qui peuvent le porter reçoivent la demande.",
+            "what": "Quoi transporter",
+            "when": "Quand"
+        },
+        "reviews": {
+            "count": "{{count}} notes",
+            "none": "Aucune note pour l'instant.",
+            "asClient": "En tant que client",
+            "asTransporter": "En tant que transporteur",
+            "given": "Notes que j'ai données",
+            "loadFailed": "Impossible de charger vos avis.",
+            "noneGiven": "Vous n'avez encore noté personne.",
+            "ranked": "{{count}} transporteurs notés, les meilleurs d'abord",
+            "search": "Trouver un transporteur",
+            "subtitle": "Les transporteurs notés par leurs clients après chaque transport. Choisissez un transporteur de confiance.",
+            "tabBest": "Meilleurs transporteurs",
+            "tabMine": "Mes avis",
+            "title": "Avis Transporteur"
+        },
+        "saved": {
+            "add": "Enregistrer pour plus tard",
+            "browse": "Trouver un transporteur",
+            "empty": "Aucun transporteur enregistré",
+            "emptyHint": "Touchez le marque-page d'un transporteur pour le garder ici.",
+            "remove": "Retirer des enregistrés",
+            "savedShort": "Enregistré",
+            "title": "Transporteurs enregistrés"
+        },
+        "status": {
+            "cancelled": "Annulée",
+            "expired": "Fermée (aucun prix accepté)",
+            "open": "En attente de prix"
+        },
+        "steps": {
+            "delivered": "Livré",
+            "accepted": "Transporteur choisi",
+            "onTheWay": "En route",
+            "loading": "Chargement",
+            "onTheRoad": "En transport",
+            "cancelled": "Annulé"
+        },
+        "tons": "{{value}} t",
+        "topbar": {
+            "title": "Transporteur"
+        },
+        "vehicles": {
+            "tricycle": "Triporteur",
+            "car": "Voiture / petit utilitaire",
+            "pickup": "Pick-up",
+            "van": "Camionnette",
+            "smallTruck": "Petit camion",
+            "truck": "Camion",
+            "bigTruck": "Gros camion / semi-remorque",
+            "flatbed": "Plateau",
+            "tow": "Dépanneuse"
+        },
+        "features": {
+            "covered": "Bâché",
+            "refrigerated": "Frigorifique",
+            "tailLift": "Hayon élévateur",
+            "crane": "Grue",
+            "straps": "Sangles et couvertures"
+        },
+        "services": {
+            "houseMove": "Déménagement",
+            "furniture": "Meubles",
+            "appliances": "Électroménager",
+            "goods": "Marchandises",
+            "materials": "Matériaux de construction",
+            "farm": "Produits agricoles",
+            "officeMove": "Déménagement de bureau",
+            "parcels": "Colis et bagages",
+            "rubbish": "Évacuation de déchets",
+            "vehicles": "Voitures et motos",
+            "other": "Autre"
+        },
+        "extras": {
+            "helpers": "Aides pour charger",
+            "disassembly": "Démontage et remontage des meubles",
+            "packing": "Emballage",
+            "storage": "Stockage"
+        },
+        "units": {
+            "trip": "par trajet",
+            "hour": "par heure",
+            "day": "par jour",
+            "km": "par km"
+        },
+        "loads": {
+            "few": "Quelques objets",
+            "small": "Petit chargement (un triporteur ou une voiture)",
+            "medium": "Chargement moyen (une camionnette)",
+            "large": "Gros chargement (un camion)",
+            "full": "Une maison entière"
+        },
+        "next": {
+            "onTheWay": "Je suis en route",
+            "loading": "Chargement commencé",
+            "onTheRoad": "En transport",
+            "delivered": "Livré"
+        },
+        "reasons": {
+            "changedPlans": "Mes plans ont changé",
+            "foundOther": "J'ai trouvé une autre solution",
+            "tooExpensive": "Trop cher",
+            "dateChanged": "La date a changé",
+            "transporterLate": "Le transporteur est en retard",
+            "vehicleProblem": "Problème de véhicule",
+            "clientAbsent": "Le client n'est pas là",
+            "other": "Autre raison"
+        },
+        "alertsSummary": {
+            "change": "Réglages des alertes",
+            "off": "désactivé",
+            "on": "activé",
+            "offTitle": "Nouvelles demandes : notifications désactivées",
+            "onTitle": "Nouvelles demandes : vous êtes averti",
+            "sound": "Sonnerie"
+        },
+        "stats": {
+            "accepted": "Prix acceptés",
+            "averagePrice": "Transport moyen",
+            "cancelled": "Transports que j'ai annulés",
+            "chart": "Gains des 14 derniers jours",
+            "intercity": "{{count}} de ville à ville",
+            "month": "30 derniers jours",
+            "note": "Calculé avec les prix acceptés des transports livrés dans l'application. Payé directement par le client : l'application ne prend pas de commission.",
+            "rating": "Note",
+            "sent": "{{count}} prix envoyés",
+            "title": "Mon activité",
+            "today": "Aujourd'hui",
+            "total": "Depuis le début",
+            "week": "7 derniers jours"
+        }
+    },
+    "transporterStats": {
+        "demand": {
+            "asap": "Dès que possible",
+            "averageKg": "Poids moyen : {{value}} kg",
+            "categories": "Demandes par catégorie",
+            "cities": "Demandes par ville",
+            "citiesHint": "En rouge : demandes sans transporteur ni prix accepté.",
+            "cityLine": "{{accepted}} avec un transporteur · {{unmet}} sans réponse",
+            "helpersRate": "Besoin d'aides",
+            "hours": "Quand les clients publient",
+            "kinds": "Dans la ville ou vers une autre ville",
+            "loads": "Les chargements",
+            "noRoutes": "Aucune demande de ville à ville.",
+            "routeLine": "{{count}} avec un transporteur",
+            "routes": "Trajets de ville à ville",
+            "sizes": "Quelle quantité ils transportent",
+            "upstairsRate": "En étage (1er ou plus)",
+            "title": "Ce que les clients transportent",
+            "subtitle": "Catégories, villes, trajets entre villes, chargements et heures des demandes."
+        },
+        "kpis": {
+            "available": "Transporteurs disponibles maintenant",
+            "blocked": "{{count}} bloqués",
+            "delivered": "Livrés",
+            "deliveredValue": "Valeur des livraisons",
+            "deliveredValueHint": "Prix acceptés des transports livrés",
+            "newTransporters": "Nouveaux transporteurs",
+            "offers": "Prix envoyés",
+            "requests": "Demandes de transport",
+            "unmet": "Aucun prix accepté à temps",
+            "accepted": "Avec un transporteur",
+            "noTransporter": "Aucun transporteur correspondant",
+            "messages": "Messages",
+            "saves": "Transporteurs enregistrés",
+            "reviews": "Notes données",
+            "cancelled": "Annulées"
+        },
+        "none": "Rien sur cette période.",
+        "overview": {
+            "acceptRate": "Demandes avec un transporteur",
+            "funnel": "De la demande à la livraison",
+            "noTransporterRate": "Aucun transporteur correspondant",
+            "offersPerRequest": "{{value}} prix par demande en moyenne",
+            "status": "Comment finissent les demandes",
+            "trend": "Demandes, prix et livraisons",
+            "unmetRate": "Aucun prix accepté à temps",
+            "title": "Vue d'ensemble Transporteur",
+            "subtitle": "Demandes, prix et livraisons de la période, et les transporteurs disponibles maintenant."
+        },
+        "prices": {
+            "acceptedWithBudget": "Prix accepté (avec budget)",
+            "average": "prix moyen accepté · {{count}} transports",
+            "averageShort": "Prix moyen",
+            "budget": "Budget moyen indiqué",
+            "budgetJobs": "{{count}} transports avec budget",
+            "byCategory": "Prix moyen accepté par catégorie",
+            "compared": "Demandes avec plusieurs prix",
+            "max": "Le plus haut",
+            "min": "Le plus bas",
+            "spread": "Écart entre les prix",
+            "spreadHint": "prix le plus haut moins le plus bas, en moyenne",
+            "title": "Prix",
+            "subtitle": "Les prix acceptés par les clients, par type et catégorie, et la concurrence entre les prix."
+        },
+        "subtitle": "Demandes de transport, prix, villes, véhicules et transporteurs : ce que les clients transportent et ce qu'ils trouvent.",
+        "tabs": {
+            "demand": "Demande",
+            "overview": "Vue d'ensemble",
+            "prices": "Prix",
+            "transporters": "Transporteurs"
+        },
+        "title": "Statistiques Transporteur",
+        "transporters": {
+            "active": "Transporteurs publiés",
+            "areas": "Où ils travaillent",
+            "availableRate": "Disponibles maintenant",
+            "capacity": "Capacité totale",
+            "count": "Transporteurs",
+            "helpersRate": "Avec aides",
+            "mostSaved": "Transporteurs les plus enregistrés",
+            "noJobs": "Aucun transport sur cette période.",
+            "noSaves": "Aucun transporteur enregistré sur cette période.",
+            "photosRate": "Avec photos du véhicule",
+            "profiles": "Profils",
+            "savers": "{{count}} clients",
+            "saversTotal": "{{count}} clients ont enregistré des transporteurs sur cette période",
+            "services": "Ce qu'ils transportent",
+            "top": "Transporteurs les plus actifs",
+            "topLine": "{{delivered}} livrés · {{earnings}} MAD",
+            "total": "{{count}} profils au total",
+            "trend": "Nouveaux transporteurs dans le temps",
+            "vehicles": "Véhicules",
+            "title": "Transporteurs",
+            "subtitle": "Qui publie un véhicule, quels véhicules, ce qu'ils transportent, les plus actifs."
+        },
+        "funnel": {
+            "requests": "Demandes",
+            "accepted": "Un transporteur choisi",
+            "delivered": "Livrées"
+        },
+        "statuses": {
+            "delivered": "Livrées",
+            "acceptedNotFinished": "Avec un transporteur, pas encore livrées",
+            "expired": "Aucun prix accepté à temps",
+            "cancelled": "Annulées"
+        }
+    },
+    "reviews": {
+        "actionFailed": "Un problème est survenu. Réessayez.",
+        "admin": {
+            "all": "Tous",
+            "hidden": "Masqué",
+            "hide": "Masquer",
+            "keep": "Garder (effacer les signalements)",
+            "kind": "Type",
+            "navItem": "Avis",
+            "none": "Aucun avis ici.",
+            "reason": "Signalement",
+            "reported": "Signalés",
+            "reportedOnly": "Signalés uniquement",
+            "reports": "{{count}} signalements",
+            "search": "Mots du commentaire",
+            "service": "Service",
+            "show": "Afficher à nouveau",
+            "status": "Statut",
+            "subtitle": "Les avis de tous les services. Vérifiez les avis signalés, masquez ou supprimez ce qui enfreint les règles.",
+            "title": "Avis",
+            "visible": "Visible",
+            "services": {
+                "property": "Immobilier",
+                "vehicles": "Véhicules",
+                "workers": "Travailleur journalier",
+                "driver": "Chauffeur de taxi",
+                "transporter": "Transporteur"
+            }
+        },
+        "asClient": "En tant que client",
+        "cancel": "Annuler",
+        "change": "Modifier",
+        "count": "{{count}} avis",
+        "deal": {
+            "askText": "{{name}} devra confirmer. Ensuite vous pourrez vous noter mutuellement, et votre avis sera vérifié.",
+            "confirmed": "Affaire confirmée. Comment ça s'est passé ?",
+            "declined": "Le propriétaire n'a pas confirmé cette affaire.",
+            "hint": "Dites-le-nous : dès que le propriétaire confirme, vous pouvez tous les deux laisser un avis vérifié.",
+            "note": "Un mot pour le propriétaire (facultatif)",
+            "notePlaceholder": "ex. Loué en mars pendant 2 semaines",
+            "owner": "le propriétaire",
+            "ownerCap": "Le propriétaire",
+            "pending": "En attente de la confirmation de {{name}}.",
+            "rated": "Merci pour votre avis !",
+            "send": "Envoyer",
+            "title": "Vous avez conclu une affaire ici ?",
+            "action": {
+                "rent": "Je l'ai loué",
+                "sale": "Je l'ai acheté",
+                "job": "J'ai engagé ce travailleur"
+            }
+        },
+        "delete": "Supprimer",
+        "deleted": "Votre avis est supprimé.",
+        "edited": "modifié",
+        "given": "Avis que j'ai donnés",
+        "loadFailed": "Impossible de charger les avis.",
+        "more": "Plus d'avis",
+        "none": "Aucun avis pour l'instant.",
+        "noneGiven": "Vous n'avez encore noté personne.",
+        "noneMine": "Aucun avis pour l'instant. Demandez à vos clients de vous noter après chaque affaire.",
+        "pendingDeal": "{{subject}} avec {{name}} : comment ça s'est passé ?",
+        "profileCount": "{{count}} sur le profil",
+        "profileReview": "Avis sur le profil",
+        "published": "Merci ! Votre avis est publié.",
+        "rateNow": "Noter",
+        "reason": {
+            "noContact": "Vous pourrez donner votre avis sur ce profil après avoir contacté cette personne ou conclu une affaire ensemble.",
+            "notProvider": "Cette personne n'a pas encore de profil à évaluer ici."
+        },
+        "reply": "Répondre",
+        "replyDelete": "Supprimer ma réponse",
+        "replyEdit": "Modifier ma réponse",
+        "replyPlaceholder": "Remerciez le client, ou expliquez poliment ce qui s'est passé.",
+        "replySend": "Publier ma réponse",
+        "replyTitle": "Réponse",
+        "report": "Signaler",
+        "reportSend": "Envoyer",
+        "reportText": "Insultes, informations personnelles, faux avis ou avis sur quelqu'un d'autre : dites-nous ce qui ne va pas.",
+        "reportTitle": "Signaler cet avis",
+        "reported": "Merci. L'équipe va vérifier cet avis.",
+        "saveFailed": "Impossible d'enregistrer votre avis.",
+        "signIn": "Se connecter",
+        "signInHint": "Connectez-vous pour donner votre avis sur ce profil.",
+        "signInMine": "Connectez-vous pour voir vos avis et noter vos affaires.",
+        "tabs": {
+            "mine": "Mes avis",
+            "toReview": "À noter"
+        },
+        "toReview": {
+            "client": "client",
+            "confirm": "Confirmer",
+            "confirmed": "Confirmé. Vous pouvez maintenant vous noter mutuellement.",
+            "declared": "En attente de la confirmation du propriétaire",
+            "decline": "Pas vrai",
+            "declined": "Non confirmé",
+            "declinedNotice": "Refusé.",
+            "empty": "Rien à noter pour l'instant",
+            "emptyHint": "Après chaque affaire terminée (course, travail, location…), vous pouvez noter l'autre personne ici pendant 60 jours.",
+            "title": "Notez vos dernières affaires",
+            "toConfirm": "Des clients disent avoir conclu une affaire avec vous",
+            "waiting": "En attente",
+            "withdraw": "Retirer",
+            "withdrawn": "Retiré."
+        },
+        "updated": "Votre avis est modifié.",
+        "verified": "Vérifié",
+        "verifiedCount": "{{count}} après une affaire",
+        "write": {
+            "clientTitle": "Notez le client {{name}}",
+            "comment": "Votre avis",
+            "commentHint": "3 caractères au moins. Pas de numéro de téléphone ni d'insultes.",
+            "commentOptional": "Quelques mots (facultatif)",
+            "dealTitle": "Notez {{name}}",
+            "details": "Détails (facultatif)",
+            "editTitle": "Modifier votre avis",
+            "placeholder": "Ce qui s'est bien passé, ce qui pourrait être mieux…",
+            "profileHint": "Votre avis global sur cette personne, une seule fois. Vous pourrez le modifier. Chaque affaire peut aussi être notée à part.",
+            "profileTitle": "Votre avis sur {{name}}",
+            "publish": "Publier",
+            "save": "Enregistrer",
+            "stars": "Votre note"
+        },
+        "writeButton": "Donner mon avis",
+        "writeHint": "Un avis global par profil. Chaque affaire (course, travail, location…) peut aussi être notée.",
+        "writeTitle": "Vous connaissez cette personne ? Donnez votre avis",
+        "filters": {
+            "all": "Tous",
+            "deal": "Vérifiés",
+            "profile": "Profil"
+        },
+        "criteria": {
+            "communication": "Communication",
+            "accuracy": "Conforme à l'annonce",
+            "value": "Rapport qualité-prix",
+            "reliability": "Fiabilité",
+            "quality": "Qualité du travail",
+            "punctuality": "Ponctualité",
+            "driving": "Conduite",
+            "cleanliness": "Propreté",
+            "care": "Soin des affaires"
+        },
+        "subjects": {
+            "ride": "Course",
+            "trip": "Trajet partagé",
+            "transport": "Transport",
+            "job": "Travail",
+            "deal": "Affaire",
+            "rent": "Location",
+            "sale": "Achat"
+        },
+        "services": {
+            "property": {
+                "title": "Avis Immobilier",
+                "subtitle": "Propriétaires et agences notés par ceux qui ont loué ou acheté chez eux.",
+                "best": "Meilleurs annonceurs",
+                "provider": "En tant qu'annonceur",
+                "search": "Trouver un annonceur",
+                "ranked": "{{count}} annonceurs notés, les meilleurs d'abord"
+            },
+            "vehicles": {
+                "title": "Avis Véhicules",
+                "subtitle": "Vendeurs, loueurs et concessionnaires notés par leurs clients.",
+                "best": "Meilleurs vendeurs et loueurs",
+                "provider": "En tant que vendeur ou loueur",
+                "search": "Trouver un vendeur",
+                "ranked": "{{count}} vendeurs notés, les meilleurs d'abord"
+            },
+            "workers": {
+                "title": "Avis Travailleurs journaliers",
+                "subtitle": "Les travailleurs notés par les clients pour qui ils ont travaillé.",
+                "best": "Meilleurs travailleurs",
+                "provider": "En tant que travailleur",
+                "search": "Trouver un travailleur",
+                "ranked": "{{count}} travailleurs notés, les meilleurs d'abord"
+            },
+            "driver": {
+                "title": "Avis Taxi",
+                "subtitle": "Les chauffeurs de taxi notés par leurs clients après chaque course. Choisissez un chauffeur de confiance.",
+                "best": "Meilleurs chauffeurs",
+                "provider": "En tant que chauffeur",
+                "search": "Trouver un chauffeur",
+                "ranked": "{{count}} chauffeurs notés, les meilleurs d'abord"
+            },
+            "transporter": {
+                "title": "Avis Transporteur",
+                "subtitle": "Les transporteurs notés par leurs clients après chaque transport. Choisissez un transporteur de confiance.",
+                "best": "Meilleurs transporteurs",
+                "provider": "En tant que transporteur",
+                "search": "Trouver un transporteur",
+                "ranked": "{{count}} transporteurs notés, les meilleurs d'abord"
+            }
+        }
     }
 }

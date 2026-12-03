@@ -32,14 +32,16 @@
 // Phone numbers are shared only between the client and the chosen driver.
 
 import DriverProfile from "../models/DriverProfile.js";
-import DriverReview from "../models/DriverReview.js";
+import { notifyNewReview } from "../../main/services/reviews/reviewNotifier.js";
+import { buildReviewInput, saveDealReview } from "../../main/services/reviews/reviewCore.js";
+import { rideTarget } from "../services/reviewAdapter.js";
 import RideOffer from "../models/RideOffer.js";
 import RideRequest from "../models/RideRequest.js";
 import User from "../../main/models/User.js";
 import { OWNER_CONTACT_FIELDS, contactFromOwner } from "../../main/utils/ownerContact.js";
 import { getSuspendedUserIds, isPublisherSuspended } from "../../main/services/accountStatus.js";
 import { LIMITS, RIDE_NEXT } from "../utils/driverOptions.js";
-import { buildOffer, buildReview, buildRideRequest, readCancelReason, requestExpiry } from "../utils/driverValidation.js";
+import { buildOffer, buildRideRequest, readCancelReason, requestExpiry } from "../utils/driverValidation.js";
 import { areaCondition, cleanPoint, distanceKm, sameArea } from "../utils/geo.js";
 import { sendExternalDriverAlerts } from "../services/driverExternalAlerts.js";
 import { refuseIfBlocked } from "../services/taxiBlocks.js";
@@ -272,13 +274,8 @@ async function driversById(ids) {
     return new Map(profiles.map((profile) => [String(profile._id), { profile, user: userOf.get(String(profile.userId)) }]));
 }
 
-async function clientRatings(userIds) {
-    const rows = await DriverReview.aggregate([
-        { $match: { reviewedUser: { $in: userIds }, role: "client" } },
-        { $group: { _id: "$reviewedUser", average: { $avg: "$rating" }, count: { $sum: 1 } } },
-    ]);
-    return new Map(rows.map((row) => [String(row._id), { average: Math.round(row.average * 10) / 10, count: row.count }]));
-}
+/** Map(userId -> { average, count }) of the ratings received as a client. */
+const clientRatings = (userIds) => ratingsFor(userIds, "client");
 
 /* --------------------------------------------------
    Client: ask for a taxi
@@ -748,24 +745,17 @@ export async function cancelRideRequest(req, res) {
 export async function reviewRide(req, res) {
     try {
         if (!isId(req.params.id)) return notFound(res);
-        const { data, errors } = buildReview(req.body || {});
-        if (Object.keys(errors).length) return badRequest(res, errors);
         const request = await RideRequest.findById(req.params.id).lean();
         if (!request || request.rideStatus !== "completed") return res.status(400).json({ success: false, message: "You can rate after the ride." });
+        const target = rideTarget(request, req.user.userId);
+        if (!target) return notFound(res);
+        if (request[target.flag]) return res.status(409).json({ success: false, message: "You already rated this ride." });
+        const { data, errors } = buildReviewInput(req.body || {}, { service: "driver", kind: "deal", role: target.role });
+        if (Object.keys(errors).length) return badRequest(res, errors);
 
-        const isClient = sameUser(request.clientId, req.user.userId);
-        const isDriver = sameUser(request.driverUserId, req.user.userId);
-        if (!isClient && !isDriver) return notFound(res);
-        if ((isClient && request.clientRated) || (isDriver && request.driverRated)) return res.status(409).json({ success: false, message: "You already rated this ride." });
-
-        await DriverReview.create({
-            rideId: request._id,
-            reviewer: req.user.userId,
-            reviewedUser: isClient ? request.driverUserId : request.clientId,
-            role: isClient ? "driver" : "client",
-            ...data,
-        });
-        await RideRequest.updateOne({ _id: request._id }, { $set: isClient ? { clientRated: true } : { driverRated: true } });
+        const review = await saveDealReview({ service: "driver", subject: { type: "ride", id: request._id, title: target.title, link: target.link }, reviewer: req.user.userId, reviewedUser: target.reviewedUser, role: target.role, data });
+        await RideRequest.updateOne({ _id: request._id }, { $set: { [target.flag]: true } });
+        notifyNewReview({ io: ioOf(req), review, path: "/driver/reviews" });
         return res.status(201).json({ success: true });
     } catch (error) {
         if (error?.code === 11000) return res.status(409).json({ success: false, message: "You already rated this ride." });

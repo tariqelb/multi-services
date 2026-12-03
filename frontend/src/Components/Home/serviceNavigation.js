@@ -98,6 +98,20 @@ export const DRIVER_NAV = [
     { path: "/driver/reviews", exact: true, labelKey: "driverApp.nav.reviews", label: "Reviews", icon: "reviews" },
 ];
 
+// Transporter: find a transporter, post a request; then the transporter's pages.
+export const TRANSPORTER_NAV = [
+    // Find
+    { path: "/transporter", exact: true, labelKey: "transporterApp.nav.transporters", label: "Transporters", icon: "transporter" },
+    { path: "/transporter/request", exact: true, labelKey: "transporterApp.nav.request", label: "Post a request", icon: "postRequest" },
+    { path: "/transporter/my-requests", match: /^\/transporter\/(my-requests|requests\/[^/]+)$/, labelKey: "transporterApp.nav.myRequests", label: "My transport requests", icon: "myRequests" },
+    { path: "/transporter/saved", exact: true, labelKey: "transporterApp.nav.saved", label: "Saved transporters", icon: "saved" },
+    // Transporter
+    { path: "/transporter/board", exact: true, labelKey: "transporterApp.nav.board", label: "Requests for me", icon: "requestBoard" },
+    { path: "/transporter/jobs", exact: true, labelKey: "transporterApp.nav.jobs", label: "My jobs", icon: "jobs" },
+    { path: "/transporter/me", match: /^\/transporter\/(me|publish)$/, labelKey: "transporterApp.nav.me", label: "My transporter profile", icon: "transporterProfile" },
+    { path: "/transporter/reviews", exact: true, labelKey: "transporterApp.nav.reviews", label: "Reviews", icon: "reviews" },
+];
+
 export const SERVICE_NAVIGATION = [
     {
         id: "vehicles",
@@ -129,6 +143,22 @@ export const SERVICE_NAVIGATION = [
             profile: "/driver/me",
             publication: "/driver/publications",
             saved: null,
+            alert: null,
+        },
+    },
+    {
+        id: "transporter",
+        prefixes: ["/transporter"],
+        titleKey: "transporterApp.topbar.title",
+        title: "Transporter",
+        icon: "transporter",
+        home: "/transporter",
+        nav: TRANSPORTER_NAV,
+        descriptionPath: "",
+        menu: {
+            profile: "/transporter/me",
+            publication: "/transporter/my-requests",
+            saved: "/transporter/saved",
             alert: null,
         },
     },

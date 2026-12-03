@@ -20,7 +20,7 @@ import SavedSparePart from "../../models/SavedSparePart.js";
 import VehicleRequest from "../../models/VehicleRequest.js";
 import VehicleRequestResponse from "../../models/VehicleRequestResponse.js";
 import VehiclePortfolioItem from "../../models/VehiclePortfolioItem.js";
-import VehicleReview from "../../models/VehicleReview.js";
+import { scopedReviews } from "../../../main/services/reviews/reviewCore.js";
 import VehicleExternalListing from "../../models/VehicleExternalListing.js";
 import VehicleStatEvent from "../../models/VehicleStatEvent.js";
 
@@ -269,11 +269,11 @@ export const getVehicleActivity = handle("activity", async (window) => {
         countPair(VehicleRequestResponse, window, "createdAt"),
         countPair(VehiclePortfolioItem, window, "createdAt", { type: "article" }),
         countPair(VehiclePortfolioItem, window, "createdAt", { type: "video" }),
-        countPair(VehicleReview, window, "createdAt"),
+        countPair(scopedReviews("vehicles"), window, "createdAt"),
         countUnique(VehicleRequestResponse, current(), "$requestId"),
         VehicleRequest.countDocuments(current()),
         countUnique(VehiclePortfolioItem, current(), "$userId"),
-        VehicleReview.aggregate([{ $match: current() }, { $group: { _id: null, average: { $avg: "$rating" } } }]),
+        scopedReviews("vehicles").aggregate([{ $match: current() }, { $group: { _id: null, average: { $avg: "$rating" } } }]),
         topValues(VehicleRequest, current(), "city"),
         topValues(VehicleRequest, current(), "transaction"),
         topValues(Vehicle, current(), "make"),

@@ -16,7 +16,7 @@
 
 import DriverFavorite from "../models/DriverFavorite.js";
 import DriverProfile from "../models/DriverProfile.js";
-import DriverReview from "../models/DriverReview.js";
+import { scopedReviews } from "../../main/services/reviews/reviewCore.js";
 import RideMessage from "../models/RideMessage.js";
 import RideOffer from "../models/RideOffer.js";
 import RideRequest from "../models/RideRequest.js";
@@ -345,7 +345,7 @@ export async function taxiCommunity(window) {
     const [messages, favoritesKpi, reviews, chatRows, favorites, ratingRows, messageTrend] = await Promise.all([
         countPair(RideMessage, window, "createdAt"),
         countPair(DriverFavorite, window, "createdAt"),
-        countPair(DriverReview, window, "createdAt"),
+        countPair(scopedReviews("driver", {}), window, "createdAt"),
         // Requests where the client and a driver talked, and how many became a ride.
         RideMessage.aggregate([
             { $match: inPeriod(window) },
@@ -357,7 +357,7 @@ export async function taxiCommunity(window) {
         ]),
         savedStatistics({ Model: DriverFavorite, itemField: "driverId", window }),
         // Ratings given in the period: drivers rated by clients, clients by drivers.
-        DriverReview.aggregate([{ $match: inPeriod(window) }, { $group: { _id: "$role", average: { $avg: "$rating" }, count: { $sum: 1 } } }]),
+        scopedReviews("driver", {}).aggregate([{ $match: inPeriod(window) }, { $group: { _id: { $cond: [{ $eq: ["$role", "provider"] }, "driver", "client"] }, average: { $avg: "$rating" }, count: { $sum: 1 } } }]),
         trendOf(inPeriod(window), "messages", window.unit, RideMessage),
     ]);
     const chatRow = chatRows?.[0] || { requests: 0, threads: 0, messages: 0, accepted: 0 };

@@ -46,6 +46,7 @@ import axiosInstance from "../../../api/axiosInstance";
 import getImageUrl from "../../../utils/getImageUrl";
 import { getFurnishingStatus } from "../../../utils/furnishing";
 import { useGoBack } from "../../../Components/navigation/navHistory";
+import DealButton from "../../../Components/Reviews/DealButton";
 
 
 
@@ -530,6 +531,19 @@ export default function PropertyDetails({
                 <ReportListingLink
                     title={title}
                     owner={[property.firstName, property.lastName].filter(Boolean).join(" ")}
+                />
+            )}
+
+            {/* Rented or bought it: the owner confirms, then both can leave a verified review. */}
+            {showContact && (
+                <DealButton
+                    service="property"
+                    itemType="property"
+                    itemId={property._id || property.id}
+                    kind={property.listingType === "For Sale" ? "sale" : "rent"}
+                    ownerId={property.userId?._id || property.userId}
+                    ownerName={[property.firstName, property.lastName].filter(Boolean).join(" ")}
+                    sx={{ mt: 2 }}
                 />
             )}
         </>

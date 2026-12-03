@@ -25,7 +25,7 @@ import servicesImage from "../../assets/services.jpg";
 import deliveryManImage from "../../assets/delivery-man.jpg";
 // Daily worker card: workers of several trades at work.
 import dailyWorkerImage from "../../assets/daily-workers.jpg";
-// Transporter (coming soon): a truck on the road.
+// Transporter: a truck on the road.
 import transporterImage from "../../assets/transporter.jpg";
 import driverImage from "../../assets/driver.jpg";
 
@@ -51,7 +51,7 @@ export default function MiddleContent({ activeNav }) {
         { key: "cars", image: carsImage, path: "/vehicles", available: true },
         { key: "dailyWorker", image: dailyWorkerImage, path: "/daily-worker", available: true },
         { key: "driver", image: driverImage, path: "/driver", available: true },
-        { key: "transporter", image: transporterImage, path: "/transporter/description", available: false },
+        { key: "transporter", image: transporterImage, path: "/transporter", available: true },
         { key: "deliveryMan", image: deliveryManImage, path: "/delivery-man/description", available: false },
         { key: "services", image: servicesImage, path: "/services-companies/description", available: false },
     ];
@@ -99,8 +99,8 @@ export default function MiddleContent({ activeNav }) {
                             </Grid>
                         )}
                         <Grid
-                            // Open services: 2 in a row (4 on very large screens); coming soon: 3.
-                            size={service.available ? { xs: 12, sm: 6, xl: 3 } : { xs: 12, sm: 6, md: 4 }}
+                            // Open services: 2 in a row, then 3 + 2 on large screens; coming soon: 3.
+                            size={service.available ? (index < 3 ? { xs: 12, sm: 6, lg: 4 } : { xs: 12, sm: 6, lg: 6 }) : { xs: 12, sm: 6, md: 4 }}
                             sx={{
                                 display: "flex",
                                 minWidth: 0,

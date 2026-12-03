@@ -50,10 +50,12 @@ const TYPES = [
 
 export default function PortfolioReview({ service, api, section, profilePath }) {
     const { t } = useTranslation();
-    const title =
-        service === "vehicles"
-            ? t("portfolioReview.vehiclesTitle", "Vehicle Portfolio Reviews")
-            : t("portfolioReview.propertyTitle", "Property Portfolio Reviews");
+    const title = {
+        vehicles: t("portfolioReview.vehiclesTitle", "Vehicle Portfolio Reviews"),
+        workers: t("portfolioReview.workersTitle", "Daily Worker Portfolio Reviews"),
+        driver: t("portfolioReview.driverTitle", "Taxi Driver Portfolio Reviews"),
+        transporter: t("portfolioReview.transporterTitle", "Transporter Portfolio Reviews"),
+    }[service] || t("portfolioReview.propertyTitle", "Property Portfolio Reviews");
     const subtitle = t("portfolioReview.subtitle", "Articles and YouTube videos users publish on their profiles. Open them and delete the inappropriate ones.");
     const navigate = useNavigate();
     const canDelete = useAdminAccess().can(section, "write");

@@ -5,12 +5,12 @@
 
 import mongoose from "mongoose";
 
-import { reviewSummary } from "../../main/services/userReviews.js";
+import { serviceReviewSummary } from "../../main/services/userReviews.js";
 
 import Vehicle from "../models/Vehicle.js";
 import VehicleDealer from "../models/VehicleDealer.js";
 import VehicleAlert from "../models/VehicleAlert.js";
-import VehicleReview from "../models/VehicleReview.js";
+import { deleteReviewsOfUser, scopedReviews } from "../../main/services/reviews/reviewCore.js";
 import SavedVehicle from "../models/SavedVehicle.js";
 import SparePart from "../models/SparePart.js";
 import SavedSparePart from "../models/SavedSparePart.js";
@@ -118,7 +118,7 @@ export async function getUserDetailStats(id) {
         VehicleRequestResponse.countDocuments({ responderId: userId }),
         VehiclePortfolioItem.countDocuments({ userId, type: "article" }),
         VehiclePortfolioItem.countDocuments({ userId, type: "video" }),
-        VehicleReview.aggregate([
+        scopedReviews("vehicles").aggregate([
             { $match: { reviewedUser: userId } },
             { $group: { _id: null, count: { $sum: 1 }, average: { $avg: "$rating" } } },
         ]),
@@ -165,7 +165,7 @@ export async function onUserDeleted(userId) {
     await VehicleDealer.deleteMany({ userId });
     await VehicleAlert.deleteMany({ user: userId });
     // Reviews received and reviews written.
-    await VehicleReview.deleteMany({ $or: [{ reviewedUser: userId }, { reviewer: userId }] });
+    await deleteReviewsOfUser(userId, "vehicles");
 
     // Spare parts: photos, the parts, what this user saved and the saves of the parts.
     const parts = await SparePart.find({ userId }).select("images").lean();
@@ -231,4 +231,4 @@ export async function getListingSummary({ kind, id, ownerId }) {
 }
 
 /** Reviews this user received in the vehicles service (My account > Reviews). */
-export const getUserReviews = (userId, options) => reviewSummary(VehicleReview, userId, options);
+export const getUserReviews = (userId, options) => serviceReviewSummary("vehicles", userId, options);

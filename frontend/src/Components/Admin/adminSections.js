@@ -21,6 +21,8 @@ export const ADMIN_GROUPS = [
             { section: "visits", path: "/admin/visits", labelKey: "adminPanel.items.visits", label: "Visits", icon: "visits" },
             // Feedback and reports about the whole application (was in Property).
             { section: "feedback", path: "/admin/feedback", labelKey: "sidebar.feedbackReviews", label: "Feedback Reviews", icon: "feedback" },
+            // The shared reviews of every service (reported, hidden).
+            { section: "reviewsModeration", path: "/admin/reviews", labelKey: "reviews.admin.navItem", label: "Reviews", icon: "reviews" },
             { section: "roles", path: "/admin/roles", labelKey: "adminPanel.items.roles", label: "Roles & access", icon: "roles", adminOnly: true },
         ],
     },
@@ -74,6 +76,18 @@ export const ADMIN_GROUPS = [
         items: [
             { section: "taxiStatistics", path: "/admin/driver/statistics", labelKey: "sidebar.statistics", label: "Statistics", icon: "statistics" },
             { section: "taxiModeration", path: "/admin/driver/moderation", labelKey: "taxiAdmin.navItem", label: "Reports & blocking", icon: "moderation" },
+            { section: "taxiModeration", path: "/admin/driver/portfolio", labelKey: "portfolioReview.navItem", label: "Portfolio Reviews", icon: "portfolio" },
+        ],
+    },
+    {
+        id: "transporter",
+        labelKey: "adminPanel.groups.transporter",
+        label: "Transporter",
+        icon: "transporter",
+        items: [
+            { section: "transporterStatistics", path: "/admin/transporter/statistics", labelKey: "sidebar.statistics", label: "Statistics", icon: "statistics" },
+            { section: "transporterModeration", path: "/admin/transporter/moderation", labelKey: "transporterAdmin.navItem", label: "Transporters & requests", icon: "moderation" },
+            { section: "transporterModeration", path: "/admin/transporter/portfolio", labelKey: "portfolioReview.navItem", label: "Portfolio Reviews", icon: "portfolio" },
         ],
     },
     // Other services: no admin pages yet.

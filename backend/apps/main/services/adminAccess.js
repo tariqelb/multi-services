@@ -17,6 +17,7 @@ export const ADMIN_SECTIONS = [
     { id: "visits", group: "account" },
     // Feedback and reports about the whole application (moved from Property).
     { id: "feedback", group: "account" },
+    { id: "reviewsModeration", group: "account" },
     { id: "roles", group: "account", adminOnly: true },
     // Property
     { id: "propertyStatistics", group: "property" },
@@ -36,6 +37,9 @@ export const ADMIN_SECTIONS = [
     // Taxi driver
     { id: "taxiStatistics", group: "driver" },
     { id: "taxiModeration", group: "driver" },
+    // Transporter
+    { id: "transporterStatistics", group: "transporter" },
+    { id: "transporterModeration", group: "transporter" },
 ];
 
 export const ROLES = ["client", "member", "admin"];
