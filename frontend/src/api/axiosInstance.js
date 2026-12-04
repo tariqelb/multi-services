@@ -2,14 +2,10 @@
 
 import axios from "axios";
 
-// Online, the API is called on the site's own address (/api, forwarded to
-// the backend by vercel.json). The login cookie is then a first-party cookie:
-// it works in incognito windows, Safari, Brave and Firefox, which block
-// cookies of other sites. VITE_API_PROXY=false calls VITE_API_URL directly.
-const API_BASE_URL = import.meta.env.PROD && import.meta.env.VITE_API_PROXY !== "false" ? "/api" : import.meta.env.VITE_API_URL || "/api";
+import { clearAuthToken, getAuthToken, setAuthToken } from "./authToken";
 
 const axiosInstance = axios.create({
-    baseURL: API_BASE_URL,
+    baseURL: import.meta.env.VITE_API_URL || "/api",
     withCredentials: true,
 });
 
@@ -53,12 +49,31 @@ export function getVisitorId() {
     }
 }
 
-// Attach the visitor ID to every API request.
+// Attach the visitor ID, and the login token, to every API request.
+// The API is on another site than the frontend: browsers that block its
+// cookie (incognito, Safari, Brave) still log in with the token.
 axiosInstance.interceptors.request.use((config) => {
     config.headers = config.headers || {};
     config.headers["X-Visitor-Id"] = getVisitorId();
 
+    const token = getAuthToken();
+    if (token && !config.headers.Authorization) {
+        config.headers.Authorization = `Bearer ${token}`;
+    }
+
+    // Logging out: forget the token at once.
+    if ((config.url || "").includes("/auth/logout")) clearAuthToken();
+
     return config;
+});
+
+// Keep the token given by the login (email or Google).
+axiosInstance.interceptors.response.use((response) => {
+    const url = response.config?.url || "";
+    if ((url.includes("/auth/login") || url.includes("/auth/google")) && typeof response.data?.token === "string") {
+        setAuthToken(response.data.token);
+    }
+    return response;
 });
 
 // -----------------------------------------------------------------------------
@@ -92,6 +107,11 @@ axiosInstance.interceptors.response.use(
     (error) => {
         const status = error.response?.status;
         const requestUrl = error.config?.url || "";
+
+        // Expired or invalid login: forget the token.
+        if (status === 401 && ["NO_TOKEN", "INVALID_TOKEN", "TOKEN_EXPIRED", "ACCOUNT_NOT_FOUND"].includes(error.response?.data?.code)) {
+            clearAuthToken();
+        }
 
         // Suspended by an administrator during the session.
         if (

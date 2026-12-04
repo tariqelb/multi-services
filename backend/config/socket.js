@@ -15,9 +15,8 @@ const initializeSocket = (server) => {
         },
     });
 
-    // Authenticate each socket connection: the ticket from
-    // GET /api/auth/socket-token (handshake auth), or the login cookie when
-    // the site and the API share the same address.
+    // Authenticate each socket connection: the login token sent by the site
+    // (handshake auth), or the login cookie.
     io.use(async (socket, next) => {
         try {
             const cookieHeader = socket.handshake.headers.cookie || "";

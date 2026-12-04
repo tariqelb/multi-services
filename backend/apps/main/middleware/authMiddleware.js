@@ -15,8 +15,19 @@ const debug = (...args) => {
     if (process.env.AUTH_DEBUG === "true") console.log("[Auth]", ...args);
 };
 
+/**
+ * The login token: "Authorization: Bearer <token>" (the site keeps it after
+ * login, so it works where browsers block the cookie of another site:
+ * incognito, Safari, Brave), else the login cookie.
+ */
+export function readAuthToken(req) {
+    const header = String(req.headers?.authorization || "");
+    if (/^Bearer\s+\S+/i.test(header)) return header.replace(/^Bearer\s+/i, "").trim();
+    return req.cookies?.token || null;
+}
+
 const authMiddleware = async (req, res, next) => {
-    const token = req.cookies?.token;
+    const token = readAuthToken(req);
 
     if (!token) {
         return res.status(401).json({

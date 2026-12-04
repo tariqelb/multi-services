@@ -32,9 +32,7 @@ router.post("/signup", signupLimiter, signup);
 router.post("/google", loginLimiter, (req, res) => googleLogin(req, res));
 router.get("/google/config", googleConfig);
 router.get("/me", authMiddleware, getMe);
-// Short ticket for the live connection (socket.io). The site calls the API
-// through its own address (Vercel proxy), so the login cookie never reaches
-// the socket server directly: the socket sends this ticket instead.
+// Short ticket for the live connection (socket.io), when the site has only the cookie.
 router.get("/socket-token", authMiddleware, (req, res) => {
     const token = jwt.sign({ userId: req.user.userId, purpose: "socket" }, process.env.JWT_SECRET, { expiresIn: "2m", algorithm: "HS256" });
     res.set("Cache-Control", "no-store");
