@@ -2,8 +2,14 @@
 
 import axios from "axios";
 
+// Online, the API is called on the site's own address (/api, forwarded to
+// the backend by vercel.json). The login cookie is then a first-party cookie:
+// it works in incognito windows, Safari, Brave and Firefox, which block
+// cookies of other sites. VITE_API_PROXY=false calls VITE_API_URL directly.
+const API_BASE_URL = import.meta.env.PROD && import.meta.env.VITE_API_PROXY !== "false" ? "/api" : import.meta.env.VITE_API_URL || "/api";
+
 const axiosInstance = axios.create({
-    baseURL: import.meta.env.VITE_API_URL || "/api",
+    baseURL: API_BASE_URL,
     withCredentials: true,
 });
 

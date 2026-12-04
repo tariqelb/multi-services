@@ -247,8 +247,8 @@ export default function TopBar({ sidebarOpen, setSidebarOpen }) {
         }
 
         const apiBaseUrl =
-            axiosInstance.defaults.baseURL ||
             import.meta.env.VITE_API_URL ||
+            axiosInstance.defaults.baseURL ||
             "";
 
         try {

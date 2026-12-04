@@ -15,8 +15,10 @@ const __dirname = path.dirname(__filename);
 
 const app = express();
 
-// Behind the hosting proxy: use the visitor's real IP (rate limits, logs).
-app.set("trust proxy", 1);
+// Behind proxies: use the visitor's real IP (rate limits, logs).
+// The site calls the API through Vercel (frontend/vercel.json), then the
+// hosting proxy: 2 hops. Set TRUST_PROXY_HOPS=1 if the API is called directly.
+app.set("trust proxy", Number.parseInt(process.env.TRUST_PROXY_HOPS, 10) || 2);
 
 // Only our own frontend may call the API with the login cookie.
 // Configure FRONTEND_URLS (or FRONTEND_URL) in .env.

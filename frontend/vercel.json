@@ -1,7 +1,14 @@
-
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://multiservices5-a330gbpc.back4app.io/api/:path*"
+    },
+    {
+      "source": "/uploads/:path*",
+      "destination": "https://multiservices5-a330gbpc.back4app.io/uploads/:path*"
+    },
     {
       "source": "/(.*)",
       "destination": "/index.html"
