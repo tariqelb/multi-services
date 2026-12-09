@@ -13,6 +13,9 @@ import {
 
 import {
     DescriptionOutlined,
+    StorefrontOutlined,
+    RestaurantOutlined,
+    RestaurantMenuOutlined,
     LocalShippingOutlined,
     FavoriteBorderOutlined,
     Circle,
@@ -108,6 +111,12 @@ const ITEM_ICONS = {
     deliveryMan: DeliveryRiderSvgIcon,
     courierProfile: ManageAccountsOutlined,
     bookings: ConfirmationNumberOutlined,
+    // Services & Companies
+    companies: BusinessCenterOutlined,
+    companyProfile: StorefrontOutlined,
+    // Snacks & Restaurants
+    restaurants: RestaurantOutlined,
+    restaurantProfile: RestaurantMenuOutlined,
 };
 
 import { useLocation, useNavigate } from "react-router-dom";

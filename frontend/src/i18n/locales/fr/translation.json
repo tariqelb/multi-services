@@ -44,7 +44,7 @@
     },
     "middleContent": {
         "overview": "Tableau de bord et aperçu des services",
-        "subtitle": "Choisissez un service. Immobilier, Véhicules, Travailleur journalier, Chauffeur de taxi, Transporteur et Livreur sont ouverts ; Services & Entreprises arrive bientôt.",
+        "subtitle": "Choisissez un service : Immobilier, Véhicules, Travailleur journalier, Chauffeur de taxi, Transporteur, Livreur, Services & Entreprises, et Snacks & Restaurants.",
         "comingSoon": "Bientôt disponible",
         "services": {
             "properties": {
@@ -81,6 +81,11 @@
                 "title": "Travailleur journalier",
                 "description": "Trouvez un travailleur pour une journée ou une mission",
                 "details": "Plombiers, électriciens, peintres, maçons et plus près de chez vous, notés par leurs clients. Publiez une mission, louez ou vendez du matériel."
+            },
+            "restaurants": {
+                "title": "Snacks & Restaurants",
+                "description": "Menus, prix et plats près de vous",
+                "details": "Snacks, restaurants et cafés avec leur menu et leurs prix : cherchez un plat, puis appelez ou écrivez pour commander."
             }
         },
         "comingSoonTitle": "Bientôt disponibles",
@@ -1885,7 +1890,8 @@
             "admin": "Administration",
             "info": "À propos, contact, mentions",
             "auth": "Connexion et inscription",
-            "other": "Autre"
+            "other": "Autre",
+            "restaurants": "Snacks & Restaurants"
         },
         "pages": {
             "overview": "Vue d'ensemble",
@@ -1992,11 +1998,17 @@
             "courierJobs": "Mes courses (livreurs)",
             "courierMine": "Mon profil livreur",
             "courierReviews": "Avis",
-            "courierProfile": "Un livreur"
+            "courierProfile": "Un livreur",
+            "restaurants": "Restaurants",
+            "restaurantsMap": "Restaurants sur la carte",
+            "savedRestaurants": "Restaurants enregistrés",
+            "restaurantMine": "Mon restaurant",
+            "restaurantReviews": "Avis restaurants",
+            "restaurantProfile": "Un restaurant"
         }
     },
     "footer": {
-        "description": "Une seule plateforme pour la vie quotidienne au Maroc : immobilier, véhicules, travailleurs journaliers, taxis, transporteurs et livreurs aujourd'hui ; entreprises bientôt.",
+        "description": "Une seule plateforme pour la vie quotidienne au Maroc : immobilier, véhicules, travailleurs journaliers, taxis, transporteurs, livreurs, entreprises et agences de services, et snacks et restaurants.",
         "socialProfile": "Visitez notre profil {{platform}}",
         "explore": "Explorer",
         "ourServices": "Nos services",
@@ -2039,7 +2051,8 @@
             "taxiDriver": "Chauffeur de taxi",
             "transporter": "Transporteur",
             "deliveryMan": "Livreur",
-            "servicesCompanies": "Services et entreprises"
+            "servicesCompanies": "Services et entreprises",
+            "restaurants": "Snacks & Restaurants"
         },
         "location": "Maroc",
         "rightsReserved": "Tous droits réservés.",
@@ -4719,7 +4732,8 @@
             "deliveryMan": "Livreur",
             "driver": "Chauffeur de taxi",
             "servicesCompanies": "Services & entreprises",
-            "transporter": "Transporteur"
+            "transporter": "Transporteur",
+            "restaurants": "Snacks & Restaurants"
         },
         "items": {
             "users": "Utilisateurs",
@@ -5288,12 +5302,38 @@
         },
         "servicesCompanies": {
             "title": "À propos de Services & Entreprises",
-            "intro": "Un annuaire des professionnels, prestataires et entreprises près de chez vous.",
-            "soon": "Ce service n'est pas encore disponible. Vous pourrez trouver des professionnels et entreprises près de chez vous, voir leurs services et leurs avis, et les contacter directement.",
+            "intro": "Sociétés, agences, studios, cabinets et professionnels indépendants publient leur page : services et prix, réalisations, adresse sur la carte, horaires, contacts et réseaux sociaux.",
             "highlights": {
-                "one": "Cherchez des professionnels et entreprises proposant des services dans votre zone.",
-                "two": "Consultez les profils des entreprises, leurs informations et leurs services.",
-                "three": "Lisez les avis des autres clients pour choisir le bon prestataire."
+                "one": "Cherchez par nom, service, catégorie ou ville, en liste ou sur la carte.",
+                "two": "Voyez leurs services, réalisations, adresse et horaires, puis appelez-les, écrivez sur WhatsApp ou par email, ou ouvrez leurs réseaux sociaux.",
+                "three": "Entreprises : publiez votre page gratuitement, placez votre adresse sur la carte, choisissez les contacts affichés et ajoutez vos réseaux sociaux."
+            },
+            "sidebarSubtitle": "Trouvez une entreprise et contactez-la ; entreprises : votre page gratuite.",
+            "entries": {
+                "companies": {
+                    "what": "Chaque entreprise et agence : services, prix, réalisations, adresse et horaires.",
+                    "how": "Cherchez par nom ou par service, filtrez par catégorie, ville, type, langue, ouvert maintenant ou sur la carte ; ouvrez une page pour contacter l'entreprise."
+                },
+                "map": {
+                    "what": "Les bureaux, boutiques et agences près de vous, sur une carte.",
+                    "how": "Autorisez votre position (elle reste dans votre navigateur) ou choisissez une ville, cherchez par nom ou service ; touchez un repère pour voir la page."
+                },
+                "saved": {
+                    "what": "Les entreprises que vous avez enregistrées.",
+                    "how": "Touchez le signet d'une entreprise pour la retrouver ici et la recontacter vite."
+                },
+                "me": {
+                    "what": "La page de votre entreprise : profil, services, adresses sur la carte, contacts, réseaux sociaux et vos compteurs.",
+                    "how": "Modifiez votre page, choisissez les contacts affichés, masquez-la un temps, demandez le badge facultatif « Entreprise vérifiée » et ajoutez vos réalisations."
+                }
+            },
+            "menu": {
+                "profile": "La page de votre entreprise : services, adresses, contacts, vérification et compteurs.",
+                "publication": "La page de votre entreprise.",
+                "saved": "Les entreprises que vous avez enregistrées.",
+                "notification": "Toutes les notifications, comme la décision sur votre vérification.",
+                "feedback": "Signalez un bug ou un problème avec une entreprise, ou envoyez une idée.",
+                "settings": "Votre compte : profil, mot de passe, téléphone et WhatsApp affichés sur votre page, notifications."
             }
         },
         "dailyWorker": {
@@ -5614,6 +5654,50 @@
                 "feedback": "Signalez un bug, un problème avec un transporteur ou un client, ou envoyez une idée.",
                 "settings": "Votre compte : profil, mot de passe, téléphone, notifications et alertes des demandes de transport."
             }
+        },
+        "restaurants": {
+            "title": "À propos de Snacks & Restaurants",
+            "intro": "Snacks, restaurants, cafés, pâtisseries, food trucks et traiteurs publient leur page : le menu avec prix et photos, l'adresse sur la carte, les horaires, les contacts et les réseaux sociaux.",
+            "highlights": {
+                "one": "Cherchez par nom ou par plat : « tacos » montre les tacos de chaque restaurant, les moins chers d'abord.",
+                "two": "Voyez le menu, les photos, les horaires et s'il est ouvert, puis appelez ou écrivez sur WhatsApp pour commander. Les commandes se font directement avec le restaurant.",
+                "three": "Les avis viennent uniquement des clients dont le restaurant a confirmé la commande (« Servi »)."
+            },
+            "sidebarSubtitle": "Trouvez où manger et commandez directement ; restaurants : votre page et votre menu gratuits.",
+            "entries": {
+                "restaurants": {
+                    "what": "Chaque snack et restaurant : menu, prix, photos, adresse, horaires et avis.",
+                    "how": "Cherchez par nom ou par plat, filtrez par ville, cuisine, sur place / à emporter / livraison, budget ou ouvert maintenant ; ouvrez une page pour appeler ou écrire."
+                },
+                "dishes": {
+                    "what": "La recherche de plats : le même plat dans chaque restaurant, le moins cher d'abord.",
+                    "how": "Tapez un plat (tacos, pizza, tajine…), choisissez une ville et un prix ; touchez un plat pour ouvrir son restaurant."
+                },
+                "map": {
+                    "what": "Les restaurants près de vous, sur une carte.",
+                    "how": "Autorisez votre position (elle reste dans votre navigateur) ou choisissez une ville, cherchez par nom ou par plat ; touchez un repère pour voir le menu."
+                },
+                "saved": {
+                    "what": "Les restaurants que vous avez enregistrés.",
+                    "how": "Touchez le signet d'un restaurant pour le retrouver ici."
+                },
+                "me": {
+                    "what": "La page de votre restaurant : informations, menu, contacts, réseaux sociaux, les clients qui vous ont contacté et vos compteurs.",
+                    "how": "Modifiez votre page et votre menu, passez un plat en « Épuisé aujourd'hui », et touchez « Servi » pour vos clients afin qu'ils puissent vous noter."
+                },
+                "reviews": {
+                    "what": "Les notes des restaurants après une commande confirmée.",
+                    "how": "Voyez les meilleurs restaurants, vos avis et les commandes que vous pouvez noter."
+                }
+            },
+            "menu": {
+                "profile": "La page de votre restaurant : informations, menu, clients et compteurs.",
+                "publication": "Votre menu : plats, prix, photos.",
+                "saved": "Les restaurants que vous avez enregistrés.",
+                "notification": "Toutes les notifications, comme une commande confirmée par un restaurant.",
+                "feedback": "Signalez un bug ou un problème avec un restaurant, ou envoyez une idée.",
+                "settings": "Votre compte : profil, mot de passe, téléphone et WhatsApp affichés sur votre page, notifications."
+            }
         }
     },
     "vehicleExternal": {
@@ -5801,7 +5885,9 @@
         "driverTitle": "Portfolios des chauffeurs de taxi",
         "transporterTitle": "Portfolios des transporteurs",
         "workersTitle": "Portfolios des travailleurs journaliers",
-        "courierTitle": "Portfolios des livreurs"
+        "courierTitle": "Portfolios des livreurs",
+        "companyTitle": "Revue des réalisations des entreprises",
+        "restaurantTitle": "Revue des publications des restaurants"
     },
     "activityStats": {
         "answeredRate": "Demandes avec au moins une réponse",
@@ -7241,7 +7327,9 @@
             "workers": "Artisans",
             "driver": "Chauffeur de taxi",
             "transporter": "Transporteur",
-            "courier": "Livreur"
+            "courier": "Livreur",
+            "company": "Services & Entreprises",
+            "restaurant": "Snacks & Restaurants"
         },
         "counts": {
             "properties": "Biens",
@@ -7264,7 +7352,11 @@
             "profileViews": "Vues du profil",
             "transportRequests": "Demandes de transport",
             "deliveriesDone": "Livraisons effectuées",
-            "deliveryRequests": "Demandes de livraison"
+            "deliveryRequests": "Demandes de livraison",
+            "contactClicks": "Clics de contact",
+            "savedCompanies": "Entreprises enregistrées",
+            "dishes": "Plats",
+            "restaurantVisits": "Commandes confirmées"
         },
         "stats": {
             "services": "Services utilisés",
@@ -8466,7 +8558,8 @@
         "driver": "Chauffeur de taxi",
         "transporter": "Transporteur",
         "delivery-man": "Livreur",
-        "services-companies": "Services et entreprises"
+        "services-companies": "Services et entreprises",
+        "restaurants": "Snacks & Restaurants"
     },
     "transporter": {
         "sidebar": {
@@ -9534,7 +9627,9 @@
             "punctuality": "Ponctualité",
             "driving": "Conduite",
             "cleanliness": "Propreté",
-            "care": "Soin des affaires"
+            "care": "Soin des affaires",
+            "food": "Nourriture",
+            "service": "Service"
         },
         "subjects": {
             "ride": "Course",
@@ -9543,7 +9638,8 @@
             "job": "Travail",
             "deal": "Affaire",
             "rent": "Location",
-            "sale": "Achat"
+            "sale": "Achat",
+            "visit": "Commande"
         },
         "services": {
             "property": {
@@ -9593,6 +9689,14 @@
                 "provider": "En tant que livreur",
                 "search": "Trouver un livreur",
                 "ranked": "{{count}} livreurs notés, les meilleurs d'abord"
+            },
+            "restaurant": {
+                "title": "Avis sur les restaurants",
+                "subtitle": "Snacks et restaurants notés par les clients dont ils ont confirmé la commande. Trouvez où bien manger.",
+                "best": "Meilleurs restaurants",
+                "provider": "En tant que restaurant",
+                "search": "Trouver un restaurant",
+                "ranked": "{{count}} restaurants notés, les meilleurs d'abord"
             }
         }
     },
@@ -9724,7 +9828,8 @@
             "prices": "Tarifs",
             "pricesHint": "Demandez-lui : votre demande affiche le prix estimé selon la distance.",
             "whenWhere": "Où et quand",
-            "workingNow": "Dans ses horaires maintenant"
+            "workingNow": "Dans ses horaires maintenant",
+            "repeat": "Refaire cette livraison"
         },
         "form": {
             "addPhotos": "Ajoutez une photo de vous avec votre moto, vélo ou voiture",
@@ -9785,7 +9890,6 @@
             "night": "Supplément de nuit",
             "perKm": "Par km",
             "perKmHint": "Ajouté pour chaque km entre les deux adresses.",
-            "perStop": "Par arrêt en plus",
             "priceFromHint": "Le prix d'une courte livraison.",
             "prices": "Mes tarifs",
             "shareLocation": "M'afficher sur la carte quand je suis disponible",
@@ -9997,7 +10101,8 @@
             "shop": "Magasin (facultatif)",
             "shopHint": "ex. Marjane Founty, n'importe quelle pharmacie",
             "urgent": "Urgent (certains livreurs ajoutent un supplément)",
-            "urgentShort": "Urgent"
+            "urgentShort": "Urgent",
+            "repeated": "Rempli à partir de votre livraison passée : vérifiez, puis envoyez."
         },
         "reviews": {
             "count": "{{count}} notes",
@@ -10171,6 +10276,23 @@
             "changePickup": "Nouvelle photo de retrait",
             "delivery": "À la livraison",
             "pickup": "Au retrait"
+        },
+        "addresses": {
+            "pick": "Mes adresses",
+            "labels": {
+                "home": "Maison",
+                "work": "Travail",
+                "shop": "Commerce",
+                "other": "Autre"
+            },
+            "save": "Enregistrer cette adresse",
+            "full": "10 adresses enregistrées : supprimez-en une pour en ajouter",
+            "saveTitle": "Enregistrer cette adresse",
+            "name": "Nom (facultatif)",
+            "nameHint": "ex. Chez maman, La boutique",
+            "private": "Vous seul voyez vos adresses. Le nom et le téléphone de la personne sont aussi enregistrés.",
+            "saveButton": "Enregistrer",
+            "failed": "Impossible d'enregistrer l'adresse."
         }
     },
     "deliveryAdmin": {
@@ -10363,5 +10485,723 @@
     "adminSections": {
         "courierStatistics": "Statistiques livreurs",
         "courierModeration": "Modération livreurs"
+    },
+    "companyAdmin": {
+        "activity": "Activité",
+        "activityText": "{{views}} vues · {{contacts}} contacts · {{services}} services",
+        "all": "Tous",
+        "checkIce": "Vérifier l'ICE",
+        "company": "Entreprise",
+        "document": "Voir le document",
+        "failed": "Chargement impossible.",
+        "navItem": "Entreprises et vérification",
+        "noPending": "Aucune vérification à faire.",
+        "none": "Aucun résultat.",
+        "numbers": "ICE / RC",
+        "owner": "Propriétaire",
+        "reason": "Motif (envoyé à l'entreprise)",
+        "refuse": "Refuser",
+        "refuseTitle": "Refuser la vérification",
+        "removeBadge": "Retirer le badge",
+        "search": "Chercher un nom, un service, une ville",
+        "searchButton": "Chercher",
+        "since": "Les plus anciennes demandes d'abord.",
+        "status": "Statut",
+        "statuses": {
+            "active": "Visible",
+            "blocked": "Bloquée",
+            "hidden": "Masquée"
+        },
+        "subtitle": "Vérifiez les demandes de badge « Entreprise vérifiée », cherchez les pages, masquez ou bloquez une page.",
+        "tabs": {
+            "companies": "Entreprises",
+            "verification": "Vérification"
+        },
+        "title": "Entreprises et vérification",
+        "verification": {
+            "none": "Non demandée",
+            "pending": "En attente",
+            "rejected": "Refusée",
+            "verified": "Vérifiée"
+        },
+        "verify": "Vérifier"
+    },
+    "companyApp": {
+        "actions": {
+            "back": "Retour",
+            "cancel": "Annuler"
+        },
+        "areas": {
+            "city": "Dans notre ville",
+            "nationwide": "Dans tout le Maroc",
+            "online": "En ligne / à distance",
+            "region": "Dans notre région (les villes indiquées)"
+        },
+        "banner": {
+            "badge": "Services & Entreprises",
+            "map": "Sur la carte",
+            "publish": "Publier mon entreprise",
+            "text": "Cherchez par nom ou par service, en liste ou sur la carte. Voyez leurs services, prix, réalisations, adresse et horaires, puis contactez-les directement.",
+            "title": "Trouvez la bonne entreprise ou agence près de chez vous",
+            "mapSearch": "Chercher sur la carte"
+        },
+        "card": {
+            "onMap": "Sur la carte"
+        },
+        "categories": {
+            "accounting": "Comptabilité et fiscalité",
+            "autoServices": "Garages et services auto",
+            "beautyWellness": "Beauté et bien-être",
+            "catering": "Traiteur",
+            "cleaning": "Nettoyage",
+            "construction": "Construction / BTP",
+            "consulting": "Conseil",
+            "events": "Événements et mariages",
+            "health": "Santé et soins",
+            "insurance": "Assurance",
+            "interiorDesign": "Décoration d'intérieur",
+            "itWeb": "Informatique, web et applications",
+            "legal": "Avocats et juridique",
+            "marketing": "Marketing et communication",
+            "moving": "Sociétés de déménagement",
+            "other": "Autres services",
+            "photoVideo": "Photo et vidéo",
+            "plumbingElectric": "Plomberie, électricité, climatisation",
+            "printing": "Imprimerie et enseignes",
+            "realEstateAgency": "Agences immobilières",
+            "renovation": "Rénovation et finitions",
+            "security": "Sécurité",
+            "training": "Formation et cours",
+            "translation": "Traduction",
+            "travelAgency": "Agences de voyage"
+        },
+        "currency": "MAD",
+        "details": {
+            "area": "Intervient",
+            "branch": "Adresse {{number}}",
+            "cities": "Intervient aussi à : {{cities}}",
+            "directions": "Itinéraire",
+            "edit": "Modifier ma page",
+            "elsewhere": "Aussi sur MultiServices",
+            "founded": "Fondée en",
+            "languages": "Langues",
+            "mainBranch": "Adresse principale",
+            "noServices": "Cette entreprise n'a pas encore listé ses services : contactez-la pour demander.",
+            "notFound": "Entreprise introuvable.",
+            "portfolio": "Nos réalisations",
+            "profileIn": {
+                "courier": "Livreur",
+                "driver": "Chauffeur de taxi",
+                "transporter": "Transporteur",
+                "workers": "Travailleur journalier"
+            },
+            "tabs": {
+                "about": "À propos",
+                "places": "Adresse et horaires",
+                "services": "Services et prix ({{count}})",
+                "work": "Nos réalisations"
+            },
+            "team": "Équipe",
+            "contact": "Contact",
+            "noContact": "Cette entreprise n'affiche pas ses contacts."
+        },
+        "form": {
+            "addBranch": "Ajouter une autre adresse",
+            "addPhotos": "Ajouter des photos",
+            "addService": "Ajouter un service",
+            "address": "Adresse",
+            "addressHint": "Rue, immeuble, repère. Placez-la sur la carte (facultatif) pour que les clients vous trouvent sur la carte.",
+            "amount": "Montant",
+            "area": "Vous intervenez",
+            "branchName": "Nom de ce lieu (facultatif)",
+            "branchNameHint": "ex. Showroom, Bureau Talborjt",
+            "branchPhone": "Téléphone de ce lieu (facultatif)",
+            "catalogue": "Vos services et prix",
+            "catalogueHint": "Les clients cherchent par service : nommez chacun. Le prix est facultatif : un prix, un prix « à partir de » ou « sur demande ».",
+            "category": "Votre activité",
+            "contact": "Comment les clients vous joignent",
+            "cover": "Couverture",
+            "coverHint": "Photo large de votre lieu ou de votre travail (1600 × 500).",
+            "description": "Présentez votre entreprise",
+            "descriptionHint": "Ce que vous faites, pour qui, depuis quand, comment vous travaillez, ce qui vous distingue…",
+            "down": "Descendre",
+            "editTitle": "Modifier la page de votre entreprise",
+            "failed": "Impossible d'enregistrer votre page.",
+            "foundedYear": "Fondée en (facultatif)",
+            "images": "Logo, couverture et photos",
+            "kind": "Vous êtes",
+            "languages": "Langues parlées avec les clients",
+            "logo": "Logo",
+            "logoHint": "Carré, au moins 300 × 300.",
+            "name": "Nom de l'entreprise",
+            "photos": "Photos de votre lieu, de l'équipe et du travail",
+            "photosHint": "Jusqu'à {{max}} photos (JPG, PNG, WEBP, 5 Mo chacune). Les projets se mettent dans « Nos réalisations » après la publication.",
+            "priceType": "Prix",
+            "publish": "Publier ma page",
+            "publishTitle": "Prêt à publier ?",
+            "remove": "Retirer",
+            "removeService": "Retirer ce service",
+            "save": "Enregistrer",
+            "saveTitle": "Enregistrer vos modifications",
+            "saving": "Enregistrement…",
+            "serviceCities": "Les autres villes où vous intervenez",
+            "serviceDescription": "Ce qui est inclus (facultatif)",
+            "serviceNumber": "Service {{number}}",
+            "serviceTitle": "Service",
+            "serviceTitleHint": "ex. Nettoyage d'appartement, Création de logo, Vidange",
+            "subServices": "Spécialités (Entrée après chacune)",
+            "subServicesHint": "ex. bureaux, fin de chantier, tapis",
+            "submitHint": "Votre page est visible tout de suite. Vous pouvez demander le badge « Entreprise vérifiée » depuis votre tableau de bord.",
+            "subtitle": "Les clients vous trouvent par votre nom ou vos services, en liste et sur la carte, voient vos réalisations et vous contactent directement. Gratuit, sans commission.",
+            "tagline": "Une phrase qui vous résume (facultatif)",
+            "teamSize": "Taille de l'équipe (facultatif)",
+            "title": "Publiez votre entreprise ou agence",
+            "up": "Monter",
+            "where": "Où vous êtes et où vous intervenez",
+            "who": "Qui vous êtes",
+            "shown": "Affiché",
+            "hidden": "Masqué",
+            "contactHint": "Choisissez ce que votre page affiche. Affichez au moins un moyen de vous joindre.",
+            "showPhone": "Téléphone"
+        },
+        "kinds": {
+            "agency": "Agence",
+            "company": "Société",
+            "freelancer": "Professionnel indépendant",
+            "office": "Cabinet / bureau",
+            "shop": "Boutique / centre",
+            "studio": "Studio / atelier"
+        },
+        "languages": {
+            "amazigh": "Amazigh",
+            "ar": "Arabe",
+            "en": "Anglais",
+            "es": "Espagnol",
+            "fr": "Français"
+        },
+        "list": {
+            "any": "Tous",
+            "category": "Catégorie",
+            "city": "Ville",
+            "clear": "Effacer",
+            "count": "{{count}} entreprises",
+            "empty": "Aucune entreprise ne correspond à ces filtres",
+            "emptyHint": "Essayez un autre mot ou une autre ville, ou regardez autour de vous sur la carte.",
+            "error": "Impossible de charger les entreprises.",
+            "filters": "Trouver une entreprise",
+            "kind": "Type",
+            "language": "Parle",
+            "search": "Chercher",
+            "searchPlaceholder": "Nom ou service… ex. nettoyage de bureaux, site web, comptable",
+            "sort": "Trier par",
+            "sortName": "Nom (A–Z)",
+            "sortNewest": "Les plus récentes",
+            "sortPopular": "Les plus vues",
+            "sortRelevance": "Vérifiées et les plus vues d'abord",
+            "title": "Entreprises et agences",
+            "onMap": "Sur la carte"
+        },
+        "map": {
+            "count": "{{count}} lieux",
+            "inCity": "Dans cette ville",
+            "km": "{{km}} km",
+            "loadFailed": "Impossible de charger la carte.",
+            "locateFailed": "Votre position n'est pas disponible : autorisez la localisation dans votre navigateur, ou choisissez une ville.",
+            "nearest": "Les plus proches d'abord",
+            "none": "Aucune entreprise avec une adresse sur la carte ici pour l'instant.",
+            "orCity": "Ou choisissez une ville",
+            "page": "Voir la page",
+            "privacy": "Votre position reste dans votre navigateur. Les entreprises apparaissent à l'adresse qu'elles ont publiée.",
+            "subtitle": "Leurs bureaux, boutiques et agences près de vous. Cherchez par nom ou par service, puis touchez-en une pour voir sa page et la contacter.",
+            "title": "Les entreprises sur la carte",
+            "you": "Vous",
+            "search": "Nom ou service",
+            "searchHint": "ex. site web, nettoyage",
+            "seeList": "Voir la liste des entreprises"
+        },
+        "me": {
+            "blocked": "Bloquée par l'équipe",
+            "contacts": "Clics de contact",
+            "delete": "Supprimer la page de mon entreprise",
+            "deleteConfirm": "Supprimer",
+            "deleteText": "La page, ses photos et les enregistrements des clients sont supprimés.",
+            "deleteTitle": "Supprimer la page de votre entreprise ?",
+            "edit": "Modifier",
+            "hidden": "Masquée",
+            "noCompany": "Votre entreprise n'est pas encore sur MultiServices",
+            "noCompanyText": "Publiez sa page gratuitement : vos services et prix, vos réalisations, votre adresse sur la carte, vos horaires, vos contacts et réseaux sociaux. Les clients vous trouvent et vous contactent directement.",
+            "savedCompanies": "Entreprises enregistrées ({{count}})",
+            "savedNotice": "Votre page est enregistrée.",
+            "view": "Voir ma page",
+            "views": "Vues de la page",
+            "visible": "Visible",
+            "contactsHint": "Appel, WhatsApp, email, site, réseaux sociaux",
+            "saves": "Enregistrée par des clients",
+            "services": "Services listés",
+            "addPin": "L'ajouter",
+            "noPin": "Votre adresse n'est pas sur la carte : placez-la pour que les clients proches vous trouvent sur la carte.",
+            "contactsTitle": "Vos contacts sur la page",
+            "noSocials": "Pas encore de réseaux sociaux : ajoutez vos pages pour que les clients vous suivent."
+        },
+        "nav": {
+            "companies": "Entreprises",
+            "map": "Carte",
+            "me": "Mon entreprise",
+            "saved": "Entreprises enregistrées"
+        },
+        "price": {
+            "day": "{{price}} / jour",
+            "from": "À partir de {{price}}",
+            "hour": "{{price}} / heure"
+        },
+        "priceTypes": {
+            "day": "Par jour",
+            "fixed": "Prix fixe",
+            "from": "À partir de",
+            "hour": "Par heure",
+            "quote": "Sur demande"
+        },
+        "saved": {
+            "add": "Enregistrer",
+            "browse": "Trouver une entreprise",
+            "empty": "Aucune entreprise enregistrée",
+            "emptyHint": "Touchez le signet d'une entreprise pour la garder ici.",
+            "remove": "Retirer des enregistrées",
+            "savedShort": "Enregistrée",
+            "title": "Entreprises enregistrées"
+        },
+        "teamSize": "{{value}} personnes",
+        "topbar": {
+            "title": "Services & Entreprises"
+        },
+        "verified": {
+            "hint": "Son registre de commerce (ICE / RC) a été vérifié par notre équipe.",
+            "label": "Entreprise vérifiée"
+        },
+        "verify": {
+            "changeDocument": "Changer la photo du document",
+            "document": "Photo du document (facultatif)",
+            "done": "Les clients voient le badge sur votre page et dans la liste.",
+            "failed": "Impossible d'envoyer votre vérification.",
+            "iceHint": "15 chiffres",
+            "legalName": "Raison sociale (facultatif)",
+            "pending": "Envoyé : notre équipe vérifie sous quelques jours. Vous pouvez encore modifier.",
+            "rcHint": "Numéro et ville",
+            "rejected": "Non accepté : {{note}}",
+            "resend": "Renvoyer",
+            "send": "Demander le badge",
+            "text": "Facultatif. Indiquez vos numéros ICE et RC (et une photo de votre extrait du registre de commerce si vous voulez) : l'équipe les vérifie et votre page reçoit le badge « Entreprise vérifiée ». Les numéros ne sont jamais affichés.",
+            "title": "Entreprise vérifiée"
+        }
+    },
+    "companyStats": {
+        "count": "Nombre",
+        "kpis": {
+            "companies": "Pages d'entreprise visibles",
+            "newCompanies": "Nouvelles pages d'entreprise",
+            "saves": "Entreprises enregistrées",
+            "hiddenBlocked": "{{hidden}} masquées · {{blocked}} bloquées",
+            "verified": "Vérifiées",
+            "pending": "{{count}} en attente de vérification",
+            "onMap": "Sur la carte",
+            "views": "Vues des pages (total)",
+            "contacts": "Clics de contact (total)"
+        },
+        "subtitle": "Les pages d'entreprise, où elles sont, ce qu'elles font, et combien les clients les consultent et les contactent.",
+        "title": "Statistiques Services & Entreprises",
+        "trend": "Nouvelles pages d'entreprise",
+        "verification": "Vérification",
+        "categories": "Pages par catégorie",
+        "cities": "Pages par ville",
+        "mostViewed": "Les plus vues",
+        "mostContacted": "Les plus contactées",
+        "kinds": "Types d'entreprise"
+    },
+    "restaurantApp": {
+        "currency": "MAD",
+        "price": {
+            "from": "À partir de {{price}}"
+        },
+        "clients": {
+            "failed": "Impossible de charger vos clients.",
+            "text": "Les clients connectés qui vous ont appelé ou écrit depuis votre page. Touchez « Servi » une fois leur commande servie : ils peuvent alors vous noter. Seuls ces clients peuvent laisser un avis.",
+            "waiting": "À confirmer",
+            "served": "Servis",
+            "noneWaiting": "Aucun client à confirmer. Ils apparaissent ici quand ils vous contactent depuis votre page.",
+            "noneServed": "Aucun client servi pour l'instant.",
+            "markServed": "Servi",
+            "dismiss": "Pas un client",
+            "rated": "Vous a noté",
+            "notRated": "Pas encore noté",
+            "title": "Clients qui vous ont contacté",
+            "channels": {
+                "call": "A appelé",
+                "whatsapp": "WhatsApp",
+                "email": "Email",
+                "website": "Site web",
+                "social": "Réseaux sociaux"
+            }
+        },
+        "me": {
+            "none": "Votre snack ou restaurant n'est pas encore sur MultiServices",
+            "noneText": "Publiez sa page gratuitement : votre menu et vos prix, votre adresse sur la carte, vos horaires, vos contacts et réseaux sociaux. Les clients vous trouvent et vous appellent pour commander.",
+            "saved": "Votre page est enregistrée.",
+            "menuSaved": "Votre menu est enregistré.",
+            "savedRestaurants": "Restaurants enregistrés ({{count}})",
+            "blocked": "Bloqué par l'équipe",
+            "visible": "Visible",
+            "hidden": "Masquée",
+            "view": "Voir ma page",
+            "edit": "Modifier la page",
+            "views": "Vues de la page",
+            "contacts": "Clics de contact",
+            "contactsHint": "Appel, WhatsApp, email, site, réseaux sociaux",
+            "rating": "Note",
+            "ratingCount": "{{count}} avis",
+            "saves": "Enregistré par des clients",
+            "addPin": "L'ajouter",
+            "noPin": "Votre adresse n'est pas sur la carte : placez-la pour que les clients proches vous trouvent sur la carte.",
+            "menu": "Votre menu",
+            "dishes": "{{count}} plats",
+            "sections": "{{count}} sections",
+            "soldOut": "{{count}} épuisés aujourd'hui",
+            "noMenu": "Ajoutez vos plats et vos prix : les clients cherchent par plat.",
+            "editMenu": "Modifier le menu",
+            "addMenu": "Ajouter mon menu",
+            "delete": "Supprimer la page de mon restaurant",
+            "deleteTitle": "Supprimer la page de votre restaurant ?",
+            "deleteText": "La page, son menu, les photos et les enregistrements des clients sont supprimés. Les avis restent.",
+            "deleteConfirm": "Supprimer"
+        },
+        "banner": {
+            "publish": "Publier mon restaurant",
+            "badge": "Snacks & Restaurants",
+            "title": "Une petite faim ? Trouvez un snack ou un restaurant près de vous",
+            "text": "Cherchez par nom ou par plat, voyez les menus et les prix, puis appelez ou écrivez sur WhatsApp pour commander.",
+            "map": "Chercher sur la carte"
+        },
+        "nav": {
+            "reviews": "Avis",
+            "restaurants": "Restaurants",
+            "map": "Carte",
+            "saved": "Restaurants enregistrés",
+            "me": "Mon restaurant"
+        },
+        "details": {
+            "tabs": {
+                "work": "Photos et actualités",
+                "menu": "Menu ({{count}})",
+                "about": "À propos",
+                "reviews": "Avis ({{count}})"
+            },
+            "notFound": "Restaurant introuvable.",
+            "edit": "Gérer mon restaurant",
+            "directions": "Itinéraire",
+            "contact": "Commander ou demander",
+            "noContact": "Ce restaurant n'affiche pas ses contacts.",
+            "courier": "L'envoyer avec un livreur",
+            "courierHintDelivery": "Ou utilisez un livreur de l'application.",
+            "courierHint": "Ce restaurant ne livre pas : un livreur le récupère pour vous.",
+            "how": "Comment manger",
+            "fee": "Frais {{price}}",
+            "freeDelivery": "Livraison gratuite",
+            "minOrder": "Minimum {{price}}",
+            "payments": "Paiement"
+        },
+        "actions": {
+            "cancel": "Annuler",
+            "back": "Retour"
+        },
+        "menuEditor": {
+            "photo": "Photo du plat",
+            "dishName": "Plat",
+            "dishNameHint": "ex. Tacos poulet",
+            "price": "Prix",
+            "description": "Ce qu'il contient (facultatif)",
+            "descriptionHint": "ex. Poulet, frites, sauce fromagère",
+            "sizeName": "Taille",
+            "sizeHint": "ex. Grand",
+            "addSize": "Ajouter une taille",
+            "sizes": "Plusieurs tailles",
+            "up": "Monter",
+            "down": "Descendre",
+            "removeDish": "Retirer ce plat",
+            "suggested": {
+                "sandwiches": "Sandwichs",
+                "tacos": "Tacos",
+                "pizzas": "Pizzas",
+                "plates": "Plats",
+                "salads": "Salades",
+                "drinks": "Boissons",
+                "desserts": "Desserts"
+            },
+            "photoFailed": "Le menu est enregistré, mais certaines photos n'ont pas pu être envoyées (5 Mo maximum chacune).",
+            "failed": "Impossible d'enregistrer votre menu.",
+            "noPage": "Publiez d'abord la page de votre restaurant, puis ajoutez votre menu.",
+            "title": "Votre menu",
+            "subtitle": "Les clients cherchent par plat et comparent les prix : nommez chaque plat clairement et gardez les prix à jour. Activez « Épuisé aujourd'hui » au lieu de retirer un plat.",
+            "published": "Votre page est publiée ! Ajoutez maintenant votre menu.",
+            "section": "Section",
+            "sectionHint": "ex. Tacos, Pizzas, Boissons",
+            "removeSection": "Retirer cette section et ses plats",
+            "addDish": "Ajouter un plat",
+            "newSection": "Ajouter une section",
+            "other": "Autre…",
+            "saveTitle": "{{count}} plats",
+            "saveHint": "Le menu apparaît sur votre page dès que vous enregistrez.",
+            "save": "Enregistrer le menu"
+        },
+        "menu": {
+            "soldOut": "Épuisé aujourd'hui",
+            "empty": "Le menu n'est pas encore en ligne : contactez le restaurant pour demander.",
+            "all": "Tout"
+        },
+        "form": {
+            "saving": "Enregistrement…",
+            "failed": "Impossible d'enregistrer votre page.",
+            "editTitle": "Modifier la page de votre restaurant",
+            "title": "Publiez votre snack ou restaurant",
+            "subtitle": "Les clients vous trouvent par votre nom ou vos plats, en liste et sur la carte, voient votre menu et vos prix et vous contactent pour commander. Gratuit, sans commission.",
+            "who": "Votre lieu",
+            "name": "Nom",
+            "kind": "Vous êtes",
+            "cuisines": "Ce que vous servez (jusqu'à {{max}})",
+            "tagline": "Une phrase qui vous résume (facultatif)",
+            "taglineHint": "ex. Les meilleurs tacos de Talborjt depuis 2018",
+            "description": "Présentez votre lieu",
+            "descriptionHint": "Vos spécialités, les ingrédients, le lieu, les familles bienvenues, la terrasse…",
+            "avgPrice": "Prix moyen par personne (facultatif)",
+            "avgPriceHint": "Les clients filtrent par budget.",
+            "contact": "Comment les clients commandent",
+            "contactHint": "Les clients vous appellent ou vous écrivent pour commander. Choisissez ce que votre page affiche.",
+            "where": "Où et quand",
+            "address": "Adresse",
+            "addressHint": "Rue, repère. Placez-la sur la carte (facultatif) pour que les clients proches vous trouvent.",
+            "how": "Comment les clients mangent",
+            "deliveryFee": "Frais de livraison (0 = gratuit)",
+            "minOrder": "Commande minimum (facultatif)",
+            "deliveryArea": "Où vous livrez (facultatif)",
+            "deliveryAreaHint": "ex. Agadir centre, Hay Salam, Dakhla",
+            "payments": "Paiement",
+            "images": "Logo, couverture et photos",
+            "logo": "Logo",
+            "logoHint": "Carré, au moins 300 × 300.",
+            "cover": "Couverture",
+            "coverHint": "Une photo large de vos plats ou de votre lieu (1600 × 500).",
+            "photos": "Photos de votre lieu et de vos plats",
+            "photosHint": "Jusqu'à {{max}} photos (JPG, PNG, WEBP, 5 Mo chacune). Chaque plat peut aussi avoir sa photo dans le menu.",
+            "addPhotos": "Ajouter des photos",
+            "saveTitle": "Enregistrer vos modifications",
+            "publishTitle": "Prêt à publier ?",
+            "saveHint": "Votre menu se modifie sur sa propre page.",
+            "submitHint": "Votre page est visible tout de suite. Ensuite : ajoutez votre menu et vos prix.",
+            "save": "Enregistrer",
+            "publish": "Publier et ajouter mon menu"
+        },
+        "rate": {
+            "thanks": "Merci ! Votre avis aide les autres clients.",
+            "button": "Noter",
+            "banner": "{{name}} a confirmé votre commande. C'était comment ?",
+            "rule": "Seuls les clients dont le restaurant a confirmé la commande peuvent laisser un avis."
+        },
+        "card": {
+            "avgPrice": "~{{price}} / personne"
+        },
+        "modes": {
+            "delivery": "Livraison",
+            "dineIn": "Sur place",
+            "takeaway": "À emporter"
+        },
+        "rating": {
+            "new": "Nouveau",
+            "count": "({{count}} avis)"
+        },
+        "list": {
+            "error": "Impossible de charger les restaurants.",
+            "tabRestaurants": "Restaurants",
+            "tabDishes": "Plats",
+            "findDish": "Trouver un plat",
+            "filters": "Trouver un restaurant",
+            "clear": "Effacer",
+            "search": "Chercher",
+            "dishPlaceholder": "Un plat… ex. tacos, pizza, tajine, msemen",
+            "searchPlaceholder": "Nom ou plat… ex. pizza, Snack Atlas, café",
+            "city": "Ville",
+            "mode": "Comment",
+            "any": "Tous",
+            "maxDishPrice": "Prix jusqu'à",
+            "maxPrice": "Par personne jusqu'à",
+            "kind": "Type",
+            "sort": "Trier par",
+            "sortRelevance": "Les plus vus d'abord",
+            "sortCheapest": "Les moins chers",
+            "sortNewest": "Les plus récents",
+            "sortName": "Nom (A–Z)",
+            "onMap": "Sur la carte",
+            "dishesFor": "Plats pour « {{q}} »",
+            "title": "Snacks et restaurants",
+            "dishCount": "{{count}} plats",
+            "count": "{{count}} restaurants",
+            "dishHint": "Tapez un plat pour comparer ses prix",
+            "empty": "Rien ne correspond à ces filtres",
+            "emptyHint": "Essayez un autre mot ou une autre ville, ou regardez autour de vous sur la carte.",
+            "cuisine": "Cuisine"
+        },
+        "saved": {
+            "title": "Restaurants enregistrés",
+            "empty": "Aucun restaurant enregistré",
+            "emptyHint": "Touchez le signet d'un restaurant pour le garder ici.",
+            "browse": "Trouver un restaurant",
+            "remove": "Retirer des enregistrés",
+            "add": "Enregistrer",
+            "savedShort": "Enregistré"
+        },
+        "map": {
+            "km": "{{km}} km",
+            "page": "Voir le menu",
+            "loadFailed": "Impossible de charger la carte.",
+            "you": "Vous",
+            "title": "Les restaurants sur la carte",
+            "subtitle": "Snacks, restaurants et cafés près de vous. Cherchez par nom ou par plat, puis touchez-en un pour voir son menu et le contacter.",
+            "count": "{{count}} lieux",
+            "orCity": "Ou choisissez une ville",
+            "search": "Nom ou plat",
+            "searchHint": "ex. pizza, tacos",
+            "locateFailed": "Votre position n'est pas disponible : autorisez la localisation dans votre navigateur, ou choisissez une ville.",
+            "none": "Aucun restaurant sur la carte ici pour l'instant.",
+            "seeList": "Voir la liste des restaurants",
+            "privacy": "Votre position reste dans votre navigateur. Les restaurants apparaissent là où ils ont placé leur adresse.",
+            "nearest": "Les plus proches d'abord",
+            "inCity": "Dans cette ville"
+        },
+        "topbar": {
+            "title": "Snacks & Restaurants"
+        },
+        "cuisines": {
+            "moroccan": "Marocain",
+            "fastFood": "Fast-food",
+            "pizza": "Pizza",
+            "tacos": "Tacos",
+            "burgers": "Burgers",
+            "sandwiches": "Sandwichs",
+            "shawarma": "Shawarma",
+            "grill": "Grillades",
+            "fish": "Poisson et fruits de mer",
+            "sushi": "Sushi",
+            "asian": "Asiatique",
+            "italian": "Italien",
+            "breakfast": "Petit-déjeuner",
+            "pastry": "Pâtisseries et douceurs",
+            "juice": "Jus et smoothies",
+            "healthy": "Healthy",
+            "other": "Autre"
+        },
+        "kinds": {
+            "snack": "Snack",
+            "restaurant": "Restaurant",
+            "cafe": "Café",
+            "pastry": "Pâtisserie",
+            "foodTruck": "Food truck",
+            "caterer": "Traiteur"
+        },
+        "payments": {
+            "cash": "Espèces",
+            "card": "Carte"
+        }
+    },
+    "business": {
+        "brand": {
+            "remove": "Retirer",
+            "change": "Changer",
+            "choose": "Choisir"
+        },
+        "hours": {
+            "title": "Horaires d'ouverture",
+            "openNow": "Ouvert maintenant",
+            "closedNow": "Fermé maintenant",
+            "none": "Horaires non indiqués.",
+            "closed": "Fermé",
+            "copyMonday": "Copier les horaires du lundi du mardi au vendredi",
+            "removeRange": "Retirer",
+            "addRange": "Ajouter une deuxième plage (horaires coupés)"
+        },
+        "contact": {
+            "email": "Email",
+            "website": "Site web"
+        },
+        "contactForm": {
+            "shown": "Affiché",
+            "hidden": "Masqué",
+            "businessPhone": "Téléphone professionnel (facultatif)",
+            "businessPhoneHint": "Vide : le téléphone de votre compte est affiché.",
+            "email": "Email professionnel (facultatif)",
+            "phone": "Téléphone",
+            "noPhone": "Ajoutez un téléphone professionnel, ou votre téléphone dans les Paramètres",
+            "noWhatsapp": "Ajoutez votre numéro WhatsApp dans les Paramètres",
+            "noEmail": "Écrivez votre email professionnel ci-dessus",
+            "settings": "Paramètres",
+            "website": "Site web (facultatif)",
+            "socials": "Réseaux sociaux (facultatif)",
+            "socialHint": "Lien vers votre page",
+            "required": "Affichez au moins un moyen de vous joindre : téléphone, WhatsApp, email, site web ou réseau social."
+        },
+        "days": {
+            "0": "Dimanche",
+            "1": "Lundi",
+            "2": "Mardi",
+            "3": "Mercredi",
+            "4": "Jeudi",
+            "5": "Vendredi",
+            "6": "Samedi"
+        }
+    },
+    "restaurantStats": {
+        "title": "Statistiques Snacks & Restaurants",
+        "subtitle": "Les pages de restaurant, leurs menus, combien les clients les consultent et les contactent, et les commandes confirmées par les restaurants.",
+        "kpis": {
+            "newRestaurants": "Nouvelles pages de restaurant",
+            "restaurants": "Pages de restaurant visibles",
+            "hiddenBlocked": "{{hidden}} masquées · {{blocked}} bloquées",
+            "onMap": "Sur la carte",
+            "delivery": "{{count}} livrent",
+            "dishes": "Plats en ligne",
+            "contacts": "Clients qui ont contacté",
+            "contactsHint": "Clients connectés, depuis une page de restaurant",
+            "served": "Commandes confirmées (Servi)",
+            "reviews": "Avis",
+            "saves": "Restaurants enregistrés",
+            "views": "Vues des pages (total)",
+            "clicks": "Clics de contact (total)"
+        },
+        "trend": "Contacts, commandes confirmées, nouvelles pages",
+        "cuisines": "Pages par cuisine",
+        "count": "Nombre",
+        "cities": "Pages par ville",
+        "mostViewed": "Les plus vus",
+        "mostContacted": "Les plus contactés",
+        "kinds": "Types de lieu"
+    },
+    "restaurantAdmin": {
+        "failed": "Chargement impossible.",
+        "title": "Snacks et restaurants",
+        "subtitle": "Cherchez les pages, vérifiez un menu, masquez ou bloquez une page.",
+        "search": "Chercher un nom, un plat, une ville",
+        "status": "Statut",
+        "all": "Tous",
+        "searchButton": "Chercher",
+        "restaurant": "Restaurant",
+        "owner": "Propriétaire",
+        "activity": "Activité",
+        "activityText": "{{dishes}} plats · {{views}} vues · {{contacts}} contacts",
+        "show": "Afficher",
+        "hide": "Masquer",
+        "block": "Bloquer",
+        "none": "Aucun résultat.",
+        "navItem": "Restaurants",
+        "statuses": {
+            "active": "Visible",
+            "hidden": "Masqué",
+            "blocked": "Bloqué"
+        }
     }
 }

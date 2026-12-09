@@ -39,17 +39,17 @@
         "robots": {
             "allowed": true,
             "reason": "robots-allow",
-            "checkedAt": "2026-12-07T02:00:00.010Z"
+            "checkedAt": "2026-12-09T02:00:00.010Z"
         },
-        "lastCollectedAt": "2026-12-07T02:00:22.946Z",
+        "lastCollectedAt": "2026-12-09T02:00:10.389Z",
         "lastCollectSummary": {
             "requested": 30,
             "saved": 0,
-            "alreadyInDb": 0,
+            "alreadyInDb": 23,
             "skippedNoTitle": 0,
             "skippedNotWorker": 0,
-            "failed": 0,
-            "status": "failed"
+            "failed": 1,
+            "status": "completed"
         }
     },
     {
@@ -102,17 +102,17 @@
         "robots": {
             "allowed": true,
             "reason": "robots-allow",
-            "checkedAt": "2026-12-07T02:00:23.027Z"
+            "checkedAt": "2026-12-09T02:00:10.527Z"
         },
-        "lastCollectedAt": "2026-12-07T02:00:34.194Z",
+        "lastCollectedAt": "2026-12-09T02:00:15.321Z",
         "lastCollectSummary": {
             "requested": 30,
             "saved": 0,
-            "alreadyInDb": 0,
+            "alreadyInDb": 106,
             "skippedNoTitle": 0,
             "skippedNotWorker": 0,
-            "failed": 0,
-            "status": "failed"
+            "failed": 1,
+            "status": "completed"
         }
     },
     {
@@ -155,17 +155,17 @@
         "robots": {
             "allowed": true,
             "reason": "robots-allow",
-            "checkedAt": "2026-12-07T02:00:34.539Z"
+            "checkedAt": "2026-12-09T02:00:15.533Z"
         },
-        "lastCollectedAt": "2026-12-07T02:01:00.409Z",
+        "lastCollectedAt": "2026-12-09T02:00:18.247Z",
         "lastCollectSummary": {
             "requested": 30,
             "saved": 0,
-            "alreadyInDb": 0,
+            "alreadyInDb": 35,
             "skippedNoTitle": 0,
             "skippedNotWorker": 0,
             "failed": 0,
-            "status": "failed"
+            "status": "completed"
         }
     },
     {
@@ -192,17 +192,17 @@
         "robots": {
             "allowed": true,
             "reason": "robots-allow",
-            "checkedAt": "2026-12-07T02:01:00.558Z"
+            "checkedAt": "2026-12-09T02:00:18.534Z"
         },
-        "lastCollectedAt": "2026-12-07T02:01:16.822Z",
+        "lastCollectedAt": "2026-12-09T02:00:22.842Z",
         "lastCollectSummary": {
             "requested": 30,
             "saved": 0,
-            "alreadyInDb": 0,
+            "alreadyInDb": 1,
             "skippedNoTitle": 0,
             "skippedNotWorker": 0,
             "failed": 0,
-            "status": "failed"
+            "status": "completed"
         }
     },
     {
@@ -216,9 +216,9 @@
         "robots": {
             "allowed": true,
             "reason": "robots-allow",
-            "checkedAt": "2026-12-07T02:01:17.070Z"
+            "checkedAt": "2026-12-09T02:00:23.036Z"
         },
-        "lastCollectedAt": "2026-12-07T02:01:18.984Z",
+        "lastCollectedAt": "2026-12-09T02:00:24.203Z",
         "lastCollectSummary": {
             "requested": 30,
             "saved": 0,
@@ -240,9 +240,9 @@
         "robots": {
             "allowed": true,
             "reason": "no-robots",
-            "checkedAt": "2026-12-07T02:01:19.071Z"
+            "checkedAt": "2026-12-09T02:00:24.538Z"
         },
-        "lastCollectedAt": "2026-12-07T02:01:21.346Z",
+        "lastCollectedAt": "2026-12-09T02:00:26.536Z",
         "lastCollectSummary": {
             "requested": 30,
             "saved": 0,
@@ -264,9 +264,9 @@
         "robots": {
             "allowed": true,
             "reason": "robots-allow",
-            "checkedAt": "2026-12-07T02:01:21.575Z"
+            "checkedAt": "2026-12-09T02:00:26.539Z"
         },
-        "lastCollectedAt": "2026-12-07T02:01:28.255Z",
+        "lastCollectedAt": "2026-12-09T02:00:28.249Z",
         "lastCollectSummary": {
             "requested": 30,
             "saved": 0,
@@ -288,9 +288,9 @@
         "robots": {
             "allowed": true,
             "reason": "robots-allow",
-            "checkedAt": "2026-12-07T02:01:28.585Z"
+            "checkedAt": "2026-12-09T02:00:28.540Z"
         },
-        "lastCollectedAt": "2026-12-07T02:01:40.685Z",
+        "lastCollectedAt": "2026-12-09T02:00:31.043Z",
         "lastCollectSummary": {
             "requested": 30,
             "saved": 0,
@@ -312,9 +312,9 @@
         "robots": {
             "allowed": true,
             "reason": "no-robots",
-            "checkedAt": "2026-12-07T02:01:41.101Z"
+            "checkedAt": "2026-12-09T02:00:31.543Z"
         },
-        "lastCollectedAt": "2026-12-07T02:01:42.197Z",
+        "lastCollectedAt": "2026-12-09T02:00:31.714Z",
         "lastCollectSummary": {
             "requested": 30,
             "saved": 0,
@@ -335,9 +335,9 @@
         "robots": {
             "allowed": true,
             "reason": "robots-allow",
-            "checkedAt": "2026-12-07T02:01:42.602Z"
+            "checkedAt": "2026-12-09T02:00:32.044Z"
         },
-        "lastCollectedAt": "2026-12-07T02:01:55.070Z",
+        "lastCollectedAt": "2026-12-09T02:00:35.449Z",
         "lastCollectSummary": {
             "requested": 30,
             "saved": 0,
@@ -345,7 +345,7 @@
             "skippedNoTitle": 0,
             "skippedNotWorker": 0,
             "failed": 0,
-            "status": "failed"
+            "status": "completed"
         }
     }
 ]

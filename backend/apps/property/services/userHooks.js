@@ -278,3 +278,20 @@ export async function getListingSummary({ kind, id, ownerId }) {
 
 /** Reviews this user received in the property service (My account > Reviews). */
 export const getUserReviews = (userId, options) => serviceReviewSummary("property", userId, options);
+
+/** Available properties of a user, newest first (shown on his company page). */
+export async function getPublicListings(userId, { limit = 6 } = {}) {
+    if (!mongoose.Types.ObjectId.isValid(String(userId))) return [];
+    const rows = await Property.find({ userId, status: "Available" }).select("title price city images listingType rentalPeriod").sort({ createdAt: -1 }).limit(limit).lean();
+    return rows.map((property) => ({
+        service: "property",
+        kind: "property",
+        id: String(property._id),
+        title: property.title || "",
+        image: property.images?.[0]?.path || "",
+        price: Number.isFinite(Number(property.price)) ? Number(property.price) : null,
+        priceUnit: property.listingType === "For Rent" ? (property.rentalPeriod === "Daily" ? "day" : "month") : "",
+        city: property.city || "",
+        link: `/properties/${property._id}`,
+    }));
+}

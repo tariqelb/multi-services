@@ -37,6 +37,11 @@ export const REVIEW_SERVICES = {
         color: "#DB2777",
         linkOf: (user) => (user.profileId ? `/delivery-man/${user.profileId}` : null),
     },
+    restaurant: {
+        path: "/restaurants/reviews",
+        color: "#DC2626",
+        linkOf: (user) => (user.profileId ? `/restaurants/${user.profileId}?tab=reviews` : null),
+    },
 };
 
 /** Default English texts of each service (translated under reviews.services.<service>.*). */
@@ -89,6 +94,14 @@ export const SERVICE_TEXTS = {
         search: "Find a delivery man",
         ranked: "{{count}} rated delivery men, best first",
     },
+    restaurant: {
+        title: "Restaurant reviews",
+        subtitle: "Snacks and restaurants rated by clients whose order they confirmed. Find where to eat well.",
+        best: "Best restaurants",
+        provider: "As a restaurant",
+        search: "Find a restaurant",
+        ranked: "{{count}} rated restaurants, best first",
+    },
 };
 
 export const serviceText = (t, service, key, options) => t(`reviews.services.${service}.${key}`, { defaultValue: SERVICE_TEXTS[service]?.[key] || key, ...options });
@@ -104,12 +117,14 @@ export const CRITERIA_LABELS = {
     driving: "Driving",
     cleanliness: "Cleanliness",
     care: "Care of the goods",
+    food: "Food",
+    service: "Service",
 };
 
 export const criteriaLabel = (t, key) => t(`reviews.criteria.${key}`, CRITERIA_LABELS[key] || key);
 
 /** What was rated: "Ride", "Trip", "Transport", "Job", "Rent", "Sale"... */
-export const SUBJECT_LABELS = { ride: "Ride", trip: "Shared trip", transport: "Transport", job: "Job", deal: "Deal", rent: "Rent", sale: "Sale" };
+export const SUBJECT_LABELS = { ride: "Ride", trip: "Shared trip", transport: "Transport", job: "Job", deal: "Deal", rent: "Rent", sale: "Sale", visit: "Order" };
 export const subjectLabel = (t, type) => t(`reviews.subjects.${type}`, SUBJECT_LABELS[type] || type);
 
 export const langOf = (i18n) => (String(i18n.language || "en").startsWith("ar") ? "ar" : String(i18n.language || "en").startsWith("fr") ? "fr" : "en");

@@ -130,6 +130,21 @@ export const DELIVERY_NAV = [
     { path: "/delivery-man/reviews", exact: true, labelKey: "deliveryApp.nav.reviews", label: "Reviews", icon: "reviews" },
 ];
 
+export const COMPANY_NAV = [
+    { path: "/services-companies", exact: true, labelKey: "companyApp.nav.companies", label: "Companies", icon: "companies" },
+    { path: "/services-companies/map", exact: true, labelKey: "companyApp.nav.map", label: "Map", icon: "map" },
+    { path: "/services-companies/saved", exact: true, labelKey: "companyApp.nav.saved", label: "Saved companies", icon: "saved" },
+    { path: "/services-companies/me", match: /^\/services-companies\/(me|publish)$/, labelKey: "companyApp.nav.me", label: "My company", icon: "companyProfile" },
+];
+
+export const RESTAURANT_NAV = [
+    { path: "/restaurants", exact: true, labelKey: "restaurantApp.nav.restaurants", label: "Restaurants", icon: "restaurants" },
+    { path: "/restaurants/map", exact: true, labelKey: "restaurantApp.nav.map", label: "Map", icon: "map" },
+    { path: "/restaurants/saved", exact: true, labelKey: "restaurantApp.nav.saved", label: "Saved restaurants", icon: "saved" },
+    { path: "/restaurants/me", match: /^\/restaurants\/(me|publish|menu)$/, labelKey: "restaurantApp.nav.me", label: "My restaurant", icon: "restaurantProfile" },
+    { path: "/restaurants/reviews", exact: true, labelKey: "restaurantApp.nav.reviews", label: "Reviews", icon: "reviews" },
+];
+
 export const SERVICE_NAVIGATION = [
     {
         id: "vehicles",
@@ -193,6 +208,38 @@ export const SERVICE_NAVIGATION = [
             profile: "/delivery-man/me",
             publication: "/delivery-man/my-requests",
             saved: "/delivery-man/saved",
+            alert: null,
+        },
+    },
+    {
+        id: "services-companies",
+        prefixes: ["/services-companies"],
+        titleKey: "companyApp.topbar.title",
+        title: "Services & Companies",
+        icon: "companies",
+        home: "/services-companies",
+        nav: COMPANY_NAV,
+        descriptionPath: "",
+        menu: {
+            profile: "/services-companies/me",
+            publication: "/services-companies/me",
+            saved: "/services-companies/saved",
+            alert: null,
+        },
+    },
+    {
+        id: "restaurants",
+        prefixes: ["/restaurants"],
+        titleKey: "restaurantApp.topbar.title",
+        title: "Snacks & Restaurants",
+        icon: "restaurants",
+        home: "/restaurants",
+        nav: RESTAURANT_NAV,
+        descriptionPath: "",
+        menu: {
+            profile: "/restaurants/me",
+            publication: "/restaurants/menu",
+            saved: "/restaurants/saved",
             alert: null,
         },
     },

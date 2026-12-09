@@ -22,6 +22,7 @@ import { useTranslation } from "react-i18next";
 import propertiesImage from "../../assets/properties.jpg";
 import carsImage from "../../assets/cars.jpg";
 import servicesImage from "../../assets/services.jpg";
+import restaurantsImage from "../../assets/restaurants.jpg";
 import deliveryManImage from "../../assets/delivery-man.jpg";
 // Daily worker card: workers of several trades at work.
 import dailyWorkerImage from "../../assets/daily-workers.jpg";
@@ -53,7 +54,8 @@ export default function MiddleContent({ activeNav }) {
         { key: "driver", image: driverImage, path: "/driver", available: true },
         { key: "transporter", image: transporterImage, path: "/transporter", available: true },
         { key: "deliveryMan", image: deliveryManImage, path: "/delivery-man", available: true },
-        { key: "services", image: servicesImage, path: "/services-companies/description", available: false },
+        { key: "services", image: servicesImage, path: "/services-companies", available: true },
+        { key: "restaurants", image: restaurantsImage, path: "/restaurants", available: true },
     ];
 
     const handleCardClick = (service) => {
@@ -100,7 +102,16 @@ export default function MiddleContent({ activeNav }) {
                         )}
                         <Grid
                             // Open services: 2 in a row, 3 on large screens; coming soon: 3.
-                            size={service.available ? { xs: 12, sm: 6, lg: 4 } : { xs: 12, sm: 6, md: 4 }}
+                            size={
+                                service.available
+                                    ? {
+                                          xs: 12,
+                                          // A last card alone on its row takes the whole row.
+                                          sm: index === services.length - 1 && services.length % 2 === 1 ? 12 : 6,
+                                          lg: index === services.length - 1 && services.length % 3 === 1 ? 12 : 4,
+                                      }
+                                    : { xs: 12, sm: 6, md: 4 }
+                            }
                             sx={{
                                 display: "flex",
                                 minWidth: 0,

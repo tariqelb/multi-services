@@ -10,6 +10,7 @@ import { startExternalListingsAvailabilityJob } from "./jobs/externalListingsAva
 import { registerService } from "../main/services/serviceRegistry.js";
 import {
     getListingSummary,
+    getPublicListings,
     getPublishingActivity,
     getUserDetailStats,
     getUserListStats,
@@ -20,7 +21,7 @@ import {
 } from "./services/userHooks.js";
 import { vehicleReviewAdapter } from "./services/reviewAdapter.js";
 
-registerService("vehicles", { userListDefaults, userActivity, getUserListStats, getUserDetailStats, onUserDeleted, getPublishingActivity, getListingSummary, getUserReviews, reviews: vehicleReviewAdapter });
+registerService("vehicles", { userListDefaults, userActivity, getUserListStats, getUserDetailStats, onUserDeleted, getPublishingActivity, getListingSummary, getPublicListings, getUserReviews, reviews: vehicleReviewAdapter });
 
 export default {
     name: "vehicles",

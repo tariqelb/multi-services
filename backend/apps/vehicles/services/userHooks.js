@@ -232,3 +232,23 @@ export async function getListingSummary({ kind, id, ownerId }) {
 
 /** Reviews this user received in the vehicles service (My account > Reviews). */
 export const getUserReviews = (userId, options) => serviceReviewSummary("vehicles", userId, options);
+
+/** Vehicles for sale or rent of a user, newest first (shown on his company page). */
+export async function getPublicListings(userId, { limit = 6 } = {}) {
+    if (!mongoose.Types.ObjectId.isValid(String(userId))) return [];
+    const rows = await Vehicle.find({ userId, status: "Available" }).select("title price city images listingType").sort({ createdAt: -1 }).limit(limit).lean();
+    return rows.map((item) => {
+        const image = item.images?.[0];
+        return {
+            service: "vehicles",
+            kind: "vehicle",
+            id: String(item._id),
+            title: item.title || "",
+            image: typeof image === "string" ? image : image?.path || "",
+            price: Number.isFinite(Number(item.price)) ? Number(item.price) : null,
+            priceUnit: item.listingType === "rent" ? "day" : "",
+            city: item.city || "",
+            link: `/vehicles/${item._id}`,
+        };
+    });
+}

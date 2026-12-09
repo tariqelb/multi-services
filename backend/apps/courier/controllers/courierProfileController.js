@@ -117,7 +117,6 @@ export function toCourierView(profile, { owner = null, now = new Date(), mine = 
         price: {
             from: profile.price?.from ?? null,
             perKm: profile.price?.perKm ?? null,
-            perStop: profile.price?.perStop ?? null,
             night: profile.price?.night ?? null,
             urgent: profile.price?.urgent ?? null,
         },

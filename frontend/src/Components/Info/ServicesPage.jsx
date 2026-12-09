@@ -16,6 +16,7 @@ import EngineeringRoundedIcon from "@mui/icons-material/EngineeringRounded";
 import LocalTaxiRoundedIcon from "@mui/icons-material/LocalTaxiRounded";
 import LocalShippingRoundedIcon from "@mui/icons-material/LocalShippingRounded";
 import BusinessCenterRoundedIcon from "@mui/icons-material/BusinessCenterRounded";
+import RestaurantRoundedIcon from "@mui/icons-material/RestaurantRounded";
 import CheckCircleRoundedIcon from "@mui/icons-material/CheckCircleRounded";
 import ExpandMoreRoundedIcon from "@mui/icons-material/ExpandMoreRounded";
 import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
@@ -42,6 +43,8 @@ const SERVICES = [
     { id: "driver", color: "#CA8A04", Icon: LocalTaxiRoundedIcon },
     { id: "transporter", color: "#0891B2", Icon: LocalShippingRoundedIcon },
     { id: "deliveryMan", color: "#DB2777", Icon: DeliveryRiderSvgIcon },
+    { id: "company", color: "#7C3AED", Icon: BusinessCenterRoundedIcon },
+    { id: "restaurant", color: "#DC2626", Icon: RestaurantRoundedIcon },
 ];
 const WHY_ICONS = [VerifiedUserRoundedIcon, MoneyOffRoundedIcon, MapRoundedIcon, NotificationsActiveRoundedIcon, StarRoundedIcon, TranslateRoundedIcon];
 const STEP_ICONS = [VerifiedUserRoundedIcon, SearchRoundedIcon, CampaignRoundedIcon];
@@ -243,14 +246,16 @@ function Hero({ text, onExplore }) {
                     </Box>
 
                     {/* Floating service tiles */}
-                    <Box aria-hidden="true" sx={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: { xs: 1.5, md: 2 }, maxWidth: 420, mx: "auto", width: "100%" }}>
+                    <Box aria-hidden="true" sx={{ display: "grid", gridTemplateColumns: { xs: "repeat(3, minmax(0, 1fr))", sm: "repeat(4, minmax(0, 1fr))" }, gap: { xs: 1.5, md: 2 }, maxWidth: 480, mx: "auto", width: "100%" }}>
                         {SERVICES.map(({ id, color, Icon }, index) => (
                             <Box
                                 key={id}
                                 onClick={() => document.getElementById(`service-${id}`)?.scrollIntoView({ behavior: "smooth", block: "start" })}
                                 sx={{
-                                    "--r": `${[-4, 3, -2, 4, -3, 2][index]}deg`,
-                                    aspectRatio: "1 / 1",
+                                    "--r": `${[-4, 3, -2, 4, -3, 2, -1, 3][index]}deg`,
+                                    // 8 tiles: 2 rows of 4; on phones (3 per row) the last one fills the end of the last row.
+                                    gridColumn: index === SERVICES.length - 1 ? { xs: "span 2", sm: "auto" } : "auto",
+                                    aspectRatio: index === SERVICES.length - 1 ? { xs: "2 / 1", sm: "1 / 1" } : "1 / 1",
                                     borderRadius: "22px",
                                     background: `linear-gradient(145deg, ${color}, ${alpha(color, 0.65)})`,
                                     boxShadow: `0 18px 40px ${alpha(color, 0.35)}`,
@@ -413,7 +418,8 @@ export default function ServicesPage() {
                 ))}
             </Box>
 
-            {/* Coming soon */}
+            {/* Coming soon (when a service is not open yet) */}
+            {page.soon && (
             <Container maxWidth="lg" sx={{ py: { xs: 5, md: 6 } }}>
                 <Reveal>
                     <Stack
@@ -434,6 +440,7 @@ export default function ServicesPage() {
                     </Stack>
                 </Reveal>
             </Container>
+            )}
 
             {/* How it works */}
             <Box sx={{ py: { xs: 6, md: 9 }, bgcolor: "#F8FAFC" }}>

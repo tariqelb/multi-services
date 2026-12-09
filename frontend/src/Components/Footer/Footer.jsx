@@ -17,6 +17,7 @@ import {
     LocalTaxiRounded,
     LocalShippingRounded,
     BusinessCenterRounded,
+    RestaurantRounded,
     LocationOnOutlined,
     EmailOutlined,
 } from "@mui/icons-material";
@@ -36,7 +37,8 @@ const services = [
     { label: "taxiDriver", icon: <LocalTaxiRounded />, path: "/driver" },
     { label: "transporter", icon: <LocalShippingRounded />, path: "/transporter" },
     { label: "deliveryMan", icon: <DeliveryRiderSvgIcon />, path: "/delivery-man" },
-    { label: "servicesCompanies", icon: <BusinessCenterRounded />, path: "/services-companies/description", soon: true },
+    { label: "servicesCompanies", icon: <BusinessCenterRounded />, path: "/services-companies" },
+    { label: "restaurants", icon: <RestaurantRounded />, path: "/restaurants" },
 ];
 
 const quickLinks = [

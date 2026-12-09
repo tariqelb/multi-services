@@ -4,6 +4,7 @@
 import { randomInt } from "node:crypto";
 
 import {
+    ADDRESS_LABELS,
     CANCEL_REASONS,
     CONTACT_PREFERENCES,
     LIMITS,
@@ -55,7 +56,7 @@ export function buildCourierProfile(body = {}) {
     const services = pick(body.services, DELIVERY_SERVICES);
     const extras = pick(body.extras, DELIVERY_EXTRAS);
     const price = body.price || {};
-    const prices = Object.fromEntries(["from", "perKm", "perStop", "night", "urgent"].map((key) => [key, number(price[key])]));
+    const prices = Object.fromEntries(["from", "perKm", "night", "urgent"].map((key) => [key, number(price[key])]));
     const workDays = pick((Array.isArray(body.workDays) ? body.workDays : []).map(Number), WEEK_DAYS).sort();
     const workFrom = HOUR.test(String(body.workFrom || "")) ? body.workFrom : "";
     const workTo = HOUR.test(String(body.workTo || "")) ? body.workTo : "";
@@ -127,11 +128,10 @@ export function worksNow(profile, now = new Date()) {
  * Price of a delivery with a delivery man's prices: start + km x per km
  * (+ urgent, + night). null when he gives no price.
  */
-export function estimatePrice(price = {}, { distanceKm: km = null, urgent = false, night = false, stops = 0 } = {}) {
+export function estimatePrice(price = {}, { distanceKm: km = null, urgent = false, night = false } = {}) {
     if (price.from == null) return null;
     let total = price.from;
     if (km && price.perKm) total += km * price.perKm;
-    if (stops && price.perStop) total += stops * price.perStop;
     if (urgent && price.urgent) total += price.urgent;
     if (night && price.night) total += price.night;
     return Math.round(total);
@@ -244,3 +244,22 @@ export function buildOffer(body = {}, request = {}, now = new Date()) {
 }
 
 export const cancelReason = (value) => (CANCEL_REASONS.includes(value) ? value : "other");
+
+/* --------------------------------------------------
+   Saved address (client)
+-------------------------------------------------- */
+
+export function buildAddress(body = {}) {
+    const errors = {};
+    const place = readPlace(body, "address", errors);
+    const data = {
+        label: ADDRESS_LABELS.includes(body.label) ? body.label : "other",
+        name: text(body.name, 40),
+        ...place,
+    };
+    if (errors["address.city"]) errors.city = errors["address.city"];
+    if (errors["address.address"]) errors.address = errors["address.address"];
+    delete errors["address.city"];
+    delete errors["address.address"];
+    return { data, errors };
+}

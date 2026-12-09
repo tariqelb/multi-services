@@ -10,6 +10,7 @@ import {
     CarTaxiFront,
     Truck,
     Building2,
+    UtensilsCrossed,
     ShieldCheck,
 } from "lucide-react";
 
@@ -90,9 +91,16 @@ const services = [
     {
         id: "services-companies",
         label: "Services & Companies",
-        path: "/services-companies/description",
+        path: "/services-companies",
         icon: Building2,
         paths: ["/services-companies"],
+    },
+    {
+        id: "restaurants",
+        label: "Snacks & Restaurants",
+        path: "/restaurants",
+        icon: UtensilsCrossed,
+        paths: ["/restaurants"],
     },
 ];
 

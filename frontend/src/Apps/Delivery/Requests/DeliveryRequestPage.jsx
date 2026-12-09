@@ -40,6 +40,7 @@ import ChatBubbleOutlineRoundedIcon from "@mui/icons-material/ChatBubbleOutlineR
 import CheckRoundedIcon from "@mui/icons-material/CheckRounded";
 import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
 import StarRoundedIcon from "@mui/icons-material/StarRounded";
+import ContentCopyRoundedIcon from "@mui/icons-material/ContentCopyRounded";
 import ReplayRoundedIcon from "@mui/icons-material/ReplayRounded";
 import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
 import ArrowBackRoundedIcon from "@mui/icons-material/ArrowBackRounded";
@@ -369,6 +370,15 @@ export default function DeliveryRequestPage() {
                         )}
                         <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: "wrap", mt: 2 }}>
                             {canCancel && <Button color="error" variant="outlined" disabled={busy} onClick={() => setCancelOpen(true)}>{t("deliveryApp.details.cancel", "Cancel the delivery")}</Button>}
+                            {role === "client" && (delivered || ["expired", "cancelled"].includes(request.status)) && (
+                                <Button
+                                    variant={delivered ? "contained" : "outlined"}
+                                    startIcon={<ContentCopyRoundedIcon />}
+                                    onClick={() => navigate(`/delivery-man/request?repeat=${request.id}${request.direct && request.courier?.id ? `&courier=${request.courier.id}` : ""}`)}
+                                >
+                                    {t("deliveryApp.details.repeat", "Repeat this delivery")}
+                                </Button>
+                            )}
                             {role === "client" && ["expired", "cancelled"].includes(request.status) && (
                                 <Button variant="contained" startIcon={<ReplayRoundedIcon />} disabled={busy} onClick={() => act(async () => {
                                     const { data } = await axiosInstance.post(`/courier/requests/${request.id}/repost`);

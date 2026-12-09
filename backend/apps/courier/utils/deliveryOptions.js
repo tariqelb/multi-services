@@ -55,4 +55,8 @@ export const LIMITS = {
     maxMessagesPerThread: 200,
     chatOpenHours: 24, // after the delivery
     codeLength: 4,
+    maxAddresses: 10, // saved addresses per client
 };
+
+// Saved addresses of a client (home, work...).
+export const ADDRESS_LABELS = ["home", "work", "shop", "other"];

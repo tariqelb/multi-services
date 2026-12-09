@@ -42,9 +42,9 @@
         "robots": {
             "allowed": true,
             "reason": "robots-allow",
-            "checkedAt": "2026-12-07T01:00:00.010Z"
+            "checkedAt": "2026-12-09T01:00:01.801Z"
         },
-        "lastCollectedAt": "2026-12-07T01:01:10.625Z",
+        "lastCollectedAt": "2026-12-09T01:00:08.627Z",
         "lastCollectSummary": {
             "requested": 10,
             "saved": 0,
@@ -82,17 +82,17 @@
         "robots": {
             "allowed": true,
             "reason": "robots-allow",
-            "checkedAt": "2026-12-07T01:01:11.099Z"
+            "checkedAt": "2026-12-09T01:00:08.798Z"
         },
-        "lastCollectedAt": "2026-12-07T01:03:17.085Z",
+        "lastCollectedAt": "2026-12-09T01:00:41.568Z",
         "lastCollectSummary": {
             "requested": 10,
-            "saved": 0,
-            "alreadyInDb": 0,
+            "saved": 10,
+            "alreadyInDb": 17,
             "skippedNoImage": 0,
             "skippedNotVehicle": 0,
             "failed": 0,
-            "status": "failed"
+            "status": "completed"
         }
     },
     {
@@ -123,17 +123,17 @@
         "robots": {
             "allowed": true,
             "reason": "no-robots",
-            "checkedAt": "2026-12-07T01:03:17.274Z"
+            "checkedAt": "2026-12-09T01:00:41.864Z"
         },
-        "lastCollectedAt": "2026-12-07T01:03:39.751Z",
+        "lastCollectedAt": "2026-12-09T01:01:24.590Z",
         "lastCollectSummary": {
             "requested": 10,
-            "saved": 0,
-            "alreadyInDb": 0,
+            "saved": 10,
+            "alreadyInDb": 80,
             "skippedNoImage": 0,
             "skippedNotVehicle": 0,
             "failed": 0,
-            "status": "failed"
+            "status": "completed"
         }
     },
     {
@@ -146,9 +146,9 @@
         "robots": {
             "allowed": true,
             "reason": "robots-allow",
-            "checkedAt": "2026-12-07T01:03:39.801Z"
+            "checkedAt": "2026-12-09T01:01:24.907Z"
         },
-        "lastCollectedAt": "2026-12-07T01:03:42.854Z",
+        "lastCollectedAt": "2026-12-09T01:01:26.126Z",
         "lastCollectSummary": {
             "requested": 10,
             "saved": 0,
@@ -169,9 +169,9 @@
         "robots": {
             "allowed": true,
             "reason": "robots-allow",
-            "checkedAt": "2026-12-07T01:03:43.305Z"
+            "checkedAt": "2026-12-09T01:01:26.409Z"
         },
-        "lastCollectedAt": "2026-12-07T01:03:45.663Z",
+        "lastCollectedAt": "2026-12-09T01:01:27.837Z",
         "lastCollectSummary": {
             "requested": 10,
             "saved": 0,
@@ -192,9 +192,9 @@
         "robots": {
             "allowed": true,
             "reason": "robots-allow",
-            "checkedAt": "2026-12-07T01:03:45.809Z"
+            "checkedAt": "2026-12-09T01:01:27.911Z"
         },
-        "lastCollectedAt": "2026-12-07T01:03:48.493Z",
+        "lastCollectedAt": "2026-12-09T01:01:28.948Z",
         "lastCollectSummary": {
             "requested": 10,
             "saved": 0,
@@ -215,9 +215,9 @@
         "robots": {
             "allowed": true,
             "reason": "robots-allow",
-            "checkedAt": "2026-12-07T01:03:48.812Z"
+            "checkedAt": "2026-12-09T01:01:29.412Z"
         },
-        "lastCollectedAt": "2026-12-07T01:04:06.380Z",
+        "lastCollectedAt": "2026-12-09T01:01:54.024Z",
         "lastCollectSummary": {
             "requested": 10,
             "saved": 0,
@@ -225,7 +225,7 @@
             "skippedNoImage": 0,
             "skippedNotVehicle": 0,
             "failed": 0,
-            "status": "failed"
+            "status": "completed"
         }
     },
     {
@@ -238,9 +238,9 @@
         "robots": {
             "allowed": false,
             "reason": "robots-disallow-all",
-            "checkedAt": "2026-12-07T01:04:06.829Z"
+            "checkedAt": "2026-12-09T01:01:54.426Z"
         },
-        "lastCollectedAt": "2026-12-07T01:04:10.453Z",
+        "lastCollectedAt": "2026-12-09T01:01:55.282Z",
         "lastCollectSummary": {
             "requested": 10,
             "saved": 0,
@@ -262,9 +262,9 @@
         "robots": {
             "allowed": true,
             "reason": "no-robots",
-            "checkedAt": "2026-12-07T01:04:10.835Z"
+            "checkedAt": "2026-12-09T01:01:55.426Z"
         },
-        "lastCollectedAt": "2026-12-07T01:04:25.036Z",
+        "lastCollectedAt": "2026-12-09T01:02:01.768Z",
         "lastCollectSummary": {
             "requested": 10,
             "saved": 0,
@@ -272,7 +272,7 @@
             "skippedNoImage": 0,
             "skippedNotVehicle": 0,
             "failed": 0,
-            "status": "failed"
+            "status": "completed"
         },
         "linkPattern": "^/an/an_det\\.php\\?i=\\d+$",
         "useSitemap": false,

@@ -16,6 +16,7 @@
 //   PATCH  /me/location                        my position while available (shown rounded)
 //   GET    /couriers/map                       available delivery men around ?lat&lng (or ?city)
 //   POST   /requests/:id/received | /proof     client confirms / delivery man's photo
+//   /addresses                                 client's saved addresses (see controllers/addressController.js)
 //   /admin/...                                 statistics, delivery men, requests (admin)
 
 import { Router } from "express";
@@ -61,6 +62,7 @@ import {
     setJobStatus,
     withdrawOffer,
 } from "../controllers/deliveryRequestController.js";
+import { createAddress, deleteAddress, listAddresses, markAddressUsed, updateAddress } from "../controllers/addressController.js";
 import { getDeliveryChat as getChat, sendDeliveryMessage as sendMessage } from "../controllers/deliveryChatController.js";
 import {
     cancelAdminRequest,
@@ -118,6 +120,13 @@ router.get("/couriers/:id", optionalAuthMiddleware, getCourier);
 router.get("/saved/ids", authMiddleware, listSavedIds);
 router.put("/saved/:courierId", authMiddleware, setSaved);
 router.delete("/saved/:courierId", authMiddleware, setSaved);
+
+// Saved addresses (client)
+router.get("/addresses", authMiddleware, listAddresses);
+router.post("/addresses", authMiddleware, createAddress);
+router.put("/addresses/:id", authMiddleware, updateAddress);
+router.delete("/addresses/:id", authMiddleware, deleteAddress);
+router.post("/addresses/:id/used", authMiddleware, markAddressUsed);
 
 // Requests, offers, jobs ("mine" and "board" before ":id").
 router.post("/requests", authMiddleware, requestLimiter, createDeliveryRequest);

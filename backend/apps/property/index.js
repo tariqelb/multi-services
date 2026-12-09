@@ -7,6 +7,7 @@ import router from "./routes/index.js";
 import { registerService } from "../main/services/serviceRegistry.js";
 import {
     getListingSummary,
+    getPublicListings,
     getPublishingActivity,
     getUserDetailStats,
     getUserListStats,
@@ -22,7 +23,7 @@ import { startExternalListingsAvailabilityJob } from "./jobs/externalListingsAva
 import { startListingExpiryJob } from "./jobs/listingExpiryJob.js";
 import { startRequestJobs } from "./jobs/requestJobs.js";
 
-registerService("property", { userListDefaults, userActivity, getUserListStats, getUserDetailStats, onUserDeleted, getPublishingActivity, getListingSummary, getUserReviews, reviews: propertyReviewAdapter });
+registerService("property", { userListDefaults, userActivity, getUserListStats, getUserDetailStats, onUserDeleted, getPublishingActivity, getListingSummary, getPublicListings, getUserReviews, reviews: propertyReviewAdapter });
 
 export default {
     name: "property",

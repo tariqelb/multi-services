@@ -102,7 +102,28 @@ export const ADMIN_GROUPS = [
             { section: "courierModeration", path: "/admin/delivery-man/portfolio", labelKey: "portfolioReview.navItem", label: "Portfolio Reviews", icon: "portfolio" },
         ],
     },
-    { id: "servicesCompanies", labelKey: "adminPanel.groups.servicesCompanies", label: "Services & Companies", icon: "servicesCompanies", items: [] },
+    {
+        id: "servicesCompanies",
+        labelKey: "adminPanel.groups.servicesCompanies",
+        label: "Services & Companies",
+        icon: "servicesCompanies",
+        items: [
+            { section: "companyStatistics", path: "/admin/services-companies/statistics", labelKey: "sidebar.statistics", label: "Statistics", icon: "statistics" },
+            { section: "companyModeration", path: "/admin/services-companies/moderation", labelKey: "companyAdmin.navItem", label: "Companies & verification", icon: "moderation" },
+            { section: "companyModeration", path: "/admin/services-companies/portfolio", labelKey: "portfolioReview.navItem", label: "Portfolio Reviews", icon: "portfolio" },
+        ],
+    },
+    {
+        id: "restaurants",
+        labelKey: "adminPanel.groups.restaurants",
+        label: "Snacks & Restaurants",
+        icon: "restaurants",
+        items: [
+            { section: "restaurantStatistics", path: "/admin/restaurants/statistics", labelKey: "sidebar.statistics", label: "Statistics", icon: "statistics" },
+            { section: "restaurantModeration", path: "/admin/restaurants/moderation", labelKey: "restaurantAdmin.navItem", label: "Restaurants", icon: "moderation" },
+            { section: "restaurantModeration", path: "/admin/restaurants/portfolio", labelKey: "portfolioReview.navItem", label: "Portfolio Reviews", icon: "portfolio" },
+        ],
+    },
 ];
 
 export const ADMIN_ITEMS = ADMIN_GROUPS.flatMap((group) => group.items.map((item) => ({ ...item, group: group.id })));

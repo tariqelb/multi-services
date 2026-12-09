@@ -45,7 +45,6 @@ const courierProfileSchema = new mongoose.Schema(
         price: {
             from: { type: Number, default: null }, // starting price (MAD)
             perKm: { type: Number, default: null },
-            perStop: { type: Number, default: null },
             night: { type: Number, default: null }, // extra at night
             urgent: { type: Number, default: null }, // extra when urgent
         },

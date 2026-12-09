@@ -16,10 +16,11 @@ export const VISIT_SERVICES = [
     { id: "transporter", prefixes: ["/transporter"] },
     { id: "deliveryMan", prefixes: ["/delivery-man"] },
     { id: "servicesCompanies", prefixes: ["/services-companies"] },
+    { id: "restaurants", prefixes: ["/restaurants"] },
     // Pages shared by every service: dashboard, About pages, account, settings...
     { id: "dashboard", prefixes: ["/about-services", "/account", "/setting", "/notificationpage", "/feedback", "/profile"], exact: ["/"] },
     { id: "admin", prefixes: ["/admin", "/dashboard", "/addexternalListings"] },
-    { id: "info", prefixes: ["/about", "/contact", "/privacy", "/terms"] },
+    { id: "info", prefixes: ["/services", "/about", "/contact", "/privacy", "/terms"] },
     { id: "auth", prefixes: ["/login", "/signin", "/forgot-password", "/reset-password"] },
 ];
 export const VISIT_SERVICE_IDS = [...VISIT_SERVICES.map((service) => service.id), "other"];

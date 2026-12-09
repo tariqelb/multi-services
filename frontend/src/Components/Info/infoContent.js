@@ -15,7 +15,7 @@ const content = {
         onThisPage: "On this page",
         about: {
             title: "About MultiServices",
-            subtitle: "One platform in Morocco for everyday needs: a home, a vehicle, a worker, a taxi, a transporter, a delivery man, and soon companies.",
+            subtitle: "One platform in Morocco for everyday needs: a home, a vehicle, a worker, a taxi, a transporter, a delivery man, a company or an agency.",
             sections: [
                 {
                     heading: "What we do",
@@ -33,7 +33,8 @@ const content = {
                         "Taxi Driver: ask for a taxi, drivers of your city send their price and you choose. Live map, shared trips from city to city, reviews.",
                         "Transporter: move your luggage, furniture or goods inside your city or to another city. Choose a transporter by his vehicle and capacity, or post a request and compare the prices.",
                         "Delivery Man: a parcel, a meal, groceries or documents picked up and brought in your city, or bought for you. Find one on the map or post your delivery and compare the prices; give the 4-digit code to the recipient.",
-                        "Services & Companies (coming soon): find local professionals, agencies and companies, with their reviews.",
+                        "Services & Companies: companies and agencies with their services, prices, work, address and hours. Search them by name, service or on the map, contact them directly, and look for the “Verified business” badge.",
+                        "Snacks & Restaurants: menus with prices and photos, the address on the map and the hours. Search by name or by dish, call or write to order, and read the reviews of clients whose order was confirmed.",
                     ],
                 },
                 {
@@ -57,7 +58,7 @@ const content = {
                 {
                     heading: "What comes next",
                     paragraphs: [
-                        "Services & Companies is being prepared on the same platform, with the same account. Its presentation page is already online.",
+                        "We keep improving each service with your feedback. Tell us what you miss from the Contact page.",
                     ],
                 },
             ],
@@ -242,7 +243,7 @@ const content = {
         onThisPage: "Sur cette page",
         about: {
             title: "À propos de MultiServices",
-            subtitle: "Une seule plateforme au Maroc pour le quotidien : un logement, un véhicule, un travailleur, un taxi, un transporteur, un livreur, et bientôt les entreprises.",
+            subtitle: "Une seule plateforme au Maroc pour le quotidien : un logement, un véhicule, un travailleur, un taxi, un transporteur, un livreur, une entreprise ou une agence.",
             sections: [
                 {
                     heading: "Ce que nous faisons",
@@ -260,7 +261,8 @@ const content = {
                         "Chauffeur de taxi : demandez un taxi, les chauffeurs de votre ville envoient leur prix et vous choisissez. Carte en direct, trajets partagés entre villes, avis.",
                         "Transporteur : déplacez vos bagages, meubles ou marchandises dans votre ville ou vers une autre ville. Choisissez un transporteur selon son véhicule et sa capacité, ou publiez une demande et comparez les prix.",
                         "Livreur : un colis, un repas, des courses ou des documents récupérés et apportés dans votre ville, ou achetés pour vous. Trouvez-en un sur la carte ou publiez votre livraison et comparez les prix ; donnez le code à 4 chiffres au destinataire.",
-                        "Services et entreprises (bientôt) : trouvez des professionnels, agences et entreprises près de vous, avec leurs avis.",
+                        "Services et entreprises : entreprises et agences avec leurs services, prix, réalisations, adresse et horaires. Cherchez-les par nom, service ou sur la carte, contactez-les directement et repérez le badge « Entreprise vérifiée ».",
+                        "Snacks & Restaurants : menus avec prix et photos, adresse sur la carte et horaires. Cherchez par nom ou par plat, appelez ou écrivez pour commander, et lisez les avis des clients dont la commande a été confirmée.",
                     ],
                 },
                 {
@@ -284,7 +286,7 @@ const content = {
                 {
                     heading: "Et ensuite",
                     paragraphs: [
-                        "Services et entreprises est en préparation sur la même plateforme, avec le même compte. Sa page de présentation est déjà en ligne.",
+                        "Nous améliorons chaque service grâce à vos retours. Dites-nous ce qui vous manque depuis la page Contact.",
                     ],
                 },
             ],
@@ -428,7 +430,7 @@ const content = {
         onThisPage: "في هذه الصفحة",
         about: {
             title: "عن MultiServices",
-            subtitle: "منصة واحدة في المغرب لحاجيات الحياة اليومية: سكن، مركبة، عامل، طاكسي، ناقل، عامل توصيل، وقريباً الشركات.",
+            subtitle: "منصة واحدة في المغرب لحاجيات الحياة اليومية: سكن، مركبة، عامل، طاكسي، ناقل، عامل توصيل، شركة أو وكالة.",
             sections: [
                 {
                     heading: "ماذا نفعل",
@@ -446,7 +448,8 @@ const content = {
                         "سائق الطاكسي: اطلب طاكسي، يرسل سائقو مدينتك ثمنهم وتختار أنت. خريطة مباشرة، رحلات مشتركة بين المدن، تقييمات.",
                         "الناقل: انقل أمتعتك أو أثاثك أو بضائعك داخل مدينتك أو إلى مدينة أخرى. اختر ناقلاً حسب مركبته وحمولتها، أو انشر طلباً وقارن الأثمنة.",
                         "عامل التوصيل: طرد، ماكلة، تقضية ولا وثائق كيتجابو ويتوصلو فمدينتك، ولا كيتشراو ليك. لقى واحد فالخريطة ولا انشر التوصيل ديالك وقارن الأثمنة؛ وعطي الكود ديال 4 أرقام للمستلم.",
-                        "الخدمات والشركات (قريباً): ابحث عن مهنيين ووكالات وشركات قربك، مع تقييماتهم.",
+                        "الخدمات والشركات: شركات ووكالات بخدماتها وأثمنتها وأعمالها وعنوانها وساعات عملها. ابحث عنها بالاسم أو الخدمة أو على الخريطة، تواصل معها مباشرة، وابحث عن شارة «شركة مُتحقَّق منها».",
+                        "السناكات والمطاعم: قوائم بالأسعار والصور، العنوان على الخريطة وأوقات العمل. ابحث بالاسم أو بالطبق، اتصل أو راسل لتطلب، واقرأ تقييمات الزبائن الذين تأكدت طلباتهم.",
                     ],
                 },
                 {
@@ -470,7 +473,7 @@ const content = {
                 {
                     heading: "ما القادم",
                     paragraphs: [
-                        "الخدمات والشركات قيد التحضير على نفس المنصة وبنفس الحساب. صفحة تقديمها متاحة الآن.",
+                        "نحسّن كل خدمة بفضل ملاحظاتكم. أخبرونا بما ينقصكم من صفحة اتصل بنا.",
                     ],
                 },
             ],

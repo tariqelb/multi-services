@@ -10,8 +10,10 @@ import workers from "./workers/index.js";
 import driver from "./driver/index.js";
 import transporter from "./transporter/index.js";
 import courier from "./courier/index.js";
+import company from "./company/index.js";
+import restaurant from "./restaurant/index.js";
 import main from "./main/index.js";
 
-export const services = [property, vehicles, workers, driver, transporter, courier, main];
+export const services = [property, vehicles, workers, driver, transporter, courier, company, restaurant, main];
 
 export default services;

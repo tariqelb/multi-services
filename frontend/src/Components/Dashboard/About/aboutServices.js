@@ -12,6 +12,8 @@ import {
     BookmarksOutlined,
     BuildOutlined,
     BusinessCenterOutlined,
+    RestaurantOutlined,
+    RestaurantMenuOutlined,
     CampaignOutlined,
     EventSeatOutlined,
     ForkRightOutlined,
@@ -181,7 +183,6 @@ export const ABOUT_SERVICES = [
         ],
         menu: { profile: "/transporter/me", publication: "/transporter/my-requests", saved: "/transporter/saved", ...SHARED_MENU },
     },
-    // Not available yet: a short description and the link to its presentation page.
     {
         id: "delivery-man",
         status: "live",
@@ -201,7 +202,36 @@ export const ABOUT_SERVICES = [
         ],
         menu: { profile: "/delivery-man/me", publication: "/delivery-man/my-requests", saved: "/delivery-man/saved", ...SHARED_MENU },
     },
-    { id: "services-companies", status: "soon", Icon: BusinessCenterOutlined, color: "#7C3AED", home: "/services-companies/description" },
+    {
+        id: "services-companies",
+        status: "live",
+        Icon: BusinessCenterOutlined,
+        color: "#7C3AED",
+        home: "/services-companies",
+        entries: [
+            { key: "companies", path: "/services-companies", labelKey: "companyApp.nav.companies", label: "Companies", Icon: BusinessCenterOutlined },
+            { key: "map", path: "/services-companies/map", labelKey: "companyApp.nav.map", label: "Map", Icon: TravelExploreOutlined },
+            { key: "saved", path: "/services-companies/saved", labelKey: "companyApp.nav.saved", label: "Saved companies", Icon: BookmarkBorderOutlined },
+            { key: "me", path: "/services-companies/me", labelKey: "companyApp.nav.me", label: "My company", Icon: PersonOutlined },
+        ],
+        menu: { profile: "/services-companies/me", publication: "/services-companies/me", saved: "/services-companies/saved", ...SHARED_MENU },
+    },
+    {
+        id: "restaurants",
+        status: "live",
+        Icon: RestaurantOutlined,
+        color: "#DC2626",
+        home: "/restaurants",
+        entries: [
+            { key: "restaurants", path: "/restaurants", labelKey: "restaurantApp.nav.restaurants", label: "Restaurants", Icon: RestaurantOutlined },
+            { key: "dishes", path: "/restaurants?tab=dishes", labelKey: "restaurantApp.list.tabDishes", label: "Dishes", Icon: RestaurantMenuOutlined },
+            { key: "map", path: "/restaurants/map", labelKey: "restaurantApp.nav.map", label: "Map", Icon: TravelExploreOutlined },
+            { key: "saved", path: "/restaurants/saved", labelKey: "restaurantApp.nav.saved", label: "Saved restaurants", Icon: BookmarkBorderOutlined },
+            { key: "me", path: "/restaurants/me", labelKey: "restaurantApp.nav.me", label: "My restaurant", Icon: PersonOutlined },
+            { key: "reviews", path: "/restaurants/reviews", labelKey: "restaurantApp.nav.reviews", label: "Reviews", Icon: ReviewsOutlined },
+        ],
+        menu: { profile: "/restaurants/me", publication: "/restaurants/menu", saved: "/restaurants/saved", ...SHARED_MENU },
+    },
 ];
 
 /** Translation key of a service ("services-companies" -> "servicesCompanies"). */

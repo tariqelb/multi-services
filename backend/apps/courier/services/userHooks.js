@@ -9,6 +9,7 @@ import CourierProfile from "../models/CourierProfile.js";
 import { deleteReviewsOfUser, scopedReviews } from "../../main/services/reviews/reviewCore.js";
 import { portfolio } from "../controllers/portfolio/portfolioController.js";
 import CourierSaved from "../models/CourierSaved.js";
+import DeliveryAddress from "../models/DeliveryAddress.js";
 import DeliveryMessage from "../models/DeliveryMessage.js";
 import DeliveryOffer from "../models/DeliveryOffer.js";
 import DeliveryRequest from "../models/DeliveryRequest.js";
@@ -72,6 +73,7 @@ export async function onUserDeleted(userId) {
     await portfolio.deleteUserItems(id);
     await CourierSaved.deleteMany({ $or: [{ userId: id }, ...(profile ? [{ courierId: profile._id }] : [])] });
     await DeliveryMessage.deleteMany({ $or: [{ clientId: id }, { courierUserId: id }] });
+    await DeliveryAddress.deleteMany({ userId: id });
     if (profile) await removeCourierProfile(profile);
 }
 

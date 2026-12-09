@@ -24,6 +24,8 @@ import NotificationsOutlined from "@mui/icons-material/NotificationsOutlined";
 import ArrowForwardRounded from "@mui/icons-material/ArrowForwardRounded";
 import StarRounded from "@mui/icons-material/StarRounded";
 import LocalShippingOutlined from "@mui/icons-material/LocalShippingOutlined";
+import BusinessCenterRounded from "@mui/icons-material/BusinessCenterRounded";
+import RestaurantRounded from "@mui/icons-material/RestaurantRounded";
 import { DeliveryRiderSvgIcon } from "../ui/icons/DeliveryRiderIcon";
 
 import axiosInstance from "../../api/axiosInstance";
@@ -146,6 +148,40 @@ const ACCOUNT_SERVICES = [
             ["account.counts.deliveriesDone", "Deliveries done", s.completedJobs],
             ["account.counts.deliveryRequests", "Delivery requests", s.deliveryRequests],
             ["account.counts.profileViews", "Profile views", s.views],
+        ],
+    },
+    {
+        id: "company",
+        icon: BusinessCenterRounded,
+        color: "#7C3AED",
+        titleKey: "account.services.company",
+        title: "Services & Companies",
+        reviewsPath: "/services-companies/me",
+        links: [
+            { path: "/services-companies/me", labelKey: "companyApp.nav.me", label: "My company" },
+            { path: "/services-companies/saved", labelKey: "companyApp.nav.saved", label: "Saved companies" },
+        ],
+        counts: (s) => [
+            ["account.counts.profileViews", "Profile views", s.views],
+            ["account.counts.contactClicks", "Contact clicks", s.contactClicks],
+            ["account.counts.savedCompanies", "Saved companies", s.savedCompanies],
+        ],
+    },
+    {
+        id: "restaurant",
+        icon: RestaurantRounded,
+        color: "#DC2626",
+        titleKey: "account.services.restaurant",
+        title: "Snacks & Restaurants",
+        reviewsPath: "/restaurants/reviews",
+        links: [
+            { path: "/restaurants/me", labelKey: "restaurantApp.nav.me", label: "My restaurant" },
+            { path: "/restaurants/saved", labelKey: "restaurantApp.nav.saved", label: "Saved restaurants" },
+        ],
+        counts: (s) => [
+            ["account.counts.dishes", "Dishes", s.dishes],
+            ["account.counts.profileViews", "Profile views", s.views],
+            ["account.counts.restaurantVisits", "Orders confirmed", s.visits],
         ],
     },
 ];

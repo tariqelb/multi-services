@@ -110,6 +110,22 @@ import CourierReviewsPage from "./Apps/Delivery/Reviews/CourierReviewsPage";
 import CourierAlerts from "./Apps/Delivery/Components/CourierAlerts";
 import CourierStatisticsPage from "./Apps/Delivery/Admin/CourierStatisticsPage";
 import CourierAdminPage from "./Apps/Delivery/Admin/CourierAdminPage";
+import CompaniesPage from "./Apps/Companies/List/CompaniesPage";
+import CompaniesMapPage from "./Apps/Companies/List/CompaniesMapPage";
+import CompanyDetailsPage from "./Apps/Companies/Profile/CompanyDetailsPage";
+import CompanyForm from "./Apps/Companies/Profile/CompanyForm";
+import MyCompanyPage from "./Apps/Companies/Profile/MyCompanyPage";
+import CompanyStatisticsPage from "./Apps/Companies/Admin/CompanyStatisticsPage";
+import CompanyAdminPage from "./Apps/Companies/Admin/CompanyAdminPage";
+import RestaurantsPage from "./Apps/Restaurants/List/RestaurantsPage";
+import RestaurantsMapPage from "./Apps/Restaurants/List/RestaurantsMapPage";
+import RestaurantDetailsPage from "./Apps/Restaurants/Profile/RestaurantDetailsPage";
+import RestaurantForm from "./Apps/Restaurants/Profile/RestaurantForm";
+import MenuPage from "./Apps/Restaurants/Profile/MenuPage";
+import MyRestaurantPage from "./Apps/Restaurants/Profile/MyRestaurantPage";
+import RestaurantReviewsPage from "./Apps/Restaurants/Reviews/RestaurantReviewsPage";
+import RestaurantStatisticsPage from "./Apps/Restaurants/Admin/RestaurantStatisticsPage";
+import RestaurantAdminPage from "./Apps/Restaurants/Admin/RestaurantAdminPage";
 import TransporterAlerts from "./Apps/Transporter/Components/TransporterAlerts";
 import TransporterStatisticsPage from "./Apps/Transporter/Admin/TransporterStatisticsPage";
 import TransporterAdminPage from "./Apps/Transporter/Admin/TransporterAdminPage";
@@ -133,7 +149,6 @@ import TaxiMapPage from "./Apps/Driver/List/TaxiMapPage";
 import FavoriteDriversPage from "./Apps/Driver/Profile/FavoriteDriversPage";
 import TaxiStatisticsPage from "./Apps/Driver/Admin/TaxiStatisticsPage";
 import TaxiModerationPage from "./Apps/Driver/Admin/TaxiModerationPage";
-import ServicesCompaniesDescription from "./Apps/Services&Companies/Components/Description/Description";
 
 
 
@@ -204,7 +219,7 @@ import PublicationsReviewSection from "./Apps/Property/PublicationReviews/Public
 import FeedbackSection from "./Components/Admin/FeedbackReviews/FeedbackSection";
 
 import ServiceSidebar from "./Components/Home/ServiceSidebar";
-import { DELIVERY_NAV, DRIVER_NAV, TRANSPORTER_NAV, VEHICLE_NAV, WORKER_NAV } from "./Components/Home/serviceNavigation";
+import { COMPANY_NAV, DELIVERY_NAV, RESTAURANT_NAV, DRIVER_NAV, TRANSPORTER_NAV, VEHICLE_NAV, WORKER_NAV } from "./Components/Home/serviceNavigation";
 import { DASHBOARD_NAV, isDashboardPath } from "./Components/Dashboard/dashboardNavigation";
 import AboutServicePage from "./Components/Dashboard/About/AboutServicePage";
 import AdminSidebar from "./Components/Admin/AdminSidebar";
@@ -288,6 +303,7 @@ function DashboardLayout() {
     const serviceSidebarConfig = [
         {
             prefix: "/daily-worker",
+            titleKey: "workersApp.topbar.title",
             title: "Daily Worker",
             // No "Description" entry: the Daily worker About page is in the dashboard sidebar.
             descriptionPath: "",
@@ -297,6 +313,7 @@ function DashboardLayout() {
         },
         {
             prefix: "/vehicles",
+            titleKey: "vehiclesApp.topbar.title",
             // Motos are part of the vehicles service.
             prefixes: ["/vehicles", "/motos"],
             title: "Vehicles",
@@ -309,6 +326,7 @@ function DashboardLayout() {
         {
             // Errands and small deliveries: on foot, by bike, motorbike, car or small van.
             prefix: "/delivery-man",
+            titleKey: "deliveryApp.topbar.title",
             title: "Delivery Man",
             // No "Description" entry: the Delivery man About page is in the dashboard sidebar.
             descriptionPath: "",
@@ -318,6 +336,7 @@ function DashboardLayout() {
         },
         {
             prefix: "/driver",
+            titleKey: "driverApp.topbar.title",
             title: "Taxi Driver",
             // No "Description" entry: the Driver About page is in the dashboard sidebar.
             descriptionPath: "",
@@ -328,6 +347,7 @@ function DashboardLayout() {
         {
             // Luggage, furniture and goods moved by a tricycle, a van or a truck.
             prefix: "/transporter",
+            titleKey: "transporterApp.topbar.title",
             title: "Transporter",
             // No "Description" entry: the Transporter About page is in the dashboard sidebar.
             descriptionPath: "",
@@ -336,10 +356,25 @@ function DashboardLayout() {
             itemsFirst: true,
         },
         {
+            // Companies and agencies: pages, services, map, contacts.
             prefix: "/services-companies",
+            titleKey: "companyApp.topbar.title",
             title: "Services & Companies",
-            descriptionPath: "/services-companies/description",
+            // No "Description" entry: the Services & Companies About page is in the dashboard sidebar.
+            descriptionPath: "",
             translationKey: "servicesCompanies",
+            items: COMPANY_NAV,
+            itemsFirst: true,
+        },
+        {
+            // Snacks and restaurants: menus, map, dish search, contacts, reviews.
+            prefix: "/restaurants",
+            titleKey: "restaurantApp.topbar.title",
+            title: "Snacks & Restaurants",
+            descriptionPath: "",
+            translationKey: "restaurants",
+            items: RESTAURANT_NAV,
+            itemsFirst: true,
         },
     ];
 
@@ -441,7 +476,7 @@ function DashboardLayout() {
                         <ServiceSidebar
                             sidebarOpen={sidebarOpen}
                             setSidebarOpen={setSidebarOpen}
-                            title={activeServiceSidebar.title}
+                            title={activeServiceSidebar.titleKey ? t(activeServiceSidebar.titleKey, activeServiceSidebar.title) : activeServiceSidebar.title}
                             descriptionPath={activeServiceSidebar.descriptionPath}
                             translationKey={activeServiceSidebar.translationKey}
                             items={activeServiceSidebar.items}
@@ -861,6 +896,54 @@ const router = createBrowserRouter([
                 ),
             },
             {
+                path: "/admin/services-companies/statistics",
+                element: (
+                    <AdminRoute section="companyStatistics">
+                        <CompanyStatisticsPage />
+                    </AdminRoute>
+                ),
+            },
+            {
+                path: "/admin/services-companies/moderation",
+                element: (
+                    <AdminRoute section="companyModeration">
+                        <CompanyAdminPage />
+                    </AdminRoute>
+                ),
+            },
+            {
+                path: "/admin/services-companies/portfolio",
+                element: (
+                    <AdminRoute section="companyModeration">
+                        <PortfolioReview service="company" api="/company/admin/portfolio" section="companyModeration" profilePath={(id) => `/admin/users/${id}`} />
+                    </AdminRoute>
+                ),
+            },
+            {
+                path: "/admin/restaurants/statistics",
+                element: (
+                    <AdminRoute section="restaurantStatistics">
+                        <RestaurantStatisticsPage />
+                    </AdminRoute>
+                ),
+            },
+            {
+                path: "/admin/restaurants/moderation",
+                element: (
+                    <AdminRoute section="restaurantModeration">
+                        <RestaurantAdminPage />
+                    </AdminRoute>
+                ),
+            },
+            {
+                path: "/admin/restaurants/portfolio",
+                element: (
+                    <AdminRoute section="restaurantModeration">
+                        <PortfolioReview service="restaurant" api="/restaurant/admin/portfolio" section="restaurantModeration" profilePath={(id) => `/admin/users/${id}`} />
+                    </AdminRoute>
+                ),
+            },
+            {
                 path: "/admin/transporter/statistics",
                 element: (
                     <AdminRoute section="transporterStatistics">
@@ -1126,10 +1209,24 @@ const router = createBrowserRouter([
             { path: "/transporter/my-trips", element: <MyTransportTripsPage /> },
             { path: "/transporter/bookings", element: <MyTripBookingsPage /> },
             { path: "/transporter/:id", element: <TransporterDetailsPage /> },
-            {
-                path: "/services-companies/description",
-                element: <ServicesCompaniesDescription />,
-            },
+            // Services & Companies: fixed paths first, /services-companies/:id last.
+            { path: "/services-companies", element: <CompaniesPage key="all" /> },
+            { path: "/services-companies/description", element: <Navigate to="/about-services/services-companies" replace /> },
+            { path: "/services-companies/map", element: <CompaniesMapPage /> },
+            { path: "/services-companies/saved", element: <CompaniesPage key="saved" savedOnly /> },
+            { path: "/services-companies/publish", element: <CompanyForm /> },
+            { path: "/services-companies/me", element: <MyCompanyPage /> },
+            { path: "/services-companies/:id", element: <CompanyDetailsPage /> },
+            // Snacks & Restaurants: fixed paths first, /restaurants/:id last.
+            { path: "/restaurants", element: <RestaurantsPage key="all" /> },
+            { path: "/restaurants/description", element: <Navigate to="/about-services/restaurants" replace /> },
+            { path: "/restaurants/map", element: <RestaurantsMapPage /> },
+            { path: "/restaurants/saved", element: <RestaurantsPage key="saved" savedOnly /> },
+            { path: "/restaurants/publish", element: <RestaurantForm /> },
+            { path: "/restaurants/menu", element: <MenuPage /> },
+            { path: "/restaurants/me", element: <MyRestaurantPage /> },
+            { path: "/restaurants/reviews", element: <RestaurantReviewsPage /> },
+            { path: "/restaurants/:id", element: <RestaurantDetailsPage /> },
         ],
     },
 

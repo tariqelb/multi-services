@@ -20,6 +20,11 @@ import TwoWheelerRoundedIcon from "@mui/icons-material/TwoWheelerRounded";
 import PlumbingRoundedIcon from "@mui/icons-material/PlumbingRounded";
 import VerifiedRoundedIcon from "@mui/icons-material/VerifiedRounded";
 import ShoppingBasketRoundedIcon from "@mui/icons-material/ShoppingBasketRounded";
+import SearchRoundedIcon from "@mui/icons-material/SearchRounded";
+import PhoneRoundedIcon from "@mui/icons-material/PhoneRounded";
+import WhatsAppIcon from "@mui/icons-material/WhatsApp";
+import InstagramIcon from "@mui/icons-material/Instagram";
+import FacebookIcon from "@mui/icons-material/Facebook";
 import { DeliveryRiderSvgIcon } from "../ui/icons/DeliveryRiderIcon";
 
 const pop = keyframes`
@@ -481,6 +486,157 @@ function DeliveryDemo({ demo, color, active }) {
     );
 }
 
+/* ---------------- Services & Companies ---------------- */
+
+function CompanyDemo({ demo, color, active }) {
+    // Search "office cleaning": the companies appear one by one, then the first one shows its contacts.
+    const shown = useTicker(active, 4, 1000);
+    const results = [
+        ["Clean Pro", demo.category, "1.2 km", true],
+        ["Sparkle Services", demo.category, "2.8 km", false],
+        ["Nettoyage Souss", demo.category, "4.1 km", false],
+    ];
+    const open = shown >= 4 || !active;
+
+    return (
+        <Stack spacing={1.5} sx={{ width: "100%", maxWidth: 380, mx: "auto" }}>
+            <Box sx={{ ...card, p: 1.25, display: "flex", alignItems: "center", gap: 1 }}>
+                <SearchRoundedIcon sx={{ color }} />
+                <Typography sx={{ fontWeight: 700, fontSize: "0.9rem", flex: 1 }} noWrap>{demo.query}</Typography>
+                <Box sx={{ px: 1, py: 0.35, borderRadius: "8px", bgcolor: alpha(color, 0.1), color, fontSize: "0.72rem", fontWeight: 800, display: "flex", alignItems: "center", gap: 0.25 }}>
+                    <PlaceRoundedIcon sx={{ fontSize: 14 }} />
+                    {demo.city}
+                </Box>
+            </Box>
+            <Box sx={{ ...card, p: 1.5 }}>
+                <Typography sx={{ mb: 0.75, fontSize: "0.72rem", fontWeight: 800, color: "text.secondary", textTransform: "uppercase", letterSpacing: 0.4 }}>{demo.results}</Typography>
+                <Stack spacing={0.75} sx={{ minHeight: 214 }}>
+                    {results.map(([name, category, km, verified], index) => {
+                        const visible = index < shown || !active;
+                        const chosen = index === 0 && open;
+                        return (
+                            <Box
+                                key={name}
+                                sx={{
+                                    p: 1,
+                                    borderRadius: "12px",
+                                    border: "1.5px solid",
+                                    borderColor: chosen ? color : "#EEF2F7",
+                                    bgcolor: chosen ? alpha(color, 0.06) : "#fff",
+                                    opacity: visible ? 1 : 0,
+                                    transform: visible ? "none" : "translateY(8px)",
+                                    transition: "all .45s ease",
+                                }}
+                            >
+                                <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
+                                    <Box sx={{ width: 30, height: 30, borderRadius: "9px", bgcolor: alpha(color, 0.12), color, display: "grid", placeItems: "center", fontWeight: 900, fontSize: "0.8rem", flexShrink: 0 }}>{name.charAt(0)}</Box>
+                                    <Box sx={{ flex: 1, minWidth: 0 }}>
+                                        <Stack direction="row" spacing={0.4} sx={{ alignItems: "center" }}>
+                                            <Typography noWrap sx={{ fontWeight: 700, fontSize: "0.84rem" }}>{name}</Typography>
+                                            {verified && <VerifiedRoundedIcon sx={{ fontSize: 15, color: "#2563EB" }} />}
+                                        </Stack>
+                                        <Typography sx={{ fontSize: "0.7rem", color: "text.secondary" }} noWrap>{category}</Typography>
+                                    </Box>
+                                    <Typography sx={{ fontWeight: 800, fontSize: "0.78rem", whiteSpace: "nowrap", color: "text.secondary" }} dir="ltr">{km}</Typography>
+                                </Stack>
+                                {chosen && (
+                                    <Stack direction="row" spacing={0.75} sx={{ mt: 1, alignItems: "center" }}>
+                                        <Box sx={{ px: 1, py: 0.5, borderRadius: "8px", bgcolor: color, color: "#fff", fontSize: "0.72rem", fontWeight: 800, display: "flex", alignItems: "center", gap: 0.4 }}>
+                                            <PhoneRoundedIcon sx={{ fontSize: 14 }} />
+                                            {demo.call}
+                                        </Box>
+                                        <Box sx={{ px: 1, py: 0.5, borderRadius: "8px", bgcolor: "#16A34A", color: "#fff", fontSize: "0.72rem", fontWeight: 800, display: "flex", alignItems: "center", gap: 0.4 }}>
+                                            <WhatsAppIcon sx={{ fontSize: 14 }} />
+                                            WhatsApp
+                                        </Box>
+                                        <Box sx={{ flex: 1 }} />
+                                        <InstagramIcon sx={{ fontSize: 18, color: "#E1306C" }} />
+                                        <FacebookIcon sx={{ fontSize: 18, color: "#1877F2" }} />
+                                    </Stack>
+                                )}
+                            </Box>
+                        );
+                    })}
+                </Stack>
+            </Box>
+        </Stack>
+    );
+}
+
+function RestaurantDemo({ demo, color, active }) {
+    // Search "Tacos": the dishes appear cheapest first, then the first one shows its rating and "Call".
+    const shown = useTicker(active, 4, 1000);
+    const dishes = [
+        ["Tacos poulet", "Snack Atlas", "30 MAD", "4.8"],
+        ["Tacos mixte", "Chez Brahim", "35 MAD", "4.6"],
+        ["Tacos XL", "Fast Talborjt", "45 MAD", "4.4"],
+    ];
+    const open = shown >= 4 || !active;
+
+    return (
+        <Stack spacing={1.5} sx={{ width: "100%", maxWidth: 380, mx: "auto" }}>
+            <Box sx={{ ...card, p: 1.25, display: "flex", alignItems: "center", gap: 1 }}>
+                <SearchRoundedIcon sx={{ color }} />
+                <Typography sx={{ fontWeight: 700, fontSize: "0.9rem", flex: 1 }} noWrap>{demo.query}</Typography>
+                <Box sx={{ px: 1, py: 0.35, borderRadius: "8px", bgcolor: alpha(color, 0.1), color, fontSize: "0.72rem", fontWeight: 800, display: "flex", alignItems: "center", gap: 0.25 }}>
+                    <PlaceRoundedIcon sx={{ fontSize: 14 }} />
+                    {demo.city}
+                </Box>
+            </Box>
+            <Box sx={{ ...card, p: 1.5 }}>
+                <Typography sx={{ mb: 0.75, fontSize: "0.72rem", fontWeight: 800, color: "text.secondary", textTransform: "uppercase", letterSpacing: 0.4 }}>{demo.results}</Typography>
+                <Stack spacing={0.75} sx={{ minHeight: 214 }}>
+                    {dishes.map(([name, place, price, stars], index) => {
+                        const visible = index < shown || !active;
+                        const chosen = index === 0 && open;
+                        return (
+                            <Box
+                                key={name}
+                                sx={{
+                                    p: 1,
+                                    borderRadius: "12px",
+                                    border: "1.5px solid",
+                                    borderColor: chosen ? color : "#EEF2F7",
+                                    bgcolor: chosen ? alpha(color, 0.06) : "#fff",
+                                    opacity: visible ? 1 : 0,
+                                    transform: visible ? "none" : "translateY(8px)",
+                                    transition: "all .45s ease",
+                                }}
+                            >
+                                <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
+                                    <Box sx={{ width: 34, height: 34, borderRadius: "9px", bgcolor: alpha(color, 0.12), display: "grid", placeItems: "center", fontSize: "1.1rem", flexShrink: 0 }}>🌮</Box>
+                                    <Box sx={{ flex: 1, minWidth: 0 }}>
+                                        <Typography noWrap sx={{ fontWeight: 700, fontSize: "0.84rem" }}>{name}</Typography>
+                                        <Typography sx={{ fontSize: "0.7rem", color: "text.secondary" }} noWrap>
+                                            {place} · <Box component="span" sx={{ color: "#15803D", fontWeight: 700 }}>{demo.open}</Box>
+                                        </Typography>
+                                    </Box>
+                                    <Typography sx={{ fontWeight: 900, fontSize: "0.86rem", whiteSpace: "nowrap", color }} dir="ltr">{price}</Typography>
+                                </Stack>
+                                {chosen && (
+                                    <Stack direction="row" spacing={0.75} sx={{ mt: 1, alignItems: "center" }}>
+                                        <StarRoundedIcon sx={{ fontSize: 17, color: "#F59E0B" }} />
+                                        <Typography sx={{ fontSize: "0.78rem", fontWeight: 800 }}>{stars}</Typography>
+                                        <Box sx={{ flex: 1 }} />
+                                        <Box sx={{ px: 1, py: 0.5, borderRadius: "8px", bgcolor: color, color: "#fff", fontSize: "0.72rem", fontWeight: 800, display: "flex", alignItems: "center", gap: 0.4 }}>
+                                            <PhoneRoundedIcon sx={{ fontSize: 14 }} />
+                                            {demo.call}
+                                        </Box>
+                                        <Box sx={{ px: 1, py: 0.5, borderRadius: "8px", bgcolor: "#16A34A", color: "#fff", fontSize: "0.72rem", fontWeight: 800, display: "flex", alignItems: "center", gap: 0.4 }}>
+                                            <WhatsAppIcon sx={{ fontSize: 14 }} />
+                                            WhatsApp
+                                        </Box>
+                                    </Stack>
+                                )}
+                            </Box>
+                        );
+                    })}
+                </Stack>
+            </Box>
+        </Stack>
+    );
+}
+
 const DEMOS = {
     property: PropertyDemo,
     vehicles: VehiclesDemo,
@@ -488,6 +644,8 @@ const DEMOS = {
     driver: TaxiDemo,
     transporter: TransporterDemo,
     deliveryMan: DeliveryDemo,
+    company: CompanyDemo,
+    restaurant: RestaurantDemo,
 };
 
 export default function ServiceDemo({ id, demo, color, active, example }) {

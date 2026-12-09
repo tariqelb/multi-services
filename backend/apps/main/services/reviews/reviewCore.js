@@ -23,6 +23,7 @@ export const REVIEW_CRITERIA = {
     driver: ["punctuality", "driving", "cleanliness", "communication"],
     transporter: ["punctuality", "care", "value", "communication"],
     courier: ["punctuality", "care", "value", "communication"],
+    restaurant: ["food", "service", "value", "cleanliness"],
 };
 
 export const REVIEW_LIMITS = {

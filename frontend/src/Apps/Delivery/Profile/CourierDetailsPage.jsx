@@ -149,7 +149,6 @@ export default function CourierDetailsPage() {
                             {[
                                 ["from", t("deliveryApp.form.priceFrom", "Starting price")],
                                 ["perKm", t("deliveryApp.form.perKm", "Per km")],
-                                ["perStop", t("deliveryApp.form.perStop", "Per extra stop")],
                                 ["urgent", t("deliveryApp.form.urgent", "Extra when urgent")],
                                 ["night", t("deliveryApp.form.night", "Extra at night")],
                             ]

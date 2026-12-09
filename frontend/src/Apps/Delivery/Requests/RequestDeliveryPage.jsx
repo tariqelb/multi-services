@@ -6,6 +6,8 @@
 // to collect, an optional budget. Matching delivery men receive it and send
 // their price. ?courier=<profile id>: only to that delivery man (with his
 // estimated price). ?category=food preselects the category.
+// Saved addresses fill a place in one tap. ?restaurant=<id> (from a restaurant
+// page, "Send it with a delivery man") puts the restaurant as the pickup. ?repeat=<request id> fills the form from a past delivery.
 
 import { useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
@@ -21,12 +23,32 @@ import axiosInstance from "../../../api/axiosInstance";
 import PlaceField from "../../../Components/Places/PlaceField";
 import { ChoiceChips, FormGrid, FormPage, FormPageHeader, FormSection, FormSubmitBar } from "../../../Components/ui/FormKit";
 import { LOAD_SIZES, SERVICES, VEHICLE_TYPES, distanceKm, estimatePrice, fullName, langOf, loadLabel, money, serviceLabel, vehicleLabel } from "../courierFormat";
+import { SaveAddressButton, SavedAddressChips } from "../Components/SavedAddresses";
+import useSavedAddresses, { placeOf } from "../Components/useSavedAddresses";
 
 const localInput = (date) => {
     const pad = (value) => String(value).padStart(2, "0");
     return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
 };
 const emptyPlace = () => ({ city: "", address: "", lat: null, lng: null, contactName: "", contactPhone: "" });
+const asText = (value) => (value === null || value === undefined ? "" : String(value));
+
+/** A place of the form, with its saved-address chips and "Save this address". */
+function PlaceBlock({ name, label, value, onChange, errors, color, addressHint, contactLabel, saved, children }) {
+    const pick = (item) => {
+        onChange({ ...value, ...placeOf(item) });
+        saved.markUsed(item);
+    };
+    return (
+        <Box>
+            <SavedAddressChips addresses={saved.addresses} onPick={pick} onDelete={saved.remove} />
+            <PlaceField name={name} label={label} value={value} onChange={onChange} errors={errors} color={color} addressHint={addressHint} />
+            <ContactFields value={value} onChange={onChange} nameLabel={contactLabel} />
+            {children}
+            <SaveAddressButton place={value} onSave={saved.save} full={saved.full} />
+        </Box>
+    );
+}
 
 function ContactFields({ value, onChange, nameLabel }) {
     const { t } = useTranslation();
@@ -53,13 +75,17 @@ export default function RequestDeliveryPage() {
     const navigate = useNavigate();
     const [params] = useSearchParams();
     const courierId = params.get("courier") || "";
+    const repeatId = params.get("repeat") || "";
+    const restaurantId = params.get("restaurant") || "";
+    const saved = useSavedAddresses();
+    const [repeated, setRepeated] = useState(false);
     const [direct, setDirect] = useState(null);
     const [pickup, setPickup] = useState(emptyPlace);
     const [destination, setDestination] = useState(emptyPlace);
     const [when, setWhen] = useState("now");
     const [scheduledAt, setScheduledAt] = useState(() => localInput(new Date(Date.now() + 2 * 3600000)));
     const [urgent, setUrgent] = useState(false);
-    const [category, setCategory] = useState(params.get("category") || "");
+    const [category, setCategory] = useState(params.get("category") || (restaurantId ? "food" : ""));
     const [description, setDescription] = useState("");
     const [weightKg, setWeightKg] = useState("");
     const [loadSize, setLoadSize] = useState("small");
@@ -87,6 +113,53 @@ export default function RequestDeliveryPage() {
             cancelled = true;
         };
     }, [courierId]);
+
+    // From a restaurant page: the restaurant is the pickup ("buy for me" ready).
+    useEffect(() => {
+        if (!restaurantId) return undefined;
+        let cancelled = false;
+        axiosInstance
+            .get(`/restaurant/restaurants/${restaurantId}`)
+            .then(({ data }) => {
+                const place = data.restaurant;
+                if (cancelled || !place) return;
+                setPickup({ ...emptyPlace(), city: place.city || "", address: [place.name, place.address].filter(Boolean).join(", "), lat: place.lat ?? null, lng: place.lng ?? null, contactName: place.name, contactPhone: place.contact?.phone || place.contact?.whatsappNumber || "" });
+                setErrand((current) => ({ ...current, buy: true, shop: place.name }));
+            })
+            .catch(() => {});
+        return () => {
+            cancelled = true;
+        };
+    }, [restaurantId]);
+
+    // "Repeat this delivery": the same places, contacts and details.
+    useEffect(() => {
+        if (!repeatId) return undefined;
+        let cancelled = false;
+        axiosInstance
+            .get(`/courier/requests/${repeatId}`)
+            .then(({ data }) => {
+                const old = data.request;
+                if (cancelled || !old?.isMine) return;
+                const place = (item) => ({ ...emptyPlace(), ...placeOf(item || {}) });
+                setPickup(place(old.pickup));
+                setDestination(place(old.destination));
+                setCategory(old.category || "");
+                setDescription(old.description || "");
+                setWeightKg(asText(old.weightKg));
+                setLoadSize(old.loadSize || "small");
+                setErrand(old.errand?.buy ? { buy: true, shop: old.errand.shop || "", items: old.errand.items || "", amount: asText(old.errand.amount) } : { buy: false, shop: "", items: "", amount: "" });
+                setCashToCollect(asText(old.cashToCollect));
+                setVehicleType(old.vehicleType || "");
+                setBudget(asText(old.budget));
+                setNote(old.note || "");
+                setRepeated(true);
+            })
+            .catch(() => {});
+        return () => {
+            cancelled = true;
+        };
+    }, [repeatId]);
 
     const submit = async () => {
         try {
@@ -135,19 +208,36 @@ export default function RequestDeliveryPage() {
                 title={direct ? t("deliveryApp.request.titleDirect", "Ask {{name}} for a delivery", { name: fullName(direct) }) : t("deliveryApp.request.title", "Post a delivery")}
                 subtitle={t("deliveryApp.request.subtitle", "Say what to pick up, where to bring it and when. Delivery men around send you their price; you choose one, or none.")}
             />
+            {repeated && <Alert severity="success" sx={{ mb: 2 }}>{t("deliveryApp.request.repeated", "Filled from your past delivery: check it, then send.")}</Alert>}
             {direct && <Alert severity="info" sx={{ mb: 2 }}>{t("deliveryApp.request.directInfo", "This request goes to {{name}} only.", { name: fullName(direct) })}</Alert>}
             {message && <Alert severity="error" sx={{ mb: 2 }}>{message}</Alert>}
 
             <FormSection icon={<RouteRoundedIcon />} title={t("deliveryApp.request.route", "From where to where")} number={1}>
                 <Stack spacing={3}>
-                    <Box>
-                        <PlaceField name="pickup" label={t("deliveryApp.request.pickup", "Where to pick it up")} value={pickup} onChange={setPickup} errors={errors} color="#16A34A" addressHint={t("deliveryApp.request.pickupHint", "Address, shop or restaurant name.")} />
-                        <ContactFields value={pickup} onChange={setPickup} nameLabel={t("deliveryApp.place.pickupName", "Who gives it (optional)")} />
-                    </Box>
-                    <Box>
-                        <PlaceField name="destination" label={t("deliveryApp.request.destination", "Where to deliver")} value={destination} onChange={setDestination} errors={errors} color="#DC2626" />
-                        <ContactFields value={destination} onChange={setDestination} nameLabel={t("deliveryApp.place.destinationName", "Who receives it (optional)")} />
-                    </Box>
+                    <PlaceBlock
+                        name="pickup"
+                        label={t("deliveryApp.request.pickup", "Where to pick it up")}
+                        value={pickup}
+                        onChange={setPickup}
+                        errors={errors}
+                        color="#16A34A"
+                        addressHint={t("deliveryApp.request.pickupHint", "Address, shop or restaurant name.")}
+                        contactLabel={t("deliveryApp.place.pickupName", "Who gives it (optional)")}
+                        saved={saved}
+                    />
+
+                    <PlaceBlock
+                        name="destination"
+                        label={t("deliveryApp.request.destination", "Where to deliver")}
+                        value={destination}
+                        onChange={setDestination}
+                        errors={errors}
+                        color="#DC2626"
+                        contactLabel={t("deliveryApp.place.destinationName", "Who receives it (optional)")}
+                        saved={saved}
+                    />
+
+
                     {km != null && <Typography variant="body2" sx={{ color: "text.secondary" }}>{t("deliveryApp.request.distance", "About {{km}} km in a straight line.", { km })}</Typography>}
                     {intercity && <Alert severity="info" icon={<RouteRoundedIcon />}>{t("deliveryApp.request.intercityInfo", "To another town: delivery men who go there receive your request.")}</Alert>}
                 </Stack>

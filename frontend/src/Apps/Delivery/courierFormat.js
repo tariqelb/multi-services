@@ -142,6 +142,8 @@ export function distanceKm(a, b) {
     return Math.round(6371 * 2 * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h)) * 10) / 10;
 }
 
+export const ADDRESS_LABELS = ["home", "work", "shop", "other"];
+
 export const priceText = (t, courier, lang) =>
     courier?.price?.from != null
         ? [t("deliveryApp.card.from", "From {{price}}", { price: money(t, courier.price.from, lang) }), courier.price.perKm ? t("deliveryApp.card.perKm", "+ {{price}}/km", { price: money(t, courier.price.perKm, lang) }) : ""].filter(Boolean).join(" ")

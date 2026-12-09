@@ -582,6 +582,7 @@ export async function setJobStatus(req, res) {
     }
 }
 
+
 /** POST /requests/:id/received — the client confirms he (or the recipient) got it. */
 export async function confirmReceived(req, res) {
     try {

@@ -118,3 +118,24 @@ export async function getListingSummary({ kind, id, ownerId }) {
     }
     return null;
 }
+
+/**
+ * Public listings of a user in every service (a company page shows them):
+ * [{ service, kind, id, title, image, price, priceUnit, city, link }], newest first.
+ */
+export async function getPublicListings(userId, { limit = 6 } = {}) {
+    const results = await Promise.all(hooksWith("getPublicListings").map(([, hooks]) => hooks.getPublicListings(userId, { limit }).catch(() => [])));
+    return results.flat().slice(0, limit * 3);
+}
+
+/**
+ * Profiles of a user in the services where he is a provider (worker, driver,
+ * transporter, delivery man): [{ service, link }].
+ */
+const PROVIDER_SERVICES = ["workers", "driver", "transporter", "courier"];
+
+export async function getProviderProfiles(userId) {
+    const entries = [...services.entries()].filter(([name, hooks]) => PROVIDER_SERVICES.includes(name) && typeof hooks.reviews?.profileLink === "function");
+    const links = await Promise.all(entries.map(async ([name, hooks]) => ({ service: name, link: await hooks.reviews.profileLink(userId).catch(() => "") })));
+    return links.filter((item) => item.link);
+}

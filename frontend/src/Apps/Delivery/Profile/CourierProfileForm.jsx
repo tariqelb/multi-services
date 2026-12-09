@@ -4,7 +4,7 @@
 // where and when I work (city, neighbourhoods, nearby towns, days and hours),
 // how I deliver (vehicle, max kg, box size, photos), what I deliver and do
 // (cash on delivery, buy for you with an advance), my prices (start, per km,
-// per stop, night, urgent), and whether my position shows on the map.
+// night, urgent), and whether my position shows on the map.
 // A verified phone or WhatsApp is needed: clients call the one they choose.
 
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -45,7 +45,7 @@ const emptyForm = () => ({
     services: [],
     extras: [],
     maxAdvance: "",
-    price: { from: "", perKm: "", perStop: "", night: "", urgent: "" },
+    price: { from: "", perKm: "", night: "", urgent: "" },
     shareLocation: true,
 });
 const str = (value) => (value === null || value === undefined ? "" : String(value));
@@ -312,7 +312,6 @@ export default function CourierProfileForm() {
                     {[
                         ["from", t("deliveryApp.form.priceFrom", "Starting price"), true, t("deliveryApp.form.priceFromHint", "What a short delivery costs.")],
                         ["perKm", t("deliveryApp.form.perKm", "Per km"), false, t("deliveryApp.form.perKmHint", "Added for each km between the two places.")],
-                        ["perStop", t("deliveryApp.form.perStop", "Per extra stop"), false, ""],
                         ["urgent", t("deliveryApp.form.urgent", "Extra when urgent"), false, ""],
                         ["night", t("deliveryApp.form.night", "Extra at night"), false, ""],
                     ].map(([key, label, required, hint]) => (
