@@ -9,8 +9,9 @@ import vehicles from "./vehicles/index.js";
 import workers from "./workers/index.js";
 import driver from "./driver/index.js";
 import transporter from "./transporter/index.js";
+import courier from "./courier/index.js";
 import main from "./main/index.js";
 
-export const services = [property, vehicles, workers, driver, transporter, main];
+export const services = [property, vehicles, workers, driver, transporter, courier, main];
 
 export default services;

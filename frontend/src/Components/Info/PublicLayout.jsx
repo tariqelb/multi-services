@@ -1,4 +1,4 @@
-// Layout of the public pages (About, Contact, Privacy, Terms):
+// Layout of the public pages (Services, About, Contact, Privacy, Terms):
 // readable without logging in.
 
 import { useEffect } from "react";
@@ -11,17 +11,20 @@ import logo from "../../assets/iconlogo.png";
 import Footer from "../Footer/Footer";
 import LoginLanguageSwitcher from "../language/LoginLanguageSwitcher";
 import { getInfoContent } from "./infoContent";
+import { getDiscoverContent } from "./discoverContent";
 
 export default function PublicLayout() {
     const { i18n } = useTranslation();
     const { pathname } = useLocation();
     const info = getInfoContent(i18n.resolvedLanguage || i18n.language);
+    const discover = getDiscoverContent(i18n.resolvedLanguage || i18n.language);
 
     useEffect(() => {
         window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     }, [pathname]);
 
     const links = [
+        ["/services", discover.nav.services],
         ["/about", info.nav.about],
         ["/contact", info.nav.contact],
         ["/privacy", info.nav.privacy],
@@ -45,7 +48,7 @@ export default function PublicLayout() {
                     <Stack direction="row" spacing={2} sx={{ alignItems: "center", justifyContent: "space-between" }}>
                         <Box
                             component={RouterLink}
-                            to="/about"
+                            to="/services"
                             sx={{ display: "flex", alignItems: "center", gap: 1, textDecoration: "none", color: "text.primary", flexShrink: 0 }}
                         >
                             <Box component="img" src={logo} alt="" sx={{ width: 34, height: 34 }} />

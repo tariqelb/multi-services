@@ -2,7 +2,7 @@
 //
 // What the shared reviews need from Transporter (main/services/reviews/reviewAdapter.md):
 //   providers   transporters (a transporter profile)
-//   contact     a request sent to him, a price he sent, a message
+//   contact     a request sent to him, a price he sent, a message, a booking on his return trip
 //   deals       delivered transports (the client rates the transporter, the
 //               transporter rates the client)
 
@@ -12,6 +12,7 @@ import TransporterProfile from "../models/TransporterProfile.js";
 import TransportRequest from "../models/TransportRequest.js";
 import TransportOffer from "../models/TransportOffer.js";
 import TransportMessage from "../models/TransportMessage.js";
+import TripBooking from "../models/TripBooking.js";
 
 const isId = (value) => mongoose.isValidObjectId(String(value || ""));
 const same = (a, b) => Boolean(a && b && String(a) === String(b));
@@ -40,6 +41,7 @@ export const transporterReviewAdapter = {
     interacted: async (clientId, providerId) => {
         if (await TransportRequest.exists({ clientId, transporterUserId: providerId })) return true;
         if (await TransportMessage.exists({ clientId, transporterUserId: providerId })) return true;
+        if (await TripBooking.exists({ clientId, transporterUserId: providerId })) return true;
         const offers = await TransportOffer.find({ transporterUserId: providerId }).select("requestId").limit(500).lean();
         if (offers.length && (await TransportRequest.exists({ _id: { $in: offers.map((offer) => offer.requestId) }, clientId }))) return true;
         const profile = await TransporterProfile.findOne({ userId: providerId }).select("_id").lean();

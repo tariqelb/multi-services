@@ -15,7 +15,7 @@ const content = {
         onThisPage: "On this page",
         about: {
             title: "About MultiServices",
-            subtitle: "One platform in Morocco for everyday needs: a home, a vehicle, a worker, a taxi, a transporter, and soon delivery and companies.",
+            subtitle: "One platform in Morocco for everyday needs: a home, a vehicle, a worker, a taxi, a transporter, a delivery man, and soon companies.",
             sections: [
                 {
                     heading: "What we do",
@@ -32,7 +32,7 @@ const content = {
                         "Daily Worker: plumbers, electricians, painters, masons and more, rated by their clients. Post a job, rent or sell material.",
                         "Taxi Driver: ask for a taxi, drivers of your city send their price and you choose. Live map, shared trips from city to city, reviews.",
                         "Transporter: move your luggage, furniture or goods inside your city or to another city. Choose a transporter by his vehicle and capacity, or post a request and compare the prices.",
-                        "Delivery Man (coming soon): send a package or goods with a delivery person of your city.",
+                        "Delivery Man: a parcel, a meal, groceries or documents picked up and brought in your city, or bought for you. Find one on the map or post your delivery and compare the prices; give the 4-digit code to the recipient.",
                         "Services & Companies (coming soon): find local professionals, agencies and companies, with their reviews.",
                     ],
                 },
@@ -57,7 +57,7 @@ const content = {
                 {
                     heading: "What comes next",
                     paragraphs: [
-                        "Delivery Man and Services & Companies are being prepared on the same platform, with the same account. Their presentation pages are already online.",
+                        "Services & Companies is being prepared on the same platform, with the same account. Its presentation page is already online.",
                     ],
                 },
             ],
@@ -242,7 +242,7 @@ const content = {
         onThisPage: "Sur cette page",
         about: {
             title: "À propos de MultiServices",
-            subtitle: "Une seule plateforme au Maroc pour le quotidien : un logement, un véhicule, un travailleur, un taxi, un transporteur, et bientôt la livraison et les entreprises.",
+            subtitle: "Une seule plateforme au Maroc pour le quotidien : un logement, un véhicule, un travailleur, un taxi, un transporteur, un livreur, et bientôt les entreprises.",
             sections: [
                 {
                     heading: "Ce que nous faisons",
@@ -259,7 +259,7 @@ const content = {
                         "Travailleur journalier : plombiers, électriciens, peintres, maçons et plus, notés par leurs clients. Publiez une mission, louez ou vendez du matériel.",
                         "Chauffeur de taxi : demandez un taxi, les chauffeurs de votre ville envoient leur prix et vous choisissez. Carte en direct, trajets partagés entre villes, avis.",
                         "Transporteur : déplacez vos bagages, meubles ou marchandises dans votre ville ou vers une autre ville. Choisissez un transporteur selon son véhicule et sa capacité, ou publiez une demande et comparez les prix.",
-                        "Livreur (bientôt) : envoyez un colis ou des marchandises avec un livreur de votre ville.",
+                        "Livreur : un colis, un repas, des courses ou des documents récupérés et apportés dans votre ville, ou achetés pour vous. Trouvez-en un sur la carte ou publiez votre livraison et comparez les prix ; donnez le code à 4 chiffres au destinataire.",
                         "Services et entreprises (bientôt) : trouvez des professionnels, agences et entreprises près de vous, avec leurs avis.",
                     ],
                 },
@@ -284,7 +284,7 @@ const content = {
                 {
                     heading: "Et ensuite",
                     paragraphs: [
-                        "Livreur et Services et entreprises sont en préparation sur la même plateforme, avec le même compte. Leurs pages de présentation sont déjà en ligne.",
+                        "Services et entreprises est en préparation sur la même plateforme, avec le même compte. Sa page de présentation est déjà en ligne.",
                     ],
                 },
             ],
@@ -428,7 +428,7 @@ const content = {
         onThisPage: "في هذه الصفحة",
         about: {
             title: "عن MultiServices",
-            subtitle: "منصة واحدة في المغرب لحاجيات الحياة اليومية: سكن، مركبة، عامل، طاكسي، ناقل، وقريباً التوصيل والشركات.",
+            subtitle: "منصة واحدة في المغرب لحاجيات الحياة اليومية: سكن، مركبة، عامل، طاكسي، ناقل، عامل توصيل، وقريباً الشركات.",
             sections: [
                 {
                     heading: "ماذا نفعل",
@@ -445,7 +445,7 @@ const content = {
                         "العامل اليومي: سباكون وكهربائيون وصباغون وبناؤون وغيرهم، يقيّمهم زبناؤهم. انشر مهمة، أكرِ أو بِع معدات.",
                         "سائق الطاكسي: اطلب طاكسي، يرسل سائقو مدينتك ثمنهم وتختار أنت. خريطة مباشرة، رحلات مشتركة بين المدن، تقييمات.",
                         "الناقل: انقل أمتعتك أو أثاثك أو بضائعك داخل مدينتك أو إلى مدينة أخرى. اختر ناقلاً حسب مركبته وحمولتها، أو انشر طلباً وقارن الأثمنة.",
-                        "عامل التوصيل (قريباً): أرسل طرداً أو بضائع مع عامل توصيل من مدينتك.",
+                        "عامل التوصيل: طرد، ماكلة، تقضية ولا وثائق كيتجابو ويتوصلو فمدينتك، ولا كيتشراو ليك. لقى واحد فالخريطة ولا انشر التوصيل ديالك وقارن الأثمنة؛ وعطي الكود ديال 4 أرقام للمستلم.",
                         "الخدمات والشركات (قريباً): ابحث عن مهنيين ووكالات وشركات قربك، مع تقييماتهم.",
                     ],
                 },
@@ -470,7 +470,7 @@ const content = {
                 {
                     heading: "ما القادم",
                     paragraphs: [
-                        "عامل التوصيل والخدمات والشركات قيد التحضير على نفس المنصة وبنفس الحساب. صفحات تقديمها متاحة الآن.",
+                        "الخدمات والشركات قيد التحضير على نفس المنصة وبنفس الحساب. صفحة تقديمها متاحة الآن.",
                     ],
                 },
             ],

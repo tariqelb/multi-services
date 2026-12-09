@@ -2,8 +2,9 @@
 //
 // Admin › Transporter › Transporters & requests (/admin/transporter/moderation):
 //   - transporters: search, status (shown / hidden / blocked), open the page;
-//   - requests: every transport request, filter by status, cancel (abuse, spam).
-// API: /api/transporter/admin/transporters, /api/transporter/admin/requests
+//   - requests: every transport request, filter by status, cancel (abuse, spam);
+//   - return trips: every trip with free space, its bookings, hide / show.
+// API: /api/transporter/admin/transporters, /api/transporter/admin/requests, /api/transporter/admin/trips
 
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -35,7 +36,7 @@ import PageHeader from "../../../Components/ui/PageHeader";
 import { pagePaddingSx } from "../../../Components/ui/PageContainer";
 import { useAdminAccess } from "../../../Components/Admin/adminSections";
 import getImageUrl from "../../../utils/getImageUrl";
-import { cityName, formatDateTime, kg, langOf, money, serviceLabel, stepLabel, vehicleLabel } from "../transporterFormat";
+import { cityName, formatDateTime, kg, langOf, money, serviceLabel, spaceLabel, stepLabel, tripPriceText, tripStatusLabel, vehicleLabel } from "../transporterFormat";
 
 const STATUS_COLORS = { active: "success", hidden: "default", blocked: "error" };
 
@@ -253,6 +254,108 @@ function RequestsTab({ canWrite }) {
     );
 }
 
+function TripsTab({ canWrite }) {
+    const { t, i18n } = useTranslation();
+    const lang = langOf(i18n);
+    const [status, setStatus] = useState("");
+    const [q, setQ] = useState("");
+    const [query, setQuery] = useState("");
+    const [page, setPage] = useState(1);
+    const [data, setData] = useState(null);
+    const [error, setError] = useState("");
+
+    const load = useCallback(async () => {
+        try {
+            const { data: body } = await axiosInstance.get("/transporter/admin/trips", { params: { status, q: query, page } });
+            setData(body);
+        } catch (requestError) {
+            setError(requestError.response?.data?.message || t("transporterAdmin.failed", "Unable to load."));
+        }
+    }, [status, query, page, t]);
+    useEffect(() => {
+        (async () => {
+            await load();
+        })();
+    }, [load]);
+
+    const change = async (id, value) => {
+        if (value === "hidden" && !window.confirm(t("transporterAdmin.hideTripConfirm", "Hide this trip? Waiting bookings are refused."))) return;
+        try {
+            await axiosInstance.patch(`/transporter/admin/trips/${id}`, { status: value });
+            await load();
+        } catch (requestError) {
+            setError(requestError.response?.data?.message || t("transporterAdmin.failed", "Unable to load."));
+        }
+    };
+
+    return (
+        <Stack spacing={2}>
+            <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5}>
+                <TextField size="small" label={t("transporterAdmin.searchTrips", "A city of the route")} value={q} onChange={(event) => setQ(event.target.value)} onKeyDown={(event) => event.key === "Enter" && (setPage(1), setQuery(q))} sx={{ flex: 1 }} />
+                <TextField select size="small" label={t("transporterAdmin.status", "Status")} value={status} onChange={(event) => (setPage(1), setStatus(event.target.value))} sx={{ minWidth: 200 }}>
+                    <MenuItem value="">{t("transporterAdmin.all", "All")}</MenuItem>
+                    {["open", "full", "cancelled", "hidden"].map((value) => (
+                        <MenuItem key={value} value={value}>{tripStatusLabel(t, value)}</MenuItem>
+                    ))}
+                </TextField>
+                <Button variant="contained" onClick={() => (setPage(1), setQuery(q))}>{t("transporterAdmin.searchButton", "Search")}</Button>
+            </Stack>
+            {error && <Alert severity="error">{error}</Alert>}
+            <TableContainer component={Paper} variant="outlined" sx={{ borderRadius: 3 }}>
+                <Table size="small">
+                    <TableHead>
+                        <TableRow>
+                            <TableCell>{t("transporterAdmin.trip", "Trip")}</TableCell>
+                            <TableCell>{t("transporterAdmin.transporter", "Transporter")}</TableCell>
+                            <TableCell align="right">{t("transporterAdmin.bookings", "Bookings")}</TableCell>
+                            <TableCell>{t("transporterAdmin.status", "Status")}</TableCell>
+                            <TableCell />
+                        </TableRow>
+                    </TableHead>
+                    <TableBody>
+                        {(data?.trips || []).map((item) => (
+                            <TableRow key={item.id} hover>
+                                <TableCell sx={{ maxWidth: 380 }}>
+                                    <Typography sx={{ fontWeight: 700 }}>{item.route.split(" → ").map((city) => cityName(city, lang)).join(" → ")}</Typography>
+                                    <Typography variant="caption" sx={{ color: "text.secondary", display: "block" }}>
+                                        {[formatDateTime(item.departureAt, lang), vehicleLabel(t, item.vehicleType), item.capacityKg ? kg(t, item.kgLeft ?? item.capacityKg, lang) : spaceLabel(t, item.space), tripPriceText(t, item.price, lang)].filter(Boolean).join(" · ")}
+                                    </Typography>
+                                    <Typography variant="caption" sx={{ color: "text.secondary" }}>
+                                        {t("transporterAdmin.tripCounters", "{{views}} views · {{contacts}} calls · {{alerted}} told", { views: item.views, contacts: item.contacts, alerted: item.alerted })}
+                                    </Typography>
+                                </TableCell>
+                                <TableCell>
+                                    <Button size="small" href={`/transporter/${item.transporterId}`} target="_blank" rel="noopener noreferrer" sx={{ textTransform: "none", p: 0, minWidth: 0 }}>{item.transporter || "—"}</Button>
+                                </TableCell>
+                                <TableCell align="right">
+                                    {item.accepted} / {item.bookings}
+                                    {item.pending ? <Typography variant="caption" sx={{ display: "block", color: "#2563EB" }}>{t("transporterAdmin.pendingBookings", "{{count}} waiting", { count: item.pending })}</Typography> : null}
+                                </TableCell>
+                                <TableCell>
+                                    <Chip size="small" label={tripStatusLabel(t, item.status)} color={item.status === "open" ? "success" : item.status === "hidden" || item.status === "cancelled" ? "error" : "default"} />
+                                </TableCell>
+                                <TableCell align="right">
+                                    {canWrite && (item.status === "hidden" ? (
+                                        <Button size="small" onClick={() => change(item.id, "visible")}>{t("transporterAdmin.showTrip", "Show again")}</Button>
+                                    ) : (
+                                        <Button size="small" color="error" onClick={() => change(item.id, "hidden")}>{t("transporterAdmin.hideTrip", "Hide")}</Button>
+                                    ))}
+                                </TableCell>
+                            </TableRow>
+                        ))}
+                        {data && !data.trips.length && (
+                            <TableRow>
+                                <TableCell colSpan={5} sx={{ textAlign: "center", py: 4, color: "text.secondary" }}>{t("transporterAdmin.none", "Nothing found.")}</TableCell>
+                            </TableRow>
+                        )}
+                    </TableBody>
+                </Table>
+            </TableContainer>
+            {data?.pagination?.totalPages > 1 && <Pagination sx={{ alignSelf: "center" }} count={data.pagination.totalPages} page={page} onChange={(_, value) => setPage(value)} />}
+        </Stack>
+    );
+}
+
 export default function TransporterAdminPage() {
     const { t } = useTranslation();
     const access = useAdminAccess();
@@ -264,8 +367,9 @@ export default function TransporterAdminPage() {
             <Tabs value={tab} onChange={(_, value) => setTab(value)} sx={{ my: 2, borderBottom: "1px solid", borderColor: "divider" }}>
                 <Tab value="transporters" label={t("transporterAdmin.tabs.transporters", "Transporters")} />
                 <Tab value="requests" label={t("transporterAdmin.tabs.requests", "Transport requests")} />
+                <Tab value="trips" label={t("transporterAdmin.tabs.trips", "Return trips")} />
             </Tabs>
-            {tab === "transporters" ? <TransportersTab canWrite={canWrite} /> : <RequestsTab canWrite={canWrite} />}
+            {tab === "transporters" ? <TransportersTab canWrite={canWrite} /> : tab === "trips" ? <TripsTab canWrite={canWrite} /> : <RequestsTab canWrite={canWrite} />}
         </Box>
     );
 }

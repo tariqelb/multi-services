@@ -5,6 +5,7 @@
 //   demand        what clients move, cities, city to city routes, sizes, hours
 //   prices        accepted prices (inside the city, city to city), by category, gap between offers
 //   transporters  new profiles, vehicles, capacity, services, most active, saved
+//   trips         return trips: posted, booked, delivered, routes, prices, route alerts
 
 import TransporterProfile from "../models/TransporterProfile.js";
 import { scopedReviews } from "../../main/services/reviews/reviewCore.js";
@@ -12,12 +13,15 @@ import TransporterSaved from "../models/TransporterSaved.js";
 import TransportMessage from "../models/TransportMessage.js";
 import TransportOffer from "../models/TransportOffer.js";
 import TransportRequest from "../models/TransportRequest.js";
+import TransportTrip from "../models/TransportTrip.js";
+import TripAlert from "../models/TripAlert.js";
+import TripBooking from "../models/TripBooking.js";
 import { savedStatistics } from "../../main/utils/savedStats.js";
 import { bucketExpression, currentMatch, fillHours, hourExpression, rate, round } from "../../main/utils/analytics.js";
 import { countPair, mergeTrends } from "../../main/utils/statsKit.js";
 import { LIMITS } from "../utils/transportOptions.js";
 
-export const TRANSPORTER_STAT_SECTIONS = ["overview", "demand", "prices", "transporters"];
+export const TRANSPORTER_STAT_SECTIONS = ["overview", "demand", "prices", "transporters", "trips"];
 
 const inPeriod = (window, base = {}) => currentMatch(window, "createdAt", base);
 const trendOf = (match, key, unit, Model = TransportRequest) =>
@@ -244,6 +248,74 @@ export async function transporterTransporters(window, now = new Date()) {
     };
 }
 
-const SECTIONS = { overview: transporterOverview, demand: transporterDemand, prices: transporterPrices, transporters: transporterTransporters };
+export async function transporterTrips(window) {
+    const [trips, bookings, accepted, refused, delivered, alertsNew, sums] = await Promise.all([
+        countPair(TransportTrip, window, "createdAt"),
+        countPair(TripBooking, window, "createdAt"),
+        countPair(TripBooking, window, "createdAt", { status: "accepted" }),
+        countPair(TripBooking, window, "createdAt", { status: "refused" }),
+        countPair(TransportRequest, window, "createdAt", { tripId: { $ne: null }, jobStatus: "delivered" }),
+        countPair(TripAlert, window, "createdAt"),
+        TransportTrip.aggregate([
+            { $match: inPeriod(window) },
+            {
+                $group: {
+                    _id: null,
+                    views: { $sum: "$views" },
+                    contacts: { $sum: "$contacts" },
+                    alerted: { $sum: "$alerted" },
+                    withBooking: { $sum: { $cond: [{ $gt: ["$accepted", 0] }, 1, 0] } },
+                    weekly: { $sum: { $cond: ["$repeatWeekly", 1, 0] } },
+                    freeKg: { $sum: { $ifNull: ["$capacityKg", 0] } },
+                    bookedKg: { $sum: { $ifNull: ["$bookedKg", 0] } },
+                },
+            },
+        ]),
+    ]);
+    const [trend, routes, statuses, priceModes, prices, activeAlerts, alertRoutes, demandRoutes, value] = await Promise.all([
+        Promise.all([trendOf(inPeriod(window), "trips", window.unit, TransportTrip), trendOf(inPeriod(window), "bookings", window.unit, TripBooking), trendOf(inPeriod(window, { status: "accepted" }), "accepted", window.unit, TripBooking)]),
+        TransportTrip.aggregate([
+            { $match: inPeriod(window) },
+            { $group: { _id: { from: "$fromCity", to: "$toCity" }, trips: { $sum: 1 }, bookings: { $sum: "$bookings" }, accepted: { $sum: "$accepted" } } },
+            { $sort: { trips: -1 } },
+            { $limit: 10 },
+        ]),
+        TripBooking.aggregate([{ $match: inPeriod(window) }, { $group: { _id: "$status", value: { $sum: 1 } } }]),
+        TransportTrip.aggregate([{ $match: inPeriod(window) }, { $group: { _id: "$price.mode", value: { $sum: 1 } } }]),
+        TransportTrip.aggregate([{ $match: inPeriod(window, { "price.mode": "kg", "price.amount": { $gt: 0 } }) }, { $group: { _id: null, average: { $avg: "$price.amount" }, min: { $min: "$price.amount" }, max: { $max: "$price.amount" } } }]),
+        TripAlert.countDocuments({ active: true }),
+        TripAlert.aggregate([{ $match: { active: true } }, { $group: { _id: { from: "$fromCity", to: "$toCity" }, count: { $sum: 1 } } }, { $sort: { count: -1 } }, { $limit: 10 }]),
+        // City to city requests by route: where trucks are wanted.
+        TransportRequest.aggregate([
+            { $match: inPeriod(window, { kind: "intercity", tripId: null }) },
+            { $group: { _id: { from: "$pickup.city", to: "$destination.city" }, count: { $sum: 1 }, unmet: { $sum: { $cond: [{ $eq: ["$status", "expired"] }, 1, 0] } } } },
+            { $sort: { count: -1 } },
+            { $limit: 10 },
+        ]),
+        TransportRequest.aggregate([{ $match: inPeriod(window, { tripId: { $ne: null }, jobStatus: "delivered" }) }, { $group: { _id: null, total: { $sum: { $ifNull: ["$price", 0] } } } }]),
+    ]);
+    const sum = sums?.[0] || { views: 0, contacts: 0, alerted: 0, withBooking: 0, weekly: 0, freeKg: 0, bookedKg: 0 };
+    const kg = prices?.[0];
+    return {
+        kpis: { trips, bookings, accepted, refused, delivered, alertsNew },
+        ratios: {
+            bookingsPerTrip: trips.value ? round(bookings.value / trips.value, 1) : 0,
+            acceptRate: rate(accepted.value, bookings.value),
+            filledTrips: rate(sum.withBooking, trips.value),
+            kgFilled: rate(sum.bookedKg, sum.freeKg),
+            contactsPerTrip: trips.value ? round(sum.contacts / trips.value, 1) : 0,
+        },
+        totals: { views: sum.views, contacts: sum.contacts, alerted: sum.alerted, weekly: sum.weekly, freeKg: sum.freeKg, bookedKg: sum.bookedKg, activeAlerts, deliveredValue: value?.[0]?.total || 0 },
+        trend: mergeTrends(trend, window, { trips: 0, bookings: 0, accepted: 0 }),
+        routes: routes.map((row) => ({ from: row._id.from, to: row._id.to, trips: row.trips, bookings: row.bookings, accepted: row.accepted })),
+        bookingStatus: named(statuses),
+        priceModes: named(priceModes),
+        pricePerKg: kg ? { average: round(kg.average, 1), min: kg.min, max: kg.max } : { average: null, min: null, max: null },
+        alertRoutes: alertRoutes.map((row) => ({ from: row._id.from || "*", to: row._id.to || "*", count: row.count })),
+        demandRoutes: demandRoutes.map((row) => ({ from: row._id.from, to: row._id.to, count: row.count, unmet: row.unmet })),
+    };
+}
+
+const SECTIONS = { overview: transporterOverview, demand: transporterDemand, prices: transporterPrices, transporters: transporterTransporters, trips: transporterTrips };
 
 export const computeTransporterSection = (section, window, now = new Date()) => (SECTIONS[section] ? SECTIONS[section](window, now) : null);

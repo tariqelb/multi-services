@@ -83,7 +83,7 @@ const services = [
     {
         id: "delivery-man",
         label: "Delivery Man",
-        path: "/delivery-man/description",
+        path: "/delivery-man",
         icon: DeliveryManIcon,
         paths: ["/delivery-man"],
     },

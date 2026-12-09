@@ -24,6 +24,13 @@ const EVENTS = {
     "offer:new": { key: "newOffer", text: "New price for your transport request", sound: true, severity: "success", tone: "info" },
     "request:expired": { key: "requestExpired", text: "Your transport request closed: you can post it again.", severity: "info" },
     "chat:message": { key: "newMessage", text: "New message about a transport", sound: true, severity: "info", tone: "info" },
+    // Return trips
+    "booking:new": { key: "newBooking", text: "New booking on your return trip: accept or refuse", sound: true, urgent: true, severity: "warning", tone: "request" },
+    "booking:accepted": { key: "bookingAccepted", text: "Your booking was accepted! Follow your transport.", sound: true, severity: "success", tone: "info" },
+    "booking:refused": { key: "bookingRefused", text: "Your booking on a return trip was refused.", severity: "info" },
+    "trip:new": { key: "tripMatch", text: "A truck with free space goes your way", sound: true, severity: "success", tone: "info" },
+    "trip:cancelled": { key: "tripCancelled", text: "A trip you booked was cancelled.", sound: true, severity: "error" },
+    "trip:changed": { key: "tripChanged", text: "A trip you booked changed its date.", severity: "info" },
 };
 const JOB_EVENTS = {
     onTheWay: { key: "onTheWay", text: "Your transporter is on the way", sound: true, severity: "info", tone: "info" },
@@ -41,7 +48,7 @@ export default function TransporterAlerts() {
     useTransporterLive((payload) => {
         const event = payload.type === "job:status" ? JOB_EVENTS[payload.jobStatus] : EVENTS[payload.type];
         if (!event) return;
-        const link = payload.requestId ? `/transporter/requests/${payload.requestId}` : "/transporter";
+        const link = payload.requestId ? `/transporter/requests/${payload.requestId}` : payload.tripId ? `/transporter/trips/${payload.tripId}` : "/transporter";
         const message = t(`transporterApp.alerts.${event.key}`, event.text);
         if (event.sound && readAlertPrefs().sound) {
             playAlertSound({ urgent: event.urgent, tone: event.tone });

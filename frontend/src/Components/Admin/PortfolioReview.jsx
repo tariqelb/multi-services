@@ -55,6 +55,7 @@ export default function PortfolioReview({ service, api, section, profilePath }) 
         workers: t("portfolioReview.workersTitle", "Daily Worker Portfolio Reviews"),
         driver: t("portfolioReview.driverTitle", "Taxi Driver Portfolio Reviews"),
         transporter: t("portfolioReview.transporterTitle", "Transporter Portfolio Reviews"),
+        courier: t("portfolioReview.courierTitle", "Delivery Man Portfolio Reviews"),
     }[service] || t("portfolioReview.propertyTitle", "Property Portfolio Reviews");
     const subtitle = t("portfolioReview.subtitle", "Articles and YouTube videos users publish on their profiles. Open them and delete the inappropriate ones.");
     const navigate = useNavigate();

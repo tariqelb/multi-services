@@ -44,6 +44,7 @@ import {
     notifyOfferDeclined,
 } from "../services/transportNotifier.js";
 import { sendExternalTransportAlerts } from "../services/transportExternalAlerts.js";
+import { releaseBooking } from "../services/tripService.js";
 
 const notFound = (res) => res.status(404).json({ success: false, message: "Request not found." });
 const badRequest = (res, errors) => res.status(400).json({ success: false, message: Object.values(errors)[0], errors });
@@ -178,6 +179,7 @@ export function toRequestView(request, { viewer = "client", now = new Date(), cl
         status: effectiveStatus(request, now),
         expiresAt: request.expiresAt,
         direct: Boolean(request.directTransporterId),
+        tripId: request.tripId ? String(request.tripId) : null, // booked on a return trip
         price: mine || chosen ? request.price ?? null : null,
         jobStatus: mine || chosen ? request.jobStatus || "" : "",
         statusTimes: request.statusTimes instanceof Map ? Object.fromEntries(request.statusTimes) : request.statusTimes || {},
@@ -574,6 +576,8 @@ export async function cancelTransportRequest(req, res) {
         if (!updated) return res.status(409).json({ success: false, message: "The request changed, refresh the page." });
         const pending = await TransportOffer.find({ requestId: request._id, status: "pending" }).select("transporterUserId").lean();
         await TransportOffer.updateMany({ requestId: request._id, status: "pending" }, { $set: { status: "expired", answeredAt: now } });
+        // Booked on a return trip: the space comes back to the trip.
+        await releaseBooking(updated, { io: ioOf(req) });
         notifyCancelled({ io: ioOf(req), request: updated, by, pendingUserIds: pending.map((offer) => offer.transporterUserId) });
         return res.status(200).json({ success: true });
     } catch (error) {

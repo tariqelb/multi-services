@@ -24,6 +24,7 @@ import NotificationsOutlined from "@mui/icons-material/NotificationsOutlined";
 import ArrowForwardRounded from "@mui/icons-material/ArrowForwardRounded";
 import StarRounded from "@mui/icons-material/StarRounded";
 import LocalShippingOutlined from "@mui/icons-material/LocalShippingOutlined";
+import { DeliveryRiderSvgIcon } from "../ui/icons/DeliveryRiderIcon";
 
 import axiosInstance from "../../api/axiosInstance";
 import { pagePaddingSx } from "../ui/PageContainer";
@@ -127,6 +128,23 @@ const ACCOUNT_SERVICES = [
         counts: (s) => [
             ["account.counts.completedJobs", "Transports done", s.completedJobs],
             ["account.counts.transportRequests", "Transport requests", s.transportRequests],
+            ["account.counts.profileViews", "Profile views", s.views],
+        ],
+    },
+    {
+        id: "courier",
+        icon: DeliveryRiderSvgIcon,
+        color: "#DB2777",
+        titleKey: "account.services.courier",
+        title: "Delivery man",
+        reviewsPath: "/delivery-man/me",
+        links: [
+            { path: "/delivery-man/me", labelKey: "topbar.myProfile", label: "My Profile" },
+            { path: "/delivery-man/my-requests", labelKey: "deliveryApp.nav.myRequests", label: "My deliveries" },
+        ],
+        counts: (s) => [
+            ["account.counts.deliveriesDone", "Deliveries done", s.completedJobs],
+            ["account.counts.deliveryRequests", "Delivery requests", s.deliveryRequests],
             ["account.counts.profileViews", "Profile views", s.views],
         ],
     },

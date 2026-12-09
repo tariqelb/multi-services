@@ -51,6 +51,9 @@ import ReviewsOutlinedIcon from "@mui/icons-material/ReviewsOutlined";
 import LocationOnOutlinedIcon from "@mui/icons-material/LocationOnOutlined";
 import TaskAltRoundedIcon from "@mui/icons-material/TaskAltRounded";
 import PhotoLibraryOutlinedIcon from "@mui/icons-material/PhotoLibraryOutlined";
+import SwapHorizRoundedIcon from "@mui/icons-material/SwapHorizRounded";
+import AddRoadRoundedIcon from "@mui/icons-material/AddRoadRounded";
+import ConfirmationNumberOutlinedIcon from "@mui/icons-material/ConfirmationNumberOutlined";
 
 import axiosInstance from "../../../api/axiosInstance";
 import { pagePaddingSx } from "../../../Components/ui/PageContainer";
@@ -167,7 +170,7 @@ function MyTransportList({ kind }) {
 }
 
 /** Available now, request alerts, hide, delete: what only a transporter profile has. */
-function TransporterSettings({ profile, onChanged, setNotice }) {
+function TransporterSettings({ profile, onChanged, setNotice, summaryCounts = {} }) {
     const { t, i18n } = useTranslation();
     const lang = langOf(i18n);
     const navigate = useNavigate();
@@ -209,6 +212,24 @@ function TransporterSettings({ profile, onChanged, setNotice }) {
                 <Button fullWidth variant="contained" color={profile.available ? "success" : "primary"} startIcon={<CampaignOutlinedIcon />} onClick={() => navigate("/transporter/board")}>
                     {t("transporterApp.nav.board", "Requests for me")}
                 </Button>
+            </Panel>
+
+            <Panel>
+                <Stack direction="row" spacing={1} sx={{ alignItems: "center", mb: 0.5 }}>
+                    <SwapHorizRoundedIcon sx={{ color: "#CA8A04" }} />
+                    <Typography variant="h6" sx={{ fontWeight: 700 }}>{t("transporterApp.nav.myTrips", "My return trips")}</Typography>
+                </Stack>
+                <Typography variant="body2" sx={{ color: "text.secondary", mb: 1.5 }}>
+                    {t("transporterApp.trips.meHint", "Coming back empty? Post the date and the free space: clients going that way book it.")}
+                </Typography>
+                <Stack spacing={1}>
+                    <Button fullWidth variant="contained" startIcon={<AddRoadRoundedIcon />} disabled={hidden} onClick={() => navigate("/transporter/trips/new")}>
+                        {t("transporterApp.trips.post", "Post a return trip")}
+                    </Button>
+                    <Button fullWidth variant="outlined" onClick={() => navigate("/transporter/my-trips")}>
+                        {t("transporterApp.trips.mineButton", "My trips ({{count}}) · {{pending}} booking(s) to answer", { count: summaryCounts.trips || 0, pending: summaryCounts.receivedBookings || 0 })}
+                    </Button>
+                </Stack>
             </Panel>
 
             <TransporterAlertsSummary alerts={profile.alerts} stacked />
@@ -341,6 +362,15 @@ export default function MyTransporterPage() {
                   { key: "active", label: t("transporterApp.me.activeJobs", "Jobs in progress"), value: counts.activeJobs || 0, icon: WorkHistoryOutlinedIcon, color: "#CA8A04", onClick: () => open("jobs") },
                   { key: "offers", label: t("transporterApp.me.pendingOffers", "My prices waiting"), value: counts.pendingOffers || 0, icon: CampaignOutlinedIcon, color: "#9333EA", onClick: () => navigate("/transporter/board") },
                   { key: "views", label: t("transporterApp.me.stats.views", "Visits on my page"), value: counts.views || 0, icon: VisibilityOutlinedIcon, color: "#16A34A" },
+                  {
+                      key: "trips",
+                      label: t("transporterApp.nav.myTrips", "My return trips"),
+                      value: counts.trips || 0,
+                      note: counts.receivedBookings ? t("transporterApp.trips.toAnswer", "{{count}} booking(s) to answer", { count: counts.receivedBookings }) : "",
+                      icon: SwapHorizRoundedIcon,
+                      color: "#CA8A04",
+                      onClick: () => navigate("/transporter/my-trips"),
+                  },
               ]
             : []),
         {
@@ -353,6 +383,7 @@ export default function MyTransporterPage() {
             onClick: () => open("requests"),
         },
         { key: "saved", label: t("transporterApp.me.saved", "Saved transporters"), value: counts.saved || 0, icon: BookmarksOutlinedIcon, color: "#E11D48", onClick: () => open("saved") },
+        { key: "bookings", label: t("transporterApp.nav.bookings", "My bookings"), value: counts.myBookings || 0, icon: ConfirmationNumberOutlinedIcon, color: "#0D9488", onClick: () => navigate("/transporter/bookings") },
         ...(profile ? [] : [{ key: "reviews", label: t("transporterApp.me.stats.reviews", "Reviews"), value: rating.count || 0, icon: ReviewsOutlinedIcon, color: "#0288D1", onClick: () => open("reviews") }]),
     ];
 
@@ -421,7 +452,7 @@ export default function MyTransporterPage() {
                         <MySocialLinksCard links={account?.socialLinks} />
                     </Stack>
                     <Stack spacing={2} sx={{ minWidth: 0 }}>
-                        {profile ? <TransporterSettings profile={profile} onChanged={load} setNotice={setNotice} /> : <NoTransporterProfile />}
+                        {profile ? <TransporterSettings summaryCounts={counts} profile={profile} onChanged={load} setNotice={setNotice} /> : <NoTransporterProfile />}
                     </Stack>
                 </Box>
 

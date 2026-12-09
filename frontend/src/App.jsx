@@ -82,7 +82,6 @@ import VehicleExternalListingSources from "./Apps/vehicles/externalListings/Vehi
 import SparePartForm, { EditSparePartPage } from "./Apps/vehicles/SpareParts/SparePartForm";
 import SparePartDetailsPage from "./Apps/vehicles/SpareParts/SparePartDetailsPage";
 import DailyWorkerDescription from "./Apps/DailyWorker/Components/Descriprion/Description";
-import DeliveryManDescription from "./Apps/DelivryMan/Components/Descriprion/Description";
 import DriverDescription from "./Apps/Driver/Components/Descriprion/Description";
 import TransportersPage from "./Apps/Transporter/List/TransportersPage";
 import TransporterDetailsPage from "./Apps/Transporter/Profile/TransporterDetailsPage";
@@ -93,6 +92,24 @@ import MyTransportRequestsPage from "./Apps/Transporter/Requests/MyTransportRequ
 import TransportRequestPage from "./Apps/Transporter/Requests/TransportRequestPage";
 import TransportBoardPage from "./Apps/Transporter/Requests/TransportBoardPage";
 import TransporterReviewsPage from "./Apps/Transporter/Reviews/TransporterReviewsPage";
+import TransportTripsPage from "./Apps/Transporter/Trips/TripsPage";
+import TransportTripForm from "./Apps/Transporter/Trips/TripForm";
+import TransportTripDetailsPage from "./Apps/Transporter/Trips/TripDetailsPage";
+import MyTransportTripsPage from "./Apps/Transporter/Trips/MyTripsPage";
+import MyTripBookingsPage from "./Apps/Transporter/Trips/MyBookingsPage";
+import CouriersPage from "./Apps/Delivery/List/CouriersPage";
+import CouriersMapPage from "./Apps/Delivery/List/CouriersMapPage";
+import CourierDetailsPage from "./Apps/Delivery/Profile/CourierDetailsPage";
+import CourierProfileForm from "./Apps/Delivery/Profile/CourierProfileForm";
+import MyCourierPage from "./Apps/Delivery/Profile/MyCourierPage";
+import RequestDeliveryPage from "./Apps/Delivery/Requests/RequestDeliveryPage";
+import MyDeliveryRequestsPage from "./Apps/Delivery/Requests/MyDeliveryRequestsPage";
+import DeliveryRequestPage from "./Apps/Delivery/Requests/DeliveryRequestPage";
+import DeliveryBoardPage from "./Apps/Delivery/Requests/DeliveryBoardPage";
+import CourierReviewsPage from "./Apps/Delivery/Reviews/CourierReviewsPage";
+import CourierAlerts from "./Apps/Delivery/Components/CourierAlerts";
+import CourierStatisticsPage from "./Apps/Delivery/Admin/CourierStatisticsPage";
+import CourierAdminPage from "./Apps/Delivery/Admin/CourierAdminPage";
 import TransporterAlerts from "./Apps/Transporter/Components/TransporterAlerts";
 import TransporterStatisticsPage from "./Apps/Transporter/Admin/TransporterStatisticsPage";
 import TransporterAdminPage from "./Apps/Transporter/Admin/TransporterAdminPage";
@@ -180,13 +197,14 @@ import RoommateEditPage from "./Apps/Property/roommate/RoommateEditPage";
 import EstablishmentEditPage from "./Apps/Property/Establishment/EstablishmentEditPage";
 import PublicLayout from "./Components/Info/PublicLayout";
 import { AboutPage, ContactPage, PrivacyPage, TermsPage } from "./Components/Info/InfoPages";
+import ServicesPage from "./Components/Info/ServicesPage";
 
 
 import PublicationsReviewSection from "./Apps/Property/PublicationReviews/PublicationsReviewSection";
 import FeedbackSection from "./Components/Admin/FeedbackReviews/FeedbackSection";
 
 import ServiceSidebar from "./Components/Home/ServiceSidebar";
-import { DRIVER_NAV, TRANSPORTER_NAV, VEHICLE_NAV, WORKER_NAV } from "./Components/Home/serviceNavigation";
+import { DELIVERY_NAV, DRIVER_NAV, TRANSPORTER_NAV, VEHICLE_NAV, WORKER_NAV } from "./Components/Home/serviceNavigation";
 import { DASHBOARD_NAV, isDashboardPath } from "./Components/Dashboard/dashboardNavigation";
 import AboutServicePage from "./Components/Dashboard/About/AboutServicePage";
 import AdminSidebar from "./Components/Admin/AdminSidebar";
@@ -289,10 +307,14 @@ function DashboardLayout() {
             itemsFirst: true,
         },
         {
+            // Errands and small deliveries: on foot, by bike, motorbike, car or small van.
             prefix: "/delivery-man",
             title: "Delivery Man",
-            descriptionPath: "/delivery-man/description",
+            // No "Description" entry: the Delivery man About page is in the dashboard sidebar.
+            descriptionPath: "",
             translationKey: "deliveryMan",
+            items: DELIVERY_NAV,
+            itemsFirst: true,
         },
         {
             prefix: "/driver",
@@ -341,6 +363,8 @@ function DashboardLayout() {
             <DriverAlerts />
             {/* Transporter: new requests, prices, job steps — on every page */}
             <TransporterAlerts />
+            {/* Delivery man: new requests, prices, delivery steps — on every page */}
+            <CourierAlerts />
 
             <TopBar
                 sidebarOpen={sidebarOpen}
@@ -493,6 +517,7 @@ const router = createBrowserRouter([
     {
         element: <PublicLayout />,
         children: [
+            { path: "/services", element: <ServicesPage /> },
             { path: "/about", element: <AboutPage /> },
             { path: "/contact", element: <ContactPage /> },
             { path: "/privacy", element: <PrivacyPage /> },
@@ -812,6 +837,30 @@ const router = createBrowserRouter([
                 ),
             },
             {
+                path: "/admin/delivery-man/statistics",
+                element: (
+                    <AdminRoute section="courierStatistics">
+                        <CourierStatisticsPage />
+                    </AdminRoute>
+                ),
+            },
+            {
+                path: "/admin/delivery-man/moderation",
+                element: (
+                    <AdminRoute section="courierModeration">
+                        <CourierAdminPage />
+                    </AdminRoute>
+                ),
+            },
+            {
+                path: "/admin/delivery-man/portfolio",
+                element: (
+                    <AdminRoute section="courierModeration">
+                        <PortfolioReview service="courier" api="/courier/admin/portfolio" section="courierModeration" profilePath={(id) => `/admin/users/${id}`} />
+                    </AdminRoute>
+                ),
+            },
+            {
                 path: "/admin/transporter/statistics",
                 element: (
                     <AdminRoute section="transporterStatistics">
@@ -1020,10 +1069,20 @@ const router = createBrowserRouter([
             { path: "/daily-worker/materials/:id", element: <MaterialDetails /> },
             { path: "/daily-worker/materials/:id/edit", element: <MaterialForm /> },
             { path: "/daily-worker/:id", element: <WorkerDetailsPage /> },
-            {
-                path: "/delivery-man/description",
-                element: <DeliveryManDescription />,
-            },
+            // Delivery man: fixed paths first, /delivery-man/:id last.
+            { path: "/delivery-man", element: <CouriersPage key="all" /> },
+            { path: "/delivery-man/description", element: <Navigate to="/about-services/delivery-man" replace /> },
+            { path: "/delivery-man/map", element: <CouriersMapPage /> },
+            { path: "/delivery-man/saved", element: <CouriersPage key="saved" savedOnly /> },
+            { path: "/delivery-man/request", element: <RequestDeliveryPage /> },
+            { path: "/delivery-man/my-requests", element: <MyDeliveryRequestsPage /> },
+            { path: "/delivery-man/requests/:id", element: <DeliveryRequestPage /> },
+            { path: "/delivery-man/board", element: <DeliveryBoardPage key="board" /> },
+            { path: "/delivery-man/jobs", element: <DeliveryBoardPage key="jobs" jobs /> },
+            { path: "/delivery-man/publish", element: <CourierProfileForm /> },
+            { path: "/delivery-man/me", element: <MyCourierPage /> },
+            { path: "/delivery-man/reviews", element: <CourierReviewsPage /> },
+            { path: "/delivery-man/:id", element: <CourierDetailsPage /> },
             {
                 path: "/driver/description",
                 element: <DriverDescription />,
@@ -1059,6 +1118,13 @@ const router = createBrowserRouter([
             { path: "/transporter/publish", element: <TransporterProfileForm /> },
             { path: "/transporter/me", element: <MyTransporterPage /> },
             { path: "/transporter/reviews", element: <TransporterReviewsPage /> },
+            // Return trips: free space between cities ("new" before ":id").
+            { path: "/transporter/trips", element: <TransportTripsPage /> },
+            { path: "/transporter/trips/new", element: <TransportTripForm key="new" /> },
+            { path: "/transporter/trips/:id/edit", element: <TransportTripForm key="edit" /> },
+            { path: "/transporter/trips/:id", element: <TransportTripDetailsPage /> },
+            { path: "/transporter/my-trips", element: <MyTransportTripsPage /> },
+            { path: "/transporter/bookings", element: <MyTripBookingsPage /> },
             { path: "/transporter/:id", element: <TransporterDetailsPage /> },
             {
                 path: "/services-companies/description",

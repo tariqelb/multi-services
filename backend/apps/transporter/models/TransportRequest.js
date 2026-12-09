@@ -59,6 +59,9 @@ const transportRequestSchema = new mongoose.Schema(
         transporterRated: { type: Boolean, default: false },
         cancelledBy: { type: String, enum: ["client", "transporter", "admin", "system", null], default: null },
         cancelReason: { type: String, enum: [...CANCEL_REASONS, null], default: null },
+        // Booked on a return trip (the job of an accepted booking).
+        tripId: { type: mongoose.Schema.Types.ObjectId, ref: "TransportTrip", default: null, index: true },
+        tripBookingId: { type: mongoose.Schema.Types.ObjectId, ref: "TripBooking", default: null },
     },
     { timestamps: true, collection: "transport_requests" }
 );

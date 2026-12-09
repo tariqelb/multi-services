@@ -18,6 +18,7 @@ import { isAvailable, isId } from "../transporterProfileController.js";
 import { effectiveStatus } from "../transportRequestController.js";
 import { emitUpdate, placeText } from "../../services/transportNotifier.js";
 import { normalize } from "../../utils/transportValidation.js";
+import { releaseBooking } from "../../services/tripService.js";
 
 const page = (req) => Math.max(1, Number.parseInt(req.query.page, 10) || 1);
 const LIMIT = 20;
@@ -164,6 +165,7 @@ export async function cancelAdminRequest(req, res) {
         if (!request) return res.status(409).json({ success: false, message: "This request cannot be cancelled." });
         if (request.jobStatus && request.jobStatus !== "cancelled") await TransportRequest.updateOne({ _id: request._id }, { $set: { jobStatus: "cancelled" } });
         await TransportOffer.updateMany({ requestId: request._id, status: "pending" }, { $set: { status: "expired", answeredAt: now } });
+        await releaseBooking(request, { io: req.app?.get?.("io") });
         emitUpdate(req.app?.get?.("io"), [request.clientId, request.transporterUserId], { type: "request:cancelled", requestId: String(request._id) });
         return res.status(200).json({ success: true });
     } catch (error) {

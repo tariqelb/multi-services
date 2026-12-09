@@ -357,11 +357,15 @@ export default function FeedbackDetails({
             ? feedback.userId
             : null;
 
+    // Messages of the public Contact page carry the visitor's own name.
+    const isContact = feedback.type === "contact";
     const userName = user
         ? [user.firstName, user.lastName]
             .filter(Boolean)
             .join(" ")
-        : t("adminFeedback.details.userUnavailable");
+        : isContact && feedback.name
+            ? `${feedback.name} (${t("adminFeedback.details.visitor")})`
+            : t("adminFeedback.details.userUnavailable");
 
     const attachments = Array.isArray(feedback.attachments)
         ? feedback.attachments
@@ -673,6 +677,36 @@ export default function FeedbackDetails({
                             {formatDate(feedback.updatedAt)}
                         </Typography>
                     </DetailRow>
+
+                    {feedback.phone && (
+                        <DetailRow
+                            icon={<PersonIcon fontSize="small" />}
+                            label={t("adminFeedback.details.phone")}
+                        >
+                            <Typography
+                                component="a"
+                                href={`tel:${feedback.phone}`}
+                                variant="body2"
+                                sx={{ fontWeight: 600, overflowWrap: "anywhere", color: "primary.main", textDecoration: "none" }}
+                            >
+                                {feedback.phone}
+                            </Typography>
+                        </DetailRow>
+                    )}
+
+                    {isContact && feedback.topic && (
+                        <DetailRow
+                            icon={<LinkOutlinedIcon fontSize="small" />}
+                            label={t("adminFeedback.details.topic")}
+                        >
+                            <Typography
+                                variant="body2"
+                                sx={{ fontWeight: 600, overflowWrap: "anywhere" }}
+                            >
+                                {t(`adminFeedback.topics.${feedback.topic}`, feedback.topic)}
+                            </Typography>
+                        </DetailRow>
+                    )}
 
                     {feedback.reportedUser && (
                         <DetailRow

@@ -6,7 +6,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Box } from "@mui/material";
-import { DashboardOutlined, InsightsOutlined, Inventory2Outlined, LocalShippingOutlined, PaidOutlined } from "@mui/icons-material";
+import { DashboardOutlined, InsightsOutlined, Inventory2Outlined, LocalShippingOutlined, PaidOutlined, SwapHorizOutlined } from "@mui/icons-material";
 
 import { pagePaddingSx } from "../../../Components/ui/PageContainer";
 import PageHeader from "../../../Components/ui/PageHeader";
@@ -15,8 +15,9 @@ import TransporterOverviewTab from "./Statistics/TransporterOverviewTab";
 import TransporterDemandTab from "./Statistics/TransporterDemandTab";
 import TransporterPricesTab from "./Statistics/TransporterPricesTab";
 import TransporterTransportersTab from "./Statistics/TransporterTransportersTab";
+import TransporterTripsTab from "./Statistics/TransporterTripsTab";
 
-const TABS = { overview: TransporterOverviewTab, demand: TransporterDemandTab, prices: TransporterPricesTab, transporters: TransporterTransportersTab };
+const TABS = { overview: TransporterOverviewTab, demand: TransporterDemandTab, prices: TransporterPricesTab, transporters: TransporterTransportersTab, trips: TransporterTripsTab };
 
 export default function TransporterStatisticsPage() {
     const { t } = useTranslation();
@@ -27,6 +28,7 @@ export default function TransporterStatisticsPage() {
         { value: "demand", label: t("transporterStats.tabs.demand", "Demand"), icon: <Inventory2Outlined /> },
         { value: "prices", label: t("transporterStats.tabs.prices", "Prices"), icon: <PaidOutlined /> },
         { value: "transporters", label: t("transporterStats.tabs.transporters", "Transporters"), icon: <LocalShippingOutlined /> },
+        { value: "trips", label: t("transporterStats.tabs.trips", "Return trips"), icon: <SwapHorizOutlined /> },
     ];
     return (
         <Box sx={pagePaddingSx}>

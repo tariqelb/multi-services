@@ -132,3 +132,83 @@ export function requestStatusLabel(t, request) {
 }
 export const toneOf = (request) =>
     request.status === "open" ? "#2563EB" : request.jobStatus === "delivered" ? "#16A34A" : request.status === "accepted" && request.jobStatus !== "cancelled" ? "#0891B2" : "#64748B";
+
+/* --------------------------------------------------
+   Return trips (free space between cities)
+-------------------------------------------------- */
+
+export const TRIP_PRICE_MODES = [
+    { value: "trip", label: "For the whole free space" },
+    { value: "kg", label: "Per kg" },
+    { value: "item", label: "Per item" },
+    { value: "agree", label: "To agree together" },
+];
+export const TRIP_SPACE = [
+    { value: "quarter", label: "A quarter of the vehicle" },
+    { value: "half", label: "Half of the vehicle" },
+    { value: "threeQuarters", label: "Three quarters" },
+    { value: "full", label: "The whole vehicle" },
+];
+export const TRIP_PICKUP = [
+    { value: "depot", label: "Hand them at my place / depot" },
+    { value: "door", label: "Door to door" },
+    { value: "both", label: "Both (door to door costs extra)" },
+];
+const TRIP_STATUS_LABELS = { open: "Space available", full: "Full", done: "Done", cancelled: "Cancelled", hidden: "Hidden by the team" };
+export const TRIP_STATUS_COLORS = { open: "#16A34A", full: "#D97706", done: "#64748B", cancelled: "#DC2626", hidden: "#64748B" };
+const BOOKING_LABELS = { pending: "Waiting for the transporter", accepted: "Accepted", refused: "Refused", cancelled: "Cancelled", expired: "No answer in time" };
+export const BOOKING_COLORS = { pending: "#2563EB", accepted: "#16A34A", refused: "#DC2626", cancelled: "#64748B", expired: "#64748B" };
+
+export const tripPriceModeLabel = (t, value) => t(`transporterApp.trips.priceModes.${value}`, labelOf(TRIP_PRICE_MODES, value));
+export const spaceLabel = (t, value) => t(`transporterApp.trips.spaces.${value}`, labelOf(TRIP_SPACE, value));
+export const pickupLabel = (t, value) => t(`transporterApp.trips.pickups.${value}`, labelOf(TRIP_PICKUP, value));
+export const tripStatusLabel = (t, value) => t(`transporterApp.trips.status.${value}`, TRIP_STATUS_LABELS[value] || value);
+export const bookingStatusLabel = (t, value) => t(`transporterApp.trips.bookingStatus.${value}`, BOOKING_LABELS[value] || value);
+
+/** "1.5 MAD / kg", "900 MAD for the space", "To agree". */
+export function tripPriceText(t, price = {}, lang) {
+    const amount = price.current ?? price.amount;
+    if (!price.mode || price.mode === "agree" || amount == null) return t("transporterApp.trips.priceAgree", "Price to agree");
+    const value = money(t, amount, lang);
+    if (price.mode === "kg") return t("transporterApp.trips.perKg", "{{value}} / kg", { value });
+    if (price.mode === "item") return t("transporterApp.trips.perItem", "{{value}} / item", { value });
+    return t("transporterApp.trips.forSpace", "{{value}} for the space", { value });
+}
+
+export function formatDay(value, lang) {
+    if (!value) return "";
+    try {
+        return new Intl.DateTimeFormat(locale(lang), { weekday: "short", day: "numeric", month: "short" }).format(new Date(value));
+    } catch {
+        return "";
+    }
+}
+
+/** "Sun 15 Dec (± 1 day)". */
+export const tripDateText = (t, trip, lang) =>
+    trip.flexibleDays ? `${formatDay(trip.departureAt, lang)} ${t("transporterApp.trips.flexShort", "(± {{count}} d)", { count: trip.flexibleDays })}` : formatDay(trip.departureAt, lang);
+
+/** Free space: "800 kg left", or "Half of the vehicle". */
+export const spaceText = (t, trip, lang) =>
+    trip.capacityKg ? t("transporterApp.trips.kgLeft", "{{value}} left", { value: kg(t, trip.kgLeft ?? trip.capacityKg, lang) }) : spaceLabel(t, trip.space);
+
+export const routeCities = (trip) => (trip.route?.length ? trip.route : [trip.fromCity, ...(trip.stops || []), trip.toCity]).filter(Boolean);
+
+/** Value for a datetime-local input. */
+export const localInput = (value) => {
+    const date = new Date(value);
+    const pad = (number) => String(number).padStart(2, "0");
+    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+};
+
+/** Same estimate as the server (tripValidation.estimatePrice). */
+export function estimateTripPrice(trip, booking) {
+    const amount = trip.price?.current;
+    if (!trip.price || trip.price.mode === "agree" || amount == null) return null;
+    let price = null;
+    if (trip.price.mode === "trip") price = amount;
+    else if (trip.price.mode === "kg") price = Number(booking.weightKg) > 0 ? amount * Number(booking.weightKg) : null;
+    else if (trip.price.mode === "item") price = Number(booking.items) > 0 ? amount * Number(booking.items) : null;
+    if (price !== null && booking.door && trip.doorFee) price += trip.doorFee;
+    return price === null ? null : Math.round(price);
+}

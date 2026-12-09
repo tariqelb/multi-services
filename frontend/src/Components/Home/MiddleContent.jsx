@@ -52,7 +52,7 @@ export default function MiddleContent({ activeNav }) {
         { key: "dailyWorker", image: dailyWorkerImage, path: "/daily-worker", available: true },
         { key: "driver", image: driverImage, path: "/driver", available: true },
         { key: "transporter", image: transporterImage, path: "/transporter", available: true },
-        { key: "deliveryMan", image: deliveryManImage, path: "/delivery-man/description", available: false },
+        { key: "deliveryMan", image: deliveryManImage, path: "/delivery-man", available: true },
         { key: "services", image: servicesImage, path: "/services-companies/description", available: false },
     ];
 
@@ -99,8 +99,8 @@ export default function MiddleContent({ activeNav }) {
                             </Grid>
                         )}
                         <Grid
-                            // Open services: 2 in a row, then 3 + 2 on large screens; coming soon: 3.
-                            size={service.available ? (index < 3 ? { xs: 12, sm: 6, lg: 4 } : { xs: 12, sm: 6, lg: 6 }) : { xs: 12, sm: 6, md: 4 }}
+                            // Open services: 2 in a row, 3 on large screens; coming soon: 3.
+                            size={service.available ? { xs: 12, sm: 6, lg: 4 } : { xs: 12, sm: 6, md: 4 }}
                             sx={{
                                 display: "flex",
                                 minWidth: 0,

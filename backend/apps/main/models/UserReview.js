@@ -14,7 +14,7 @@ import mongoose from "mongoose";
 
 const ObjectId = mongoose.Schema.Types.ObjectId;
 
-export const REVIEW_SERVICES = ["property", "vehicles", "workers", "driver", "transporter"];
+export const REVIEW_SERVICES = ["property", "vehicles", "workers", "driver", "transporter", "courier"];
 export const REVIEW_KINDS = ["profile", "deal"];
 export const REVIEW_ROLES = ["provider", "client"];
 export const REVIEW_STATUSES = ["visible", "hidden"];

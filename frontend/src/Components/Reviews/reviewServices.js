@@ -32,6 +32,11 @@ export const REVIEW_SERVICES = {
         color: "#0891B2",
         linkOf: (user) => (user.profileId ? `/transporter/${user.profileId}` : null),
     },
+    courier: {
+        path: "/delivery-man/reviews",
+        color: "#DB2777",
+        linkOf: (user) => (user.profileId ? `/delivery-man/${user.profileId}` : null),
+    },
 };
 
 /** Default English texts of each service (translated under reviews.services.<service>.*). */
@@ -75,6 +80,14 @@ export const SERVICE_TEXTS = {
         provider: "As a transporter",
         search: "Find a transporter",
         ranked: "{{count}} rated transporters, best first",
+    },
+    courier: {
+        title: "Delivery man reviews",
+        subtitle: "Delivery men rated by their clients after each delivery. Choose one you can trust.",
+        best: "Best delivery men",
+        provider: "As a delivery man",
+        search: "Find a delivery man",
+        ranked: "{{count}} rated delivery men, best first",
     },
 };
 

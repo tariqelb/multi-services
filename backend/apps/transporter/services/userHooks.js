@@ -12,6 +12,9 @@ import TransporterSaved from "../models/TransporterSaved.js";
 import TransportMessage from "../models/TransportMessage.js";
 import TransportOffer from "../models/TransportOffer.js";
 import TransportRequest from "../models/TransportRequest.js";
+import TransportTrip from "../models/TransportTrip.js";
+import TripAlert from "../models/TripAlert.js";
+import TripBooking from "../models/TripBooking.js";
 import { removeTransporterProfile } from "../controllers/transporterProfileController.js";
 
 const toObjectId = (id) => new mongoose.Types.ObjectId(String(id));
@@ -40,6 +43,7 @@ export async function getUserListStats(userIds) {
 export async function getUserDetailStats(userId) {
     if (!mongoose.Types.ObjectId.isValid(String(userId))) return {};
     const id = toObjectId(userId);
+    const [trips, bookings] = await Promise.all([TransportTrip.countDocuments({ transporterUserId: id }), TripBooking.countDocuments({ clientId: id })]);
     const [profile, requests, jobs, reviews] = await Promise.all([
         TransporterProfile.findOne({ userId: id }).select("status baseCity serviceArea vehicle.type vehicle.capacityKg views").lean(),
         TransportRequest.countDocuments({ clientId: id }),
@@ -58,6 +62,8 @@ export async function getUserDetailStats(userId) {
             completedJobs: jobs,
             views: profile?.views || 0,
             transportRequests: requests,
+            returnTrips: trips,
+            tripBookings: bookings,
             reviews,
         },
     };
@@ -68,6 +74,9 @@ export async function onUserDeleted(userId) {
     const profile = await TransporterProfile.findOne({ userId: id }).lean();
     await TransportRequest.updateMany({ clientId: id, status: "open" }, { $set: { status: "cancelled", cancelledBy: "system" } });
     await TransportOffer.updateMany({ transporterUserId: id, status: "pending" }, { $set: { status: "withdrawn" } });
+    await TripBooking.updateMany({ clientId: id, status: "pending" }, { $set: { status: "cancelled" } });
+    await TripAlert.deleteMany({ userId: id });
+    await TransportTrip.updateMany({ transporterUserId: id, status: { $in: ["open", "full"] } }, { $set: { status: "cancelled", repeatWeekly: false } });
     await deleteReviewsOfUser(id, "transporter");
     await portfolio.deleteUserItems(id);
     await TransporterSaved.deleteMany({ $or: [{ userId: id }, ...(profile ? [{ transporterId: profile._id }] : [])] });

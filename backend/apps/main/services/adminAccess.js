@@ -40,6 +40,9 @@ export const ADMIN_SECTIONS = [
     // Transporter
     { id: "transporterStatistics", group: "transporter" },
     { id: "transporterModeration", group: "transporter" },
+    // Delivery man
+    { id: "courierStatistics", group: "deliveryMan" },
+    { id: "courierModeration", group: "deliveryMan" },
 ];
 
 export const ROLES = ["client", "member", "admin"];

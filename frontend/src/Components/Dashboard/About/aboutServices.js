@@ -47,6 +47,10 @@ import {
     SettingsOutlined,
     TravelExplore,
     TwoWheelerOutlined,
+    SwapHorizOutlined,
+    ConfirmationNumberOutlined,
+    AddRoadOutlined,
+    TravelExploreOutlined,
 } from "@mui/icons-material";
 import { DeliveryRiderSvgIcon } from "../../ui/icons/DeliveryRiderIcon";
 
@@ -167,15 +171,36 @@ export const ABOUT_SERVICES = [
             { key: "request", path: "/transporter/request", labelKey: "transporterApp.nav.request", label: "Post a request", Icon: PostAddOutlined },
             { key: "myRequests", path: "/transporter/my-requests", labelKey: "transporterApp.nav.myRequests", label: "My transport requests", Icon: AssignmentOutlined },
             { key: "saved", path: "/transporter/saved", labelKey: "transporterApp.nav.saved", label: "Saved transporters", Icon: BookmarkBorderOutlined },
+            { key: "trips", path: "/transporter/trips", labelKey: "transporterApp.nav.trips", label: "Return trips", Icon: SwapHorizOutlined },
+            { key: "bookings", path: "/transporter/bookings", labelKey: "transporterApp.nav.bookings", label: "My bookings", Icon: ConfirmationNumberOutlined },
             { key: "board", path: "/transporter/board", labelKey: "transporterApp.nav.board", label: "Requests for me", Icon: CampaignOutlined },
             { key: "jobs", path: "/transporter/jobs", labelKey: "transporterApp.nav.jobs", label: "My jobs", Icon: WorkHistoryOutlined },
+            { key: "myTrips", path: "/transporter/my-trips", labelKey: "transporterApp.nav.myTrips", label: "My return trips", Icon: AddRoadOutlined },
             { key: "me", path: "/transporter/me", labelKey: "transporterApp.nav.me", label: "My transporter profile", Icon: PersonOutlined },
             { key: "reviews", path: "/transporter/reviews", labelKey: "transporterApp.nav.reviews", label: "Reviews", Icon: ReviewsOutlined },
         ],
         menu: { profile: "/transporter/me", publication: "/transporter/my-requests", saved: "/transporter/saved", ...SHARED_MENU },
     },
     // Not available yet: a short description and the link to its presentation page.
-    { id: "delivery-man", status: "soon", Icon: DeliveryRiderSvgIcon, color: "#DB2777", home: "/delivery-man/description" },
+    {
+        id: "delivery-man",
+        status: "live",
+        Icon: DeliveryRiderSvgIcon,
+        color: "#DB2777",
+        home: "/delivery-man",
+        entries: [
+            { key: "couriers", path: "/delivery-man", labelKey: "deliveryApp.nav.couriers", label: "Delivery men", Icon: DeliveryRiderSvgIcon },
+            { key: "map", path: "/delivery-man/map", labelKey: "deliveryApp.nav.map", label: "Map", Icon: TravelExploreOutlined },
+            { key: "request", path: "/delivery-man/request", labelKey: "deliveryApp.nav.request", label: "Post a delivery", Icon: PostAddOutlined },
+            { key: "myRequests", path: "/delivery-man/my-requests", labelKey: "deliveryApp.nav.myRequests", label: "My deliveries", Icon: AssignmentOutlined },
+            { key: "saved", path: "/delivery-man/saved", labelKey: "deliveryApp.nav.saved", label: "My delivery men", Icon: BookmarkBorderOutlined },
+            { key: "board", path: "/delivery-man/board", labelKey: "deliveryApp.nav.board", label: "Requests for me", Icon: CampaignOutlined },
+            { key: "jobs", path: "/delivery-man/jobs", labelKey: "deliveryApp.nav.jobs", label: "My jobs", Icon: WorkHistoryOutlined },
+            { key: "me", path: "/delivery-man/me", labelKey: "deliveryApp.nav.me", label: "My delivery man profile", Icon: PersonOutlined },
+            { key: "reviews", path: "/delivery-man/reviews", labelKey: "deliveryApp.nav.reviews", label: "Reviews", Icon: ReviewsOutlined },
+        ],
+        menu: { profile: "/delivery-man/me", publication: "/delivery-man/my-requests", saved: "/delivery-man/saved", ...SHARED_MENU },
+    },
     { id: "services-companies", status: "soon", Icon: BusinessCenterOutlined, color: "#7C3AED", home: "/services-companies/description" },
 ];
 

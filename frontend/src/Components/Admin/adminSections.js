@@ -91,7 +91,17 @@ export const ADMIN_GROUPS = [
         ],
     },
     // Other services: no admin pages yet.
-    { id: "deliveryMan", labelKey: "adminPanel.groups.deliveryMan", label: "Delivery Man", icon: "deliveryMan", items: [] },
+    {
+        id: "deliveryMan",
+        labelKey: "adminPanel.groups.deliveryMan",
+        label: "Delivery Man",
+        icon: "deliveryMan",
+        items: [
+            { section: "courierStatistics", path: "/admin/delivery-man/statistics", labelKey: "sidebar.statistics", label: "Statistics", icon: "statistics" },
+            { section: "courierModeration", path: "/admin/delivery-man/moderation", labelKey: "deliveryAdmin.navItem", label: "Delivery men & requests", icon: "moderation" },
+            { section: "courierModeration", path: "/admin/delivery-man/portfolio", labelKey: "portfolioReview.navItem", label: "Portfolio Reviews", icon: "portfolio" },
+        ],
+    },
     { id: "servicesCompanies", labelKey: "adminPanel.groups.servicesCompanies", label: "Services & Companies", icon: "servicesCompanies", items: [] },
 ];
 

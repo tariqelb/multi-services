@@ -20,6 +20,8 @@ import TransporterProfile from "../models/TransporterProfile.js";
 import TransporterSaved from "../models/TransporterSaved.js";
 import TransportOffer from "../models/TransportOffer.js";
 import TransportRequest from "../models/TransportRequest.js";
+import TransportTrip from "../models/TransportTrip.js";
+import TripBooking from "../models/TripBooking.js";
 import User from "../../main/models/User.js";
 import { createImageUpload } from "../../main/middleware/imageUpload.js";
 import { OWNER_CONTACT_FIELDS, contactFromOwner } from "../../main/utils/ownerContact.js";
@@ -37,6 +39,10 @@ import {
     SERVICE_AREAS,
     TRANSPORT_EXTRAS,
     TRANSPORT_SERVICES,
+    TRIP_LIMITS,
+    TRIP_PICKUP,
+    TRIP_PRICE_MODES,
+    TRIP_SPACE,
     VEHICLE_FEATURES,
     VEHICLE_TYPES,
 } from "../utils/transportOptions.js";
@@ -132,6 +138,7 @@ export const getTransportOptions = (req, res) =>
             loadSizes: LOAD_SIZES,
             cancelReasons: CANCEL_REASONS,
             limits: LIMITS,
+            trips: { priceModes: TRIP_PRICE_MODES, space: TRIP_SPACE, pickup: TRIP_PICKUP, limits: TRIP_LIMITS },
         },
     });
 
@@ -277,6 +284,9 @@ export async function removeTransporterProfile(profile) {
     await TransporterProfile.deleteOne({ _id: profile._id });
     await TransporterSaved.deleteMany({ transporterId: profile._id });
     await TransportOffer.updateMany({ transporterId: profile._id, status: "pending" }, { $set: { status: "withdrawn" } });
+    // His return trips stop; bookings waiting are refused (accepted ones keep their job).
+    await TransportTrip.updateMany({ transporterId: profile._id, status: { $in: ["open", "full"] } }, { $set: { status: "cancelled", repeatWeekly: false } });
+    await TripBooking.updateMany({ transporterId: profile._id, status: "pending" }, { $set: { status: "refused", answer: "Trip cancelled", answeredAt: new Date() } });
     if (profile.images?.length) vehicleImages.deleteImages(profile.images).catch(() => {});
 }
 
@@ -297,6 +307,12 @@ export const getMySummary = async (req, res) => {
     try {
         const userId = req.user.userId;
         const profile = await TransporterProfile.findOne({ userId }).select("_id views").lean();
+        const now = new Date();
+        const [trips, receivedBookings, myBookings] = await Promise.all([
+            profile ? TransportTrip.countDocuments({ transporterUserId: userId, status: { $in: ["open", "full"] }, departureAt: { $gt: new Date(now.getTime() - TRIP_LIMITS.maxFlexibleDays * 86400000) } }) : 0,
+            profile ? TripBooking.countDocuments({ transporterUserId: userId, status: "pending" }) : 0,
+            TripBooking.countDocuments({ clientId: userId, status: { $in: ["pending", "accepted"] } }),
+        ]);
         const [requests, openRequests, saved, jobs, activeJobs, offers, rating] = await Promise.all([
             TransportRequest.countDocuments({ clientId: userId }),
             TransportRequest.countDocuments({ clientId: userId, status: "open" }),
@@ -308,7 +324,7 @@ export const getMySummary = async (req, res) => {
         ]);
         return res.status(200).json({
             success: true,
-            counts: { requests, openRequests, saved, jobs, activeJobs, pendingOffers: offers, views: profile?.views || 0 },
+            counts: { requests, openRequests, saved, jobs, activeJobs, pendingOffers: offers, views: profile?.views || 0, trips, receivedBookings, myBookings },
             rating,
             hasProfile: Boolean(profile),
         });

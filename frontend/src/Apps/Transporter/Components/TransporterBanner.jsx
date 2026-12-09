@@ -1,6 +1,6 @@
 // src/Apps/Transporter/Components/TransporterBanner.jsx
 // Banner of the Transporter pages: same design as the other services, with
-// the two main actions (post a request, publish my vehicle).
+// the main actions (post a request, publish my vehicle, return trips).
 
 import { Box, Button, Chip, Stack, Typography } from "@mui/material";
 import { useNavigate } from "react-router-dom";
@@ -8,6 +8,7 @@ import { useTranslation } from "react-i18next";
 import LocalShippingOutlinedIcon from "@mui/icons-material/LocalShippingOutlined";
 import PostAddRoundedIcon from "@mui/icons-material/PostAddRounded";
 import AddBusinessRoundedIcon from "@mui/icons-material/AddBusinessRounded";
+import SwapHorizRoundedIcon from "@mui/icons-material/SwapHorizRounded";
 
 export default function TransporterBanner() {
     const { t } = useTranslation();
@@ -55,6 +56,15 @@ export default function TransporterBanner() {
                         sx={{ color: "#fff", borderColor: "rgba(255,255,255,0.6)", fontWeight: 700, "&:hover": { borderColor: "#fff", bgcolor: "rgba(255,255,255,0.08)" } }}
                     >
                         {t("transporterApp.banner.publish", "I have a vehicle: publish my profile")}
+                    </Button>
+                    <Button
+                        variant="outlined"
+                        size="large"
+                        startIcon={<SwapHorizRoundedIcon />}
+                        onClick={() => navigate("/transporter/trips")}
+                        sx={{ color: "#FDE68A", borderColor: "rgba(253,230,138,0.7)", fontWeight: 700, "&:hover": { borderColor: "#FDE68A", bgcolor: "rgba(253,230,138,0.08)" } }}
+                    >
+                        {t("transporterApp.banner.trips", "Return trips: trucks with free space")}
                     </Button>
                 </Stack>
             </Box>

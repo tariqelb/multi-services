@@ -41,6 +41,7 @@ import ScaleRoundedIcon from "@mui/icons-material/ScaleRounded";
 import GroupsRoundedIcon from "@mui/icons-material/GroupsRounded";
 import EventRoundedIcon from "@mui/icons-material/EventRounded";
 
+import SwapHorizRoundedIcon from "@mui/icons-material/SwapHorizRounded";
 import axiosInstance from "../../../api/axiosInstance";
 import { pagePaddingSx } from "../../../Components/ui/PageContainer";
 import PlacesMap from "../../../Components/Places/PlacesMap";
@@ -53,6 +54,7 @@ import CancelDialog from "../Components/CancelDialog";
 import TransportChat, { TransportChatDialog } from "../Components/TransportChat";
 import useTransportThreads from "../Components/useTransportThreads";
 import useTransporterLive from "../useTransporterLive";
+import MatchingTrips from "../Trips/MatchingTrips";
 import { CANCEL_REASONS, JOB_NEXT, JOB_STEPS, formatDateTime, fullName, kg, langOf, money, nextLabel, requestStatusLabel, stepLabel, toneOf, vehicleLabel } from "../transporterFormat";
 
 const localInput = (date) => {
@@ -319,6 +321,11 @@ export default function TransportRequestPage() {
                             </Typography>
                         )}
                         <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: "wrap", mt: 2 }}>
+                            {request.tripId && (
+                                <Button variant="outlined" startIcon={<SwapHorizRoundedIcon />} onClick={() => navigate(`/transporter/trips/${request.tripId}`)}>
+                                    {t("transporterApp.trips.fromTrip", "Booked on a return trip: see the trip")}
+                                </Button>
+                            )}
                             {canCancel && <Button color="error" variant="outlined" disabled={busy} onClick={() => setCancelOpen(true)}>{t("transporterApp.details.cancel", "Cancel the transport")}</Button>}
                             {role === "client" && ["expired", "cancelled"].includes(request.status) && (
                                 <Button variant="contained" startIcon={<ReplayRoundedIcon />} disabled={busy} onClick={() => act(async () => {
@@ -330,6 +337,9 @@ export default function TransportRequestPage() {
                             )}
                         </Stack>
                     </Paper>
+                    {role === "client" && request.status === "open" && request.kind === "intercity" && (
+                        <MatchingTrips from={request.pickup?.city} to={request.destination?.city} date={request.when === "scheduled" ? request.scheduledAt : null} />
+                    )}
                     {hasMap && (
                         <Paper variant="outlined" sx={{ borderRadius: "16px", overflow: "hidden" }}>
                             <PlacesMap

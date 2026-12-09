@@ -5,7 +5,11 @@ const feedbackSchema = new mongoose.Schema(
         userId: {
             type: mongoose.Schema.Types.ObjectId,
             ref: "User",
-            required: true,
+            // Messages from the public Contact page have no account.
+            required: function requiredUser() {
+                return this.type !== "contact";
+            },
+            default: null,
             index: true,
         },
 
@@ -18,8 +22,31 @@ const feedbackSchema = new mongoose.Schema(
 
         type: {
             type: String,
-            enum: ["feedback", "bug", "user_report", "other"],
+            enum: ["feedback", "bug", "user_report", "other", "contact"],
             required: true,
+        },
+
+        // Public Contact page only (visitors without an account).
+        name: {
+            type: String,
+            trim: true,
+            maxlength: 80,
+            default: null,
+        },
+
+        phone: {
+            type: String,
+            trim: true,
+            maxlength: 20,
+            default: null,
+        },
+
+        // Contact page: "about" | "partnership" | "problem" | "other".
+        topic: {
+            type: String,
+            trim: true,
+            maxlength: 20,
+            default: null,
         },
 
         subject: {

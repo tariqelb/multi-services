@@ -105,11 +105,29 @@ export const TRANSPORTER_NAV = [
     { path: "/transporter/request", exact: true, labelKey: "transporterApp.nav.request", label: "Post a request", icon: "postRequest" },
     { path: "/transporter/my-requests", match: /^\/transporter\/(my-requests|requests\/[^/]+)$/, labelKey: "transporterApp.nav.myRequests", label: "My transport requests", icon: "myRequests" },
     { path: "/transporter/saved", exact: true, labelKey: "transporterApp.nav.saved", label: "Saved transporters", icon: "saved" },
+    { path: "/transporter/trips", match: /^\/transporter\/trips(\/(?!new$)[^/]+)?$/, labelKey: "transporterApp.nav.trips", label: "Return trips", icon: "returnTrips" },
+    { path: "/transporter/bookings", exact: true, labelKey: "transporterApp.nav.bookings", label: "My bookings", icon: "bookings" },
     // Transporter
     { path: "/transporter/board", exact: true, labelKey: "transporterApp.nav.board", label: "Requests for me", icon: "requestBoard" },
     { path: "/transporter/jobs", exact: true, labelKey: "transporterApp.nav.jobs", label: "My jobs", icon: "jobs" },
+    { path: "/transporter/my-trips", match: /^\/transporter\/(my-trips|trips\/new|trips\/[^/]+\/edit)$/, labelKey: "transporterApp.nav.myTrips", label: "My return trips", icon: "postTrip" },
     { path: "/transporter/me", match: /^\/transporter\/(me|publish)$/, labelKey: "transporterApp.nav.me", label: "My transporter profile", icon: "transporterProfile" },
     { path: "/transporter/reviews", exact: true, labelKey: "transporterApp.nav.reviews", label: "Reviews", icon: "reviews" },
+];
+
+// Delivery man: find one (list, map), post a delivery; then the delivery man's pages.
+export const DELIVERY_NAV = [
+    // Find
+    { path: "/delivery-man", exact: true, labelKey: "deliveryApp.nav.couriers", label: "Delivery men", icon: "deliveryMan" },
+    { path: "/delivery-man/map", exact: true, labelKey: "deliveryApp.nav.map", label: "Map", icon: "map" },
+    { path: "/delivery-man/request", exact: true, labelKey: "deliveryApp.nav.request", label: "Post a delivery", icon: "postRequest" },
+    { path: "/delivery-man/my-requests", match: /^\/delivery-man\/(my-requests|requests\/[^/]+)$/, labelKey: "deliveryApp.nav.myRequests", label: "My deliveries", icon: "myRequests" },
+    { path: "/delivery-man/saved", exact: true, labelKey: "deliveryApp.nav.saved", label: "My delivery men", icon: "saved" },
+    // Delivery man
+    { path: "/delivery-man/board", exact: true, labelKey: "deliveryApp.nav.board", label: "Requests for me", icon: "requestBoard" },
+    { path: "/delivery-man/jobs", exact: true, labelKey: "deliveryApp.nav.jobs", label: "My jobs", icon: "jobs" },
+    { path: "/delivery-man/me", match: /^\/delivery-man\/(me|publish)$/, labelKey: "deliveryApp.nav.me", label: "My delivery man profile", icon: "courierProfile" },
+    { path: "/delivery-man/reviews", exact: true, labelKey: "deliveryApp.nav.reviews", label: "Reviews", icon: "reviews" },
 ];
 
 export const SERVICE_NAVIGATION = [
@@ -159,6 +177,22 @@ export const SERVICE_NAVIGATION = [
             profile: "/transporter/me",
             publication: "/transporter/my-requests",
             saved: "/transporter/saved",
+            alert: null,
+        },
+    },
+    {
+        id: "delivery-man",
+        prefixes: ["/delivery-man"],
+        titleKey: "deliveryApp.topbar.title",
+        title: "Delivery man",
+        icon: "deliveryMan",
+        home: "/delivery-man",
+        nav: DELIVERY_NAV,
+        descriptionPath: "",
+        menu: {
+            profile: "/delivery-man/me",
+            publication: "/delivery-man/my-requests",
+            saved: "/delivery-man/saved",
             alert: null,
         },
     },

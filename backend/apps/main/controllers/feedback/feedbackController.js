@@ -6,6 +6,84 @@ import path from "node:path";
 import { randomUUID } from "node:crypto";
 const ALLOWED_TYPES = ["feedback", "bug", "user_report", "other"];
 const ALLOWED_PRIORITIES = ["low", "medium", "high"];
+// The admin list can also show the messages of the public Contact page.
+const ADMIN_TYPES = [...ALLOWED_TYPES, "contact"];
+const CONTACT_TOPICS = ["about", "partnership", "problem", "other"];
+const EMAIL_PATTERN = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,24}$/;
+const PHONE_PATTERN = /^\+?[0-9 ().-]{6,20}$/;
+// Below this time the form was filled by a robot (ms).
+const CONTACT_MIN_FILL_MS = 3000;
+
+const cleanText = (value, max) =>
+    typeof value === "string" ? value.replace(/\s+\n/g, "\n").trim().slice(0, max) : "";
+
+// POST /api/feedback/contact — public Contact page (no account needed).
+// Saved as a Feedback of type "contact", shown in the admin Feedback page.
+// Robots: a hidden "website" field and a minimum filling time; both answer
+// 201 like a real message so they learn nothing.
+export const createContactMessage = async (req, res) => {
+    try {
+        const body = req.body || {};
+        const fakeOk = () =>
+            res.status(201).json({ success: true, message: "Your message has been sent." });
+
+        if (typeof body.website === "string" && body.website.trim()) return fakeOk();
+
+        const startedAt = Number(body.startedAt);
+        if (Number.isFinite(startedAt) && Date.now() - startedAt < CONTACT_MIN_FILL_MS) return fakeOk();
+
+        const name = cleanText(body.name, 80);
+        const email = cleanText(body.email, 254).toLowerCase();
+        const phone = cleanText(body.phone, 20);
+        const topic = CONTACT_TOPICS.includes(body.topic) ? body.topic : "other";
+        const subject = cleanText(body.subject, 150);
+        const message = cleanText(body.message, 3000);
+
+        const errors = {};
+        if (name.length < 2) errors.name = "NAME_REQUIRED";
+        if (!EMAIL_PATTERN.test(email)) errors.email = "EMAIL_INVALID";
+        if (phone && !PHONE_PATTERN.test(phone)) errors.phone = "PHONE_INVALID";
+        if (subject.length < 3) errors.subject = "SUBJECT_REQUIRED";
+        if (message.length < 10) errors.message = "MESSAGE_TOO_SHORT";
+
+        if (Object.keys(errors).length) {
+            return res.status(400).json({
+                success: false,
+                code: "INVALID_CONTACT",
+                errors,
+                message: "Please check the highlighted fields.",
+            });
+        }
+
+        // A logged-in visitor is linked to his account (optional).
+        const userId =
+            req.user?.userId && mongoose.isValidObjectId(req.user.userId)
+                ? req.user.userId
+                : null;
+
+        await Feedback.create({
+            userId,
+            email,
+            name,
+            phone: phone || null,
+            topic,
+            type: "contact",
+            subject,
+            description: message,
+            priority: topic === "problem" ? "high" : "medium",
+            pageUrl: "/contact",
+        });
+
+        return res.status(201).json({ success: true, message: "Your message has been sent." });
+    } catch (error) {
+        console.error("Contact message error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Failed to send your message. Please try again.",
+        });
+    }
+};
 
 // POST /api/property/feedback
 
@@ -261,7 +339,7 @@ export const getAdminFeedback = async (req, res) => {
             });
         }
 
-        if (type && !ALLOWED_TYPES.includes(type)) {
+        if (type && !ADMIN_TYPES.includes(type)) {
             return res.status(400).json({
                 success: false,
                 message: "Invalid feedback type.",

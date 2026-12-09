@@ -53,3 +53,33 @@ export const LIMITS = {
     maxMessagesPerThread: 200,
     chatOpenHours: 48, // after the delivery
 };
+
+/* --------------------------------------------------
+   Return trips (empty truck on the way back)
+   A transporter posts "Casablanca -> Agadir on the 15th, half the truck
+   free"; clients book a part of it or contact him.
+-------------------------------------------------- */
+
+// open: bookable; full: no space left; done: the date passed; cancelled: by the transporter; hidden: by an admin.
+export const TRIP_STATUSES = ["open", "full", "done", "cancelled", "hidden"];
+// How the price is counted: for the whole free space, per kg, per item, or to agree with him.
+export const TRIP_PRICE_MODES = ["trip", "kg", "item", "agree"];
+// Free space when the capacity in kg is not known.
+export const TRIP_SPACE = ["quarter", "half", "threeQuarters", "full"];
+// Where the things are handed: at his place (depot), door to door, or both.
+export const TRIP_PICKUP = ["depot", "door", "both"];
+// A booking: waiting for the transporter -> accepted (becomes a job) or refused.
+export const BOOKING_STATUSES = ["pending", "accepted", "refused", "cancelled", "expired"];
+
+export const TRIP_LIMITS = {
+    maxStops: 5,
+    maxFlexibleDays: 3,
+    maxDaysAhead: 60,
+    maxOpenTrips: 10, // open trips of one transporter at a time
+    maxPendingBookings: 5, // pending bookings of one client at a time
+    lastCallHours: 48, // the "last call" price shows this long before the date
+    doneAfterHours: 24, // a trip turns "done" one day after its date (+ flexible days)
+    maxAlerts: 10, // route alerts of one client
+    maxAlertRecipients: 300,
+    matchRequestsDays: 2, // open requests within ± days of the trip are told
+};

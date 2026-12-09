@@ -2,7 +2,8 @@
 //
 // /transporter/:id — a transporter's page: vehicle (photos, capacity, what it
 // has), what he moves, where he works, starting price, ratings. Actions: ask
-// him (a request sent to him only), call / WhatsApp, save for later.
+// him (a request sent to him only), call / WhatsApp, save for later; his
+// return trips with free space.
 
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
@@ -27,6 +28,7 @@ import ContactButtons from "../Components/ContactButtons";
 import ProfileReviews from "../../../Components/Reviews/ProfileReviews";
 import UserPortfolio from "../../../Components/Profile/Portfolio/UserPortfolio";
 import SaveTransporterButton from "../Components/SaveTransporterButton";
+import TransporterTripsSection from "../Trips/TransporterTripsSection";
 import { areaLabel, cityName, extraLabel, featureLabel, fullName, kg, langOf, money, serviceLabel, unitLabel, vehicleLabel } from "../transporterFormat";
 
 function Section({ title, icon, children }) {
@@ -134,6 +136,7 @@ export default function TransporterDetailsPage() {
                         </Section>
                     )}
 
+                    <TransporterTripsSection transporterId={transporter.id} isOwner={transporter.isOwner} />
                     <UserPortfolio api="/transporter/portfolio" userId={transporter.userId} title={t("transporterApp.details.portfolio", "Portfolio")} />
                     <Section title={t("transporterApp.details.reviews", "Ratings of clients")} icon={<StarRoundedIcon sx={{ color: "#F59E0B" }} />}>
                         <ProfileReviews service="transporter" userId={transporter.userId} name={fullName(transporter)} readOnly={transporter.isOwner} />

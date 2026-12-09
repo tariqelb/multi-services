@@ -22,8 +22,8 @@ import ReviewCard from "../Reviews/ReviewCard";
 import { personName } from "../Reviews/reviewServices";
 import { useAdminAccess } from "./adminSections";
 
-const SERVICES = ["property", "vehicles", "workers", "driver", "transporter"];
-const SERVICE_NAMES = { property: "Property", vehicles: "Vehicles", workers: "Daily worker", driver: "Taxi driver", transporter: "Transporter" };
+const SERVICES = ["property", "vehicles", "workers", "driver", "transporter", "courier"];
+const SERVICE_NAMES = { property: "Property", vehicles: "Vehicles", workers: "Daily worker", driver: "Taxi driver", transporter: "Transporter", courier: "Delivery man" };
 
 export default function ReviewsModerationPage() {
     const { t } = useTranslation();

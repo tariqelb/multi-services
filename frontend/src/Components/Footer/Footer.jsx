@@ -25,6 +25,7 @@ import logo from "../../assets/iconlogo.png";
 import { DeliveryRiderSvgIcon } from "../ui/icons/DeliveryRiderIcon";
 import { socialLinks } from "./socialLinks";
 import { getInfoContent } from "../Info/infoContent";
+import { getDiscoverContent } from "../Info/discoverContent";
 
 // The services of the platform, in the order of the dashboard. "soon": not
 // open yet, the link opens its presentation page.
@@ -34,7 +35,7 @@ const services = [
     { label: "dailyWorker", icon: <EngineeringRounded />, path: "/daily-worker" },
     { label: "taxiDriver", icon: <LocalTaxiRounded />, path: "/driver" },
     { label: "transporter", icon: <LocalShippingRounded />, path: "/transporter" },
-    { label: "deliveryMan", icon: <DeliveryRiderSvgIcon />, path: "/delivery-man/description", soon: true },
+    { label: "deliveryMan", icon: <DeliveryRiderSvgIcon />, path: "/delivery-man" },
     { label: "servicesCompanies", icon: <BusinessCenterRounded />, path: "/services-companies/description", soon: true },
 ];
 
@@ -86,6 +87,7 @@ function FooterLink({ to, children }) {
 export default function Footer() {
     const { t, i18n } = useTranslation();
     const info = getInfoContent(i18n.resolvedLanguage || i18n.language);
+    const discover = getDiscoverContent(i18n.resolvedLanguage || i18n.language);
 
     return (
         <Box
@@ -379,6 +381,7 @@ export default function Footer() {
                         sx={{ flexWrap: "wrap", columnGap: 2, rowGap: 0.5 }}
                     >
                         {[
+                            ["/services", discover.nav.services],
                             ["/about", info.nav.about],
                             ["/contact", info.nav.contact],
                             ["/privacy", info.nav.privacy],

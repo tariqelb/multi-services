@@ -48,6 +48,8 @@ import {
     ReceiptLongOutlined,
     ForkRightOutlined,
     AddRoadOutlined,
+    SwapHorizOutlined,
+    ConfirmationNumberOutlined,
 } from "@mui/icons-material";
 
 // Icons for the service items (items[].icon).
@@ -102,6 +104,10 @@ const ITEM_ICONS = {
     transporter: LocalShippingOutlined,
     jobs: WorkHistoryOutlined,
     transporterProfile: ManageAccountsOutlined,
+    returnTrips: SwapHorizOutlined,
+    deliveryMan: DeliveryRiderSvgIcon,
+    courierProfile: ManageAccountsOutlined,
+    bookings: ConfirmationNumberOutlined,
 };
 
 import { useLocation, useNavigate } from "react-router-dom";

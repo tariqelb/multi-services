@@ -16,7 +16,11 @@ import FeedbackOutlinedIcon from "@mui/icons-material/FeedbackOutlined";
 import LocationOnOutlinedIcon from "@mui/icons-material/LocationOnOutlined";
 import CheckCircleOutlineRoundedIcon from "@mui/icons-material/CheckCircleOutlineRounded";
 
+import ExploreRoundedIcon from "@mui/icons-material/ExploreRounded";
+
 import { CONTACT_EMAIL, LAST_UPDATED, getInfoContent } from "./infoContent";
+import { getDiscoverContent } from "./discoverContent";
+import ContactForm from "./ContactForm";
 import { socialLinks } from "../Footer/socialLinks";
 
 function useInfo() {
@@ -112,7 +116,7 @@ function Sections({ sections }) {
     );
 }
 
-function DocumentPage({ icon, page, info, language, withDate }) {
+function DocumentPage({ icon, page, info, language, withDate, children }) {
     usePageTitle(page.title);
 
     const updated = withDate
@@ -128,14 +132,59 @@ function DocumentPage({ icon, page, info, language, withDate }) {
                         <Sections sections={page.sections} />
                     </CardContent>
                 </Card>
+                {children}
             </Container>
         </>
     );
 }
 
+// End of the About page: towards the Services tour and the Contact page.
+function AboutCallToAction({ language }) {
+    const cta = getDiscoverContent(language).aboutCta;
+
+    return (
+        <Box
+            sx={(theme) => ({
+                mt: 3,
+                p: { xs: 3, md: 4 },
+                borderRadius: "16px",
+                color: "#fff",
+                background: `linear-gradient(135deg, #0B2E5C, ${theme.palette.primary.main})`,
+            })}
+        >
+            <Typography variant="h6" component="h2" sx={{ fontWeight: 800 }}>{cta.title}</Typography>
+            <Typography sx={{ mt: 0.75, color: "rgba(255,255,255,0.85)" }}>{cta.text}</Typography>
+            <Stack direction={{ xs: "column", sm: "row" }} spacing={1.25} sx={{ mt: 2.5 }}>
+                <Button
+                    component={RouterLink}
+                    to="/services"
+                    variant="contained"
+                    startIcon={<ExploreRoundedIcon />}
+                    sx={{ bgcolor: "#fff", color: "#0B2E5C", fontWeight: 800, "&:hover": { bgcolor: "#E0E7FF" } }}
+                >
+                    {cta.services}
+                </Button>
+                <Button
+                    component={RouterLink}
+                    to="/contact"
+                    variant="outlined"
+                    startIcon={<MailOutlineRoundedIcon />}
+                    sx={{ color: "#fff", borderColor: "rgba(255,255,255,0.5)", fontWeight: 700, "&:hover": { borderColor: "#fff", bgcolor: "rgba(255,255,255,0.08)" } }}
+                >
+                    {cta.contact}
+                </Button>
+            </Stack>
+        </Box>
+    );
+}
+
 export function AboutPage() {
     const { info, language } = useInfo();
-    return <DocumentPage icon={<InfoOutlinedIcon />} page={info.about} info={info} language={language} />;
+    return (
+        <DocumentPage icon={<InfoOutlinedIcon />} page={info.about} info={info} language={language}>
+            <AboutCallToAction language={language} />
+        </DocumentPage>
+    );
 }
 
 export function PrivacyPage() {
@@ -173,6 +222,10 @@ export function ContactPage() {
             <Hero icon={<MailOutlineRoundedIcon />} title={contact.title} subtitle={contact.subtitle} />
 
             <Container maxWidth="md" sx={{ py: { xs: 3, md: 5 } }}>
+                <Box sx={{ mb: 2 }}>
+                    <ContactForm />
+                </Box>
+
                 <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(2, minmax(0, 1fr))" }, gap: 2 }}>
                     <ContactCard icon={<MailOutlineRoundedIcon />} title={contact.emailLabel}>
                         <Typography

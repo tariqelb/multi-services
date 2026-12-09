@@ -13,7 +13,8 @@
 //   /requests/...                              requests, offers, jobs (see controllers/transportRequestController.js)
 //   GET/POST /requests/:id/chat                client <-> transporter messages
 //   GET    /jobs                               my jobs as a transporter
-//   /admin/...                                 statistics, transporters, requests (admin)
+//   /trips/...                                 return trips: free space between cities, bookings, route alerts (controllers/tripController.js)
+//   /admin/...                                 statistics, transporters, requests, trips (admin)
 
 import { Router } from "express";
 
@@ -61,6 +62,28 @@ import {
     listAdminTransporters,
     setAdminTransporterStatus,
 } from "../controllers/admin/transporterAdminController.js";
+
+import {
+    acceptBooking,
+    bookTrip,
+    cancelBooking,
+    countTripContact,
+    createTrip,
+    createTripAlert,
+    deleteTripAlert,
+    getTrip,
+    listMyBookings,
+    listMyTrips,
+    listTransporterTrips,
+    listTripAlerts,
+    listTrips,
+    refuseBooking,
+    repostTrip,
+    setTripAlert,
+    setTripStatus,
+    updateTrip,
+} from "../controllers/tripController.js";
+import { listAdminTrips, setAdminTripStatus } from "../controllers/admin/tripAdminController.js";
 
 import { portfolio, portfolioImages } from "../controllers/portfolio/portfolioController.js";
 const router = Router();
@@ -125,6 +148,28 @@ router.post("/requests/:id/review", authMiddleware, reviewJob);
 router.get("/requests/:id/chat", authMiddleware, getChat);
 router.post("/requests/:id/chat", authMiddleware, chatLimiter, sendMessage);
 
+// Return trips ("mine", "bookings", "alerts", "by" before ":id").
+const tripLimiter = createRateLimiter({ name: "transport-trips", windowMs: 10 * 60 * 1000, max: 10, key: (req) => req.user?.userId, message: "Too many trips posted. Please wait a few minutes." });
+const bookingLimiter = createRateLimiter({ name: "transport-bookings", windowMs: 10 * 60 * 1000, max: 10, key: (req) => req.user?.userId, message: "Too many bookings. Please wait a few minutes." });
+router.get("/trips", searchLimiter, optionalAuthMiddleware, listTrips);
+router.get("/trips/mine", authMiddleware, listMyTrips);
+router.get("/trips/bookings", authMiddleware, listMyBookings);
+router.get("/trips/alerts", authMiddleware, listTripAlerts);
+router.post("/trips/alerts", authMiddleware, createTripAlert);
+router.patch("/trips/alerts/:alertId", authMiddleware, setTripAlert);
+router.delete("/trips/alerts/:alertId", authMiddleware, deleteTripAlert);
+router.get("/trips/by/:transporterId", optionalAuthMiddleware, listTransporterTrips);
+router.post("/trips/bookings/:bookingId/accept", authMiddleware, acceptBooking);
+router.post("/trips/bookings/:bookingId/refuse", authMiddleware, refuseBooking);
+router.post("/trips/bookings/:bookingId/cancel", authMiddleware, cancelBooking);
+router.post("/trips", authMiddleware, tripLimiter, createTrip);
+router.get("/trips/:id", optionalAuthMiddleware, getTrip);
+router.put("/trips/:id", authMiddleware, updateTrip);
+router.post("/trips/:id/status", authMiddleware, setTripStatus);
+router.post("/trips/:id/repost", authMiddleware, tripLimiter, repostTrip);
+router.post("/trips/:id/contact", optionalAuthMiddleware, countTripContact);
+router.post("/trips/:id/book", authMiddleware, bookingLimiter, bookTrip);
+
 // Admin.
 const statistics = [authMiddleware, adminAccess("transporterStatistics")];
 const moderation = [authMiddleware, adminAccess("transporterModeration")];
@@ -133,6 +178,8 @@ router.get("/admin/transporters", ...moderation, listAdminTransporters);
 router.patch("/admin/transporters/:id", ...moderation, setAdminTransporterStatus);
 router.get("/admin/requests", ...moderation, listAdminRequests);
 router.post("/admin/requests/:id/cancel", ...moderation, cancelAdminRequest);
+router.get("/admin/trips", ...moderation, listAdminTrips);
+router.patch("/admin/trips/:id", ...moderation, setAdminTripStatus);
 
 // Portfolio: articles with photos and YouTube videos (same rules as the other services).
 const withPortfolioImages = (req, res, next) =>

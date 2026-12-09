@@ -21,6 +21,8 @@ import SocialLinksSettings from "./SocialLinksSettings";
 import AlertSettings from "../../Apps/Driver/Components/AlertSettings";
 // Transporters only: new transport request alerts (ring tone, WhatsApp).
 import TransporterAlertSettings from "../../Apps/Transporter/Components/TransporterAlertSettings";
+import TripAlertSettings from "../../Apps/Transporter/Trips/TripAlertSettings";
+import CourierAlertSettings from "../../Apps/Delivery/Components/CourierAlertSettings";
 
 const emptyProfile = {
     firstName: "",
@@ -697,6 +699,12 @@ export default function SettingsPage() {
                 <AlertSettings hideWithoutProfile defaultOpen sx={{ mb: 0 }} />
 
                 <TransporterAlertSettings />
+
+                {/* Return trips: tell me when a truck goes on my route */}
+                <TripAlertSettings />
+
+                {/* Delivery man: new delivery requests (only with a delivery man profile) */}
+                <CourierAlertSettings />
 
                 {/* What visitors see on my public profiles */}
                 <PublicVisibilitySettings />
