@@ -68,6 +68,7 @@ import MyReviewsPanel from "../../../Components/Reviews/MyReviewsPanel";
 import PortfolioSection from "../../../Components/Profile/Portfolio/PortfolioSection";
 import TransporterStats from "./TransporterStats";
 import { areaLabel, cityName, kg, langOf, vehicleLabel } from "../transporterFormat";
+import ShareButton from "../../../Components/Share/ShareButton";
 
 const TABS = ["jobs", "requests", "saved", "reviews", "portfolio"];
 
@@ -435,6 +436,7 @@ export default function MyTransporterPage() {
                                 <Button variant="outlined" startIcon={<OpenInNewRoundedIcon />} onClick={() => navigate(`/transporter/${profile.id}`)} sx={{ textTransform: "none", fontWeight: 700 }}>
                                     {t("transporterApp.me.seePublicPage", "See my public page")}
                                 </Button>
+                                <ShareButton type="transporter" id={profile.id} title={[profile.firstName, profile.lastName].filter(Boolean).join(" ")} label={t("share.myPage", "Share my page")} />
                             </>
                         ) : (
                             <Button variant="contained" startIcon={<AddRoundedIcon />} onClick={() => navigate("/transporter/publish")} sx={{ textTransform: "none", fontWeight: 700 }}>

@@ -11197,5 +11197,60 @@
             "hidden": "Hidden",
             "blocked": "Blocked"
         }
+    },
+    "share": {
+        "button": "Share",
+        "myPage": "Share my page",
+        "copy": "Copy link",
+        "copied": "Link copied",
+        "copyFailed": "Could not copy the link",
+        "unavailable": "No longer visible",
+        "types": {
+            "property": "Property",
+            "roommate": "Roommate",
+            "establishment": "Hotel / riad",
+            "vehicle": "Vehicle",
+            "part": "Spare part",
+            "worker": "Daily worker",
+            "material": "Material",
+            "driver": "Taxi driver",
+            "transporter": "Transporter",
+            "courier": "Delivery man",
+            "company": "Company",
+            "restaurant": "Restaurant"
+        },
+        "channels": {
+            "whatsapp": "WhatsApp",
+            "facebook": "Facebook",
+            "telegram": "Telegram",
+            "copy": "Copied link",
+            "native": "Phone share menu",
+            "other": "Other"
+        },
+        "stats": {
+            "title": "Sharing",
+            "subtitle": "Items shared with the Share button, and people who opened a shared link.",
+            "shares": "Shares",
+            "opens": "Visits from shared links",
+            "sharers": "People who shared",
+            "opensPerShare": "Visits per share",
+            "opensPerShareHint": "How many people open what is shared",
+            "trend": "Shares and visits from shared links",
+            "channels": "Shared with",
+            "types": "What is shared",
+            "top": "Most shared",
+            "sharesCount": "{{count}} shares",
+            "opensCount": "{{count}} visits"
+        },
+        "mine": {
+            "tab": "Sharing",
+            "stat": "Times shared",
+            "visitsNote": "{{count}} visits from the links",
+            "title": "My shared pages",
+            "empty": "None of your listings or pages has been shared yet.",
+            "shares": "shares",
+            "opens": "visits",
+            "hint": "Use the Share button on your listings and pages to send them on WhatsApp, Facebook or Telegram. Each person who opens the link is counted here."
+        }
     }
 }

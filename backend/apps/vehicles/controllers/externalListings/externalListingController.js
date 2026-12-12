@@ -20,6 +20,7 @@ import { isBotRequest } from "../../../main/utils/analytics.js";
 import { checkVehicleListing, REJECT_REASONS } from "../../services/externalListings/vehicleCheck.js";
 import { removeListings } from "../../services/externalListings/removedListings.js";
 import { recordEvent } from "../statsTrackingController.js";
+import { findMixedPage } from "../../../main/utils/mixedSources.js";
 
 const CATEGORIES = ["car", "moto", "part"];
 const LISTING_TYPES = ["sale", "rent"];
@@ -79,12 +80,15 @@ export async function getExternalListings(req, res) {
         const sort = SORTS[req.query.sort] || SORTS.newest;
 
         const [listings, total, sources, makes, cities] = await Promise.all([
-            VehicleExternalListing.find(filter)
-                .select("-description -contentHash -lastError")
-                .sort(sort)
-                .skip((page - 1) * limit)
-                .limit(limit)
-                .lean(),
+            // "Newest" (the default): websites mixed, not one after the other.
+            sort === SORTS.newest
+                ? findMixedPage(VehicleExternalListing, filter, { page, limit, select: "-description -contentHash -lastError" })
+                : VehicleExternalListing.find(filter)
+                      .select("-description -contentHash -lastError")
+                      .sort(sort)
+                      .skip((page - 1) * limit)
+                      .limit(limit)
+                      .lean(),
             VehicleExternalListing.countDocuments(filter),
             // Filter choices: every active listing (not only this page).
             VehicleExternalListing.aggregate([

@@ -24,6 +24,10 @@ import {
     Star,
     CircleUserRound,
     LifeBuoy,
+    LayoutDashboard,
+    Users,
+    Activity,
+    ShieldCheck,
 } from "lucide-react";
 
 import logo from "../../assets/iconlogo.png";
@@ -34,6 +38,20 @@ import {
     disconnectSocket,
 } from "../../Socket/Socket";
 import { MAIN_MENU, isMainServicePath, serviceForPath } from "./serviceNavigation";
+import { accessOf, isAdminPath } from "../Admin/adminSections";
+
+// Admin pages: the profile menu opens the admin panel's global pages (only
+// the ones the user can access), then the account pages.
+const ADMIN_MENU = [
+    { path: "/admin", labelKey: "adminPanel.title", label: "Admin panel", icon: LayoutDashboard },
+    { path: "/admin/users", section: "users", labelKey: "adminPanel.items.users", label: "Users", icon: Users },
+    { path: "/admin/visits", section: "visits", labelKey: "adminPanel.items.visits", label: "Visits", icon: Activity },
+    { path: "/admin/feedback", section: "feedback", labelKey: "sidebar.feedbackReviews", label: "Feedback Reviews", icon: MessageSquare },
+    { path: "/admin/reviews", section: "reviewsModeration", labelKey: "reviews.admin.navItem", label: "Reviews", icon: Star },
+    { path: "/admin/roles", section: "roles", labelKey: "adminPanel.items.roles", label: "Roles & access", icon: ShieldCheck },
+    { path: "/account", labelKey: "topbar.myAccount", label: "My account", icon: CircleUserRound },
+    { path: "/setting", labelKey: "topbar.settings", label: "Settings", icon: Settings },
+];
 
 export default function TopBar({ sidebarOpen, setSidebarOpen }) {
     const [profileOpen, setProfileOpen] = useState(false);
@@ -368,7 +386,10 @@ export default function TopBar({ sidebarOpen, setSidebarOpen }) {
 
     // Main service (Overview, About pages, Settings...): global entries, not
     // the pages of one service.
-    const menuItems = isMainServicePath(location.pathname)
+    const adminAccess = accessOf(user);
+    const menuItems = isAdminPath(location.pathname)
+        ? ADMIN_MENU.filter((item) => !item.section || adminAccess.can(item.section)).map((item) => ({ label: t(item.labelKey, item.label), path: item.path, icon: item.icon }))
+        : isMainServicePath(location.pathname)
         ? MAIN_MENU.map((item) => ({ label: t(item.labelKey, item.label), path: item.path, icon: MAIN_ICONS[item.icon] || UserRound }))
         : [
         { label: t("topbar.myProfile"), path: menu.profile, icon: UserRound },

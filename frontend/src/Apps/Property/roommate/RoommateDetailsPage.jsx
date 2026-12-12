@@ -95,6 +95,7 @@ export default function RoommateDetailsPage({
             <DetailsBackButton
                 onClick={() => goBack()}
                 label={t("roommates.details.back", { defaultValue: "Back" })}
+                share={listing ? { type: "roommate", id: listing._id || listing.id, title: listing.title } : undefined}
             />
 
             {loading && (

@@ -62,6 +62,7 @@ import MyTaxiList from "./MyTaxiLists";
 import FavoriteDriversList from "./FavoriteDriversList";
 import FavoriteBorderRoundedIcon from "@mui/icons-material/FavoriteBorderRounded";
 import { areaLabel, carText, cityName, langOf } from "../driverFormat";
+import ShareButton from "../../../Components/Share/ShareButton";
 
 const TABS = ["driven", "trips", "requests", "bookings", "favorites", "reviews", "portfolio"];
 
@@ -266,6 +267,7 @@ export default function MyDriverProfile() {
                                 <Button variant="outlined" startIcon={<OpenInNewRoundedIcon />} onClick={() => navigate(`/driver/${profile.id}`)} sx={{ textTransform: "none", fontWeight: 700 }}>
                                     {t("driverApp.me.publicPage", "See my public page")}
                                 </Button>
+                                <ShareButton type="driver" id={profile.id} title={[profile.firstName, profile.lastName].filter(Boolean).join(" ")} label={t("share.myPage", "Share my page")} />
                             </>
                         ) : (
                             <Button variant="contained" startIcon={<AddRoundedIcon />} onClick={() => navigate("/driver/publish")} sx={{ textTransform: "none", fontWeight: 700 }}>

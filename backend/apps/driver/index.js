@@ -8,10 +8,11 @@
 import router from "./routes/index.js";
 import { startRideJobs } from "./jobs/rideJobs.js";
 import { registerService } from "../main/services/serviceRegistry.js";
+import { driverShare } from "./services/shareAdapter.js";
 import { getUserDetailStats, getUserListStats, getUserReviews, onUserDeleted, userActivity, userListDefaults } from "./services/userHooks.js";
 import { driverReviewAdapter } from "./services/reviewAdapter.js";
 
-registerService("driver", { userListDefaults, userActivity, getUserListStats, getUserDetailStats, onUserDeleted, getUserReviews, reviews: driverReviewAdapter });
+registerService("driver", { userListDefaults, userActivity, getUserListStats, getUserDetailStats, onUserDeleted, getUserReviews, reviews: driverReviewAdapter, share: driverShare });
 
 export default {
     name: "driver",

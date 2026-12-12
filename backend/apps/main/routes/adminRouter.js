@@ -10,6 +10,7 @@ import authMiddleware from "../middleware/authMiddleware.js";
 import adminMiddleware from "../middleware/adminMiddleware.js";
 import adminAccess from "../middleware/adminAccessMiddleware.js";
 import { getRoles, updateUserRole } from "../controllers/admin/adminRolesController.js";
+import { getShareStatistics } from "../controllers/shareController.js";
 
 import {
     getAdminUsers,
@@ -28,5 +29,8 @@ router.patch("/users/:userId/status", authMiddleware, adminAccess("users"), upda
 // Roles: client, member (sections given by an admin), admin.
 router.get("/roles", authMiddleware, adminMiddleware, getRoles);
 router.patch("/users/:userId/role", authMiddleware, adminMiddleware, updateUserRole);
+
+// Sharing statistics (Visits page).
+router.get("/shares", authMiddleware, adminAccess("visits"), getShareStatistics);
 
 export default router;

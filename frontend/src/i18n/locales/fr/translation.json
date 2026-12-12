@@ -11203,5 +11203,60 @@
             "hidden": "Masqué",
             "blocked": "Bloqué"
         }
+    },
+    "share": {
+        "button": "Partager",
+        "myPage": "Partager ma page",
+        "copy": "Copier le lien",
+        "copied": "Lien copié",
+        "copyFailed": "Impossible de copier le lien",
+        "unavailable": "Plus visible",
+        "types": {
+            "property": "Bien immobilier",
+            "roommate": "Colocation",
+            "establishment": "Hôtel / riad",
+            "vehicle": "Véhicule",
+            "part": "Pièce détachée",
+            "worker": "Travailleur journalier",
+            "material": "Matériel",
+            "driver": "Chauffeur de taxi",
+            "transporter": "Transporteur",
+            "courier": "Livreur",
+            "company": "Entreprise",
+            "restaurant": "Restaurant"
+        },
+        "channels": {
+            "whatsapp": "WhatsApp",
+            "facebook": "Facebook",
+            "telegram": "Telegram",
+            "copy": "Lien copié",
+            "native": "Menu de partage du téléphone",
+            "other": "Autre"
+        },
+        "stats": {
+            "title": "Partages",
+            "subtitle": "Annonces partagées avec le bouton Partager, et personnes qui ont ouvert un lien partagé.",
+            "shares": "Partages",
+            "opens": "Visites depuis un lien partagé",
+            "sharers": "Personnes qui ont partagé",
+            "opensPerShare": "Visites par partage",
+            "opensPerShareHint": "Combien de personnes ouvrent ce qui est partagé",
+            "trend": "Partages et visites depuis les liens",
+            "channels": "Partagé via",
+            "types": "Ce qui est partagé",
+            "top": "Les plus partagés",
+            "sharesCount": "{{count}} partages",
+            "opensCount": "{{count}} visites"
+        },
+        "mine": {
+            "tab": "Partages",
+            "stat": "Fois partagé",
+            "visitsNote": "{{count}} visites depuis les liens",
+            "title": "Mes pages partagées",
+            "empty": "Aucune de vos annonces ou pages n'a encore été partagée.",
+            "shares": "partages",
+            "opens": "visites",
+            "hint": "Utilisez le bouton Partager sur vos annonces et vos pages pour les envoyer sur WhatsApp, Facebook ou Telegram. Chaque personne qui ouvre le lien est comptée ici."
+        }
     }
 }

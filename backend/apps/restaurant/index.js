@@ -9,10 +9,11 @@
 
 import router from "./routes/index.js";
 import { registerService } from "../main/services/serviceRegistry.js";
+import { restaurantShare } from "./services/shareAdapter.js";
 import { getUserDetailStats, getUserListStats, getUserReviews, onUserDeleted, userActivity, userListDefaults } from "./services/userHooks.js";
 import { restaurantReviewAdapter } from "./services/reviewAdapter.js";
 
-registerService("restaurant", { userListDefaults, userActivity, getUserListStats, getUserDetailStats, onUserDeleted, getUserReviews, reviews: restaurantReviewAdapter });
+registerService("restaurant", { userListDefaults, userActivity, getUserListStats, getUserDetailStats, onUserDeleted, getUserReviews, reviews: restaurantReviewAdapter, share: restaurantShare });
 
 export default {
     name: "restaurant",

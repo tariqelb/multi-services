@@ -34,6 +34,7 @@ import ContactButtons from "../../../Components/Business/ContactButtons";
 import HoursList from "../../../Components/Business/HoursList";
 import SaveCompanyButton from "../Components/SaveCompanyButton";
 import { COLOR, areaLabel, categoryLabel, cityName, kindLabel, langOf, languageLabel, money, servicePrice, teamSizeLabel } from "../companyFormat";
+import ShareButton from "../../../Components/Share/ShareButton";
 
 const TABS = ["about", "services", "work", "places"];
 const hasContact = (contact) => Boolean(contact && (contact.phone || contact.whatsappNumber || contact.email || contact.website || Object.values(contact.socials || {}).some(Boolean)));
@@ -124,6 +125,7 @@ export default function CompanyDetailsPage() {
                             ) : (
                                 <SaveCompanyButton companyId={company.id} variant="button" />
                             )}
+                            <ShareButton type="company" id={company.id} title={company.name} label={company.isOwner ? t("share.myPage", "Share my page") : undefined} color={COLOR} />
                             {firstPin && (
                                 <Button variant="outlined" color="secondary" startIcon={<DirectionsRoundedIcon />} component="a" href={`https://www.google.com/maps/dir/?api=1&destination=${firstPin.lat},${firstPin.lng}`} target="_blank" rel="noopener noreferrer">
                                     {t("companyApp.details.directions", "Directions")}

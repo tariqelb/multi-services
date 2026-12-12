@@ -64,6 +64,7 @@ import MyJobRequests from "../Jobs/MyJobRequests";
 import JobAlertsPanel from "./JobAlertsPanel";
 import { langOf, tradeName, useWorkerOptions } from "../workerOptions";
 import { availabilityBadge, coverageText, priceText } from "../workerFormat";
+import ShareButton from "../../../Components/Share/ShareButton";
 
 const TABS = ["trades", "material", "wanted", "sent", "jobs", "portfolio", "reviews"];
 
@@ -345,6 +346,7 @@ export default function MyWorkerProfile() {
                                 <Button variant="outlined" startIcon={<OpenInNewRoundedIcon />} onClick={() => navigate(`/daily-worker/${profile.id}`)} sx={{ textTransform: "none", fontWeight: 700 }}>
                                     {t("workersApp.mine.viewPublic", "See my public page")}
                                 </Button>
+                                <ShareButton type="worker" id={profile.id} title={[profile.firstName, profile.lastName].filter(Boolean).join(" ")} label={t("share.myPage", "Share my page")} />
                             </>
                         ) : (
                             <Button variant="contained" startIcon={<AddRoundedIcon />} onClick={() => navigate("/daily-worker/publish")} sx={{ textTransform: "none", fontWeight: 700 }}>

@@ -51,6 +51,12 @@ export default defineConfig({
                 target: "http://localhost:3000",
                 changeOrigin: true,
             },
+            // Share links (preview cards): answered by the backend.
+            "/s/": {
+                target: "http://localhost:3000",
+                changeOrigin: true,
+                rewrite: (path) => `/api${path}`,
+            },
         },
     },
 });

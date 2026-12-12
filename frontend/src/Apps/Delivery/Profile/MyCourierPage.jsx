@@ -67,6 +67,7 @@ import MyReviewsPanel from "../../../Components/Reviews/MyReviewsPanel";
 import PortfolioSection from "../../../Components/Profile/Portfolio/PortfolioSection";
 import CourierStats from "./CourierStats";
 import { areaLabel, cityName, kg, langOf, vehicleLabel } from "../courierFormat";
+import ShareButton from "../../../Components/Share/ShareButton";
 
 const TABS = ["jobs", "requests", "saved", "reviews", "portfolio"];
 
@@ -421,6 +422,7 @@ export default function MyCourierPage() {
                                 <Button variant="outlined" startIcon={<OpenInNewRoundedIcon />} onClick={() => navigate(`/delivery-man/${profile.id}`)} sx={{ textTransform: "none", fontWeight: 700 }}>
                                     {t("deliveryApp.me.seePublicPage", "See my public page")}
                                 </Button>
+                                <ShareButton type="courier" id={profile.id} title={[profile.firstName, profile.lastName].filter(Boolean).join(" ")} label={t("share.myPage", "Share my page")} />
                             </>
                         ) : (
                             <Button variant="contained" startIcon={<AddRoundedIcon />} onClick={() => navigate("/delivery-man/publish")} sx={{ textTransform: "none", fontWeight: 700 }}>

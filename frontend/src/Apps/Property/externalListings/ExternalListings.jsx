@@ -631,10 +631,10 @@ export default function ExternalListings() {
     const isRTL = currentLanguage === "ar";
     const locale = getLocale(currentLanguage);
 
-    // Two tabs: "Find a property" (search on the websites, default) and
-    // "All listings" (every collected listing). ?tab=all opens the second.
+    // Two tabs: "All listings" (every collected listing, default) and
+    // "Find a property" (search on the websites). ?tab=search opens the second.
     const [searchParams, setSearchParams] = useSearchParams();
-    const tab = searchParams.get("tab") === "all" ? "all" : "search";
+    const tab = searchParams.get("tab") === "search" ? "search" : "all";
 
     const [listings, setListings] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -847,13 +847,13 @@ export default function ExternalListings() {
                 <Box sx={{ mb: 3, borderBottom: 1, borderColor: "divider" }}>
                     <Tabs
                         value={tab}
-                        onChange={(_event, value) => setSearchParams(value === "all" ? { tab: "all" } : {})}
+                        onChange={(_event, value) => setSearchParams(value === "search" ? { tab: "search" } : {})}
                         variant="scrollable"
                         allowScrollButtonsMobile
                         sx={{ "& .MuiTab-root": { minHeight: 52, textTransform: "none", fontWeight: 600, fontSize: { xs: 13, sm: 15 } } }}
                     >
-                        <Tab value="search" icon={<ManageSearchRoundedIcon />} iconPosition="start" label={t("externalSearch.tab", "Find a property")} />
                         <Tab value="all" icon={<ViewModuleRoundedIcon />} iconPosition="start" label={t("externalSearch.allTab", "All listings")} />
+                        <Tab value="search" icon={<ManageSearchRoundedIcon />} iconPosition="start" label={t("externalSearch.tab", "Find a property")} />
                     </Tabs>
                 </Box>
 

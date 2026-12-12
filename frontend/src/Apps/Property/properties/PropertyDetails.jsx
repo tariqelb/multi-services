@@ -551,7 +551,7 @@ export default function PropertyDetails({
 
     return (
         <DetailsContainer withMobileBar={showOwnerContact}>
-            <DetailsBackButton onClick={backAction || (() => goBack())} label={backLabel || t("properties.details.back")} />
+            <DetailsBackButton onClick={backAction || (() => goBack())} label={backLabel || t("properties.details.back")} share={{ type: "property", id: property._id || property.id, title }} />
 
             <DetailsHeader
                 badges={

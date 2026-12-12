@@ -362,6 +362,7 @@ function VehicleDetails({ id }) {
             <DetailsBackButton
                 onClick={() => goBack(listPath)}
                 label={t("vehiclesApp.details.backShort", "Back")}
+                share={{ type: "vehicle", id: vehicle._id, title: vehicle.title }}
             />
 
             {flashState?.published && (

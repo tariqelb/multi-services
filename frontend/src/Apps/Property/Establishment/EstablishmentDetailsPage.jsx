@@ -647,7 +647,7 @@ export default function EstablishmentDetailsPage() {
 
     return (
         <DetailsContainer withMobileBar={Boolean(phone || whatsapp)}>
-            <DetailsBackButton onClick={() => goBack()} label={tr("back", "Back")} />
+            <DetailsBackButton onClick={() => goBack()} label={tr("back", "Back")} share={{ type: "establishment", id: establishment._id || id, title: establishment.name }} />
 
             <DetailsHeader
                 badges={

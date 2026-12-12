@@ -4,6 +4,7 @@
 // Mobile first: single column on phones, content + sticky sidebar on desktop.
 
 import { pagePaddingSx } from "./PageContainer";
+import ShareButton from "../Share/ShareButton";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -56,11 +57,11 @@ export function DetailsContainer({ children, withMobileBar = false }) {
     );
 }
 
-export function DetailsBackButton({ onClick, label }) {
+export function DetailsBackButton({ onClick, label, share }) {
     const { t } = useTranslation();
     const theme = useTheme();
 
-    return (
+    const back = (
         <Button
             onClick={onClick}
             color="inherit"
@@ -69,10 +70,20 @@ export function DetailsBackButton({ onClick, label }) {
                     sx={{ transform: theme.direction === "rtl" ? "scaleX(-1)" : "none" }}
                 />
             }
-            sx={{ mb: 2, color: "text.secondary", px: 1.25 }}
+            sx={{ mb: share ? 0 : 2, color: "text.secondary", px: 1.25 }}
         >
             {label || t("ui.details.back", "Back")}
         </Button>
+    );
+
+    if (!share) return back;
+
+    // share = { type, id, title, text }: a "Share" button on the same row.
+    return (
+        <Stack direction="row" sx={{ mb: 2, alignItems: "center", justifyContent: "space-between", gap: 1 }}>
+            {back}
+            <ShareButton size="small" {...share} />
+        </Stack>
     );
 }
 

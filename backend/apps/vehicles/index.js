@@ -8,6 +8,7 @@ import { startRequestJobs } from "./jobs/requestJobs.js";
 import { startExternalListingsCollectionJob } from "./jobs/externalListingsCollectionJob.js";
 import { startExternalListingsAvailabilityJob } from "./jobs/externalListingsAvailabilityJob.js";
 import { registerService } from "../main/services/serviceRegistry.js";
+import { vehicleShare } from "./services/shareAdapter.js";
 import {
     getListingSummary,
     getPublicListings,
@@ -21,7 +22,7 @@ import {
 } from "./services/userHooks.js";
 import { vehicleReviewAdapter } from "./services/reviewAdapter.js";
 
-registerService("vehicles", { userListDefaults, userActivity, getUserListStats, getUserDetailStats, onUserDeleted, getPublishingActivity, getListingSummary, getPublicListings, getUserReviews, reviews: vehicleReviewAdapter });
+registerService("vehicles", { userListDefaults, userActivity, getUserListStats, getUserDetailStats, onUserDeleted, getPublishingActivity, getListingSummary, getPublicListings, getUserReviews, reviews: vehicleReviewAdapter, share: vehicleShare });
 
 export default {
     name: "vehicles",

@@ -32,6 +32,7 @@ import ProfileReviews from "../../../Components/Reviews/ProfileReviews";
 import UserPortfolio from "../../../Components/Profile/Portfolio/UserPortfolio";
 import SaveCourierButton from "../Components/SaveCourierButton";
 import { areaLabel, cityName, extraLabel, featureLabel, fullName, hoursText, kg, langOf, money, priceText, serviceLabel, vehicleLabel } from "../courierFormat";
+import ShareButton from "../../../Components/Share/ShareButton";
 
 function Section({ title, icon, children }) {
     return (
@@ -218,6 +219,7 @@ export default function CourierDetailsPage() {
                                     <SaveCourierButton courierId={courier.id} variant="button" />
                                 </>
                             )}
+                            <ShareButton type="courier" id={courier.id} title={courier.companyName || [courier.firstName, courier.lastName].filter(Boolean).join(" ")} label={courier.isOwner ? t("share.myPage", "Share my page") : undefined} fullWidth />
                         </Stack>
                         {!courier.isOwner && (
                             <Typography variant="caption" sx={{ display: "block", mt: 1.5, color: "text.secondary" }}>

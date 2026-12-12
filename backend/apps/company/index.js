@@ -9,9 +9,10 @@
 
 import router from "./routes/index.js";
 import { registerService } from "../main/services/serviceRegistry.js";
+import { companyShare } from "./services/shareAdapter.js";
 import { getUserDetailStats, getUserListStats, onUserDeleted, userActivity, userListDefaults } from "./services/userHooks.js";
 
-registerService("company", { userListDefaults, userActivity, getUserListStats, getUserDetailStats, onUserDeleted });
+registerService("company", { userListDefaults, userActivity, getUserListStats, getUserDetailStats, onUserDeleted, share: companyShare });
 
 export default {
     name: "company",

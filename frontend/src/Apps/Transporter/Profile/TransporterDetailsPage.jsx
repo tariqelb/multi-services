@@ -30,6 +30,7 @@ import UserPortfolio from "../../../Components/Profile/Portfolio/UserPortfolio";
 import SaveTransporterButton from "../Components/SaveTransporterButton";
 import TransporterTripsSection from "../Trips/TransporterTripsSection";
 import { areaLabel, cityName, extraLabel, featureLabel, fullName, kg, langOf, money, serviceLabel, unitLabel, vehicleLabel } from "../transporterFormat";
+import ShareButton from "../../../Components/Share/ShareButton";
 
 function Section({ title, icon, children }) {
     return (
@@ -186,6 +187,7 @@ export default function TransporterDetailsPage() {
                                     <SaveTransporterButton transporterId={transporter.id} variant="button" />
                                 </>
                             )}
+                            <ShareButton type="transporter" id={transporter.id} title={transporter.companyName || [transporter.firstName, transporter.lastName].filter(Boolean).join(" ")} label={transporter.isOwner ? t("share.myPage", "Share my page") : undefined} fullWidth />
                         </Stack>
                         {!transporter.isOwner && (
                             <Typography variant="caption" sx={{ display: "block", mt: 1.5, color: "text.secondary" }}>

@@ -28,6 +28,7 @@ import { pagePaddingSx } from "../../../Components/ui/PageContainer";
 import PortfolioSection from "../../../Components/Profile/Portfolio/PortfolioSection";
 import RestaurantLogo from "../Components/RestaurantLogo";
 import { COLOR, cityName, cuisineLabel, filledSx, formatDate, formatNumber, langOf, outlinedSx } from "../restaurantFormat";
+import ShareButton from "../../../Components/Share/ShareButton";
 
 const CHANNEL_LABELS = { call: "Called", whatsapp: "WhatsApp", email: "Email", website: "Website", social: "Social media" };
 
@@ -207,14 +208,14 @@ export default function MyRestaurantPage() {
                         <Paper variant="outlined" sx={{ p: { xs: 2, md: 3 }, borderRadius: "20px" }}>
                             <Stack direction={{ xs: "column", md: "row" }} spacing={2} sx={{ alignItems: { md: "center" } }}>
                                 <RestaurantLogo restaurant={restaurant} size={72} />
-                                <Box sx={{ flex: 1, minWidth: 0 }}>
+                                <Box sx={{ flex: 1, minWidth: { xs: 0, md: 240 } }}>
                                     <Stack direction="row" spacing={1} useFlexGap sx={{ alignItems: "center", flexWrap: "wrap" }}>
                                         <Typography variant="h5" sx={{ fontWeight: 900 }}>{restaurant.name}</Typography>
                                         {restaurant.status === "blocked" && <Chip color="error" label={t("restaurantApp.me.blocked", "Blocked by the team")} />}
                                     </Stack>
                                     <Typography sx={{ color: COLOR, fontWeight: 700 }}>{[...(restaurant.cuisines || []).slice(0, 3).map((item) => cuisineLabel(t, item)), cityName(restaurant.city, lang)].join(" · ")}</Typography>
                                 </Box>
-                                <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: "wrap", alignItems: "center" }}>
+                                <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: "wrap", alignItems: "center", flexShrink: 1, minWidth: 0 }}>
                                     {restaurant.status !== "blocked" && (
                                         <Stack direction="row" sx={{ alignItems: "center" }}>
                                             <Switch checked={restaurant.status === "active"} onChange={(event) => setVisible(event.target.checked)} color="error" />
@@ -222,6 +223,7 @@ export default function MyRestaurantPage() {
                                         </Stack>
                                     )}
                                     <Button variant="outlined" startIcon={<VisibilityRoundedIcon />} onClick={() => navigate(`/restaurants/${restaurant.id}`)} sx={outlinedSx}>{t("restaurantApp.me.view", "View my page")}</Button>
+                                    <ShareButton type="restaurant" id={restaurant.id} title={restaurant.name} label={t("share.myPage", "Share my page")} color={COLOR} />
                                     <Button variant="contained" startIcon={<EditRoundedIcon />} onClick={() => navigate("/restaurants/publish")} sx={filledSx}>{t("restaurantApp.me.edit", "Edit the page")}</Button>
                                 </Stack>
                             </Stack>

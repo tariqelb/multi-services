@@ -9,10 +9,11 @@ import { startJobRequestJobs } from "./jobs/jobRequestJobs.js";
 import { startExternalListingsCollectionJob } from "./jobs/externalProfilesCollectionJob.js";
 import { startExternalListingsAvailabilityJob } from "./jobs/externalProfilesAvailabilityJob.js";
 import { registerService } from "../main/services/serviceRegistry.js";
+import { workerShare } from "./services/shareAdapter.js";
 import { getUserDetailStats, getUserListStats, getUserReviews, onUserDeleted, userActivity, userListDefaults } from "./services/userHooks.js";
 import { workerReviewAdapter } from "./services/reviewAdapter.js";
 
-registerService("workers", { userListDefaults, userActivity, getUserListStats, getUserDetailStats, onUserDeleted, getUserReviews, reviews: workerReviewAdapter });
+registerService("workers", { userListDefaults, userActivity, getUserListStats, getUserDetailStats, onUserDeleted, getUserReviews, reviews: workerReviewAdapter, share: workerShare });
 
 export default {
     name: "workers",

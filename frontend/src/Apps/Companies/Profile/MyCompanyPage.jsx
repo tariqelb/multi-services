@@ -30,6 +30,7 @@ import CompanyLogo from "../Components/CompanyLogo";
 import VerifiedBadge from "../Components/VerifiedBadge";
 import SocialLinks from "../../../Components/Business/SocialLinks";
 import { COLOR, categoryLabel, cityName, formatNumber, langOf } from "../companyFormat";
+import ShareButton from "../../../Components/Share/ShareButton";
 
 function Tile({ icon, label, value, hint, color = COLOR }) {
     return (
@@ -233,7 +234,7 @@ export default function MyCompanyPage() {
                         <Paper variant="outlined" sx={{ p: { xs: 2, md: 3 }, borderRadius: "20px" }}>
                             <Stack direction={{ xs: "column", md: "row" }} spacing={2} sx={{ alignItems: { md: "center" } }}>
                                 <CompanyLogo company={company} size={72} />
-                                <Box sx={{ flex: 1, minWidth: 0 }}>
+                                <Box sx={{ flex: 1, minWidth: { xs: 0, md: 240 } }}>
                                     <Stack direction="row" spacing={1} useFlexGap sx={{ alignItems: "center", flexWrap: "wrap" }}>
                                         <Typography variant="h5" sx={{ fontWeight: 900 }}>{company.name}</Typography>
                                         {company.verified && <VerifiedBadge />}
@@ -241,7 +242,7 @@ export default function MyCompanyPage() {
                                     </Stack>
                                     <Typography sx={{ color: COLOR, fontWeight: 700 }}>{categoryLabel(t, company.category)} · {cityName(company.baseCity, lang)}</Typography>
                                 </Box>
-                                <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: "wrap", alignItems: "center" }}>
+                                <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: "wrap", alignItems: "center", flexShrink: 1, minWidth: 0 }}>
                                     {company.status !== "blocked" && (
                                         <Stack direction="row" sx={{ alignItems: "center" }}>
                                             <Switch checked={company.status === "active"} onChange={(event) => setVisible(event.target.checked)} color="secondary" />
@@ -249,6 +250,7 @@ export default function MyCompanyPage() {
                                         </Stack>
                                     )}
                                     <Button variant="outlined" startIcon={<VisibilityRoundedIcon />} onClick={() => navigate(`/services-companies/${company.id}`)}>{t("companyApp.me.view", "View my page")}</Button>
+                                    <ShareButton type="company" id={company.id} title={company.name} label={t("share.myPage", "Share my page")} color={COLOR} />
                                     <Button variant="contained" color="secondary" startIcon={<EditRoundedIcon />} onClick={() => navigate("/services-companies/publish")}>{t("companyApp.me.edit", "Edit")}</Button>
                                 </Stack>
                             </Stack>

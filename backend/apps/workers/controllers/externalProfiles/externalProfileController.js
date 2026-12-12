@@ -20,6 +20,7 @@ import { checkWorkerListing, REJECT_REASONS } from "../../services/externalProfi
 import { removeListings } from "../../services/externalProfiles/removedListings.js";
 import { OTHER_TRADE, TRADE_IDS } from "../../data/workerTrades.js";
 import { recordExternal } from "../statsTrackingController.js";
+import { findMixedPage } from "../../../main/utils/mixedSources.js";
 
 const SORTS = {
     newest: { createdAt: -1 },
@@ -68,12 +69,15 @@ export async function getExternalListings(req, res) {
         const sort = SORTS[req.query.sort] || SORTS.newest;
 
         const [listings, total, sources, trades, cities] = await Promise.all([
-            WorkerExternalProfile.find(filter)
-                .select("-description -contentHash -lastError")
-                .sort(sort)
-                .skip((page - 1) * limit)
-                .limit(limit)
-                .lean(),
+            // "Newest" (the default): websites mixed, not one after the other.
+            sort === SORTS.newest
+                ? findMixedPage(WorkerExternalProfile, filter, { page, limit, select: "-description -contentHash -lastError" })
+                : WorkerExternalProfile.find(filter)
+                      .select("-description -contentHash -lastError")
+                      .sort(sort)
+                      .skip((page - 1) * limit)
+                      .limit(limit)
+                      .lean(),
             WorkerExternalProfile.countDocuments(filter),
             // Filter choices: every active listing (not only this page).
             WorkerExternalProfile.aggregate([

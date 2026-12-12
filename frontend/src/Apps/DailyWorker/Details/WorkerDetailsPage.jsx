@@ -363,7 +363,7 @@ export default function WorkerDetailsPage() {
 
     return (
         <DetailsContainer withMobileBar>
-            <DetailsBackButton onClick={() => goBack()} label={t("workersApp.details.back", "Back")} />
+            <DetailsBackButton onClick={() => goBack()} label={t("workersApp.details.back", "Back")} share={{ type: "worker", id: worker.id, title: name }} />
             <DetailsLayout main={main} sidebar={sidebar} />
             <MobileActionBar>
                 <ContactButtons contact={worker.contact} t={t} compact onContact={(channel) => !worker.isOwner && trackWorkerContact("worker", worker.id, channel)} />

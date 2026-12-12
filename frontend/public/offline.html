@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2563EB">
+<title>MultiServices – Hors ligne</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #f8fafc; color: #0f172a; }
+  main { max-width: 360px; padding: 32px 24px; text-align: center; }
+  img { width: 88px; height: 88px; border-radius: 22px; box-shadow: 0 10px 30px rgba(37, 99, 235, .15); }
+  h1 { font-size: 22px; margin: 20px 0 8px; }
+  p { margin: 4px 0; color: #475569; line-height: 1.5; }
+  p[dir="rtl"] { font-family: system-ui, Tahoma, sans-serif; }
+  button { margin-top: 24px; border: 0; border-radius: 12px; padding: 12px 28px; font-size: 16px; font-weight: 700; color: #fff; background: #2563EB; cursor: pointer; }
+</style>
+</head>
+<body>
+<main>
+  <img src="/icons/icon-192.png" alt="MultiServices">
+  <h1>Pas de connexion</h1>
+  <p>Vérifiez votre connexion Internet, puis réessayez.</p>
+  <p>No internet connection. Check it and try again.</p>
+  <p dir="rtl" lang="ar">لا يوجد اتصال بالإنترنت. تحقق من الاتصال ثم أعد المحاولة.</p>
+  <button type="button" onclick="location.reload()">Réessayer · Retry · أعد المحاولة</button>
+</main>
+<script>window.addEventListener("online", () => location.reload());</script>
+</body>
+</html>

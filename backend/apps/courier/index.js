@@ -10,10 +10,11 @@
 import router from "./routes/index.js";
 import { startDeliveryJobs } from "./jobs/deliveryJobs.js";
 import { registerService } from "../main/services/serviceRegistry.js";
+import { courierShare } from "./services/shareAdapter.js";
 import { getUserDetailStats, getUserListStats, getUserReviews, onUserDeleted, userActivity, userListDefaults } from "./services/userHooks.js";
 import { courierReviewAdapter } from "./services/reviewAdapter.js";
 
-registerService("courier", { userListDefaults, userActivity, getUserListStats, getUserDetailStats, onUserDeleted, getUserReviews, reviews: courierReviewAdapter });
+registerService("courier", { userListDefaults, userActivity, getUserListStats, getUserDetailStats, onUserDeleted, getUserReviews, reviews: courierReviewAdapter, share: courierShare });
 
 export default {
     name: "courier",

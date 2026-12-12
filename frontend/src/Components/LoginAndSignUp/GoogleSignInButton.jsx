@@ -13,6 +13,7 @@ import { useTranslation } from "react-i18next";
 
 import axiosInstance from "../../api/axiosInstance";
 import { loginFailure, loginSuccess } from "../../redux/actions/loginFormAction";
+import { takeAfterLogin } from "./afterLogin";
 
 const CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID;
 const SCRIPT_SRC = "https://accounts.google.com/gsi/client";
@@ -73,7 +74,7 @@ export default function GoogleSignInButton({ text = "continue_with" }) {
                 })
             );
 
-            navigate("/");
+            navigate(takeAfterLogin(), { replace: true });
         } catch (requestError) {
             const data = requestError.response?.data || {};
 

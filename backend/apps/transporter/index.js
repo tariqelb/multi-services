@@ -9,10 +9,11 @@
 import router from "./routes/index.js";
 import { startTransportJobs } from "./jobs/transportJobs.js";
 import { registerService } from "../main/services/serviceRegistry.js";
+import { transporterShare } from "./services/shareAdapter.js";
 import { getUserDetailStats, getUserListStats, getUserReviews, onUserDeleted, userActivity, userListDefaults } from "./services/userHooks.js";
 import { transporterReviewAdapter } from "./services/reviewAdapter.js";
 
-registerService("transporter", { userListDefaults, userActivity, getUserListStats, getUserDetailStats, onUserDeleted, getUserReviews, reviews: transporterReviewAdapter });
+registerService("transporter", { userListDefaults, userActivity, getUserListStats, getUserDetailStats, onUserDeleted, getUserReviews, reviews: transporterReviewAdapter, share: transporterShare });
 
 export default {
     name: "transporter",

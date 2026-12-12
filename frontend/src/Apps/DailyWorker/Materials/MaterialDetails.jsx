@@ -443,7 +443,7 @@ export default function MaterialDetails() {
 
     return (
         <DetailsContainer>
-            <DetailsBackButton onClick={() => goBack()} label={t("workersApp.details.back", "Back")} />
+            <DetailsBackButton onClick={() => goBack()} label={t("workersApp.details.back", "Back")} share={{ type: "material", id: material.id, title: material.title }} />
             {notice && (
                 <Alert severity="success" sx={{ mb: 2 }} onClose={() => setNotice("")}>
                     {notice}

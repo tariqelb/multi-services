@@ -27,6 +27,7 @@ import {
     forgetRemoved,
     wasRemoved,
 } from "../../services/externalListings/removedListings.js";
+import { findMixedPage } from "../../../main/utils/mixedSources.js";
 
 
 
@@ -244,11 +245,8 @@ export async function getExternalListings(
         }
 
         const [listings, total] = await Promise.all([
-            ExternalListing.find(filter)
-                .sort({ createdAt: -1 })
-                .skip((page - 1) * limit)
-                .limit(limit)
-                .lean(),
+            // Websites mixed (not one website after the other).
+            findMixedPage(ExternalListing, filter, { page, limit }),
 
             ExternalListing.countDocuments(filter),
         ]);

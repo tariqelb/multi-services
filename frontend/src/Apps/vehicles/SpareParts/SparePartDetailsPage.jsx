@@ -361,6 +361,7 @@ function SparePartDetails({ id }) {
             <DetailsBackButton
                 onClick={() => goBack()}
                 label={t("vehiclesApp.details.backShort", "Back")}
+                share={{ type: "part", id: part._id, title: part.title }}
             />
             {flashState?.published && (
                 <Alert severity="success" sx={{ mb: 2 }}>

@@ -24,6 +24,13 @@ import adminRouter from "./adminRouter.js";
 import emailTestRouter from "./emailTestRouter.js";
 import reviewRouter from "./reviewRouter.js";
 import dealRouter from "./dealRouter.js";
+import { getMyShares, getSharePage, recordShare } from "../controllers/shareController.js";
+import authMiddleware from "../middleware/authMiddleware.js";
+import optionalAuthMiddleware from "../middleware/optionalAuthMiddleware.js";
+import { createRateLimiter } from "../middleware/rateLimit.js";
+
+// Share button: 60 counted shares per hour and per IP.
+const shareLimiter = createRateLimiter({ name: "share", windowMs: 60 * 60 * 1000, max: 60 });
 
 const router = Router();
 
@@ -40,5 +47,9 @@ router.use("/deals", dealRouter);
 router.use("/account", accountRouter);
 router.use("/dashboard", adminRouter);
 router.use("/test-email", emailTestRouter);
+// Share links: preview card for WhatsApp, Facebook... then the real page.
+router.get("/s/mine", authMiddleware, getMyShares);
+router.get("/s/:type/:id", getSharePage);
+router.post("/s/:type/:id/share", shareLimiter, optionalAuthMiddleware, recordShare);
 
 export default router;

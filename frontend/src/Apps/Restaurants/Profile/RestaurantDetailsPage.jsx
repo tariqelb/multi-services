@@ -41,6 +41,7 @@ import ModeChips from "../Components/ModeChips";
 import DishCard from "../Components/DishCard";
 import SaveRestaurantButton from "../Components/SaveRestaurantButton";
 import { COLOR, SOFT, cityName, cuisineLabel, filledSx, hasContact, kindLabel, langOf, money, outlinedSx, paymentLabel } from "../restaurantFormat";
+import ShareButton from "../../../Components/Share/ShareButton";
 
 const TABS = ["menu", "about", "work", "reviews"];
 const CRITERIA = ["food", "service", "value", "cleanliness"];
@@ -190,6 +191,7 @@ export default function RestaurantDetailsPage() {
                             ) : (
                                 <SaveRestaurantButton restaurantId={restaurant.id} variant="button" />
                             )}
+                            <ShareButton type="restaurant" id={restaurant.id} title={restaurant.name} label={restaurant.isOwner ? t("share.myPage", "Share my page") : undefined} color={COLOR} />
                             {located && (
                                 <Button variant="outlined" startIcon={<DirectionsRoundedIcon />} component="a" href={`https://www.google.com/maps/dir/?api=1&destination=${restaurant.lat},${restaurant.lng}`} target="_blank" rel="noopener noreferrer" sx={outlinedSx}>
                                     {t("restaurantApp.details.directions", "Directions")}

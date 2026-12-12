@@ -139,3 +139,20 @@ export async function getProviderProfiles(userId) {
     const links = await Promise.all(entries.map(async ([name, hooks]) => ({ service: name, link: await hooks.reviews.profileLink(userId).catch(() => "") })));
     return links.filter((item) => item.link);
 }
+
+/**
+ * Preview card of a shared item (share links /s/:type/:id), or null.
+ * A service registers share: { <type>: async (id, lang) => ({ title, description, image, path }) | null }.
+ */
+export function getShareBuilder(type) {
+    for (const hooks of services.values()) {
+        const builder = hooks.share?.[type];
+        if (typeof builder === "function") return builder;
+    }
+    return null;
+}
+
+/** Every shareable type (for checks and the frontend). */
+export function getShareTypes() {
+    return [...services.values()].flatMap((hooks) => Object.keys(hooks.share || {}));
+}

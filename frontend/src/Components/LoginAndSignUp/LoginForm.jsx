@@ -19,6 +19,7 @@ import {
 
 import { activeFormAction } from "../../redux/actions/activeFormAction";
 import GoogleSignInButton from "./GoogleSignInButton";
+import { takeAfterLogin } from "./afterLogin";
 
 function LoginForm() {
     const dispatch = useDispatch();
@@ -111,7 +112,7 @@ function LoginForm() {
 
             dispatch(setLoginPassword(""));
 
-            navigate("/");
+            navigate(takeAfterLogin(), { replace: true });
         } catch (requestError) {
             const status = requestError.response?.status;
             const backendMessage =

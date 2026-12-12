@@ -15,6 +15,8 @@ import { useDispatch } from "react-redux";
 
 import { Box } from "@mui/material";
 
+import { rememberAfterLogin } from "./Components/LoginAndSignUp/afterLogin";
+import ShareRedirect from "./Components/Share/ShareRedirect";
 import axiosInstance from "./api/axiosInstance";
 
 import Login from "./Components/LoginAndSignUp/Login";
@@ -178,10 +180,10 @@ import MiddleContent from "./Components/Home/MiddleContent";
 import Footer from "./Components/Footer/Footer";
 
 import Dashboard from "./Apps/Property/Statistic/Dashboard";
-import VisitTracker from "./Apps/Property/Statistic/components/Visit/VisitTracker";
+import VisitTracker from "./Components/Visits/VisitTracker";
 import ExternalListings from "./Apps/Property/externalListings/ExternalListings";
 import ExternalListingSources from "./Apps/Property/externalListings/ExternalListingSources";
-import UserDetailsPage from "./Apps/Property/Statistic/components/User/UserDetailsPage";
+import UserDetailsPage from "./Components/Users/UserDetailsPage";
 
 import FindByMap from "./Apps/Property/FindByMap/FindByMap";
 import SearchPage from "./Apps/Property/Search/SearchPage";
@@ -233,7 +235,13 @@ import { useTrackNavigation } from "./Components/navigation/navHistory";
 // Authentication loader
 // -----------------------------------------------------------------------------
 
-async function requireAuth() {
+async function requireAuth({ request }) {
+    // Signed out: come back to this page after signing in.
+    const remember = () => {
+        const url = new URL(request.url);
+        rememberAfterLogin(`${url.pathname}${url.search}`);
+    };
+
     try {
         const response = await axiosInstance.get("/auth/me", {
             withCredentials: true,
@@ -242,6 +250,7 @@ async function requireAuth() {
         const user = response.data?.user;
 
         if (!user) {
+            remember();
             throw redirect("/login");
         }
 
@@ -255,6 +264,7 @@ async function requireAuth() {
             throw error;
         }
 
+        remember();
         throw redirect("/login");
     }
 }
@@ -546,6 +556,12 @@ const router = createBrowserRouter([
     {
         path: "/signin",
         element: <Navigate to="/login" replace />,
+    },
+    // Share links are answered by the backend (preview card for WhatsApp...);
+    // if the site ever serves one itself, open the shared page.
+    {
+        path: "/s/:type/:id",
+        element: <ShareRedirect />,
     },
 
     // Public pages (no login needed)

@@ -7,8 +7,8 @@ import PeopleAltOutlinedIcon from "@mui/icons-material/PeopleAltOutlined";
 import VisibilityOutlinedIcon from "@mui/icons-material/VisibilityOutlined";
 
 import PageLayout from "../../Apps/Property/Statistic/PageLayout";
-import UsersSection from "../../Apps/Property/Statistic/components/User/UsersSection";
-import VisitsSection from "../../Apps/Property/Statistic/components/Visit/VisitsSection";
+import UsersSection from "../Users/UsersSection";
+import VisitsSection from "../Visits/VisitsSection";
 
 export function AdminUsersPage() {
     const { t } = useTranslation();

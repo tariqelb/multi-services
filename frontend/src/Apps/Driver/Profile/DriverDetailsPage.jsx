@@ -27,6 +27,7 @@ import UserPortfolio from "../../../Components/Profile/Portfolio/UserPortfolio";
 import FavoriteButton from "../Components/FavoriteButton";
 import ReportButton from "../Components/ReportButton";
 import { areaLabel, carText, cityName, formatDateTime, fullName, languageLabel, langOf, money } from "../driverFormat";
+import ShareButton from "../../../Components/Share/ShareButton";
 
 function Section({ title, icon, children }) {
     return (
@@ -103,6 +104,7 @@ export default function DriverDetailsPage() {
                                 <ReportButton role="driver" userId={driver.userId} name={[driver.firstName, driver.lastName].filter(Boolean).join(" ")} size="small" />
                             </>
                         )}
+                        <ShareButton type="driver" id={driver.id} title={[driver.firstName, driver.lastName].filter(Boolean).join(" ")} label={driver.isOwner ? t("share.myPage", "Share my page") : undefined} fullWidth />
                     </Stack>
                 </Stack>
             </Paper>

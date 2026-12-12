@@ -177,7 +177,6 @@ export default function MainSideBar() {
                         <button
                             key={service.id}
                             type="button"
-                            title={label}
                             aria-label={label}
                             aria-current={active ? "page" : undefined}
                             onClick={() => navigate(service.path)}
@@ -229,7 +228,6 @@ export default function MainSideBar() {
                 {access.hasPanel && (
                     <button
                         type="button"
-                        title={t("adminPanel.title", "Admin panel")}
                         aria-label={t("adminPanel.title", "Admin panel")}
                         aria-current={adminActive ? "page" : undefined}
                         onClick={() => navigate(access.firstPath || "/admin")}

@@ -34,8 +34,10 @@ import { MySocialLinksCard } from "../Profile/SocialLinks";
 import getImageUrl from "../../utils/getImageUrl";
 import { PersonalInfoCard, ProfileHeaderCard, StatGrid } from "../Profile/Summary/ProfileSummary";
 import { fullNameOf, useMyProfile } from "../Profile/Summary/useMyProfile";
+import MySharesPanel from "./MySharesPanel";
+import IosShareRounded from "@mui/icons-material/IosShareRounded";
 
-const TABS = ["overview", "reviews"];
+const TABS = ["overview", "reviews", "shares"];
 
 /** Services of the account page: their pages and what to count (keys of /account/overview). */
 const ACCOUNT_SERVICES = [
@@ -393,7 +395,7 @@ function ReviewsPanel({ data }) {
 }
 
 export default function AccountPage() {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
     const navigate = useNavigate();
     const [params, setParams] = useSearchParams();
     const tab = TABS.includes(params.get("tab")) ? params.get("tab") : "overview";
@@ -402,6 +404,8 @@ export default function AccountPage() {
     const [overview, setOverview] = useState(null);
     const [reviews, setReviews] = useState(null);
     const [error, setError] = useState("");
+    const [shares, setShares] = useState(null);
+    const [sharesError, setSharesError] = useState("");
 
     useEffect(() => {
         let cancelled = false;
@@ -416,6 +420,18 @@ export default function AccountPage() {
             cancelled = true;
         };
     }, [t]);
+
+    // Sharing: my listings and pages shared, and visits from the links.
+    useEffect(() => {
+        let cancelled = false;
+        axiosInstance
+            .get("/s/mine", { params: { lang: String(i18n.resolvedLanguage || i18n.language || "fr").slice(0, 2) } })
+            .then((response) => !cancelled && setShares(response.data))
+            .catch((requestError) => !cancelled && setSharesError(requestError.response?.data?.message || t("account.loadError", "Unable to load your account.")));
+        return () => {
+            cancelled = true;
+        };
+    }, [t, i18n.language, i18n.resolvedLanguage]);
 
     const open = (value) => setParams(value === "overview" ? {} : { tab: value }, { replace: true });
 
@@ -484,6 +500,15 @@ export default function AccountPage() {
                             color: "#DC2626",
                             onClick: () => navigate("/feedback"),
                         },
+                        {
+                            key: "shares",
+                            label: t("share.mine.stat", "Times shared"),
+                            value: shares?.totals?.shares || 0,
+                            note: shares?.totals?.opens ? t("share.mine.visitsNote", "{{count}} visits from the links", { count: shares.totals.opens }) : "",
+                            icon: IosShareRounded,
+                            color: "#7C3AED",
+                            onClick: () => open("shares"),
+                        },
                     ]}
                 />
 
@@ -497,6 +522,7 @@ export default function AccountPage() {
                     >
                         <Tab value="overview" icon={<DashboardCustomizeOutlined />} iconPosition="start" label={t("account.tabs.overview", "My services")} />
                         <Tab value="reviews" icon={<ReviewsOutlined />} iconPosition="start" label={t("account.tabs.reviews", "My reviews ({{count}})", { count: summary.totalReviews })} />
+                        <Tab value="shares" icon={<IosShareRounded />} iconPosition="start" label={t("share.mine.tab", "Sharing")} />
                     </Tabs>
                 </Box>
 
@@ -516,6 +542,8 @@ export default function AccountPage() {
                         <PersonalInfoCard profile={profile} />
                         <MySocialLinksCard links={profile?.socialLinks} />
                     </Stack>
+                ) : tab === "shares" ? (
+                    <MySharesPanel data={shares} error={sharesError} />
                 ) : (
                     <ReviewsPanel data={reviews} />
                 )}

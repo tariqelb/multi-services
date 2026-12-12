@@ -282,7 +282,7 @@ function AllListings() {
 export default function VehicleExternalListingsPage() {
     const { t } = useTranslation();
     const [params, setParams] = useSearchParams();
-    const tab = params.get("tab") === "all" ? "all" : "search";
+    const tab = params.get("tab") === "search" ? "search" : "all";
 
     return (
         <PageLayout
@@ -293,13 +293,13 @@ export default function VehicleExternalListingsPage() {
             <Box sx={{ mb: 3, borderBottom: 1, borderColor: "divider" }}>
                 <Tabs
                     value={tab}
-                    onChange={(_event, value) => setParams(value === "all" ? { tab: "all" } : {})}
+                    onChange={(_event, value) => setParams(value === "search" ? { tab: "search" } : {})}
                     variant="scrollable"
                     allowScrollButtonsMobile
                     sx={{ "& .MuiTab-root": { minHeight: 52, textTransform: "none", fontWeight: 600, fontSize: { xs: 13, sm: 15 } } }}
                 >
-                    <Tab value="search" icon={<ManageSearchRoundedIcon />} iconPosition="start" label={t("vehicleExternal.searchTab", "Find a vehicle")} />
                     <Tab value="all" icon={<ViewModuleRoundedIcon />} iconPosition="start" label={t("externalSearch.allTab", "All listings")} />
+                    <Tab value="search" icon={<ManageSearchRoundedIcon />} iconPosition="start" label={t("vehicleExternal.searchTab", "Find a vehicle")} />
                 </Tabs>
             </Box>
 
