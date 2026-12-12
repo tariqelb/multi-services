@@ -3,7 +3,7 @@
   "rewrites": [
     {
       "source": "/s/:type/:id",
-      "destination": "https://YOUR-BACKEND-URL/api/s/:type/:id"
+      "destination": "https://multiservices5-a330gbpc.back4.app/api/s/:type/:id"
     },
     {
       "source": "/(.*)",
