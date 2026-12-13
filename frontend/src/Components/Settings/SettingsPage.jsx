@@ -23,6 +23,7 @@ import AlertSettings from "../../Apps/Driver/Components/AlertSettings";
 import TransporterAlertSettings from "../../Apps/Transporter/Components/TransporterAlertSettings";
 import TripAlertSettings from "../../Apps/Transporter/Trips/TripAlertSettings";
 import CourierAlertSettings from "../../Apps/Delivery/Components/CourierAlertSettings";
+import PushNotificationSettings from "./PushNotificationSettings";
 
 const emptyProfile = {
     firstName: "",
@@ -684,6 +685,9 @@ export default function SettingsPage() {
                     onSave={saveEmailPreferences}
                     onRetry={loadPreferences}
                 />
+
+                {/* Android app only */}
+                <PushNotificationSettings />
 
                 <WhatsappNotifications
                     settings={preferences.whatsapp}

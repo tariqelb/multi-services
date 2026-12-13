@@ -39,6 +39,7 @@ import {
 } from "../../Socket/Socket";
 import { MAIN_MENU, isMainServicePath, serviceForPath } from "./serviceNavigation";
 import { accessOf, isAdminPath } from "../Admin/adminSections";
+import { forgetPushDevice, startPush } from "../../native/pushNotifications";
 
 // Admin pages: the profile menu opens the admin panel's global pages (only
 // the ones the user can access), then the account pages.
@@ -187,6 +188,11 @@ export default function TopBar({ sidebarOpen, setSidebarOpen }) {
             setLanguageSaving(false);
         }
     };
+
+    // Android app: push notifications once signed in.
+    useEffect(() => {
+        if (isAuthenticated) startPush(navigate);
+    }, [isAuthenticated, navigate]);
 
     // Socket connection.
     useEffect(() => {
@@ -356,6 +362,8 @@ export default function TopBar({ sidebarOpen, setSidebarOpen }) {
         setProfileOpen(false);
 
         try {
+            // Android app: this phone stops receiving this account's pushes.
+            await forgetPushDevice();
             await axiosInstance.post("/auth/logout");
         } catch (error) {
             console.error(

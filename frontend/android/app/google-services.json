@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "925894767538",
+    "project_id": "multiservices-3fc96",
+    "storage_bucket": "multiservices-3fc96.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:925894767538:android:3e44a837331285e60e2aab",
+        "android_client_info": {
+          "package_name": "ma.multiservices.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyABaapYHqIs3tfpoI-yEvVKHj4FcDwBBQQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

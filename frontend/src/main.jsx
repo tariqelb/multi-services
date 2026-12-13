@@ -7,9 +7,13 @@ import App from "./App.jsx";
 import "./index.css";
 import "./i18n";
 import { registerServiceWorker } from "./pwa/registerServiceWorker";
+import { setupNativeApp } from "./native/nativeSetup";
 
 // Installable app (home-screen icon, offline page).
 registerServiceWorker();
+
+// Android app: status bar, splash screen, back button.
+setupNativeApp();
 
 createRoot(document.getElementById("root")).render(
     <StrictMode>

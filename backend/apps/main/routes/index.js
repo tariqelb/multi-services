@@ -25,6 +25,7 @@ import emailTestRouter from "./emailTestRouter.js";
 import reviewRouter from "./reviewRouter.js";
 import dealRouter from "./dealRouter.js";
 import { getMyShares, getSharePage, recordShare } from "../controllers/shareController.js";
+import { forgetPushDevice, getPushPreferences, registerPushDevice, updatePushPreferences } from "../controllers/pushController.js";
 import authMiddleware from "../middleware/authMiddleware.js";
 import optionalAuthMiddleware from "../middleware/optionalAuthMiddleware.js";
 import { createRateLimiter } from "../middleware/rateLimit.js";
@@ -48,6 +49,13 @@ router.use("/account", accountRouter);
 router.use("/dashboard", adminRouter);
 router.use("/test-email", emailTestRouter);
 // Share links: preview card for WhatsApp, Facebook... then the real page.
+// Push notifications: the phones of the signed-in user.
+const pushLimiter = createRateLimiter({ name: "push-devices", windowMs: 60 * 60 * 1000, max: 60 });
+router.post("/push/devices", pushLimiter, authMiddleware, registerPushDevice);
+router.delete("/push/devices", pushLimiter, forgetPushDevice);
+router.get("/push/preferences", authMiddleware, getPushPreferences);
+router.put("/push/preferences", authMiddleware, updatePushPreferences);
+
 router.get("/s/mine", authMiddleware, getMyShares);
 router.get("/s/:type/:id", getSharePage);
 router.post("/s/:type/:id/share", shareLimiter, optionalAuthMiddleware, recordShare);

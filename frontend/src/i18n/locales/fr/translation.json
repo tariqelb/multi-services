@@ -11258,5 +11258,14 @@
             "opens": "visites",
             "hint": "Utilisez le bouton Partager sur vos annonces et vos pages pour les envoyer sur WhatsApp, Facebook ou Telegram. Chaque personne qui ouvre le lien est comptée ici."
         }
+    },
+    "pushSettings": {
+        "title": "Notifications sur ce téléphone",
+        "description": "Demandes de course et de livraison, commandes confirmées, alertes et messages, même quand l'application est fermée.",
+        "on": "Activées",
+        "off": "Désactivées",
+        "blocked": "Les notifications de MultiServices sont bloquées sur ce téléphone. Ouvrez Paramètres Android → Applications → MultiServices → Notifications et autorisez-les.",
+        "loadError": "Impossible de charger ce réglage.",
+        "saveError": "Enregistrement impossible. Réessayez."
     }
 }

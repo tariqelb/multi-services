@@ -11252,5 +11252,14 @@
             "opens": "visits",
             "hint": "Use the Share button on your listings and pages to send them on WhatsApp, Facebook or Telegram. Each person who opens the link is counted here."
         }
+    },
+    "pushSettings": {
+        "title": "Notifications on this phone",
+        "description": "Ride and delivery requests, confirmed orders, alerts and messages, even when the app is closed.",
+        "on": "On",
+        "off": "Off",
+        "blocked": "Notifications are blocked for MultiServices on this phone. Open Android Settings → Apps → MultiServices → Notifications and allow them.",
+        "loadError": "Unable to load this setting.",
+        "saveError": "Unable to save. Try again."
     }
 }

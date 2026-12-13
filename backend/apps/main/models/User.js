@@ -220,6 +220,13 @@ const userSchema = new mongoose.Schema(
                     default: true,
                 },
             },
+            // Push notifications on the user's phones (Android app).
+            push: {
+                enabled: {
+                    type: Boolean,
+                    default: true,
+                },
+            },
             // Switches only. The number is user.whatsappNumber.
             whatsapp: {
                 enabled: {

@@ -1,4 +1,5 @@
 import Notification from "../models/Notification.js";
+import { pushToUser } from "./push/pushService.js";
 
 export const createAndEmitNotification = async (
     io,
@@ -25,6 +26,14 @@ export const createAndEmitNotification = async (
     const result = notification.toObject();
 
     io?.to(`user:${userId}`).emit("notification:new", result);
+
+    // Also on the user's phones (Android app), even when the app is closed.
+    pushToUser(userId, {
+        title,
+        body: message,
+        link,
+        data: { type: String(type || ""), notificationId: String(notification._id) },
+    });
 
     return result;
 };
