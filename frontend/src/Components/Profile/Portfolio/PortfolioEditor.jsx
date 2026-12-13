@@ -249,7 +249,7 @@ export default function PortfolioEditor({ open, api, item = null, initialType = 
                                                     ? setKept((previous) => previous.filter((image) => image.filename !== photo.key))
                                                     : setFiles((previous) => previous.filter((entry) => entry.url !== photo.key))
                                             }
-                                            sx={{ position: "absolute", top: 4, insetInlineEnd: 4, bgcolor: "rgba(255,255,255,.9)", "&:hover": { bgcolor: "#fff" }, p: 0.25 }}
+                                            sx={{ position: "absolute", top: 4, insetInlineEnd: 4, bgcolor: "rgba(255,255,255,.9)", "&:hover": { bgcolor: "background.paper" }, p: 0.25 }}
                                         >
                                             <CloseRoundedIcon fontSize="small" />
                                         </IconButton>

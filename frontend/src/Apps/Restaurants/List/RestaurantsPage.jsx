@@ -130,7 +130,7 @@ export default function RestaurantsPage({ savedOnly = false }) {
     const mapLink = `/restaurants/map?${new URLSearchParams(Object.fromEntries(["city", "cuisine", "q"].filter((key) => applied[key]).map((key) => [key, applied[key]]))).toString()}`;
 
     return (
-        <Box component="main" sx={{ flex: 1, minWidth: 0, width: "100%", bgcolor: "#F5F7FB", minHeight: "calc(100vh - 4rem)", overflowX: "clip" }}>
+        <Box component="main" sx={{ flex: 1, minWidth: 0, width: "100%", bgcolor: "background.default", minHeight: "calc(100vh - 4rem)", overflowX: "clip" }}>
             {!savedOnly && <Banner />}
             <Box ref={listRef} sx={{ ...pagePaddingSx, scrollMarginTop: 80 }}>
                 {!savedOnly && (
@@ -151,7 +151,7 @@ export default function RestaurantsPage({ savedOnly = false }) {
                                     label={cuisineLabel(t, item.value)}
                                     variant={applied.cuisine === item.value ? "filled" : "outlined"}
                                     onClick={() => apply({ cuisine: applied.cuisine === item.value ? "" : item.value })}
-                                    sx={{ flexShrink: 0, fontWeight: 600, ...(applied.cuisine === item.value ? { bgcolor: COLOR, color: "#fff", "&:hover": { bgcolor: "#B91C1C" } } : { bgcolor: "#fff" }) }}
+                                    sx={{ flexShrink: 0, fontWeight: 600, ...(applied.cuisine === item.value ? { bgcolor: COLOR, color: "#fff", "&:hover": { bgcolor: "#B91C1C" } } : { bgcolor: "background.paper" }) }}
                                 />
                             ))}
                         </Stack>
@@ -239,7 +239,7 @@ export default function RestaurantsPage({ savedOnly = false }) {
                                 : t("restaurantApp.list.title", "Snacks and restaurants")}
                     </Typography>
                     <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
-                        <Typography variant="body2" sx={{ color: "#64748B" }}>
+                        <Typography variant="body2" sx={{ color: "neutral.500" }}>
                             {dishes ? t("restaurantApp.list.dishCount", "{{count}} dishes", { count: pagination.total || 0 }) : t("restaurantApp.list.count", "{{count}} restaurants", { count: pagination.total || 0 })}
                         </Typography>
                         {!savedOnly && (

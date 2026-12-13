@@ -45,7 +45,7 @@ export default function MatchingTrips({ from, to, date = null, limit = 3, sx }) 
     if (!trips.length) return null;
     const query = new URLSearchParams({ from, to, ...(day ? { date: day, around: "3" } : {}) }).toString();
     return (
-        <Paper variant="outlined" sx={{ p: { xs: 2, sm: 2.5 }, borderRadius: "16px", borderColor: "#FACC15", bgcolor: "#FFFBEB", ...sx }}>
+        <Paper variant="outlined" sx={{ p: { xs: 2, sm: 2.5 }, borderRadius: "16px", borderColor: "#FACC15", bgcolor: "tint.FFFBEB", ...sx }}>
             <Stack direction="row" spacing={1} sx={{ alignItems: "center", mb: 0.5 }}>
                 <SwapHorizRoundedIcon sx={{ color: "#CA8A04" }} />
                 <Typography sx={{ fontWeight: 800, flex: 1 }}>{t("transporterApp.trips.matchTitle", "Trucks going your way")}</Typography>

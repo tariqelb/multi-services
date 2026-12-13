@@ -18,7 +18,7 @@ export default function QuoteListItem({ request, showOffers = false }) {
             <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5} sx={{ alignItems: { sm: "center" } }}>
                 <Box sx={{ flex: 1, minWidth: 0 }}>
                     <Stack direction="row" spacing={1} useFlexGap sx={{ alignItems: "center", flexWrap: "wrap", mb: 0.5 }}>
-                        <Chip size="small" sx={{ bgcolor: "#EDE9FE", color: "#5B21B6", fontWeight: 700 }} label={categoryLabel(t, request.category)} />
+                        <Chip size="small" sx={{ bgcolor: "tint.EDE9FE", color: "tintText.5B21B6", fontWeight: 700 }} label={categoryLabel(t, request.category)} />
                         <Chip size="small" sx={{ bgcolor: quoteTone(request.status), color: "#fff", fontWeight: 700 }} label={quoteStatusLabel(t, request)} />
                         {request.direct && request.role !== "client" && <Chip size="small" color="secondary" label={t("companyApp.board.direct", "Asked you directly")} />}
                     </Stack>

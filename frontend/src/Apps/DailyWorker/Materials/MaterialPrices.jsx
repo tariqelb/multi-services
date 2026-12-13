@@ -19,7 +19,7 @@ export default function MaterialPrices({ material }) {
                         {t("workersApp.materials.forSale", "For sale")}
                         {material.forSale.negotiable ? ` · ${t("workersApp.materials.negotiable", "negotiable")}` : ""}
                     </Typography>
-                    <Typography sx={{ fontWeight: 800, fontSize: "1.45rem", color: "#1D4ED8", lineHeight: 1.2 }}>{sale}</Typography>
+                    <Typography sx={{ fontWeight: 800, fontSize: "1.45rem", color: "tintText.1D4ED8", lineHeight: 1.2 }}>{sale}</Typography>
                 </Box>
             )}
             {rent && (
@@ -28,7 +28,7 @@ export default function MaterialPrices({ material }) {
                         {t("workersApp.materials.forRent", "For rent")}
                         {material.forRent.deposit ? ` · ${t("workersApp.materials.depositShort", "deposit {{amount}}", { amount: money(material.forRent.deposit, lang) })}` : ""}
                     </Typography>
-                    <Typography sx={{ fontWeight: 800, fontSize: "1.45rem", color: "#6D28D9", lineHeight: 1.2 }}>{rent}</Typography>
+                    <Typography sx={{ fontWeight: 800, fontSize: "1.45rem", color: "tintText.6D28D9", lineHeight: 1.2 }}>{rent}</Typography>
                 </Box>
             )}
         </Stack>

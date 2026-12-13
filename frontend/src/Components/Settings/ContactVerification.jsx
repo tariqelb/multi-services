@@ -160,7 +160,7 @@ function VerificationStep({
         <Box
             sx={{
                 p: 2.5,
-                border: "1px solid #E2E8F0",
+                border: "1px solid var(--ms-E2E8F0)",
                 borderRadius: "10px",
             }}
         >
@@ -176,8 +176,8 @@ function VerificationStep({
                             width: 42,
                             height: 42,
                             borderRadius: 2,
-                            bgcolor: "#EFF6FF",
-                            color: "#1D4ED8",
+                            bgcolor: "tint.EFF6FF",
+                            color: "tintText.1D4ED8",
                             display: "grid",
                             placeItems: "center",
                             flexShrink: 0,
@@ -359,14 +359,14 @@ export default function ContactVerification({
         <Box
             sx={{
                 p: 3,
-                border: "1px solid #E2E8F0",
+                border: "1px solid var(--ms-E2E8F0)",
                 borderRadius: "16px",
-                bgcolor: "white",
+                bgcolor: "background.paper",
             }}
         >
             <Stack direction="row" sx={{ alignItems: "center", gap: 1.5, mb: 1 }}>
                 <VerifiedUserOutlinedIcon
-                    sx={{ color: "#1D4ED8", fontSize: 30 }}
+                    sx={{ color: "tintText.1D4ED8", fontSize: 30 }}
                 />
 
                 <Typography variant="h6" sx={{ fontWeight: 700 }}>

@@ -39,16 +39,16 @@ const STATUS_OPTIONS = [
 ];
 
 const statusStyles = {
-    open: { bgcolor: "#dbeafe", color: "#1d4ed8" },
-    in_progress: { bgcolor: "#fef3c7", color: "#92400e" },
-    resolved: { bgcolor: "#dcfce7", color: "#166534" },
-    closed: { bgcolor: "#f1f5f9", color: "#475569" },
+    open: { bgcolor: "tint.DBEAFE", color: "tintText.1D4ED8" },
+    in_progress: { bgcolor: "tint.FEF3C7", color: "tintText.92400E" },
+    resolved: { bgcolor: "tint.DCFCE7", color: "tintText.166534" },
+    closed: { bgcolor: "neutral.100", color: "neutral.600" },
 };
 
 const priorityStyles = {
-    low: { bgcolor: "#f1f5f9", color: "#475569" },
-    medium: { bgcolor: "#fef3c7", color: "#92400e" },
-    high: { bgcolor: "#fee2e2", color: "#b91c1c" },
+    low: { bgcolor: "neutral.100", color: "neutral.600" },
+    medium: { bgcolor: "tint.FEF3C7", color: "tintText.92400E" },
+    high: { bgcolor: "tint.FEE2E2", color: "tintText.B91C1C" },
 };
 
 const formatLabel = (value = "") =>
@@ -69,7 +69,7 @@ function DetailRow({ icon, label, children }) {
             spacing={1.5}
             sx={{ alignItems: "flex-start", minWidth: 0 }}
         >
-            <Box sx={{ color: "#64748b", pt: 0.2, flexShrink: 0 }}>
+            <Box sx={{ color: "neutral.500", pt: 0.2, flexShrink: 0 }}>
                 {icon}
             </Box>
 
@@ -115,9 +115,9 @@ function AttachmentItem({
                 justifyContent: "space-between",
                 gap: { xs: 1, sm: 2 },
                 p: { xs: 1, sm: 1.5 },
-                border: "1px solid #e2e8f0",
+                border: "1px solid var(--ms-E2E8F0)",
                 borderRadius: 2,
-                bgcolor: "#fff",
+                bgcolor: "background.paper",
                 minWidth: 0,
             }}
         >
@@ -132,7 +132,7 @@ function AttachmentItem({
                         height: { xs: 36, sm: 42 },
                         flexShrink: 0,
                         borderRadius: 2,
-                        bgcolor: "#eff6ff",
+                        bgcolor: "tint.EFF6FF",
                         color: "#2563eb",
                         display: "flex",
                         alignItems: "center",
@@ -149,7 +149,7 @@ function AttachmentItem({
                 <Box sx={{ minWidth: 0, flex: 1 }}>
                     <Typography
                         variant="body2"
-                        sx={{ fontWeight: 600, color: "#334155",
+                        sx={{ fontWeight: 600, color: "neutral.700",
                             overflowWrap: "anywhere",
                             wordBreak: "break-word",
                         }}
@@ -338,7 +338,7 @@ export default function FeedbackDetails({
                     borderRadius: 3,
                     p: 5,
                     textAlign: "center",
-                    borderColor: "#e2e8f0",
+                    borderColor: "neutral.200",
                 }}
             >
                 <Typography sx={{ color: "text.secondary" }}>
@@ -369,7 +369,7 @@ export default function FeedbackDetails({
             variant="outlined"
             sx={{
                 borderRadius: 3,
-                borderColor: "#e2e8f0",
+                borderColor: "neutral.200",
                 p: { xs: 1.5, sm: 2, md: 3 },
                 minWidth: 0,
                 width: "100%",
@@ -402,7 +402,7 @@ export default function FeedbackDetails({
 
                             <Typography
                                 component="h2"
-                                sx={{ fontWeight: 700, color: "#0f172a",
+                                sx={{ fontWeight: 700, color: "neutral.900",
                                     fontSize: {
                                         xs: "1.2rem",
                                         sm: "1.35rem",
@@ -529,7 +529,7 @@ export default function FeedbackDetails({
                     >
                         <SubjectOutlinedIcon color="primary" />
 
-                        <Typography sx={{ fontWeight: 700, color: "#334155" }}>
+                        <Typography sx={{ fontWeight: 700, color: "neutral.700" }}>
                             {t("adminFeedback.details.description")}
                         </Typography>
                     </Stack>
@@ -537,7 +537,7 @@ export default function FeedbackDetails({
                     <Box
                         sx={{
                             p: { xs: 1.5, sm: 2 },
-                            bgcolor: "#f8fafc",
+                            bgcolor: "neutral.50",
                             borderRadius: 2,
                             minHeight: 100,
                             minWidth: 0,
@@ -545,7 +545,7 @@ export default function FeedbackDetails({
                     >
                         <Typography
                             variant="body2"
-                            sx={{ color: "#334155",
+                            sx={{ color: "neutral.700",
                                 whiteSpace: "pre-wrap",
                                 overflowWrap: "anywhere",
                                 wordBreak: "break-word",
@@ -570,7 +570,7 @@ export default function FeedbackDetails({
                             >
                                 <AttachFileIcon color="primary" />
 
-                                <Typography sx={{ fontWeight: 700, color: "#334155" }}
+                                <Typography sx={{ fontWeight: 700, color: "neutral.700" }}
                                 >
                                     {t("adminFeedback.attachments.title", {
                                         count: attachments.length,
@@ -608,7 +608,7 @@ export default function FeedbackDetails({
                 <Divider />
 
                 {/* Submission information */}
-                <Typography sx={{ fontWeight: 700, color: "#334155" }}>
+                <Typography sx={{ fontWeight: 700, color: "neutral.700" }}>
                     {t("adminFeedback.details.submissionInformation")}
                 </Typography>
 

@@ -56,7 +56,7 @@ function Summary({ request }) {
     return (
         <Stack spacing={1.5}>
             <Stack direction="row" spacing={1} useFlexGap sx={{ alignItems: "center", flexWrap: "wrap" }}>
-                <Chip size="small" sx={{ bgcolor: "#EDE9FE", color: "#5B21B6", fontWeight: 700 }} label={categoryLabel(t, request.category)} />
+                <Chip size="small" sx={{ bgcolor: "tint.EDE9FE", color: "tintText.5B21B6", fontWeight: 700 }} label={categoryLabel(t, request.category)} />
                 <Chip size="small" sx={{ bgcolor: quoteTone(request.status), color: "#fff", fontWeight: 700 }} label={quoteStatusLabel(t, request)} />
                 {request.direct && <Chip size="small" variant="outlined" label={t("companyApp.quote.direct", "Sent to chosen companies")} />}
             </Stack>

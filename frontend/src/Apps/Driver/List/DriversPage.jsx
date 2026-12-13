@@ -92,7 +92,7 @@ export default function DriversPage() {
     const { drivers, pagination } = data;
 
     return (
-        <Box component="main" sx={{ flex: 1, minWidth: 0, width: "100%", bgcolor: "#F5F7FB", minHeight: "calc(100vh - 4rem)", overflowX: "clip" }}>
+        <Box component="main" sx={{ flex: 1, minWidth: 0, width: "100%", bgcolor: "background.default", minHeight: "calc(100vh - 4rem)", overflowX: "clip" }}>
             <DriverBanner />
 
             <Box ref={listRef} sx={{ ...pagePaddingSx, scrollMarginTop: 80 }}>
@@ -152,7 +152,7 @@ export default function DriversPage() {
                     <Typography variant="h5" sx={{ fontWeight: 700, fontSize: { xs: "1.2rem", md: "1.45rem" } }}>
                         {t("driverApp.list.title", "Taxi drivers")}
                     </Typography>
-                    <Typography variant="body2" sx={{ color: "#64748B" }}>
+                    <Typography variant="body2" sx={{ color: "neutral.500" }}>
                         {t("driverApp.list.count", "{{count}} drivers", { count: pagination.total || 0 })}
                     </Typography>
                 </Stack>

@@ -154,10 +154,10 @@ export default function UserProfileEstablishmentCard({
                         sm: "row",
                     },
                     borderRadius: "16px",
-                    borderColor: "#e2e8f0",
+                    borderColor: "neutral.200",
                     boxShadow: "0 4px 12px rgba(0,0,0,0.03)",
                     overflow: "hidden",
-                    bgcolor: "#ffffff",
+                    bgcolor: "background.paper",
                     transition: "all 0.2s ease",
                     "&:hover": {
                         boxShadow: "0 8px 24px rgba(0,0,0,0.08)",
@@ -182,7 +182,7 @@ export default function UserProfileEstablishmentCard({
                         minWidth: 0,
                         position: "relative",
                         overflow: "hidden",
-                        bgcolor: "#e2e8f0",
+                        bgcolor: "neutral.200",
                     }}
                 >
                     {coverImage ? (
@@ -211,7 +211,7 @@ export default function UserProfileEstablishmentCard({
                             <Hotel
                                 sx={{
                                     fontSize: 65,
-                                    color: "#94a3b8",
+                                    color: "neutral.400",
                                 }}
                             />
                         </Box>
@@ -225,7 +225,7 @@ export default function UserProfileEstablishmentCard({
                             position: "absolute",
                             top: 12,
                             left: 12,
-                            bgcolor: "white",
+                            bgcolor: "background.paper",
                             fontWeight: 700,
                             maxWidth: "90%",
                         }}
@@ -264,7 +264,7 @@ export default function UserProfileEstablishmentCard({
                                 <Typography
                                     variant="caption"
                                     sx={{
-                                        color: "#64748B",
+                                        color: "neutral.500",
                                         fontWeight: 600,
                                     }}
                                 >
@@ -280,7 +280,7 @@ export default function UserProfileEstablishmentCard({
                                     variant="h6"
                                     sx={{
                                         fontWeight: 700,
-                                        color: "#0f172a",
+                                        color: "neutral.900",
                                         mt: 0.5,
                                         overflowWrap: "anywhere",
                                     }}
@@ -300,8 +300,8 @@ export default function UserProfileEstablishmentCard({
                                     sx={{
                                         height: 35,
                                         px: 0.5,
-                                        bgcolor: "#fef3c7",
-                                        color: "#92400e",
+                                        bgcolor: "tint.FEF3C7",
+                                        color: "tintText.92400E",
                                         fontWeight: 700,
                                         borderRadius: "16px",
                                     }}
@@ -315,7 +315,7 @@ export default function UserProfileEstablishmentCard({
                                 direction="row"
                                 spacing={0.5}
                                 sx={{ alignItems: "center",
-                                    color: "#64748B",
+                                    color: "neutral.500",
                                     mb: 2,
                                 }}
                             >
@@ -340,7 +340,7 @@ export default function UserProfileEstablishmentCard({
                             direction="row"
                             spacing={3}
                             sx={{
-                                color: "#475569",
+                                color: "neutral.600",
                                 mb: 2,
                                 typography: "body2",
                                 fontWeight: 600,
@@ -377,7 +377,7 @@ export default function UserProfileEstablishmentCard({
                             gap: 2,
                             pt: 2,
                             mt: "auto",
-                            borderTop: "1px solid #f1f5f9",
+                            borderTop: "1px solid var(--ms-F1F5F9)",
                             width: "100%",
                             flexWrap: "wrap",
                         }}
@@ -428,8 +428,8 @@ export default function UserProfileEstablishmentCard({
                                 sx={{
                                     textTransform: "none",
                                     fontWeight: 700,
-                                    borderColor: "#E2E8F0",
-                                    color: "#334155",
+                                    borderColor: "neutral.200",
+                                    color: "neutral.700",
                                     whiteSpace: "nowrap",
                                 }}
                             >
@@ -510,7 +510,7 @@ export default function UserProfileEstablishmentCard({
                         sx={{
                             textTransform: "none",
                             fontWeight: 600,
-                            color: "#64748B",
+                            color: "neutral.500",
                         }}
                     >
                         {t(

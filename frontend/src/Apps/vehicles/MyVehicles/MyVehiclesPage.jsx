@@ -249,10 +249,10 @@ export default function MyVehiclesPage({ embedded = false, section: sectionProp,
                 )}
 
                 <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 1, mb: 3 }}>
-                    <Typography variant="h5" sx={{ fontWeight: 700, color: "#0F172A" }}>
+                    <Typography variant="h5" sx={{ fontWeight: 700, color: "neutral.900" }}>
                         {isMotos ? t("vehiclesApp.mine.motosTitle", "My motos & bikes") : t("vehiclesApp.mine.vehiclesTitle", "My vehicles")}
                     </Typography>
-                    <Typography variant="body2" sx={{ color: "#64748B", fontWeight: 600 }}>
+                    <Typography variant="body2" sx={{ color: "neutral.500", fontWeight: 600 }}>
                         {t("vehiclesApp.mine.count", "{{count}} listings", { count: filtered.length })}
                     </Typography>
                 </Box>
@@ -262,15 +262,15 @@ export default function MyVehiclesPage({ embedded = false, section: sectionProp,
                         <CircularProgress />
                     </Box>
                 ) : filtered.length === 0 ? (
-                    <Box sx={{ py: 6, px: 2, textAlign: "center", border: "1px dashed #CBD5E1", borderRadius: "16px", bgcolor: "#F5F7FB" }}>
-                        <Typography variant="h6" sx={{ fontWeight: 600, color: "#334155", mb: 1 }}>
+                    <Box sx={{ py: 6, px: 2, textAlign: "center", border: "1px dashed var(--ms-CBD5E1)", borderRadius: "16px", bgcolor: "background.default" }}>
+                        <Typography variant="h6" sx={{ fontWeight: 600, color: "neutral.700", mb: 1 }}>
                             {current.length > 0
                                 ? t("vehiclesApp.mine.noMatch", "No listing matches these filters")
                                 : isMotos
                                   ? t("vehiclesApp.mine.emptyMotos", "You have not published a moto or bike yet")
                                   : t("vehiclesApp.mine.empty", "You have not published a vehicle yet")}
                         </Typography>
-                        <Typography variant="body2" sx={{ color: "#64748B", mb: 2 }}>
+                        <Typography variant="body2" sx={{ color: "neutral.500", mb: 2 }}>
                             {t("vehiclesApp.mine.emptySubtitle", "Your listings will appear here once published.")}
                         </Typography>
                         {current.length > 0 ? (

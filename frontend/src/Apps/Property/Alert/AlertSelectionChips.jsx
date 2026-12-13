@@ -43,16 +43,16 @@ export default function AlertSelectionChips({
             xs: "0.875rem",
             sm: "1rem",
         },
-        bgcolor: isSelected ? "#eff6ff" : "transparent",
-        color: isSelected ? "#1d4ed8" : "#334155",
-        borderColor: isSelected ? "#93c5fd" : "#E2E8F0",
+        bgcolor: isSelected ? "tint.EFF6FF" : "transparent",
+        color: isSelected ? "tintText.1D4ED8" : "neutral.700",
+        borderColor: isSelected ? "#93c5fd" : "neutral.200",
         "& .MuiChip-label": {
             whiteSpace: "normal",
             overflowWrap: "anywhere",
             py: 0.5,
         },
         "&:hover": {
-            bgcolor: isSelected ? "#dbeafe" : "#f1f5f9",
+            bgcolor: isSelected ? "tint.DBEAFE" : "neutral.100",
         },
     });
 

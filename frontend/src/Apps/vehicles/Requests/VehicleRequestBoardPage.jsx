@@ -167,7 +167,7 @@ export default function VehicleRequestBoardPage() {
                 <Empty text={tab === "forMe" ? t("requests.board.emptyForMe", "No request matches your settings right now. New ones are sent to you as they come.") : t("requests.board.empty", "No active request matches these filters.")} />
             ) : (
                 <>
-                    <Typography variant="body2" sx={{ color: "#64748B", fontWeight: 600, mb: 1.5 }}>
+                    <Typography variant="body2" sx={{ color: "neutral.500", fontWeight: 600, mb: 1.5 }}>
                         {t("requests.board.count", "{{count}} active request(s)", { count: data.pagination.total || 0 })}
                     </Typography>
                     <Stack spacing={2}>
@@ -193,8 +193,8 @@ export default function VehicleRequestBoardPage() {
 
 function Empty({ text }) {
     return (
-        <Box sx={{ py: 7, px: 2, textAlign: "center", border: "1px dashed #CBD5E1", borderRadius: "16px", bgcolor: "#F8FAFC" }}>
-            <Typography sx={{ color: "#475569", fontWeight: 600, maxWidth: 520, mx: "auto" }}>{text}</Typography>
+        <Box sx={{ py: 7, px: 2, textAlign: "center", border: "1px dashed var(--ms-CBD5E1)", borderRadius: "16px", bgcolor: "neutral.50" }}>
+            <Typography sx={{ color: "neutral.600", fontWeight: 600, maxWidth: 520, mx: "auto" }}>{text}</Typography>
         </Box>
     );
 }

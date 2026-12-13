@@ -69,7 +69,7 @@ export default function PublicVisibilitySettings() {
         <Card variant="outlined" id="public-profile" sx={{ borderRadius: "16px", scrollMarginTop: "5rem" }}>
             <CardContent sx={{ p: { xs: 3, md: 4.5 } }}>
                 <Stack direction="row" spacing={2.5} sx={{ alignItems: "center", mb: 3 }}>
-                    <Box sx={{ width: 52, height: 52, borderRadius: "10px", bgcolor: "#EFF6FF", color: "#1D4ED8", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                    <Box sx={{ width: 52, height: 52, borderRadius: "10px", bgcolor: "tint.EFF6FF", color: "tintText.1D4ED8", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
                         <PublicOutlinedIcon sx={{ fontSize: 26 }} />
                     </Box>
                     <Box sx={{ flex: 1 }}>

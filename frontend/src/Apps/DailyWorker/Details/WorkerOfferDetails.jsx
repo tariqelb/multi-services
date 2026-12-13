@@ -41,7 +41,7 @@ export default function WorkerOfferDetails({ offer, options, highlighted = false
             id={`offer-${offer.id}`}
             sx={{
                 scrollMarginTop: 96,
-                ...(highlighted && { p: 2, mx: -1, borderRadius: 3, bgcolor: "#EFF6FF", border: "1px solid #BFDBFE" }),
+                ...(highlighted && { p: 2, mx: -1, borderRadius: 3, bgcolor: "tint.EFF6FF", border: "1px solid var(--ms-BFDBFE)" }),
             }}
         >
             <Stack direction={{ xs: "column", sm: "row" }} spacing={1} sx={{ justifyContent: "space-between", alignItems: { sm: "flex-start" }, mb: 1.5 }}>
@@ -64,7 +64,7 @@ export default function WorkerOfferDetails({ offer, options, highlighted = false
             {specialties.length > 0 && (
                 <Stack direction="row" useFlexGap sx={{ flexWrap: "wrap", gap: 0.75, mb: 1.5 }}>
                     {specialties.map((name) => (
-                        <Chip key={name} label={name} size="small" sx={{ bgcolor: "#F1F5F9", fontWeight: 600 }} />
+                        <Chip key={name} label={name} size="small" sx={{ bgcolor: "neutral.100", fontWeight: 600 }} />
                     ))}
                 </Stack>
             )}

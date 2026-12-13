@@ -93,7 +93,7 @@ export default function PublicContactCard({ contact, socialLinks = [] }) {
                             spacing={1.5}
                             sx={{ alignItems: "center", p: 1.5, border: "1px solid", borderColor: "divider", borderRadius: "12px", minWidth: 0 }}
                         >
-                            <Box sx={{ width: 36, height: 36, flexShrink: 0, borderRadius: "10px", display: "grid", placeItems: "center", bgcolor: "#EFF6FF", color: "primary.main" }}>
+                            <Box sx={{ width: 36, height: 36, flexShrink: 0, borderRadius: "10px", display: "grid", placeItems: "center", bgcolor: "tint.EFF6FF", color: "primary.main" }}>
                                 {row.icon}
                             </Box>
                             <Box sx={{ minWidth: 0, flex: 1 }}>

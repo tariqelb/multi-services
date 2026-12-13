@@ -91,7 +91,7 @@ function OfferCard({ offer, onAccept, onDecline, onChat, unread = 0, busy }) {
                     </Box>
                 </Stack>
                 <Box sx={{ textAlign: { sm: "end" }, flexShrink: 0 }}>
-                    <Typography sx={{ fontWeight: 900, fontSize: "1.4rem", color: "#0E7490" }}>{money(t, offer.price, lang)}</Typography>
+                    <Typography sx={{ fontWeight: 900, fontSize: "1.4rem", color: "tintText.0E7490" }}>{money(t, offer.price, lang)}</Typography>
                     {declined && <Chip size="small" label={t("transporterApp.offer.declined", "Declined")} />}
                 </Box>
             </Stack>

@@ -84,7 +84,7 @@ function LinkedListing({ listing }) {
     return (
         <Card variant="outlined" sx={{ borderRadius: "12px", mt: 1.5, maxWidth: 460 }}>
             <CardActionArea onClick={() => navigate(listing.link)} sx={{ display: "flex", justifyContent: "flex-start", alignItems: "stretch" }}>
-                <Box sx={{ width: 96, minHeight: 72, flexShrink: 0, bgcolor: "#E2E8F0", backgroundImage: listing.image ? `url(${getImageUrl(listing.image)})` : "none", backgroundSize: "cover", backgroundPosition: "center" }} />
+                <Box sx={{ width: 96, minHeight: 72, flexShrink: 0, bgcolor: "neutral.200", backgroundImage: listing.image ? `url(${getImageUrl(listing.image)})` : "none", backgroundSize: "cover", backgroundPosition: "center" }} />
                 <Box sx={{ p: 1.25, minWidth: 0 }}>
                     <Typography variant="caption" sx={{ color: "primary.main", fontWeight: 700 }}>
                         {t("requests.details.proposed", "Proposed listing")}
@@ -92,7 +92,7 @@ function LinkedListing({ listing }) {
                     <Typography sx={{ fontWeight: 700 }} noWrap>
                         {listing.title}
                     </Typography>
-                    <Typography variant="body2" sx={{ color: "#475569" }}>
+                    <Typography variant="body2" sx={{ color: "neutral.600" }}>
                         {[listingPrice(listing, t, i18n.language), listing.city].filter(Boolean).join(" · ")}
                     </Typography>
                 </Box>
@@ -236,8 +236,8 @@ function OwnerView({ data, onChanged }) {
                 </Alert>
 
                 {responses.length === 0 ? (
-                    <Box sx={{ py: 5, px: 2, textAlign: "center", border: "1px dashed #CBD5E1", borderRadius: "16px", bgcolor: "#F8FAFC" }}>
-                        <Typography sx={{ color: "#475569", fontWeight: 600 }}>
+                    <Box sx={{ py: 5, px: 2, textAlign: "center", border: "1px dashed var(--ms-CBD5E1)", borderRadius: "16px", bgcolor: "neutral.50" }}>
+                        <Typography sx={{ color: "neutral.600", fontWeight: 600 }}>
                             {request.status === "active"
                                 ? t("requests.details.noRepliesYet", "No reply yet. You will get a notification as soon as a professional replies.")
                                 : t("requests.details.noReplies", "No reply.")}
@@ -256,7 +256,7 @@ function OwnerView({ data, onChanged }) {
                                             <Typography sx={{ fontWeight: 800 }} noWrap>
                                                 {who?.businessName || name}
                                             </Typography>
-                                            <Typography variant="caption" sx={{ color: "#64748B" }}>
+                                            <Typography variant="caption" sx={{ color: "neutral.500" }}>
                                                 {[who?.businessName ? name : "", who?.businessType ? t(`requests.business.${who.businessType}`) : "", new Date(response.createdAt).toLocaleDateString()]
                                                     .filter(Boolean)
                                                     .join(" · ")}
@@ -269,7 +269,7 @@ function OwnerView({ data, onChanged }) {
                                         )}
                                     </Stack>
 
-                                    <Typography dir="auto" sx={{ whiteSpace: "pre-line", color: "#1E293B" }}>{response.message}</Typography>
+                                    <Typography dir="auto" sx={{ whiteSpace: "pre-line", color: "neutral.800" }}>{response.message}</Typography>
                                     <LinkedListing listing={response.listing} />
 
                                     <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5} sx={{ mt: 2, justifyContent: "space-between", alignItems: { sm: "center" } }}>
@@ -417,14 +417,14 @@ function ProfessionalView({ data, onChanged }) {
 
     return (
         <Card variant="outlined" sx={{ p: { xs: 2, sm: 3 }, borderRadius: "16px" }}>
-            <Typography variant="body2" sx={{ color: "#64748B", mb: 2 }}>
+            <Typography variant="body2" sx={{ color: "neutral.500", mb: 2 }}>
                 {t("requests.details.postedBy", "{{name}} posted this request. Their contact details stay private until they choose to share them with you.", { name: seeker?.name || "—" })}
             </Typography>
 
             {myResponse ? (
                 <Box>
                     <Typography sx={{ fontWeight: 800, mb: 1 }}>{t("requests.details.yourReply", "Your reply")}</Typography>
-                    <Typography dir="auto" sx={{ whiteSpace: "pre-line", color: "#1E293B" }}>{myResponse.message}</Typography>
+                    <Typography dir="auto" sx={{ whiteSpace: "pre-line", color: "neutral.800" }}>{myResponse.message}</Typography>
                     <LinkedListing listing={myResponse.listing} />
                     <Box sx={{ mt: 2.5 }}>
                         {myResponse.seekerContact ? (

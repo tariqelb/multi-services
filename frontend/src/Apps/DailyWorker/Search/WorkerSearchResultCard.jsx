@@ -28,7 +28,7 @@ export default function WorkerSearchResultCard({ result, index, active, format, 
             }}
         >
             <CardActionArea onClick={() => onOpen?.(result)} sx={{ height: "100%", display: "flex", flexDirection: "column", alignItems: "stretch" }}>
-                <Box sx={{ position: "relative", aspectRatio: "16 / 10", bgcolor: "#E2E8F0", overflow: "hidden", display: "grid", placeItems: "center" }}>
+                <Box sx={{ position: "relative", aspectRatio: "16 / 10", bgcolor: "neutral.200", overflow: "hidden", display: "grid", placeItems: "center" }}>
                     {image ? (
                         <Box component="img" src={image} alt="" loading="lazy" sx={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
                     ) : (
@@ -51,7 +51,7 @@ export default function WorkerSearchResultCard({ result, index, active, format, 
                             fontSize: "0.85rem",
                             display: "grid",
                             placeItems: "center",
-                            border: "2px solid #fff",
+                            border: "2px solid var(--ms-FFFFFF)",
                             boxShadow: "0 2px 6px rgba(0,0,0,.25)",
                         }}
                     >
@@ -66,7 +66,7 @@ export default function WorkerSearchResultCard({ result, index, active, format, 
                 </Box>
 
                 <Stack spacing={0.6} sx={{ p: 1.5, flex: 1 }}>
-                    <Typography sx={{ fontWeight: 800, color: "#0F172A", fontSize: "1rem" }}>{format.price(result)}</Typography>
+                    <Typography sx={{ fontWeight: 800, color: "neutral.900", fontSize: "1rem" }}>{format.price(result)}</Typography>
 
                     <Typography sx={{ fontWeight: 600, fontSize: "0.92rem", lineHeight: 1.3, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>
                         {result.title}

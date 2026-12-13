@@ -269,7 +269,7 @@ function PickerBody({ onClose, onSelect, initialValue, searchHint }) {
                     )}
                 </Box>
 
-                <Box sx={{ mt: 1.5, p: 1.5, borderRadius: 2, bgcolor: "#F8FAFC", border: "1px solid", borderColor: "divider" }}>
+                <Box sx={{ mt: 1.5, p: 1.5, borderRadius: 2, bgcolor: "neutral.50", border: "1px solid", borderColor: "divider" }}>
                     {link ? (
                         <Stack direction={{ xs: "column", sm: "row" }} spacing={1} sx={{ alignItems: { sm: "center" } }}>
                             <Box sx={{ minWidth: 0, flex: 1 }}>

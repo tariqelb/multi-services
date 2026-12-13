@@ -11263,5 +11263,14 @@
         "blocked": "Notifications are blocked for MultiServices on this phone. Open Android Settings → Apps → MultiServices → Notifications and allow them.",
         "loadError": "Unable to load this setting.",
         "saveError": "Unable to save. Try again."
+    },
+    "appearance": {
+        "title": "Appearance",
+        "description": "Choose light or dark colors. Automatic follows the setting of your phone or computer.",
+        "system": "Automatic",
+        "light": "Light",
+        "dark": "Dark",
+        "nowDark": "Your device is in dark mode now.",
+        "nowLight": "Your device is in light mode now."
     }
 }

@@ -20,7 +20,7 @@ export default function BusinessLogo({ item, color = "#7C3AED", size = 48, sx })
             variant="rounded"
             src={logo ? getImageUrl(logo) : undefined}
             alt={item?.name || ""}
-            sx={{ width: size, height: size, borderRadius: size > 60 ? "20px" : "12px", bgcolor: color, color: "#fff", fontWeight: 900, fontSize: size * 0.36, border: "2px solid #fff", boxShadow: "0 2px 8px rgba(15,23,42,.12)", "& img": { objectFit: "contain", bgcolor: "#fff" }, ...sx }}
+            sx={{ width: size, height: size, borderRadius: size > 60 ? "20px" : "12px", bgcolor: color, color: "#fff", fontWeight: 900, fontSize: size * 0.36, border: "2px solid var(--ms-FFFFFF)", boxShadow: "0 2px 8px rgba(15,23,42,.12)", "& img": { objectFit: "contain", bgcolor: "background.paper" }, ...sx }}
         >
             {initials(item?.name)}
         </Avatar>

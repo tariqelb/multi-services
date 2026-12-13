@@ -42,7 +42,7 @@ function StatTile({ icon, label, value, onClick, alert }) {
             onClick={onClick}
             sx={{ p: 2, borderRadius: 3, cursor: "pointer", display: "flex", gap: 1.5, alignItems: "center", minWidth: 0, transition: "border-color .2s", "&:hover": { borderColor: "primary.main" } }}
         >
-            <Box sx={{ width: 40, height: 40, borderRadius: 2, display: "grid", placeItems: "center", bgcolor: "#EFF6FF", color: "primary.main", flexShrink: 0 }}>{icon}</Box>
+            <Box sx={{ width: 40, height: 40, borderRadius: 2, display: "grid", placeItems: "center", bgcolor: "tint.EFF6FF", color: "primary.main", flexShrink: 0 }}>{icon}</Box>
             <Box sx={{ minWidth: 0 }}>
                 <Typography sx={{ fontWeight: 800, fontSize: 22, lineHeight: 1.1 }}>
                     {value}
@@ -215,7 +215,7 @@ export default function MyWorkerPublications() {
                         </Stack>
                     </Paper>
                 ) : (
-                    <Stack spacing={1.5} sx={{ alignItems: "center", textAlign: "center", py: 6, border: "1px dashed #CBD5E1", borderRadius: 4 }}>
+                    <Stack spacing={1.5} sx={{ alignItems: "center", textAlign: "center", py: 6, border: "1px dashed var(--ms-CBD5E1)", borderRadius: 4 }}>
                         <EngineeringOutlinedIcon sx={{ fontSize: 52, color: "text.disabled" }} />
                         <Typography variant="h6">{t("workersApp.publications.noProfile", "You have no worker profile yet")}</Typography>
                         <Typography sx={{ color: "text.secondary", maxWidth: 480 }}>

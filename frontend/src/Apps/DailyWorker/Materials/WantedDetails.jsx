@@ -149,7 +149,7 @@ function PosterPanel({ wanted, busy, onStatus, onDelete }) {
 
     return (
         <SidebarCard>
-            <Typography sx={{ fontWeight: 800, fontSize: "1.25rem", color: "#0F766E" }}>{budgetText(t, wanted, lang)}</Typography>
+            <Typography sx={{ fontWeight: 800, fontSize: "1.25rem", color: "tintText.0F766E" }}>{budgetText(t, wanted, lang)}</Typography>
             <Stack direction="row" spacing={1} useFlexGap sx={{ alignItems: "center", flexWrap: "wrap", my: 2 }}>
                 <Chip color={WANTED_STATUS_COLORS[state]} label={wantedStatusLabel(t, state)} sx={{ fontWeight: 700 }} />
                 <Typography variant="body2" sx={{ color: "text.secondary" }}>

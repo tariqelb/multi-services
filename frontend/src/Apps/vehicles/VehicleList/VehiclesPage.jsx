@@ -148,7 +148,7 @@ export default function VehiclesPage({ category = "car" }) {
     return (
         <Box
             component="main"
-            sx={{ flex: 1, minWidth: 0, width: "100%", boxSizing: "border-box", bgcolor: "#F5F7FB", minHeight: "calc(100vh - 4rem)", overflowX: "clip" }}
+            sx={{ flex: 1, minWidth: 0, width: "100%", boxSizing: "border-box", bgcolor: "background.default", minHeight: "calc(100vh - 4rem)", overflowX: "clip" }}
         >
             <VehiclesBanner category={category} />
             <VehicleCategories category={category} selected={selectedCategory} onSelect={chooseCategory} />
@@ -277,14 +277,14 @@ export default function VehiclesPage({ category = "car" }) {
 
             <Stack direction="row" sx={{ alignItems: { xs: "flex-start", sm: "center" }, justifyContent: "space-between", flexWrap: "wrap", gap: 1.5, mt: { xs: 2.5, sm: 3 }, mb: { xs: 2, sm: 3 } }}>
                 <Box sx={{ minWidth: 0 }}>
-                    <Typography variant="h5" sx={{ fontWeight: 700, color: "#0F172A", fontSize: { xs: "1.2rem", sm: "1.4rem", md: "1.5rem" } }}>
+                    <Typography variant="h5" sx={{ fontWeight: 700, color: "neutral.900", fontSize: { xs: "1.2rem", sm: "1.4rem", md: "1.5rem" } }}>
                         {selectedCategory
                             ? t("vehiclesApp.list.categoryTitle", "{{category}} Listings", { category: optionLabel(t, typeKey, selectedCategory) })
                             : isMoto
                               ? t("vehiclesApp.list.motoTitle", "Moto Listings")
                               : t("vehiclesApp.list.title", "Vehicle Listings")}
                     </Typography>
-                    <Typography variant="body2" sx={{ color: "#64748B" }}>
+                    <Typography variant="body2" sx={{ color: "neutral.500" }}>
                         {isMoto
                             ? t("vehiclesApp.list.motoCount", "{{count}} motos", { count: pagination.total || 0 })
                             : t("vehiclesApp.list.count", "{{count}} vehicles", { count: pagination.total || 0 })}

@@ -146,7 +146,7 @@ export default function VehicleMap({ vehicles = [], area = null, onAreaChange, e
                 padding: "0",
                 borderRadius: isMoto ? "9px" : "50%",
                 backgroundColor: isMoto ? MOTO_COLOR : CAR_COLOR,
-                border: vehicle.approximate ? "2px dashed #ffffff" : "3px solid #ffffff",
+                border: vehicle.approximate ? "2px dashed var(--ms-FFFFFF)" : "3px solid var(--ms-FFFFFF)",
                 opacity: vehicle.approximate ? "0.88" : "1",
                 display: "flex",
                 alignItems: "center",
@@ -238,7 +238,7 @@ export default function VehicleMap({ vehicles = [], area = null, onAreaChange, e
                 <MapAreaToolbar area={area} onAreaChange={onAreaChange} drawing={drawing} onStartDrawing={startDrawing} onCancelDrawing={cancelDrawing} count={area ? vehicles.length : undefined} />
             )}
             {mapLoaded && area && !vehicles.length && !drawing && (
-                <Box sx={{ position: "absolute", left: "50%", top: "50%", transform: "translate(-50%, -50%)", zIndex: 2, bgcolor: "#fff", borderRadius: 2, boxShadow: 3, px: 2.5, py: 1.5, textAlign: "center", maxWidth: "80%" }}>
+                <Box sx={{ position: "absolute", left: "50%", top: "50%", transform: "translate(-50%, -50%)", zIndex: 2, bgcolor: "background.paper", borderRadius: 2, boxShadow: 3, px: 2.5, py: 1.5, textAlign: "center", maxWidth: "80%" }}>
                     <Typography sx={{ fontWeight: 700 }}>{emptyText}</Typography>
                 </Box>
             )}

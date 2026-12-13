@@ -36,7 +36,7 @@ const HELMET_PATH =
 function LegendItem({ color, dashed, label }) {
     return (
         <Box sx={{ display: "flex", alignItems: "center", gap: 1, "& + &": { mt: 0.5 } }}>
-            <Box sx={{ width: 14, height: 14, borderRadius: "50%", bgcolor: "#fff", border: `3px ${dashed ? "dashed" : "solid"} ${color}`, boxSizing: "border-box" }} />
+            <Box sx={{ width: 14, height: 14, borderRadius: "50%", bgcolor: "background.paper", border: `3px ${dashed ? "dashed" : "solid"} ${color}`, boxSizing: "border-box" }} />
             <Typography variant="caption">{label}</Typography>
         </Box>
     );
@@ -57,7 +57,7 @@ function markerElement(worker, label) {
         padding: "0",
         borderRadius: "50%",
         overflow: "hidden",
-        backgroundColor: "#DBEAFE",
+        backgroundColor: "tint.DBEAFE",
         border: `3px ${isArea ? "dashed" : "solid"} ${color}`,
         // Area: a soft halo says "around here".
         boxShadow: isArea ? `0 0 0 10px ${color}26, 0 2px 6px rgba(0,0,0,0.3)` : "0 2px 6px rgba(0,0,0,0.35)",
@@ -259,7 +259,7 @@ export default function WorkerMap({ workers = [], area = null, onAreaChange, emp
                 <MapAreaToolbar area={area} onAreaChange={onAreaChange} drawing={drawing} onStartDrawing={startDrawing} onCancelDrawing={cancelDrawing} count={area ? workers.length : undefined} />
             )}
             {mapLoaded && area && !workers.length && !drawing && (
-                <Box sx={{ position: "absolute", left: "50%", top: "50%", transform: "translate(-50%, -50%)", zIndex: 2, bgcolor: "#fff", borderRadius: 2, boxShadow: 3, px: 2.5, py: 1.5, textAlign: "center", maxWidth: "80%" }}>
+                <Box sx={{ position: "absolute", left: "50%", top: "50%", transform: "translate(-50%, -50%)", zIndex: 2, bgcolor: "background.paper", borderRadius: 2, boxShadow: 3, px: 2.5, py: 1.5, textAlign: "center", maxWidth: "80%" }}>
                     <Typography sx={{ fontWeight: 700 }}>{emptyText}</Typography>
                 </Box>
             )}

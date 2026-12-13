@@ -37,11 +37,11 @@ export default function MaterialCard({ material, options, onClick, footer, showS
             }}
         >
             <CardActionArea onClick={onClick} sx={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "stretch" }}>
-                <Box sx={{ position: "relative", aspectRatio: "4 / 3", bgcolor: "#E2E8F0", flexShrink: 0 }}>
+                <Box sx={{ position: "relative", aspectRatio: "4 / 3", bgcolor: "neutral.200", flexShrink: 0 }}>
                     {image ? (
                         <Box component="img" src={image} alt={material.title} loading="lazy" sx={{ width: "100%", height: "100%", objectFit: "cover", display: "block", opacity: inactive ? 0.55 : 1 }} />
                     ) : (
-                        <Stack sx={{ height: "100%", alignItems: "center", justifyContent: "center", color: "#94A3B8" }}>
+                        <Stack sx={{ height: "100%", alignItems: "center", justifyContent: "center", color: "neutral.400" }}>
                             <HandymanOutlinedIcon sx={{ fontSize: 56 }} />
                         </Stack>
                     )}
@@ -76,7 +76,7 @@ export default function MaterialCard({ material, options, onClick, footer, showS
 
                     <Stack spacing={0.25}>
                         {sale && (
-                            <Typography sx={{ fontWeight: 800, color: "#1D4ED8" }}>
+                            <Typography sx={{ fontWeight: 800, color: "tintText.1D4ED8" }}>
                                 {sale}
                                 {material.forSale.negotiable && (
                                     <Typography component="span" variant="caption" sx={{ color: "text.secondary", fontWeight: 600, marginInlineStart: 0.75 }}>
@@ -85,7 +85,7 @@ export default function MaterialCard({ material, options, onClick, footer, showS
                                 )}
                             </Typography>
                         )}
-                        {rent && <Typography sx={{ fontWeight: 800, color: "#6D28D9" }}>{rent}</Typography>}
+                        {rent && <Typography sx={{ fontWeight: 800, color: "tintText.6D28D9" }}>{rent}</Typography>}
                     </Stack>
 
                     <Stack spacing={0.5} sx={{ color: "text.secondary", mt: "auto" }}>

@@ -156,7 +156,7 @@ export default function WorkerSearchPage() {
     const located = results.some((result) => result.location);
 
     return (
-        <Box component="main" sx={{ ...pagePaddingSx, flex: 1, bgcolor: "#F5F7FB", minHeight: "calc(100vh - 4rem)", overflowX: "clip" }}>
+        <Box component="main" sx={{ ...pagePaddingSx, flex: 1, bgcolor: "background.default", minHeight: "calc(100vh - 4rem)", overflowX: "clip" }}>
             <PageHeader
                 icon={<ManageSearchRoundedIcon />}
                 title={t("workersApp.search.title", "Search the Daily worker service")}

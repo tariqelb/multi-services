@@ -88,12 +88,12 @@ const toggleGroupSx = {
         textTransform: "none",
         fontWeight: 600,
         fontSize: { xs: "0.72rem", sm: "0.88rem" },
-        color: "#64748B",
-        border: "1px solid #E2E8F0",
+        color: "neutral.500",
+        border: "1px solid var(--ms-E2E8F0)",
         borderRadius: "10px !important",
         "&.Mui-selected": {
             color: "#2563EB",
-            bgcolor: "#EFF6FF",
+            bgcolor: "tint.EFF6FF",
             borderColor: "#93C5FD",
         },
     },
@@ -101,7 +101,7 @@ const toggleGroupSx = {
 
 function FieldLabel({ children, required }) {
     return (
-        <Typography variant="body2" sx={{ fontWeight: 650, color: "#334155", mb: 1.5 }}>
+        <Typography variant="body2" sx={{ fontWeight: 650, color: "neutral.700", mb: 1.5 }}>
             {children}
             {required && " *"}
         </Typography>
@@ -135,12 +135,12 @@ function SubSection({ emoji, title, subtitle, first }) {
                 <Typography sx={{ color: "#2563EB", fontWeight: 700 }} aria-hidden>
                     {emoji}
                 </Typography>
-                <Typography variant="subtitle1" sx={{ fontWeight: 600, color: "#0F172A" }}>
+                <Typography variant="subtitle1" sx={{ fontWeight: 600, color: "neutral.900" }}>
                     {title}
                 </Typography>
             </Stack>
             {subtitle && (
-                <Typography variant="body2" sx={{ color: "#64748B", mt: 0.5 }}>
+                <Typography variant="body2" sx={{ color: "neutral.500", mt: 0.5 }}>
                     {subtitle}
                 </Typography>
             )}
@@ -203,7 +203,7 @@ function Toggle({ name, label, values, set }) {
         <FormControlLabel
             control={<Switch checked={Boolean(values[name])} onChange={(event) => set(name, event.target.checked)} color="primary" />}
             label={
-                <Typography variant="body2" sx={{ color: "#475569" }}>
+                <Typography variant="body2" sx={{ color: "neutral.600" }}>
                     {label}
                 </Typography>
             }

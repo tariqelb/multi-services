@@ -99,7 +99,7 @@ export default function CouriersPage({ savedOnly = false }) {
     const flags = ["available", "cash", "buy", "thermal", ...(savedOnly ? [] : ["saved"])];
 
     return (
-        <Box component="main" sx={{ flex: 1, minWidth: 0, width: "100%", bgcolor: "#F5F7FB", minHeight: "calc(100vh - 4rem)", overflowX: "clip" }}>
+        <Box component="main" sx={{ flex: 1, minWidth: 0, width: "100%", bgcolor: "background.default", minHeight: "calc(100vh - 4rem)", overflowX: "clip" }}>
             {!savedOnly && <CourierBanner />}
             <Box ref={listRef} sx={{ ...pagePaddingSx, scrollMarginTop: 80 }}>
                 <FilterPanel
@@ -168,7 +168,7 @@ export default function CouriersPage({ savedOnly = false }) {
                         {savedOnly ? t("deliveryApp.saved.title", "Saved delivery men") : t("deliveryApp.list.title", "Delivery men")}
                     </Typography>
                     <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
-                        <Typography variant="body2" sx={{ color: "#64748B" }}>
+                        <Typography variant="body2" sx={{ color: "neutral.500" }}>
                             {t("deliveryApp.list.count", "{{count}} delivery men", { count: pagination.total || 0 })}
                         </Typography>
                         {!savedOnly && (

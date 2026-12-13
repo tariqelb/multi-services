@@ -115,6 +115,8 @@ export default function AdminSidebar({ sidebarOpen, setSidebarOpen }) {
                 flex: "0 0 290px",
                 flexShrink: 0,
                 bgcolor: "#0B2E5C",
+                // Dark mode: navy gradient (calmer next to the dark pages).
+                backgroundImage: (theme) => (theme.palette.mode === "dark" ? "linear-gradient(180deg, #12305F 0%, #0B1E40 100%)" : "none"),
                 color: "#ffffff",
                 display: "flex",
                 flexDirection: "column",
@@ -217,7 +219,7 @@ export default function AdminSidebar({ sidebarOpen, setSidebarOpen }) {
                                                                 <Chip
                                                                     size="small"
                                                                     label={t("adminPanel.view", "View")}
-                                                                    sx={{ height: 20, fontSize: "0.65rem", color: "#0B2E5C", bgcolor: "#BFDBFE", fontWeight: 700 }}
+                                                                    sx={{ height: 20, fontSize: "0.65rem", color: "#0B2E5C", bgcolor: "tint.BFDBFE", fontWeight: 700 }}
                                                                 />
                                                             )}
                                                         </ListItemButton>

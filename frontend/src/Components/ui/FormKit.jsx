@@ -608,7 +608,7 @@ export function ImagePreviewGrid({
                                     px: 1,
                                     fontSize: "0.72rem",
                                     bgcolor: "rgba(255,255,255,0.95)",
-                                    "&:hover": { bgcolor: "#fff" },
+                                    "&:hover": { bgcolor: "background.paper" },
                                 }}
                             >
                                 {removeLabel || t("ui.form.remove", "Remove")}

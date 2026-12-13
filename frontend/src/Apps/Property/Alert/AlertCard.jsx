@@ -77,12 +77,12 @@ export default function AlertCard({
                     sm: 4,
                     md: 5,
                 },
-                border: "1px solid #E2E8F0",
+                border: "1px solid var(--ms-E2E8F0)",
                 borderRadius: {
                     xs: 3,
                     sm: 4,
                 },
-                bgcolor: archived ? "#F8FAFC" : "#ffffff",
+                bgcolor: archived ? "neutral.50" : "background.paper",
                 boxShadow: "0 4px 20px rgba(0,0,0,0.02)",
                 opacity: archived ? 0.9 : 1,
             }}
@@ -166,7 +166,7 @@ export default function AlertCard({
                                     xs: "1.05rem",
                                     sm: "1.2rem",
                                 },
-                                color: "#0f172a",
+                                color: "neutral.900",
                                 overflowWrap: "anywhere",
                             }}
                         >
@@ -218,11 +218,11 @@ export default function AlertCard({
                                 }
                                 sx={{
                                     ...actionButtonSx,
-                                    color: "#15803D",
-                                    bgcolor: "#F0FDF4",
-                                    border: "1px solid #BBF7D0",
+                                    color: "tintText.15803D",
+                                    bgcolor: "tint.F0FDF4",
+                                    border: "1px solid var(--ms-BBF7D0)",
                                     "&:hover": {
-                                        bgcolor: "#DCFCE7",
+                                        bgcolor: "tint.DCFCE7",
                                     },
                                 }}
                             >
@@ -265,11 +265,11 @@ export default function AlertCard({
                                 }
                                 sx={{
                                     ...actionButtonSx,
-                                    color: "#B45309",
-                                    bgcolor: "#FFFBEB",
-                                    border: "1px solid #FDE68A",
+                                    color: "tintText.B45309",
+                                    bgcolor: "tint.FFFBEB",
+                                    border: "1px solid var(--ms-FDE68A)",
                                     "&:hover": {
-                                        bgcolor: "#FEF3C7",
+                                        bgcolor: "tint.FEF3C7",
                                     },
                                 }}
                             >
@@ -298,8 +298,8 @@ export default function AlertCard({
                     )}
                     sx={{
                         mt: 2,
-                        bgcolor: "#F1F5F9",
-                        color: "#475569",
+                        bgcolor: "neutral.100",
+                        color: "neutral.600",
                         fontWeight: 700,
                     }}
                 />
@@ -358,9 +358,9 @@ export default function AlertCard({
                                 label={getPropertyTypeLabel(type)}
                                 sx={{
                                     ...chipSx,
-                                    bgcolor: "#f8fafc",
-                                    border: "1px solid #E2E8F0",
-                                    color: "#334155",
+                                    bgcolor: "neutral.50",
+                                    border: "1px solid var(--ms-E2E8F0)",
+                                    color: "neutral.700",
                                 }}
                             />
                         ))}
@@ -405,9 +405,9 @@ export default function AlertCard({
                                 label={getPropertyTypeLabel(type)}
                                 sx={{
                                     ...chipSx,
-                                    bgcolor: "#f8fafc",
-                                    border: "1px solid #E2E8F0",
-                                    color: "#334155",
+                                    bgcolor: "neutral.50",
+                                    border: "1px solid var(--ms-E2E8F0)",
+                                    color: "neutral.700",
                                 }}
                             />
                         ))}

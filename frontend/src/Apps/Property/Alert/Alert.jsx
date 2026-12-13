@@ -606,7 +606,7 @@ export default function Alerts() {
             sm: "1.15rem",
         },
         fontWeight: 700,
-        color: "#0F172A",
+        color: "neutral.900",
         mb: 2.5,
     };
 
@@ -640,10 +640,10 @@ export default function Alerts() {
                 elevation={0}
                 sx={{
                     width: "100%",
-                    border: "1px solid #E2E8F0",
+                    border: "1px solid var(--ms-E2E8F0)",
                     borderRadius: 3,
                     p: 0.75,
-                    bgcolor: "#F8FAFC",
+                    bgcolor: "neutral.50",
                 }}
             >
                 <Tabs
@@ -664,10 +664,10 @@ export default function Alerts() {
                                 sm: "1rem",
                             },
                             borderRadius: 2,
-                            color: "#64748B",
+                            color: "neutral.500",
                         },
                         "& .MuiTab-root.Mui-selected": {
-                            bgcolor: "#FFFFFF",
+                            bgcolor: "background.paper",
                             color: "#2563EB",
                             boxShadow:
                                 "0 2px 8px rgba(0,0,0,0.07)",
@@ -735,18 +735,18 @@ export default function Alerts() {
                         sm: 4,
                         md: 6,
                     },
-                    border: "1px solid #E2E8F0",
+                    border: "1px solid var(--ms-E2E8F0)",
                     borderRadius: {
                         xs: 3,
                         sm: 4,
                     },
-                    bgcolor: "#ffffff",
+                    bgcolor: "background.paper",
                     boxShadow: "0 4px 20px rgba(0,0,0,0.02)",
                 }}
             >
                 <Typography
                     variant="h5"
-                    sx={{ fontWeight: 700, color: "#0f172a",
+                    sx={{ fontWeight: 700, color: "neutral.900",
                         fontSize: {
                             xs: "1.35rem",
                             sm: "1.5rem",
@@ -900,8 +900,8 @@ export default function Alerts() {
                 {/* Selection summary */}
                 <Box
                     sx={{
-                        bgcolor: "#f8fafc",
-                        border: "1px solid #E2E8F0",
+                        bgcolor: "neutral.50",
+                        border: "1px solid var(--ms-E2E8F0)",
                         borderRadius: "16px",
                         p: {
                             xs: 2,
@@ -920,7 +920,7 @@ export default function Alerts() {
                                 xs: "1rem",
                                 sm: "1.1rem",
                             },
-                            color: "#0f172a",
+                            color: "neutral.900",
                             mb: 1.5,
                         }}
                     >
@@ -1017,8 +1017,8 @@ export default function Alerts() {
                                         maxWidth: "100%",
                                         height: "auto",
                                         minHeight: 38,
-                                        bgcolor: "#ffffff",
-                                        border: "1px solid #E2E8F0",
+                                        bgcolor: "background.paper",
+                                        border: "1px solid var(--ms-E2E8F0)",
                                         fontWeight: 600,
                                         fontSize: {
                                             xs: "0.85rem",
@@ -1137,7 +1137,7 @@ export default function Alerts() {
                 >
                     <Typography
                         variant="h5"
-                        sx={{ fontWeight: 700, color: "#0f172a",
+                        sx={{ fontWeight: 700, color: "neutral.900",
                             fontSize: {
                                 xs: "1.25rem",
                                 sm: "1.45rem",
@@ -1178,8 +1178,8 @@ export default function Alerts() {
                             },
                             width: "100%",
                             boxSizing: "border-box",
-                            bgcolor: "#ffffff",
-                            border: "1px solid #E2E8F0",
+                            bgcolor: "background.paper",
+                            border: "1px solid var(--ms-E2E8F0)",
                             borderRadius: "16px",
                         }}
                     >
@@ -1195,9 +1195,9 @@ export default function Alerts() {
                                 md: 6,
                             },
                             textAlign: "center",
-                            border: "1px dashed #E2E8F0",
+                            border: "1px dashed var(--ms-E2E8F0)",
                             borderRadius: "16px",
-                            bgcolor: "#ffffff",
+                            bgcolor: "background.paper",
                             boxSizing: "border-box",
                         }}
                     >
@@ -1207,7 +1207,7 @@ export default function Alerts() {
                                     xs: 42,
                                     sm: 54,
                                 },
-                                color: "#94a3b8",
+                                color: "neutral.400",
                                 mb: 2,
                             }}
                         />
@@ -1272,7 +1272,7 @@ export default function Alerts() {
                 >
                     <Typography
                         variant="h5"
-                        sx={{ fontWeight: 700, color: "#0f172a",
+                        sx={{ fontWeight: 700, color: "neutral.900",
                             fontSize: {
                                 xs: "1.15rem",
                                 sm: "1.4rem",
@@ -1291,8 +1291,8 @@ export default function Alerts() {
                         size="medium"
                         sx={{
                             fontWeight: 700,
-                            bgcolor: "#F1F5F9",
-                            color: "#475569",
+                            bgcolor: "neutral.100",
+                            color: "neutral.600",
                             flexShrink: 0,
                         }}
                     />
@@ -1307,12 +1307,12 @@ export default function Alerts() {
                                 sm: 4,
                             },
                             textAlign: "center",
-                            border: "1px dashed #CBD5E1",
+                            border: "1px dashed var(--ms-CBD5E1)",
                             borderRadius: "16px",
-                            bgcolor: "#F8FAFC",
+                            bgcolor: "neutral.50",
                         }}
                     >
-                        <Typography sx={{ fontWeight: 600, color: "#475569" }}
+                        <Typography sx={{ fontWeight: 600, color: "neutral.600" }}
                         >
                             {translate(
                                 "alerts.noArchivedAlerts",
@@ -2033,7 +2033,7 @@ export default function Alerts() {
 //             sm: "1.15rem",
 //         },
 //         fontWeight: 700,
-//         color: "#0F172A",
+//         color: "neutral.900",
 //         mb: 2.5,
 //     };
 
@@ -2198,7 +2198,7 @@ export default function Alerts() {
 //                                         xs: "1.05rem",
 //                                         sm: "1.2rem",
 //                                     },
-//                                     color: "#0f172a",
+//                                     color: "neutral.900",
 //                                     overflowWrap: "anywhere",
 //                                 }}
 //                             >
@@ -2355,8 +2355,8 @@ export default function Alerts() {
 //                         )}
 //                         sx={{
 //                             mt: 2,
-//                             bgcolor: "#F1F5F9",
-//                             color: "#475569",
+//                             bgcolor: "neutral.100",
+//                             color: "neutral.600",
 //                             fontWeight: 700,
 //                         }}
 //                     />
@@ -2417,9 +2417,9 @@ export default function Alerts() {
 //                                     label={getPropertyTypeLabel(type)}
 //                                     sx={{
 //                                         maxWidth: "100%",
-//                                         bgcolor: "#f8fafc",
+//                                         bgcolor: "neutral.50",
 //                                         border: "1px solid #E2E8F0",
-//                                         color: "#334155",
+//                                         color: "neutral.700",
 //                                         fontWeight: 600,
 //                                         fontSize: {
 //                                             xs: "0.8rem",
@@ -2476,9 +2476,9 @@ export default function Alerts() {
 //                                     label={getPropertyTypeLabel(type)}
 //                                     sx={{
 //                                         maxWidth: "100%",
-//                                         bgcolor: "#f8fafc",
+//                                         bgcolor: "neutral.50",
 //                                         border: "1px solid #E2E8F0",
-//                                         color: "#334155",
+//                                         color: "neutral.700",
 //                                         fontWeight: 600,
 //                                     }}
 //                                 />
@@ -2714,7 +2714,7 @@ export default function Alerts() {
 //                     border: "1px solid #E2E8F0",
 //                     borderRadius: 3,
 //                     p: 0.75,
-//                     bgcolor: "#F8FAFC",
+//                     bgcolor: "neutral.50",
 //                 }}
 //             >
 //                 <Tabs
@@ -2735,10 +2735,10 @@ export default function Alerts() {
 //                                 sm: "1rem",
 //                             },
 //                             borderRadius: 2,
-//                             color: "#64748B",
+//                             color: "neutral.500",
 //                         },
 //                         "& .MuiTab-root.Mui-selected": {
-//                             bgcolor: "#FFFFFF",
+//                             bgcolor: "background.paper",
 //                             color: "#2563EB",
 //                             boxShadow:
 //                                 "0 2px 8px rgba(0,0,0,0.07)",
@@ -2815,7 +2815,7 @@ export default function Alerts() {
 //                         xs: 3,
 //                         sm: 4,
 //                     },
-//                     bgcolor: "#ffffff",
+//                     bgcolor: "background.paper",
 //                     boxShadow: "0 4px 20px rgba(0,0,0,0.02)",
 //                 }}
 //             >
@@ -3037,7 +3037,7 @@ export default function Alerts() {
 //                 {/* Selection summary */}
 //                 <Box
 //                     sx={{
-//                         bgcolor: "#f8fafc",
+//                         bgcolor: "neutral.50",
 //                         border: "1px solid #E2E8F0",
 //                         borderRadius: "16px",
 //                         p: {
@@ -3058,7 +3058,7 @@ export default function Alerts() {
 //                                 xs: "1rem",
 //                                 sm: "1.1rem",
 //                             },
-//                             color: "#0f172a",
+//                             color: "neutral.900",
 //                             mb: 1.5,
 //                         }}
 //                     >
@@ -3154,7 +3154,7 @@ export default function Alerts() {
 //                                         maxWidth: "100%",
 //                                         height: "auto",
 //                                         minHeight: 38,
-//                                         bgcolor: "#ffffff",
+//                                         bgcolor: "background.paper",
 //                                         border: "1px solid #E2E8F0",
 //                                         fontWeight: 600,
 //                                         fontSize: {
@@ -3321,7 +3321,7 @@ export default function Alerts() {
 //                             },
 //                             width: "100%",
 //                             boxSizing: "border-box",
-//                             bgcolor: "#ffffff",
+//                             bgcolor: "background.paper",
 //                             border: "1px solid #E2E8F0",
 //                             borderRadius: "16px",
 //                         }}
@@ -3340,7 +3340,7 @@ export default function Alerts() {
 //                             textAlign: "center",
 //                             border: "1px dashed #E2E8F0",
 //                             borderRadius: "16px",
-//                             bgcolor: "#ffffff",
+//                             bgcolor: "background.paper",
 //                             boxSizing: "border-box",
 //                         }}
 //                     >
@@ -3350,7 +3350,7 @@ export default function Alerts() {
 //                                     xs: 42,
 //                                     sm: 54,
 //                                 },
-//                                 color: "#94a3b8",
+//                                 color: "neutral.400",
 //                                 mb: 2,
 //                             }}
 //                         />
@@ -3424,7 +3424,7 @@ export default function Alerts() {
 //                     >
 //                         <ArchiveOutlined
 //                             sx={{
-//                                 color: "#64748B",
+//                                 color: "neutral.500",
 //                                 fontSize: {
 //                                     xs: 23,
 //                                     sm: 27,
@@ -3456,8 +3456,8 @@ export default function Alerts() {
 //                         size="medium"
 //                         sx={{
 //                             fontWeight: 700,
-//                             bgcolor: "#F1F5F9",
-//                             color: "#475569",
+//                             bgcolor: "neutral.100",
+//                             color: "neutral.600",
 //                             flexShrink: 0,
 //                         }}
 //                     />
@@ -3474,13 +3474,13 @@ export default function Alerts() {
 //                             textAlign: "center",
 //                             border: "1px dashed #CBD5E1",
 //                             borderRadius: "16px",
-//                             bgcolor: "#F8FAFC",
+//                             bgcolor: "neutral.50",
 //                         }}
 //                     >
 //                         <ArchiveOutlined
 //                             sx={{
 //                                 fontSize: 38,
-//                                 color: "#94A3B8",
+//                                 color: "neutral.400",
 //                                 mb: 1,
 //                             }}
 //                         />

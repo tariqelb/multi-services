@@ -55,7 +55,7 @@ export default function RestaurantCard({ restaurant }) {
                     </Stack>
                     <Stack direction="row" spacing={0.75} useFlexGap sx={{ flexWrap: "wrap", alignItems: "center" }}>
                         <ModeChips services={restaurant.services} />
-                        {restaurant.avgPrice != null && <Chip size="small" label={t("restaurantApp.card.avgPrice", "~{{price}} / person", { price: money(t, restaurant.avgPrice, lang) })} sx={{ fontWeight: 700, bgcolor: "#FEF3C7", color: "#92400E" }} />}
+                        {restaurant.avgPrice != null && <Chip size="small" label={t("restaurantApp.card.avgPrice", "~{{price}} / person", { price: money(t, restaurant.avgPrice, lang) })} sx={{ fontWeight: 700, bgcolor: "tint.FEF3C7", color: "tintText.92400E" }} />}
                     </Stack>
                 </Box>
             </CardActionArea>

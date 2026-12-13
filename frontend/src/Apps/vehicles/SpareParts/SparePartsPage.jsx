@@ -117,7 +117,7 @@ export default function SparePartsPage() {
     const partRequestQuery = vehicleRequestQuery({ partCategory: "any", city: applied.city, make: applied.make, model: applied.model, q: applied.q });
 
     return (
-        <Box component="main" sx={{ flex: 1, minWidth: 0, width: "100%", boxSizing: "border-box", bgcolor: "#F5F7FB", minHeight: "calc(100vh - 4rem)", overflowX: "clip" }}>
+        <Box component="main" sx={{ flex: 1, minWidth: 0, width: "100%", boxSizing: "border-box", bgcolor: "background.default", minHeight: "calc(100vh - 4rem)", overflowX: "clip" }}>
             <VehiclesBanner category="part" />
             <PartCategories selected={applied.partCategory} onSelect={(key) => applyNow({ partCategory: key }, true)} />
 
@@ -215,11 +215,11 @@ export default function SparePartsPage() {
                 <Stack
                     direction={{ xs: "column", sm: "row" }}
                     spacing={1.5}
-                    sx={{ alignItems: { sm: "center" }, justifyContent: "space-between", mb: 2.5, p: { xs: 1.75, sm: 2 }, borderRadius: "14px", border: "1px solid #BFDBFE", bgcolor: "#EFF6FF" }}
+                    sx={{ alignItems: { sm: "center" }, justifyContent: "space-between", mb: 2.5, p: { xs: 1.75, sm: 2 }, borderRadius: "14px", border: "1px solid var(--ms-BFDBFE)", bgcolor: "tint.EFF6FF" }}
                 >
                     <Box sx={{ minWidth: 0 }}>
-                        <Typography sx={{ fontWeight: 800, color: "#0F172A" }}>{t("vehiclesApp.parts.lookingTitle", "Looking for a part?")}</Typography>
-                        <Typography variant="body2" sx={{ color: "#334155" }}>
+                        <Typography sx={{ fontWeight: 800, color: "neutral.900" }}>{t("vehiclesApp.parts.lookingTitle", "Looking for a part?")}</Typography>
+                        <Typography variant="body2" sx={{ color: "neutral.700" }}>
                             {t("vehiclesApp.parts.lookingText", "Describe it and add photos: parts shops and sellers in your city are notified and contact you.")}
                         </Typography>
                     </Box>
@@ -235,12 +235,12 @@ export default function SparePartsPage() {
 
                 <Stack direction="row" sx={{ alignItems: { xs: "flex-start", sm: "center" }, justifyContent: "space-between", flexWrap: "wrap", gap: 1.5, mt: { xs: 2.5, sm: 3 }, mb: { xs: 2, sm: 3 } }}>
                     <Box sx={{ minWidth: 0 }}>
-                        <Typography variant="h5" sx={{ fontWeight: 700, color: "#0F172A", fontSize: { xs: "1.2rem", sm: "1.4rem", md: "1.5rem" } }}>
+                        <Typography variant="h5" sx={{ fontWeight: 700, color: "neutral.900", fontSize: { xs: "1.2rem", sm: "1.4rem", md: "1.5rem" } }}>
                             {applied.partCategory
                                 ? t("vehiclesApp.list.categoryTitle", "{{category}} Listings", { category: optionLabel(t, "partCategory", applied.partCategory) })
                                 : t("vehiclesApp.parts.listTitle", "Spare Part Listings")}
                         </Typography>
-                        <Typography variant="body2" sx={{ color: "#64748B" }}>
+                        <Typography variant="body2" sx={{ color: "neutral.500" }}>
                             {t("vehiclesApp.parts.count", "{{count}} parts", { count: pagination?.total || 0 })}
                         </Typography>
                     </Box>

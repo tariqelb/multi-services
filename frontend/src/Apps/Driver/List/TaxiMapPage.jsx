@@ -69,7 +69,7 @@ function popupContent(driver, { t, onAsk, onProfile }) {
     ask.addEventListener("click", onAsk);
     const profile = document.createElement("button");
     profile.type = "button";
-    profile.style.cssText = "margin-top:6px;width:100%;border:1px solid #CBD5E1;border-radius:8px;background:#fff;color:#1E293B;font-weight:700;padding:6px;cursor:pointer;";
+    profile.style.cssText = "margin-top:6px;width:100%;border:1px solid var(--ms-CBD5E1);border-radius:8px;background:#fff;color:#1E293B;font-weight:700;padding:6px;cursor:pointer;";
     profile.textContent = t("driverApp.map.profile", "See his profile");
     profile.addEventListener("click", onProfile);
     box.append(name, meta, distance);
@@ -270,10 +270,10 @@ export default function TaxiMapPage() {
             {mapError ? (
                 <Alert severity="info">{t("searchMap.missingKey", "The map is not configured (VITE_MAPTILER_API_KEY).")}</Alert>
             ) : (
-                <Box sx={{ position: "relative", height: { xs: "60vh", md: 520 }, minHeight: 360, borderRadius: "16px", overflow: "hidden", border: "1px solid", borderColor: "divider", bgcolor: "#E2E8F0" }}>
+                <Box sx={{ position: "relative", height: { xs: "60vh", md: 520 }, minHeight: 360, borderRadius: "16px", overflow: "hidden", border: "1px solid", borderColor: "divider", bgcolor: "neutral.200" }}>
                     <Box ref={containerRef} dir="ltr" sx={{ position: "absolute", inset: 0 }} />
                     {ready && params && !loading && !others.length && (
-                        <Box sx={{ position: "absolute", left: "50%", top: 14, transform: "translateX(-50%)", bgcolor: "#fff", borderRadius: 2, boxShadow: 3, px: 2, py: 1, maxWidth: "88%", textAlign: "center", zIndex: 2 }}>
+                        <Box sx={{ position: "absolute", left: "50%", top: 14, transform: "translateX(-50%)", bgcolor: "background.paper", borderRadius: 2, boxShadow: 3, px: 2, py: 1, maxWidth: "88%", textAlign: "center", zIndex: 2 }}>
                             <Typography sx={{ fontWeight: 700 }}>{t("driverApp.map.none", "No taxi online here right now.")}</Typography>
                             <Button size="small" startIcon={<NearMeRoundedIcon />} onClick={() => navigate("/driver/request")}>
                                 {t("driverApp.map.askAll", "Ask for a taxi: drivers of your city are told")}

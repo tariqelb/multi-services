@@ -159,7 +159,7 @@ function NoCompany() {
     const { t } = useTranslation();
     const navigate = useNavigate();
     return (
-        <Paper variant="outlined" sx={{ p: { xs: 3, md: 4 }, borderRadius: "20px", textAlign: "center", background: "linear-gradient(180deg, #F5F3FF, #fff)" }}>
+        <Paper variant="outlined" sx={{ p: { xs: 3, md: 4 }, borderRadius: "20px", textAlign: "center", background: "linear-gradient(180deg, var(--ms-F5F3FF), var(--ms-FFFFFF))" }}>
             <AddBusinessRoundedIcon sx={{ fontSize: 56, color: COLOR }} />
             <Typography variant="h5" sx={{ fontWeight: 900, mt: 1 }}>{t("companyApp.me.noCompany", "Your company is not on MultiServices yet")}</Typography>
             <Typography sx={{ color: "text.secondary", mt: 1, maxWidth: 560, mx: "auto" }}>

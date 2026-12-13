@@ -58,9 +58,9 @@ export default function EstablishmentMapCard({
             sx={{
                 width: 250,
                 overflow: "hidden",
-                backgroundColor: "#fff",
+                backgroundColor: "background.paper",
                 borderRadius: 2,
-                color: "#1E293B",
+                color: "neutral.800",
             }}
         >
             {imageUrl ? (
@@ -83,8 +83,8 @@ export default function EstablishmentMapCard({
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
-                        backgroundColor: "#f1f5f9",
-                        color: "#64748b",
+                        backgroundColor: "neutral.100",
+                        color: "neutral.500",
                         fontSize: 13,
                     }}
                 >
@@ -112,8 +112,8 @@ export default function EstablishmentMapCard({
                         px: 1,
                         py: 0.35,
                         borderRadius: 5,
-                        backgroundColor: "#f3e8ff",
-                        color: "#7e22ce",
+                        backgroundColor: "tint.F3E8FF",
+                        color: "tintText.7E22CE",
                         fontSize: 10,
                         fontWeight: 700,
                     }}
@@ -229,9 +229,9 @@ export default function EstablishmentMapCard({
 //             sx={{
 //                 width: 250,
 //                 overflow: "hidden",
-//                 backgroundColor: "#fff",
+//                 backgroundColor: "background.paper",
 //                 borderRadius: 2,
-//                 color: "#1E293B",
+//                 color: "neutral.800",
 //             }}
 //         >
 //             {imageUrl ? (
@@ -254,8 +254,8 @@ export default function EstablishmentMapCard({
 //                         display: "flex",
 //                         alignItems: "center",
 //                         justifyContent: "center",
-//                         backgroundColor: "#f1f5f9",
-//                         color: "#64748b",
+//                         backgroundColor: "neutral.100",
+//                         color: "neutral.500",
 //                         fontSize: 13,
 //                     }}
 //                 >

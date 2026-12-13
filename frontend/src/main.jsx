@@ -9,6 +9,10 @@ import "./i18n";
 import { registerServiceWorker } from "./pwa/registerServiceWorker";
 import { setupNativeApp } from "./native/nativeSetup";
 import { installAudioUnlock } from "./Components/Alerts/alertSound";
+import { applyDocumentColorMode } from "./theme/colorMode";
+
+// Light / dark before the first paint (no white flash in dark mode).
+applyDocumentColorMode();
 
 // Installable app (home-screen icon, offline page).
 registerServiceWorker();

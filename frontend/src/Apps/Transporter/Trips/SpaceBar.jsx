@@ -14,7 +14,7 @@ export default function SpaceBar({ trip, showTotal = false }) {
     return (
         <Box>
             <Stack direction="row" sx={{ justifyContent: "space-between", mb: 0.5, gap: 1 }}>
-                <Typography variant="body2" sx={{ fontWeight: 700, color: full ? "#B45309" : "#166534" }}>
+                <Typography variant="body2" sx={{ fontWeight: 700, color: full ? "tintText.B45309" : "tintText.166534" }}>
                     {full ? t("transporterApp.trips.status.full", "Full") : spaceText(t, trip, lang)}
                 </Typography>
                 {showTotal && trip.capacityKg ? (
@@ -28,7 +28,7 @@ export default function SpaceBar({ trip, showTotal = false }) {
                     variant="determinate"
                     value={Math.min(100, share)}
                     aria-label={t("transporterApp.trips.booked", "Booked")}
-                    sx={{ height: 8, borderRadius: 4, bgcolor: "#DCFCE7", "& .MuiLinearProgress-bar": { borderRadius: 4, bgcolor: full ? "#D97706" : "#16A34A" } }}
+                    sx={{ height: 8, borderRadius: 4, bgcolor: "tint.DCFCE7", "& .MuiLinearProgress-bar": { borderRadius: 4, bgcolor: full ? "#D97706" : "#16A34A" } }}
                 />
             ) : null}
         </Box>

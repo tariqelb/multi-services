@@ -19,7 +19,7 @@ export default function ModeChips({ services = {}, size = "small" }) {
         <Stack direction="row" spacing={0.5} useFlexGap sx={{ flexWrap: "wrap" }}>
             {modes.map((mode) => {
                 const Icon = ICONS[mode];
-                return <Chip key={mode} size={size} variant="outlined" icon={<Icon />} label={modeLabel(t, mode)} sx={{ fontWeight: 600, bgcolor: "#fff" }} />;
+                return <Chip key={mode} size={size} variant="outlined" icon={<Icon />} label={modeLabel(t, mode)} sx={{ fontWeight: 600, bgcolor: "background.paper" }} />;
             })}
         </Stack>
     );

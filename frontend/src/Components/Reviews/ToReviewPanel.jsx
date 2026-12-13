@@ -24,7 +24,7 @@ function Row({ person, title, subtitle, link, actions }) {
         <Paper variant="outlined" sx={{ p: 1.5, borderRadius: "14px" }}>
             <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5} sx={{ alignItems: { sm: "center" }, justifyContent: "space-between" }}>
                 <Stack direction="row" spacing={1.25} sx={{ alignItems: "center", minWidth: 0 }}>
-                    <Avatar src={getImageUrl(person?.profileImage) || undefined} sx={{ width: 40, height: 40, bgcolor: "#DBEAFE", color: "#1D4ED8", fontWeight: 800 }}>
+                    <Avatar src={getImageUrl(person?.profileImage) || undefined} sx={{ width: 40, height: 40, bgcolor: "tint.DBEAFE", color: "tintText.1D4ED8", fontWeight: 800 }}>
                         {(person?.firstName || "?").charAt(0).toUpperCase()}
                     </Avatar>
                     <Box sx={{ minWidth: 0 }}>
@@ -101,7 +101,7 @@ export default function ToReviewPanel({ service, onCount }) {
                 </Alert>
             )}
             {empty && (
-                <Stack spacing={1} sx={{ alignItems: "center", textAlign: "center", py: 5, px: 2, border: "1px dashed #CBD5E1", borderRadius: 3, color: "text.secondary" }}>
+                <Stack spacing={1} sx={{ alignItems: "center", textAlign: "center", py: 5, px: 2, border: "1px dashed var(--ms-CBD5E1)", borderRadius: 3, color: "text.secondary" }}>
                     <TaskAltRoundedIcon sx={{ fontSize: 44, color: "text.disabled" }} />
                     <Typography sx={{ fontWeight: 700, color: "text.primary" }}>{t("reviews.toReview.empty", "Nothing to rate for now")}</Typography>
                     <Typography variant="body2">{t("reviews.toReview.emptyHint", "After each finished deal (ride, job, rent…) you can rate the other person here, for 60 days.")}</Typography>

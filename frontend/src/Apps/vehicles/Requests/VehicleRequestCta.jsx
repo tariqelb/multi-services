@@ -16,9 +16,9 @@ export default function VehicleRequestCta({ query = "" }) {
     const navigate = useNavigate();
 
     return (
-        <Box sx={{ mt: 3, p: { xs: 2, sm: 2.5 }, maxWidth: 560, mx: "auto", border: "1px solid #BFDBFE", bgcolor: "#EFF6FF", borderRadius: "16px", textAlign: "center" }}>
-            <Typography sx={{ fontWeight: 800, color: "#0F172A", mb: 0.5 }}>{t("requests.cta.title", "Didn't find what you need?")}</Typography>
-            <Typography variant="body2" sx={{ color: "#334155", mb: 1.5 }}>
+        <Box sx={{ mt: 3, p: { xs: 2, sm: 2.5 }, maxWidth: 560, mx: "auto", border: "1px solid var(--ms-BFDBFE)", bgcolor: "tint.EFF6FF", borderRadius: "16px", textAlign: "center" }}>
+            <Typography sx={{ fontWeight: 800, color: "neutral.900", mb: 0.5 }}>{t("requests.cta.title", "Didn't find what you need?")}</Typography>
+            <Typography variant="body2" sx={{ color: "neutral.700", mb: 1.5 }}>
                 {t("requests.cta.textVehicle", "Post a request: dealers, rental companies and parts shops in your city are notified and contact you if they have it.")}
             </Typography>
             <Button variant="contained" startIcon={<CampaignOutlinedIcon />} onClick={() => navigate(`${REQUEST_BASE}/new${query ? `?${query}` : ""}`)} sx={{ textTransform: "none", fontWeight: 700 }}>

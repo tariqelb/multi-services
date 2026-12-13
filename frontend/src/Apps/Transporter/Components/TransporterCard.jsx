@@ -24,10 +24,10 @@ export default function TransporterCard({ transporter, onClick, onSavedChange, f
     return (
         <Card variant="outlined" sx={{ position: "relative", height: "100%", display: "flex", flexDirection: "column", borderRadius: "16px", transition: "box-shadow .15s, transform .15s", "&:hover": { boxShadow: "0 10px 24px rgba(15,23,42,.10)", transform: "translateY(-2px)" } }}>
             <CardActionArea onClick={onClick} sx={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "stretch", justifyContent: "flex-start" }}>
-                <Box sx={{ position: "relative", aspectRatio: "16 / 9", bgcolor: "#E0F2FE", display: "grid", placeItems: "center", overflow: "hidden" }}>
+                <Box sx={{ position: "relative", aspectRatio: "16 / 9", bgcolor: "tint.E0F2FE", display: "grid", placeItems: "center", overflow: "hidden" }}>
                     {photo ? <Box component="img" src={photo} alt="" loading="lazy" sx={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <LocalShippingRoundedIcon sx={{ fontSize: 76, color: "#0891B2" }} />}
                     {transporter.available && (
-                        <Chip size="small" label={t("transporterApp.availableNow", "Available now")} sx={{ position: "absolute", top: 10, insetInlineStart: 10, fontWeight: 700, bgcolor: "#DCFCE7", color: "#166534" }} />
+                        <Chip size="small" label={t("transporterApp.availableNow", "Available now")} sx={{ position: "absolute", top: 10, insetInlineStart: 10, fontWeight: 700, bgcolor: "tint.DCFCE7", color: "tintText.166534" }} />
                     )}
                     <Chip
                         size="small"
@@ -57,7 +57,7 @@ export default function TransporterCard({ transporter, onClick, onSavedChange, f
                         <Chip size="small" variant="outlined" icon={<ScaleRoundedIcon />} label={kg(t, transporter.vehicle?.capacityKg, lang)} />
                         {transporter.helpers > 0 && <Chip size="small" variant="outlined" icon={<GroupsRoundedIcon />} label={t("transporterApp.card.helpers", "{{count}} helpers", { count: transporter.helpers })} />}
                         {transporter.price?.from > 0 && (
-                            <Typography variant="body2" sx={{ marginInlineStart: "auto", fontWeight: 800, color: "#0E7490" }}>
+                            <Typography variant="body2" sx={{ marginInlineStart: "auto", fontWeight: 800, color: "tintText.0E7490" }}>
                                 {t("transporterApp.card.from", "From {{price}}", { price: money(t, transporter.price.from, lang) })} <Box component="span" sx={{ fontWeight: 500, color: "text.secondary" }}>{unitLabel(t, transporter.price.unit)}</Box>
                             </Typography>
                         )}

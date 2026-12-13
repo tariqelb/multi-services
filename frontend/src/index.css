@@ -3,6 +3,9 @@
 
 @import "tailwindcss";
 
+/* Dark mode (Settings → Appearance): "dark:" classes follow <html class="dark">. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* Base layout ------------------------------------------------------------- */
 
 html,
@@ -22,6 +25,11 @@ body {
     background-color: #f5f7fb;
     color: #0f172a;
     font-family: "Inter", "Roboto", "Helvetica Neue", Arial, sans-serif;
+}
+
+html.dark body {
+    background-color: #0b1120;
+    color: #e2e8f0;
 }
 
 html[dir="rtl"] body {
@@ -71,4 +79,138 @@ img {
     to {
         opacity: 1;
     }
+}
+
+/* Dark mode: light surfaces used inside gradients and borders (round 89).
+   var(--ms-EFF6FF) is #EFF6FF in light mode and a dark tint in dark mode. */
+:root {
+    --ms-EFF6FF: #EFF6FF;
+    --ms-DBEAFE: #DBEAFE;
+    --ms-BFDBFE: #BFDBFE;
+    --ms-F0F9FF: #F0F9FF;
+    --ms-E0F2FE: #E0F2FE;
+    --ms-BAE6FD: #BAE6FD;
+    --ms-ECFEFF: #ECFEFF;
+    --ms-CFFAFE: #CFFAFE;
+    --ms-A5F3FC: #A5F3FC;
+    --ms-F0FDF4: #F0FDF4;
+    --ms-DCFCE7: #DCFCE7;
+    --ms-BBF7D0: #BBF7D0;
+    --ms-ECFDF5: #ECFDF5;
+    --ms-D1FAE5: #D1FAE5;
+    --ms-A7F3D0: #A7F3D0;
+    --ms-F0FDFA: #F0FDFA;
+    --ms-CCFBF1: #CCFBF1;
+    --ms-99F6E4: #99F6E4;
+    --ms-FEF2F2: #FEF2F2;
+    --ms-FEE2E2: #FEE2E2;
+    --ms-FECACA: #FECACA;
+    --ms-FFF1F2: #FFF1F2;
+    --ms-FFE4E6: #FFE4E6;
+    --ms-FECDD3: #FECDD3;
+    --ms-FDF2F8: #FDF2F8;
+    --ms-FCE7F3: #FCE7F3;
+    --ms-FBCFE8: #FBCFE8;
+    --ms-FFFBEB: #FFFBEB;
+    --ms-FEF3C7: #FEF3C7;
+    --ms-FDE68A: #FDE68A;
+    --ms-FEFCE8: #FEFCE8;
+    --ms-FEF9C3: #FEF9C3;
+    --ms-FEF08A: #FEF08A;
+    --ms-FFF7ED: #FFF7ED;
+    --ms-FFEDD5: #FFEDD5;
+    --ms-FED7AA: #FED7AA;
+    --ms-F5F3FF: #F5F3FF;
+    --ms-EDE9FE: #EDE9FE;
+    --ms-DDD6FE: #DDD6FE;
+    --ms-FAF5FF: #FAF5FF;
+    --ms-F3E8FF: #F3E8FF;
+    --ms-E9D5FF: #E9D5FF;
+    --ms-EEF2FF: #EEF2FF;
+    --ms-E0E7FF: #E0E7FF;
+    --ms-C7D2FE: #C7D2FE;
+    --ms-F7FEE7: #F7FEE7;
+    --ms-ECFCCB: #ECFCCB;
+    --ms-D9F99D: #D9F99D;
+    --ms-FDF4FF: #FDF4FF;
+    --ms-FAE8FF: #FAE8FF;
+    --ms-F5D0FE: #F5D0FE;
+    --ms-F5F7FB: #F5F7FB;
+    --ms-F8FAFC: #F8FAFC;
+    --ms-F1F5F9: #F1F5F9;
+    --ms-E2E8F0: #E2E8F0;
+    --ms-CBD5E1: #CBD5E1;
+    --ms-EEF2F7: #EEF2F7;
+    --ms-FFFFFF: #FFFFFF;
+    --ms-FFF: #FFF;
+    --ms-FAFAFA: #FAFAFA;
+    --ms-F9FAFB: #F9FAFB;
+    --ms-F3F4F6: #F3F4F6;
+    --ms-E5E7EB: #E5E7EB;
+}
+
+html.dark {
+    --ms-EFF6FF: #162540;
+    --ms-DBEAFE: #192B4C;
+    --ms-BFDBFE: #1D3661;
+    --ms-F0F9FF: #11293E;
+    --ms-E0F2FE: #10314A;
+    --ms-BAE6FD: #103F5D;
+    --ms-ECFEFF: #102B3C;
+    --ms-CFFAFE: #0F3446;
+    --ms-A5F3FC: #0E4457;
+    --ms-F0FDF4: #132D2E;
+    --ms-DCFCE7: #143731;
+    --ms-BBF7D0: #164836;
+    --ms-ECFDF5: #112B32;
+    --ms-D1FAE5: #113537;
+    --ms-A7F3D0: #114540;
+    --ms-F0FDFA: #112B36;
+    --ms-CCFBF1: #12353E;
+    --ms-99F6E4: #12454B;
+    --ms-FEF2F2: #2C1D2A;
+    --ms-FEE2E2: #39202C;
+    --ms-FECACA: #4F242F;
+    --ms-FFF1F2: #2C1D2E;
+    --ms-FFE4E6: #3A1F31;
+    --ms-FECDD3: #512336;
+    --ms-FDF2F8: #2B1E35;
+    --ms-FCE7F3: #38213C;
+    --ms-FBCFE8: #4E2547;
+    --ms-FFFBEB: #2C2824;
+    --ms-FEF3C7: #3A3022;
+    --ms-FDE68A: #513E1F;
+    --ms-FEFCE8: #2B2B23;
+    --ms-FEF9C3: #383421;
+    --ms-FEF08A: #4E431E;
+    --ms-FFF7ED: #2D2325;
+    --ms-FFEDD5: #3B2824;
+    --ms-FED7AA: #523122;
+    --ms-F5F3FF: #202040;
+    --ms-EDE9FE: #27244C;
+    --ms-DDD6FE: #332B61;
+    --ms-FAF5FF: #231F40;
+    --ms-F3E8FF: #2C234C;
+    --ms-E9D5FF: #3B2961;
+    --ms-EEF2FF: #1B213F;
+    --ms-E0E7FF: #20264B;
+    --ms-C7D2FE: #282E60;
+    --ms-F7FEE7: #1F2E25;
+    --ms-ECFCCB: #263824;
+    --ms-D9F99D: #314A22;
+    --ms-FDF4FF: #291E3F;
+    --ms-FAE8FF: #35204B;
+    --ms-F5D0FE: #49255F;
+    --ms-F5F7FB: #0B1120;
+    --ms-F8FAFC: #162033;
+    --ms-F1F5F9: #1A2538;
+    --ms-E2E8F0: #243046;
+    --ms-CBD5E1: #334155;
+    --ms-EEF2F7: #1A2436;
+    --ms-FFFFFF: #111827;
+    --ms-FFF: #111827;
+    --ms-FAFAFA: #162033;
+    --ms-F9FAFB: #162033;
+    --ms-F3F4F6: #1A2538;
+    --ms-E5E7EB: #243046;
 }

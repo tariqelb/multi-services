@@ -27,7 +27,7 @@ function Wants({ wanted }) {
                 {wantedKindLabel(t, wanted.kind)}
                 {wanted.quantity > 1 ? ` · ${t("workersApp.materials.request.items", "{{count}} item(s)", { count: wanted.quantity })}` : ""}
             </Typography>
-            <Typography sx={{ fontWeight: 800, fontSize: "1.35rem", color: "#0F766E", lineHeight: 1.25 }}>{budgetText(t, wanted, lang)}</Typography>
+            <Typography sx={{ fontWeight: 800, fontSize: "1.35rem", color: "tintText.0F766E", lineHeight: 1.25 }}>{budgetText(t, wanted, lang)}</Typography>
         </Box>
     );
 }

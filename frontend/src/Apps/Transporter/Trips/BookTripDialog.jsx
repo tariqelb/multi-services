@@ -91,7 +91,7 @@ export default function BookTripDialog({ trip, open, onClose, onBooked }) {
                         </Box>
                     )}
                     <TextField multiline minRows={2} label={t("transporterApp.trips.message", "Message to the transporter (optional)")} value={form.message} onChange={(event) => set("message", event.target.value)} inputProps={{ maxLength: 400 }} />
-                    <Box sx={{ p: 1.5, borderRadius: 2, bgcolor: "#F0FDF4", border: "1px solid #BBF7D0" }}>
+                    <Box sx={{ p: 1.5, borderRadius: 2, bgcolor: "tint.F0FDF4", border: "1px solid var(--ms-BBF7D0)" }}>
                         <Typography variant="body2" sx={{ color: "text.secondary" }}>{t("transporterApp.trips.estimate", "Estimated price")}</Typography>
                         <Typography sx={{ fontWeight: 900, fontSize: "1.25rem" }}>{price === null ? t("transporterApp.trips.priceAgree", "Price to agree") : money(t, price, lang)}</Typography>
                         <Typography variant="caption" sx={{ color: "text.secondary" }}>{t("transporterApp.trips.estimateHint", "The transporter confirms the final price when he accepts.")}</Typography>

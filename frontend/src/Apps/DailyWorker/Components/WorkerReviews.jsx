@@ -38,7 +38,7 @@ function Summary({ rating }) {
                                 {stars}
                             </Typography>
                             <StarRoundedIcon sx={{ fontSize: 16, color: "#F59E0B" }} />
-                            <LinearProgress variant="determinate" value={total ? (count / total) * 100 : 0} sx={{ flex: 1, height: 8, borderRadius: 4, bgcolor: "#F1F5F9", "& .MuiLinearProgress-bar": { bgcolor: "#F59E0B" } }} />
+                            <LinearProgress variant="determinate" value={total ? (count / total) * 100 : 0} sx={{ flex: 1, height: 8, borderRadius: 4, bgcolor: "neutral.100", "& .MuiLinearProgress-bar": { bgcolor: "#F59E0B" } }} />
                             <Typography variant="caption" sx={{ width: 24, color: "text.secondary" }}>
                                 {count}
                             </Typography>
@@ -167,7 +167,7 @@ export default function WorkerReviews({ userId, readOnly = false, onRatingChange
             )}
 
             {showForm && (
-                <Box sx={{ p: 2, borderRadius: 3, border: "1px solid", borderColor: "divider", bgcolor: "#F8FAFC" }}>
+                <Box sx={{ p: 2, borderRadius: 3, border: "1px solid", borderColor: "divider", bgcolor: "neutral.50" }}>
                     <Typography sx={{ fontWeight: 800 }}>{myReview ? t("workersApp.reviews.editTitle", "Change your review") : t("workersApp.reviews.formTitle", "Worked with him? Leave a review")}</Typography>
                     <Rating value={form.rating} onChange={(_, value) => setForm((current) => ({ ...current, rating: value || 0 }))} size="large" sx={{ my: 1 }} />
                     <TextField
@@ -195,7 +195,7 @@ export default function WorkerReviews({ userId, readOnly = false, onRatingChange
             )}
 
             {myReview && !editing && !readOnly && (
-                <Box sx={{ p: 2, borderRadius: 3, border: "2px solid", borderColor: "primary.light", bgcolor: "#EFF6FF" }}>
+                <Box sx={{ p: 2, borderRadius: 3, border: "2px solid", borderColor: "primary.light", bgcolor: "tint.EFF6FF" }}>
                     <Typography variant="overline" sx={{ color: "primary.main" }}>
                         {t("workersApp.reviews.yours", "Your review")}
                     </Typography>

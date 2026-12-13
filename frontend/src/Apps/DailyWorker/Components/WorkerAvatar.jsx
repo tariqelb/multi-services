@@ -18,9 +18,9 @@ export default function WorkerAvatar({ src, gender = "", name = "", size = 56, s
             sx={{
                 width: size,
                 height: size,
-                bgcolor: url ? "grey.200" : "#DBEAFE",
-                color: "#1D4ED8",
-                border: "3px solid #fff",
+                bgcolor: url ? "grey.200" : "tint.DBEAFE",
+                color: "tintText.1D4ED8",
+                border: "3px solid var(--ms-FFFFFF)",
                 boxShadow: "0 4px 14px rgba(15, 23, 42, 0.16)",
                 ...sx,
             }}

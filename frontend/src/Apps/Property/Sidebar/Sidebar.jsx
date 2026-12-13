@@ -192,6 +192,8 @@ export default function Sidebar({
                 flexShrink: 0,
 
                 bgcolor: "#14539a",
+                // Dark mode: navy gradient (calmer next to the dark pages).
+                backgroundImage: (theme) => (theme.palette.mode === "dark" ? "linear-gradient(180deg, #12305F 0%, #0B1E40 100%)" : "none"),
                 color: "#ffffff",
                 display: "flex",
                 flexDirection: "column",

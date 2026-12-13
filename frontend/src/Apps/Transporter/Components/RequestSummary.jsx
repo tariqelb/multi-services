@@ -33,7 +33,7 @@ export default function RequestSummary({ request, compact = false }) {
     return (
         <Stack spacing={compact ? 1 : 1.5}>
             {line(TripOriginRoundedIcon, "#16A34A", t("transporterApp.request.from", "From"), request.pickup)}
-            <Box sx={{ borderInlineStart: "2px dashed #CBD5E1", height: compact ? 8 : 12, marginInlineStart: "9px" }} />
+            <Box sx={{ borderInlineStart: "2px dashed var(--ms-CBD5E1)", height: compact ? 8 : 12, marginInlineStart: "9px" }} />
             {line(PlaceRoundedIcon, "#DC2626", t("transporterApp.request.to", "To"), request.destination)}
             <Stack direction="row" spacing={0.75} useFlexGap sx={{ flexWrap: "wrap" }}>
                 {request.when === "scheduled" && request.scheduledAt ? (
@@ -52,7 +52,7 @@ export default function RequestSummary({ request, compact = false }) {
                 {request.budget ? <Chip size="small" variant="outlined" icon={<PaidOutlinedIcon />} label={t("transporterApp.request.budgetShort", "Budget {{price}}", { price: money(t, request.budget, lang) })} /> : null}
             </Stack>
             {!compact && request.description && (
-                <Box sx={{ bgcolor: "#F0F9FF", border: "1px solid #BAE6FD", p: 1.5, borderRadius: 2 }}>
+                <Box sx={{ bgcolor: "tint.F0F9FF", border: "1px solid var(--ms-BAE6FD)", p: 1.5, borderRadius: 2 }}>
                     <Typography sx={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>{request.description}</Typography>
                 </Box>
             )}

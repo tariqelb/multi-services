@@ -17,7 +17,7 @@ export default function VerifiedBadge({ size = "small", iconOnly = false }) {
     }
     return (
         <Tooltip title={title}>
-            <Chip size={size} icon={<VerifiedRoundedIcon />} label={t("companyApp.verified.label", "Verified business")} sx={{ bgcolor: "#DBEAFE", color: "#1D4ED8", fontWeight: 700, "& .MuiChip-icon": { color: "#1D4ED8" } }} />
+            <Chip size={size} icon={<VerifiedRoundedIcon />} label={t("companyApp.verified.label", "Verified business")} sx={{ bgcolor: "tint.DBEAFE", color: "tintText.1D4ED8", fontWeight: 700, "& .MuiChip-icon": { color: "tintText.1D4ED8" } }} />
         </Tooltip>
     );
 }

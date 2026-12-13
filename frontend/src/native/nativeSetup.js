@@ -1,7 +1,7 @@
 // src/native/nativeSetup.js
 //
 // Android app only (nothing happens on the website):
-// - status bar: white with dark icons, like the top bar of the app;
+// - status bar: like the top bar of the app (white, or dark in dark mode);
 // - splash screen: hidden as soon as the app has drawn its first screen;
 // - phone back button: closes an open window / menu first, else goes back
 //   one page, and on the home page puts the app in the background (it does
@@ -20,6 +20,19 @@ function closeTopOverlay() {
     return true;
 }
 
+/** Status bar like the top bar: white with dark icons, or dark with light icons. */
+export async function updateStatusBar(mode, plugin) {
+    if (!isNativeApp()) return;
+    try {
+        const { StatusBar, Style } = plugin || (await import("@capacitor/status-bar"));
+        const dark = mode === "dark";
+        await StatusBar.setBackgroundColor({ color: dark ? "#111827" : "#FFFFFF" });
+        await StatusBar.setStyle({ style: dark ? Style.Dark : Style.Light });
+    } catch {
+        // Not available on some Android versions.
+    }
+}
+
 export async function setupNativeApp() {
     if (!isNativeApp()) return;
 
@@ -29,14 +42,13 @@ export async function setupNativeApp() {
         import("@capacitor/splash-screen"),
     ]);
 
-    // Status bar: white, dark icons, above the app (not over it).
+    // Status bar: above the app (not over it), colored like the top bar.
     try {
         await StatusBar.setOverlaysWebView({ overlay: false });
-        await StatusBar.setBackgroundColor({ color: "#FFFFFF" });
-        await StatusBar.setStyle({ style: Style.Light });
     } catch {
         // Not available on some Android versions: the default bar stays.
     }
+    await updateStatusBar(document.documentElement.classList.contains("dark") ? "dark" : "light", { StatusBar, Style });
 
     // Back button.
     App.addListener("backButton", ({ canGoBack }) => {

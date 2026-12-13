@@ -293,7 +293,7 @@ function ReportsTab({ canWrite, onBlock, reloadKey }) {
                                     </Box>
                                 </Box>
                                 {report.comment && (
-                                    <Typography variant="body2" sx={{ bgcolor: "#F8FAFC", p: 1.25, borderRadius: 2, overflowWrap: "anywhere" }}>
+                                    <Typography variant="body2" sx={{ bgcolor: "neutral.50", p: 1.25, borderRadius: 2, overflowWrap: "anywhere" }}>
                                         “{report.comment}”
                                     </Typography>
                                 )}

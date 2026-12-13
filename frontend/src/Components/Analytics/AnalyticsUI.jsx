@@ -63,7 +63,7 @@ const AXIS_TICK = { fontSize: 11, fill: "#64748B" };
 
 const tooltipStyle = {
     borderRadius: 10,
-    border: "1px solid #E2E8F0",
+    border: "1px solid var(--ms-E2E8F0)",
     boxShadow: "0 4px 15px rgba(0,0,0,0.06)",
     fontSize: "0.85rem",
 };

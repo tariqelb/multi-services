@@ -120,7 +120,7 @@ export default function RequestsMap({ requests = [], me = null, onOpen, height =
 
     return (
         <Box>
-            <Box sx={{ position: "relative", height, borderRadius: "14px", overflow: "hidden", border: "1px solid", borderColor: "divider", bgcolor: "#E2E8F0" }}>
+            <Box sx={{ position: "relative", height, borderRadius: "14px", overflow: "hidden", border: "1px solid", borderColor: "divider", bgcolor: "neutral.200" }}>
                 <Box ref={containerRef} dir="ltr" sx={{ position: "absolute", inset: 0 }} />
             </Box>
             <Typography variant="caption" sx={{ color: "text.secondary", display: "block", mt: 0.5 }}>

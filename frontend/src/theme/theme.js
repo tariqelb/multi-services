@@ -4,6 +4,7 @@
 // app looks consistent without repeating styles in each component.
 
 import { alpha, createTheme } from "@mui/material/styles";
+import { TINT_DARK, TINT_LIGHT, TINT_TEXT_DARK, TINT_TEXT_LIGHT } from "./tints";
 
 // -----------------------------------------------------------------------------
 // Design tokens
@@ -58,6 +59,55 @@ export const tokens = {
     },
 };
 
+// Dark mode (Settings → Appearance): same shapes, darker surfaces, softer
+// text, brand colors a little lighter so they stay readable.
+export const darkTokens = {
+    ...tokens,
+    brand: {
+        main: "#3B82F6",
+        dark: "#2563EB",
+        light: "#1E3A8A",
+        lighter: "#172554",
+        prefered: "#60A5FA",
+    },
+    success: { main: "#22C55E", dark: "#86EFAC", light: "#14532D" },
+    warning: { main: "#F59E0B", dark: "#FCD34D", light: "#451A03" },
+    error: { main: "#F87171", dark: "#FCA5A5", light: "#450A0A" },
+    info: { main: "#22D3EE", dark: "#67E8F9", light: "#083344" },
+
+    text: {
+        primary: "#E2E8F0",
+        secondary: "#94A3B8",
+        disabled: "#64748B",
+    },
+
+    surface: {
+        background: "#0B1120",
+        paper: "#111827",
+        subtle: "#162033",
+        muted: "#1E293B",
+    },
+
+    border: {
+        light: "#1A2436",
+        main: "#243046",
+        strong: "#334155",
+    },
+
+    shadow: {
+        xs: "0 1px 2px rgba(0, 0, 0, 0.4)",
+        sm: "0 2px 8px rgba(0, 0, 0, 0.35)",
+        md: "0 8px 24px rgba(0, 0, 0, 0.45)",
+        lg: "0 16px 40px rgba(0, 0, 0, 0.55)",
+        focus: "0 0 0 4px rgba(59, 130, 246, 0.28)",
+    },
+};
+
+const lightTokens = tokens;
+
+const NEUTRAL_LIGHT = { 50: "#F8FAFC", 100: "#F1F5F9", 200: "#E2E8F0", 300: "#CBD5E1", 400: "#94A3B8", 500: "#64748B", 600: "#475569", 700: "#334155", 800: "#1E293B", 900: "#0F172A" };
+const NEUTRAL_DARK = { 50: "#162033", 100: "#1A2538", 200: "#243046", 300: "#334155", 400: "#64748B", 500: "#94A3B8", 600: "#A3B1C4", 700: "#CBD5E1", 800: "#E2E8F0", 900: "#F1F5F9" };
+
 const LATIN_FONT =
     '"Inter", "Roboto", "Helvetica Neue", "Arial", sans-serif';
 
@@ -68,14 +118,17 @@ const ARABIC_FONT =
 // Theme factory (direction aware: "ltr" | "rtl")
 // -----------------------------------------------------------------------------
 
-export function createAppTheme(direction = "ltr") {
+export function createAppTheme(direction = "ltr", mode = "light") {
     const fontFamily = direction === "rtl" ? ARABIC_FONT : LATIN_FONT;
+    const dark = mode === "dark";
+    // The colors of this mode (the light ones are the exported "tokens").
+    const tokens = dark ? darkTokens : lightTokens;
 
     const base = createTheme({
         direction,
 
         palette: {
-            mode: "light",
+            mode,
             primary: {
                 main: tokens.brand.main,
                 dark: tokens.brand.dark,
@@ -101,9 +154,16 @@ export function createAppTheme(direction = "ltr") {
                 subtle: tokens.surface.subtle,
                 muted: tokens.surface.muted,
             },
+            // Neutral grays (slate) that turn around in dark mode: pages use
+            // "neutral.50" (light surfaces) to "neutral.900" (dark text), so
+            // the same sx works in light and dark.
+            neutral: dark ? NEUTRAL_DARK : NEUTRAL_LIGHT,
+            // Pastel boxes and colored texts (see tints.js).
+            tint: dark ? TINT_DARK : TINT_LIGHT,
+            tintText: dark ? TINT_TEXT_DARK : TINT_TEXT_LIGHT,
             action: {
-                hover: alpha(tokens.text.primary, 0.04),
-                selected: alpha(tokens.brand.main, 0.08),
+                hover: alpha(tokens.text.primary, dark ? 0.08 : 0.04),
+                selected: alpha(tokens.brand.main, dark ? 0.16 : 0.08),
             },
         },
 
@@ -406,13 +466,13 @@ export function createAppTheme(direction = "ltr") {
                 defaultProps: { arrow: true },
                 styleOverrides: {
                     tooltip: {
-                        backgroundColor: palette.text.primary,
+                        backgroundColor: dark ? "#334155" : palette.text.primary,
                         borderRadius: tokens.radius.sm,
                         fontSize: "0.75rem",
                         fontWeight: 500,
                         padding: "6px 10px",
                     },
-                    arrow: { color: palette.text.primary },
+                    arrow: { color: dark ? "#334155" : palette.text.primary },
                 },
             },
             MuiTableContainer: {
@@ -495,13 +555,13 @@ export function createAppTheme(direction = "ltr") {
             },
             MuiBackdrop: {
                 styleOverrides: {
-                    root: { "&:not(.MuiBackdrop-invisible)": { backgroundColor: alpha("#0F172A", 0.45) } },
+                    root: { "&:not(.MuiBackdrop-invisible)": { backgroundColor: alpha("#020617", dark ? 0.65 : 0.45) } },
                 },
             },
         },
     });
 }
 
-const theme = createAppTheme("ltr");
+const theme = createAppTheme("ltr", "light");
 
 export default theme;

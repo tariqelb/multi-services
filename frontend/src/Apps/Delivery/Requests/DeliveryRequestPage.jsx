@@ -99,7 +99,7 @@ function OfferCard({ offer, onAccept, onDecline, onChat, unread = 0, busy }) {
                     </Box>
                 </Stack>
                 <Box sx={{ textAlign: { sm: "end" }, flexShrink: 0 }}>
-                    <Typography sx={{ fontWeight: 900, fontSize: "1.4rem", color: "#0E7490" }}>{money(t, offer.price, lang)}</Typography>
+                    <Typography sx={{ fontWeight: 900, fontSize: "1.4rem", color: "tintText.0E7490" }}>{money(t, offer.price, lang)}</Typography>
                     {declined && <Chip size="small" label={t("deliveryApp.offer.declined", "Declined")} />}
                 </Box>
             </Stack>
@@ -467,9 +467,9 @@ export default function DeliveryRequestPage() {
                             </Stack>
                             {request.contact && <Box sx={{ mt: 2 }}><ContactButtons contact={request.contact} /></Box>}
                             {request.deliveryCode && jobOn && (
-                                <Box sx={{ mt: 2, p: 1.5, borderRadius: 2, bgcolor: "#FDF2F8", border: "1px dashed #F472B6", textAlign: "center" }}>
+                                <Box sx={{ mt: 2, p: 1.5, borderRadius: 2, bgcolor: "tint.FDF2F8", border: "1px dashed #F472B6", textAlign: "center" }}>
                                     <Typography variant="body2" sx={{ color: "text.secondary" }}>{t("deliveryApp.code.give", "Delivery code: give it to the person who receives it")}</Typography>
-                                    <Typography dir="ltr" sx={{ fontWeight: 900, fontSize: "2rem", letterSpacing: "0.4em", color: "#9D174D" }}>{request.deliveryCode}</Typography>
+                                    <Typography dir="ltr" sx={{ fontWeight: 900, fontSize: "2rem", letterSpacing: "0.4em", color: "tintText.9D174D" }}>{request.deliveryCode}</Typography>
                                     <Typography variant="caption" sx={{ color: "text.secondary" }}>{t("deliveryApp.code.hint", "The delivery man types it to close the delivery. Never give it before you have the parcel.")}</Typography>
                                 </Box>
                             )}

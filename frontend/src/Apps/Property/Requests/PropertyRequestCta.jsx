@@ -16,9 +16,9 @@ export default function PropertyRequestCta({ query = "" }) {
     const navigate = useNavigate();
 
     return (
-        <Box sx={{ mt: 3, p: { xs: 2, sm: 2.5 }, maxWidth: 560, mx: "auto", border: "1px solid #BFDBFE", bgcolor: "#EFF6FF", borderRadius: "16px", textAlign: "center" }}>
-            <Typography sx={{ fontWeight: 800, color: "#0F172A", mb: 0.5 }}>{t("requests.cta.title", "Didn't find what you need?")}</Typography>
-            <Typography variant="body2" sx={{ color: "#334155", mb: 1.5 }}>
+        <Box sx={{ mt: 3, p: { xs: 2, sm: 2.5 }, maxWidth: 560, mx: "auto", border: "1px solid var(--ms-BFDBFE)", bgcolor: "tint.EFF6FF", borderRadius: "16px", textAlign: "center" }}>
+            <Typography sx={{ fontWeight: 800, color: "neutral.900", mb: 0.5 }}>{t("requests.cta.title", "Didn't find what you need?")}</Typography>
+            <Typography variant="body2" sx={{ color: "neutral.700", mb: 1.5 }}>
                 {t("requests.cta.textProperty", "Post a request: owners and agencies in your city are notified and contact you if they have it, even if it isn't published.")}
             </Typography>
             <Button variant="contained" startIcon={<CampaignOutlinedIcon />} onClick={() => navigate(`${REQUEST_BASE}/new${query ? `?${query}` : ""}`)} sx={{ textTransform: "none", fontWeight: 700 }}>

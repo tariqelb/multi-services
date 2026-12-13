@@ -106,7 +106,7 @@ export default function TripAlertSettings({ sx }) {
             {error && <Alert severity="error" sx={{ mb: 1.5 }} onClose={() => setError("")}>{error}</Alert>}
             <Stack spacing={1}>
                 {(alerts || []).map((alert) => (
-                    <Stack key={alert.id} direction="row" spacing={1} sx={{ alignItems: "center", p: 1, borderRadius: 2, bgcolor: alert.active ? "#FFFBEB" : "#F1F5F9" }}>
+                    <Stack key={alert.id} direction="row" spacing={1} sx={{ alignItems: "center", p: 1, borderRadius: 2, bgcolor: alert.active ? "tint.FFFBEB" : "neutral.100" }}>
                         <Box sx={{ flex: 1, minWidth: 0 }}>
                             <Typography sx={{ fontWeight: 700 }} noWrap>
                                 {alert.fromCity ? cityName(alert.fromCity, lang) : any} → {alert.toCity ? cityName(alert.toCity, lang) : any}

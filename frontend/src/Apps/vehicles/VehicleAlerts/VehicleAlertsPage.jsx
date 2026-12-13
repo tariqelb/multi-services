@@ -44,7 +44,7 @@ const ALL = "all";
 const LISTING_TYPES = ["sale", "rent"];
 const CATEGORIES = ["car", "moto"];
 
-const sectionTitleSx = { fontSize: { xs: "1.05rem", sm: "1.15rem" }, fontWeight: 700, color: "#0F172A", mb: 2.5 };
+const sectionTitleSx = { fontSize: { xs: "1.05rem", sm: "1.15rem" }, fontWeight: 700, color: "neutral.900", mb: 2.5 };
 const hintSx = { color: "text.secondary", fontSize: "0.9rem", mb: 2, mt: -1.5 };
 
 export default function VehicleAlertsPage() {
@@ -198,13 +198,13 @@ export default function VehicleAlertsPage() {
                 elevation={0}
                 sx={{
                     p: { xs: 2.5, sm: 4, md: 6 },
-                    border: "1px solid #E2E8F0",
+                    border: "1px solid var(--ms-E2E8F0)",
                     borderRadius: { xs: 3, sm: 4 },
-                    bgcolor: "#ffffff",
+                    bgcolor: "background.paper",
                     boxShadow: "0 4px 20px rgba(0,0,0,0.02)",
                 }}
             >
-                <Typography variant="h5" sx={{ fontWeight: 700, color: "#0f172a", fontSize: { xs: "1.35rem", sm: "1.5rem", md: "1.6rem" }, mb: 2 }}>
+                <Typography variant="h5" sx={{ fontWeight: 700, color: "neutral.900", fontSize: { xs: "1.35rem", sm: "1.5rem", md: "1.6rem" }, mb: 2 }}>
                     {t("vehiclesApp.alerts.createTitle", "Create a vehicle alert")}
                 </Typography>
                 <Typography sx={{ color: "text.secondary", fontSize: { xs: "0.9rem", sm: "1rem" }, lineHeight: 1.8, mb: { xs: 3.5, sm: 5 } }}>
@@ -307,8 +307,8 @@ export default function VehicleAlertsPage() {
                 </Grid>
 
                 {/* Summary */}
-                <Box sx={{ bgcolor: "#f8fafc", border: "1px solid #E2E8F0", borderRadius: "16px", p: { xs: 2, sm: 3 }, mb: { xs: 3, sm: 4 } }}>
-                    <Typography sx={{ fontWeight: 700, fontSize: { xs: "1rem", sm: "1.1rem" }, color: "#0f172a", mb: 1.5 }}>
+                <Box sx={{ bgcolor: "neutral.50", border: "1px solid var(--ms-E2E8F0)", borderRadius: "16px", p: { xs: 2, sm: 3 }, mb: { xs: 3, sm: 4 } }}>
+                    <Typography sx={{ fontWeight: 700, fontSize: { xs: "1rem", sm: "1.1rem" }, color: "neutral.900", mb: 1.5 }}>
                         {t("alerts.selectedForAlert", "Your alert preferences")}
                     </Typography>
                     <Typography sx={{ color: "text.secondary", mb: 1.5 }}>{cityLabel(city)}</Typography>
@@ -362,7 +362,7 @@ export default function VehicleAlertsPage() {
             </Paper>
 
             {/* Lists */}
-            <Paper elevation={0} sx={{ border: "1px solid #E2E8F0", borderRadius: 3, p: 0.75, bgcolor: "#F8FAFC" }}>
+            <Paper elevation={0} sx={{ border: "1px solid var(--ms-E2E8F0)", borderRadius: 3, p: 0.75, bgcolor: "neutral.50" }}>
                 <Tabs
                     value={tab}
                     onChange={(_event, value) => setTab(value)}
@@ -370,8 +370,8 @@ export default function VehicleAlertsPage() {
                     sx={{
                         minHeight: 52,
                         "& .MuiTabs-indicator": { display: "none" },
-                        "& .MuiTab-root": { minHeight: 52, textTransform: "none", fontWeight: 700, borderRadius: 2, color: "#64748B" },
-                        "& .MuiTab-root.Mui-selected": { bgcolor: "#FFFFFF", color: "#2563EB", boxShadow: "0 2px 8px rgba(0,0,0,0.07)" },
+                        "& .MuiTab-root": { minHeight: 52, textTransform: "none", fontWeight: 700, borderRadius: 2, color: "neutral.500" },
+                        "& .MuiTab-root.Mui-selected": { bgcolor: "background.paper", color: "#2563EB", boxShadow: "0 2px 8px rgba(0,0,0,0.07)" },
                     }}
                 >
                     <Tab value="active" label={t("vehiclesApp.alerts.activeTab", "Active ({{count}})", { count: alerts.length })} />
@@ -380,13 +380,13 @@ export default function VehicleAlertsPage() {
             </Paper>
 
             {loading ? (
-                <Box sx={{ display: "flex", justifyContent: "center", p: 6, bgcolor: "#ffffff", border: "1px solid #E2E8F0", borderRadius: "16px" }}>
+                <Box sx={{ display: "flex", justifyContent: "center", p: 6, bgcolor: "background.paper", border: "1px solid var(--ms-E2E8F0)", borderRadius: "16px" }}>
                     <CircularProgress />
                 </Box>
             ) : shown.length === 0 ? (
-                <Paper elevation={0} sx={{ p: { xs: 3, sm: 5 }, textAlign: "center", border: "1px dashed #E2E8F0", borderRadius: "16px" }}>
+                <Paper elevation={0} sx={{ p: { xs: 3, sm: 5 }, textAlign: "center", border: "1px dashed var(--ms-E2E8F0)", borderRadius: "16px" }}>
                     <NotificationsActiveOutlined sx={{ fontSize: 48, color: "#CBD5E1", mb: 1 }} />
-                    <Typography sx={{ fontWeight: 700, color: "#334155" }}>
+                    <Typography sx={{ fontWeight: 700, color: "neutral.700" }}>
                         {tab === "active" ? t("vehiclesApp.alerts.emptyActive", "No active alert yet") : t("vehiclesApp.alerts.emptyArchived", "No archived alert")}
                     </Typography>
                 </Paper>

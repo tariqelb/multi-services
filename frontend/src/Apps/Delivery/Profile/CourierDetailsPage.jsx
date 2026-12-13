@@ -81,7 +81,7 @@ export default function CourierDetailsPage() {
             <Box sx={{ display: "grid", gap: 2.5, gridTemplateColumns: { xs: "minmax(0,1fr)", md: "minmax(0,1.6fr) minmax(0,1fr)" }, alignItems: "start" }}>
                 <Stack spacing={2.5} sx={{ minWidth: 0 }}>
                     <Paper variant="outlined" sx={{ borderRadius: "16px", overflow: "hidden" }}>
-                        <Box sx={{ aspectRatio: "16 / 9", bgcolor: "#FCE7F3", display: "grid", placeItems: "center" }}>
+                        <Box sx={{ aspectRatio: "16 / 9", bgcolor: "tint.FCE7F3", display: "grid", placeItems: "center" }}>
                             {images.length ? (
                                 <Box component="img" src={getImageUrl(images[photo]?.path)} alt="" sx={{ width: "100%", height: "100%", objectFit: "cover" }} />
                             ) : (
@@ -134,7 +134,7 @@ export default function CourierDetailsPage() {
 
                     <Section title={t("deliveryApp.details.whenWhere", "Where and when")} icon={<ScheduleRoundedIcon sx={{ color: "#DB2777" }} />}>
                         <Typography sx={{ fontWeight: 700 }}>{hoursText(t, courier)}</Typography>
-                        <Chip size="small" sx={{ mt: 1, fontWeight: 700, ...(courier.worksNow ? { bgcolor: "#DCFCE7", color: "#166534" } : {}) }} label={courier.worksNow ? t("deliveryApp.details.workingNow", "Working hours now") : t("deliveryApp.details.notNow", "Outside his working hours")} />
+                        <Chip size="small" sx={{ mt: 1, fontWeight: 700, ...(courier.worksNow ? { bgcolor: "tint.DCFCE7", color: "tintText.166534" } : {}) }} label={courier.worksNow ? t("deliveryApp.details.workingNow", "Working hours now") : t("deliveryApp.details.notNow", "Outside his working hours")} />
                         {(courier.neighbourhoods || []).length > 0 && (
                             <>
                                 <Typography variant="subtitle2" sx={{ mt: 2, mb: 1 }}>{t("deliveryApp.details.neighbourhoods", "Neighbourhoods")}</Typography>
@@ -155,7 +155,7 @@ export default function CourierDetailsPage() {
                             ]
                                 .filter(([key]) => courier.price?.[key] != null)
                                 .map(([key, label]) => (
-                                    <Box key={key} sx={{ p: 1.25, borderRadius: 2, bgcolor: "#FDF2F8" }}>
+                                    <Box key={key} sx={{ p: 1.25, borderRadius: 2, bgcolor: "tint.FDF2F8" }}>
                                         <Typography variant="caption" sx={{ color: "text.secondary" }}>{label}</Typography>
                                         <Typography sx={{ fontWeight: 800 }}>{money(t, courier.price[key], lang)}</Typography>
                                     </Box>
@@ -186,7 +186,7 @@ export default function CourierDetailsPage() {
                                 <RatingLine rating={courier.rating} rides={courier.completedJobs} />
                             </Box>
                         </Stack>
-                        {courier.available && <Chip size="small" sx={{ mt: 1.5, bgcolor: "#DCFCE7", color: "#166534", fontWeight: 700 }} label={t("deliveryApp.availableNow", "Available now")} />}
+                        {courier.available && <Chip size="small" sx={{ mt: 1.5, bgcolor: "tint.DCFCE7", color: "tintText.166534", fontWeight: 700 }} label={t("deliveryApp.availableNow", "Available now")} />}
                         <Stack spacing={0.75} sx={{ mt: 1.5 }}>
                             <Stack direction="row" spacing={0.75} sx={{ alignItems: "center", color: "text.secondary" }}>
                                 <PlaceOutlinedIcon sx={{ fontSize: 18 }} />
@@ -200,7 +200,7 @@ export default function CourierDetailsPage() {
                                 </Typography>
                             )}
                             {courier.price?.from != null && (
-                                <Typography sx={{ fontWeight: 800, color: "#BE185D", mt: 0.5 }}>
+                                <Typography sx={{ fontWeight: 800, color: "tintText.BE185D", mt: 0.5 }}>
                                     {priceText(t, courier, lang)}
                                 </Typography>
                             )}

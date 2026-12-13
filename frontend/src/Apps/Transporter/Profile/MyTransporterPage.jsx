@@ -82,7 +82,7 @@ function Panel({ children, sx }) {
 
 function Empty({ text, action }) {
     return (
-        <Stack spacing={1.5} sx={{ alignItems: "center", textAlign: "center", py: 5, px: 2, border: "1px dashed #CBD5E1", borderRadius: 3, color: "text.secondary" }}>
+        <Stack spacing={1.5} sx={{ alignItems: "center", textAlign: "center", py: 5, px: 2, border: "1px dashed var(--ms-CBD5E1)", borderRadius: 3, color: "text.secondary" }}>
             <Typography>{text}</Typography>
             {action}
         </Stack>
@@ -195,7 +195,7 @@ function TransporterSettings({ profile, onChanged, setNotice, summaryCounts = {}
 
     return (
         <>
-            <Panel sx={{ bgcolor: profile.available ? "#F0FDF4" : undefined, borderColor: profile.available ? "#86EFAC" : undefined }}>
+            <Panel sx={{ bgcolor: profile.available ? "tint.F0FDF4" : undefined, borderColor: profile.available ? "#86EFAC" : undefined }}>
                 <Typography variant="h6" sx={{ fontWeight: 700 }}>
                     {profile.available ? t("transporterApp.board.availableTitle", "You are available") : t("transporterApp.board.notAvailableTitle", "You are not marked as available")}
                 </Typography>
@@ -290,7 +290,7 @@ function NoTransporterProfile() {
     const { t } = useTranslation();
     const navigate = useNavigate();
     return (
-        <Stack spacing={1.5} sx={{ alignItems: "center", textAlign: "center", py: 5, px: 2, border: "1px dashed #CBD5E1", borderRadius: 3 }}>
+        <Stack spacing={1.5} sx={{ alignItems: "center", textAlign: "center", py: 5, px: 2, border: "1px dashed var(--ms-CBD5E1)", borderRadius: 3 }}>
             <LocalShippingRoundedIcon sx={{ fontSize: 52, color: "#0891B2" }} />
             <Typography variant="h6" sx={{ fontWeight: 800 }}>{t("transporterApp.me.noProfileTitle", "You have a tricycle, a van or a truck?")}</Typography>
             <Typography sx={{ color: "text.secondary", maxWidth: 520 }}>

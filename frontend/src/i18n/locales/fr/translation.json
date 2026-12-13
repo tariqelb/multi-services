@@ -11269,5 +11269,14 @@
         "blocked": "Les notifications de MultiServices sont bloquées sur ce téléphone. Ouvrez Paramètres Android → Applications → MultiServices → Notifications et autorisez-les.",
         "loadError": "Impossible de charger ce réglage.",
         "saveError": "Enregistrement impossible. Réessayez."
+    },
+    "appearance": {
+        "title": "Apparence",
+        "description": "Choisissez des couleurs claires ou sombres. Automatique suit le réglage de votre téléphone ou ordinateur.",
+        "system": "Automatique",
+        "light": "Clair",
+        "dark": "Sombre",
+        "nowDark": "Votre appareil est actuellement en mode sombre.",
+        "nowLight": "Votre appareil est actuellement en mode clair."
     }
 }

@@ -117,7 +117,7 @@ const PropertyClickCard = ({ property }) => {
                         p: 1.5,
                         mb: 2,
                         borderRadius: 2,
-                        bgcolor: "#EFF6FF",
+                        bgcolor: "tint.EFF6FF",
                     }}
                 >
                     <Metric

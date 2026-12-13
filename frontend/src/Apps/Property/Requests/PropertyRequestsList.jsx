@@ -81,12 +81,12 @@ export default function PropertyRequestsList({ mode = "mine", userId, onCountCha
             )}
 
             {shown.length === 0 ? (
-                <Box sx={{ py: 6, px: 2, textAlign: "center", border: "1px dashed #CBD5E1", borderRadius: "16px", bgcolor: "#F8FAFC" }}>
-                    <Typography sx={{ fontWeight: 700, color: "#334155", mb: mine ? 1 : 0 }}>
+                <Box sx={{ py: 6, px: 2, textAlign: "center", border: "1px dashed var(--ms-CBD5E1)", borderRadius: "16px", bgcolor: "neutral.50" }}>
+                    <Typography sx={{ fontWeight: 700, color: "neutral.700", mb: mine ? 1 : 0 }}>
                         {mine ? t("requests.mine.empty", "No request yet") : t("requests.profile.emptyPublic", "No active request.")}
                     </Typography>
                     {mine && (
-                        <Typography variant="body2" sx={{ color: "#64748B", maxWidth: 520, mx: "auto" }}>
+                        <Typography variant="body2" sx={{ color: "neutral.500", maxWidth: 520, mx: "auto" }}>
                             {t("requests.mine.emptyText", "Didn't find what you need? Post a request: professionals in your city are notified and contact you with what they have.")}
                         </Typography>
                     )}

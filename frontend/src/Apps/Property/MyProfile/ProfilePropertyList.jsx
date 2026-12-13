@@ -631,7 +631,7 @@ export default function ProfilePropertyList({
                     variant="h5"
                     sx={{
                         fontWeight: 700,
-                        color: "#0F172A",
+                        color: "neutral.900",
                     }}
                 >
                     {activeTab === "properties"
@@ -654,7 +654,7 @@ export default function ProfilePropertyList({
                 <Typography
                     variant="body2"
                     sx={{
-                        color: "#64748B",
+                        color: "neutral.500",
                         fontWeight: 600,
                     }}
                 >
@@ -681,16 +681,16 @@ export default function ProfilePropertyList({
                         py: 6,
                         px: 2,
                         textAlign: "center",
-                        border: "1px dashed #CBD5E1",
+                        border: "1px dashed var(--ms-CBD5E1)",
                         borderRadius: "16px",
-                        backgroundColor: "#F5F7FB",
+                        backgroundColor: "background.default",
                     }}
                 >
                     <Typography
                         variant="h6"
                         sx={{
                             fontWeight: 600,
-                            color: "#334155",
+                            color: "neutral.700",
                             mb: 1,
                         }}
                     >
@@ -714,7 +714,7 @@ export default function ProfilePropertyList({
                     <Typography
                         variant="body2"
                         sx={{
-                            color: "#64748B",
+                            color: "neutral.500",
                             mb: 2,
                         }}
                     >

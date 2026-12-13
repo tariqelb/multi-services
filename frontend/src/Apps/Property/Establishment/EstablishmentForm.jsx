@@ -179,7 +179,7 @@ function ImageGalleryViewer({
             <Box
                 sx={{
                     p: 3,
-                    border: "1px dashed #CBD5E1",
+                    border: "1px dashed var(--ms-CBD5E1)",
                     borderRadius: 2,
                     textAlign: "center",
                     color: "text.secondary",
@@ -267,7 +267,7 @@ function ImageGalleryViewer({
                             transform: "translateY(-50%)",
                             bgcolor: "rgba(255,255,255,0.9)",
                             "&:hover": {
-                                bgcolor: "#fff",
+                                bgcolor: "background.paper",
                             },
                         }}
                     >
@@ -287,7 +287,7 @@ function ImageGalleryViewer({
                             transform: "translateY(-50%)",
                             bgcolor: "rgba(255,255,255,0.9)",
                             "&:hover": {
-                                bgcolor: "#fff",
+                                bgcolor: "background.paper",
                             },
                         }}
                     >
@@ -307,7 +307,7 @@ function ImageGalleryViewer({
                             bgcolor: "rgba(255,255,255,0.9)",
                             color: "#DC2626",
                             "&:hover": {
-                                bgcolor: "#FEE2E2",
+                                bgcolor: "tint.FEE2E2",
                             },
                         }}
                     >
@@ -342,7 +342,7 @@ function ImageGalleryViewer({
                                 cursor: "pointer",
                                 border: index === activeIndex
                                     ? "3px solid #2563EB"
-                                    : "2px solid #E2E8F0",
+                                    : "2px solid var(--ms-E2E8F0)",
                                 opacity: index === activeIndex ? 1 : 0.65,
                                 transition: "all 0.2s",
                                 "&:hover": {
@@ -1254,7 +1254,7 @@ export default function EstablishmentForm({
                     <Box
                         onClick={() => coverInputRef.current?.click()}
                         sx={{
-                            border: "2px dashed #BFDBFE",
+                            border: "2px dashed var(--ms-BFDBFE)",
                             borderRadius: 3,
                             p: 3,
                             textAlign: "center",
@@ -1262,7 +1262,7 @@ export default function EstablishmentForm({
                             bgcolor: "#F5F9FF",
                             "&:hover": {
                                 borderColor: "#3B82F6",
-                                bgcolor: "#EFF6FF",
+                                bgcolor: "tint.EFF6FF",
                             },
                         }}
                     >
@@ -1355,7 +1355,7 @@ export default function EstablishmentForm({
                                 variant="subtitle1"
                                 sx={{
                                     fontWeight: 700,
-                                    color: "#0F172A",
+                                    color: "neutral.900",
                                     mb: 0.5,
                                 }}
                             >
@@ -1393,7 +1393,7 @@ export default function EstablishmentForm({
                                     sx={{
                                         p: 2,
                                         borderRadius: 3,
-                                        borderColor: "#E2E8F0",
+                                        borderColor: "neutral.200",
                                     }}
                                 >
                                     <Typography

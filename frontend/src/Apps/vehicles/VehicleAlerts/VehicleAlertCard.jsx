@@ -46,9 +46,9 @@ export default function VehicleAlertCard({ alert, archived = false, busyId, onAr
                 width: "100%",
                 boxSizing: "border-box",
                 p: { xs: 2.5, sm: 4, md: 5 },
-                border: "1px solid #E2E8F0",
+                border: "1px solid var(--ms-E2E8F0)",
                 borderRadius: { xs: 3, sm: 4 },
-                bgcolor: archived ? "#F8FAFC" : "#ffffff",
+                bgcolor: archived ? "neutral.50" : "background.paper",
                 boxShadow: "0 4px 20px rgba(0,0,0,0.02)",
                 opacity: archived ? 0.9 : 1,
             }}
@@ -61,8 +61,8 @@ export default function VehicleAlertCard({ alert, archived = false, busyId, onAr
                             height: { xs: 42, sm: 52 },
                             flexShrink: 0,
                             borderRadius: "10px",
-                            bgcolor: archived ? "#F1F5F9" : "#eff6ff",
-                            color: archived ? "#64748B" : "#2563EB",
+                            bgcolor: archived ? "neutral.100" : "tint.EFF6FF",
+                            color: archived ? "neutral.500" : "#2563EB",
                             display: "flex",
                             alignItems: "center",
                             justifyContent: "center",
@@ -72,7 +72,7 @@ export default function VehicleAlertCard({ alert, archived = false, busyId, onAr
                         {hasMoto && !hasCar ? <TwoWheelerOutlinedIcon /> : <DirectionsCarOutlinedIcon />}
                     </Box>
                     <Box sx={{ minWidth: 0 }}>
-                        <Typography variant="h6" sx={{ fontWeight: 700, fontSize: { xs: "1.05rem", sm: "1.2rem" }, color: "#0f172a", overflowWrap: "anywhere" }}>
+                        <Typography variant="h6" sx={{ fontWeight: 700, fontSize: { xs: "1.05rem", sm: "1.2rem" }, color: "neutral.900", overflowWrap: "anywhere" }}>
                             {alert.city ? cityLabel(alert.city) : t("vehiclesApp.alerts.allCities", "All cities")}
                         </Typography>
                         <Typography sx={{ color: "text.secondary", fontSize: { xs: "0.85rem", sm: "0.95rem" }, mt: 0.5 }}>
@@ -93,7 +93,7 @@ export default function VehicleAlertCard({ alert, archived = false, busyId, onAr
                                 disabled={busy}
                                 onClick={() => onRestore(alert._id)}
                                 startIcon={busy ? <CircularProgress size={17} color="inherit" /> : <UnarchiveOutlined />}
-                                sx={{ ...actionButtonSx, color: "#15803D", bgcolor: "#F0FDF4", border: "1px solid #BBF7D0", "&:hover": { bgcolor: "#DCFCE7" } }}
+                                sx={{ ...actionButtonSx, color: "tintText.15803D", bgcolor: "tint.F0FDF4", border: "1px solid var(--ms-BBF7D0)", "&:hover": { bgcolor: "tint.DCFCE7" } }}
                             >
                                 {t("alerts.restore", "Restore")}
                             </Button>
@@ -106,7 +106,7 @@ export default function VehicleAlertCard({ alert, archived = false, busyId, onAr
                                 disabled={busy}
                                 onClick={() => onArchive(alert._id)}
                                 startIcon={busy ? <CircularProgress size={17} color="inherit" /> : <ArchiveOutlined />}
-                                sx={{ ...actionButtonSx, color: "#B45309", bgcolor: "#FFFBEB", border: "1px solid #FDE68A", "&:hover": { bgcolor: "#FEF3C7" } }}
+                                sx={{ ...actionButtonSx, color: "tintText.B45309", bgcolor: "tint.FFFBEB", border: "1px solid var(--ms-FDE68A)", "&:hover": { bgcolor: "tint.FEF3C7" } }}
                             >
                                 {t("alerts.archive", "Archive")}
                             </Button>
@@ -120,7 +120,7 @@ export default function VehicleAlertCard({ alert, archived = false, busyId, onAr
                     size="small"
                     icon={<NotificationsActiveOutlined />}
                     label={t("vehiclesApp.alerts.silent", "Archived · silent")}
-                    sx={{ mt: 2, bgcolor: "#F1F5F9", color: "#475569", fontWeight: 700 }}
+                    sx={{ mt: 2, bgcolor: "neutral.100", color: "neutral.600", fontWeight: 700 }}
                 />
             )}
 

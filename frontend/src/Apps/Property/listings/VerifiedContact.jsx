@@ -18,8 +18,8 @@ export function VerifiedBadge({ verified }) {
             label={t("contactVerified.badge", "Verified")}
             sx={{
                 height: 22,
-                bgcolor: "#DCFCE7",
-                color: "#15803D",
+                bgcolor: "tint.DCFCE7",
+                color: "tintText.15803D",
                 fontWeight: 700,
                 fontSize: "0.72rem",
                 "& .MuiChip-icon": { color: "#16A34A", fontSize: 15 },

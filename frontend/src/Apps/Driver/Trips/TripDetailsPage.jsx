@@ -110,7 +110,7 @@ export default function TripDetailsPage() {
                 {trip.meetingPoint && <Typography sx={{ color: "text.secondary" }}>{t("driverApp.trips.meetAt", "Meeting point: {{place}}", { place: trip.meetingPoint })}</Typography>}
                 <Stack direction="row" spacing={1} useFlexGap sx={{ mt: 1.5, flexWrap: "wrap" }}>
                     <Chip icon={<EventSeatRoundedIcon />} label={t("driverApp.trips.placesOf", "{{left}} of {{total}} places left", { left: trip.placesLeft, total: trip.places })} />
-                    <Chip label={`${money(t, trip.pricePerPerson, lang)} ${t("driverApp.trips.perPerson", "per person")}`} sx={{ fontWeight: 800, bgcolor: "#FEF9C3" }} />
+                    <Chip label={`${money(t, trip.pricePerPerson, lang)} ${t("driverApp.trips.perPerson", "per person")}`} sx={{ fontWeight: 800, bgcolor: "tint.FEF9C3" }} />
                     <Chip variant="outlined" label={trip.luggage ? t("driverApp.trips.luggageOk", "Luggage accepted") : t("driverApp.trips.noLuggage", "No big luggage")} />
                 </Stack>
                 {trip.note && <Typography sx={{ mt: 1.5, color: "text.secondary", overflowWrap: "anywhere" }}>“{trip.note}”</Typography>}

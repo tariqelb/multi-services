@@ -1,5 +1,5 @@
 // src/Components/Home/DirectionProvider.jsx
-// Applies the app theme (LTR / RTL) and the global CSS baseline.
+// Applies the app theme (LTR / RTL, light / dark) and the global CSS baseline.
 
 import { useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
@@ -14,6 +14,8 @@ import { prefixer } from "stylis";
 import rtlPlugin from "stylis-plugin-rtl";
 
 import { createAppTheme } from "../../theme/theme";
+import { applyDocumentColorMode, useColorMode } from "../../theme/colorMode";
+import { updateStatusBar } from "../../native/nativeSetup";
 
 export default function DirectionProvider({ children }) {
     const { i18n } = useTranslation();
@@ -38,8 +40,16 @@ export default function DirectionProvider({ children }) {
         [isRTL]
     );
 
+    // Light / dark (Settings → Appearance, or the phone's setting).
+    const { mode } = useColorMode();
+
     // One shared design system for every page.
-    const theme = useMemo(() => createAppTheme(direction), [direction]);
+    const theme = useMemo(() => createAppTheme(direction, mode), [direction, mode]);
+
+    useEffect(() => {
+        applyDocumentColorMode(mode);
+        updateStatusBar(mode);
+    }, [mode]);
 
     useEffect(() => {
         document.documentElement.dir = direction;

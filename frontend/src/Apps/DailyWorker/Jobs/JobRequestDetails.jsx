@@ -118,9 +118,9 @@ function ResponseCard({ response, options, canChoose, onChoose, busy, highlighte
                 borderRadius: 3,
                 scrollMarginTop: 96,
                 transition: "box-shadow .3s",
-                ...(chosen && { borderColor: "success.main", bgcolor: "#F0FDF4" }),
+                ...(chosen && { borderColor: "success.main", bgcolor: "tint.F0FDF4" }),
                 // The answer a notification pointed to.
-                ...(highlighted && !chosen && { borderColor: "primary.main", bgcolor: "#EFF6FF", boxShadow: "0 0 0 3px rgba(37, 99, 235, .15)" }),
+                ...(highlighted && !chosen && { borderColor: "primary.main", bgcolor: "tint.EFF6FF", boxShadow: "0 0 0 3px rgba(37, 99, 235, .15)" }),
             }}
         >
             <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
@@ -572,7 +572,7 @@ export default function JobRequestDetails() {
                     </Box>
                 )}
                 {request.audio && (
-                    <Box sx={{ mt: 2, p: 1.5, borderRadius: 3, bgcolor: "#F8FAFC", border: "1px solid", borderColor: "divider" }}>
+                    <Box sx={{ mt: 2, p: 1.5, borderRadius: 3, bgcolor: "neutral.50", border: "1px solid", borderColor: "divider" }}>
                         <Stack direction="row" spacing={1} sx={{ alignItems: "center", mb: 1 }}>
                             <MicRoundedIcon color="primary" />
                             <Typography sx={{ fontWeight: 700 }}>

@@ -38,7 +38,7 @@ export default function RatingSummary({ summary, compact = false }) {
                                 <LinearProgress
                                     variant="determinate"
                                     value={total ? (count / total) * 100 : 0}
-                                    sx={{ flex: 1, height: 8, borderRadius: 4, bgcolor: "#F1F5F9", "& .MuiLinearProgress-bar": { bgcolor: "#F59E0B", borderRadius: 4 } }}
+                                    sx={{ flex: 1, height: 8, borderRadius: 4, bgcolor: "neutral.100", "& .MuiLinearProgress-bar": { bgcolor: "#F59E0B", borderRadius: 4 } }}
                                 />
                                 <Typography variant="caption" sx={{ width: 28, color: "text.secondary" }}>
                                     {count}
@@ -59,7 +59,7 @@ export default function RatingSummary({ summary, compact = false }) {
             {!compact && criteria.length > 0 && (
                 <Box sx={{ display: "grid", gap: 1, gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 250px), 1fr))" }}>
                     {criteria.map(([key, value]) => (
-                        <Stack key={key} direction="row" spacing={1} sx={{ alignItems: "center", p: 1, borderRadius: 2, bgcolor: "#F8FAFC", minWidth: 0 }}>
+                        <Stack key={key} direction="row" spacing={1} sx={{ alignItems: "center", p: 1, borderRadius: 2, bgcolor: "neutral.50", minWidth: 0 }}>
                             <Typography variant="body2" sx={{ flex: 1, minWidth: 0, fontWeight: 600 }} noWrap>
                                 {criteriaLabel(t, key)}
                             </Typography>

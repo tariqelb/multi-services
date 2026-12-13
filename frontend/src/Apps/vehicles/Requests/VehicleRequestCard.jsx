@@ -48,7 +48,7 @@ export default function VehicleRequestCard({ request, onClick, badges = null, fo
                             backgroundImage: `url(${photos[0]})`,
                             backgroundSize: "cover",
                             backgroundPosition: "center",
-                            border: "1px solid #E2E8F0",
+                            border: "1px solid var(--ms-E2E8F0)",
                         }}
                     >
                         {photos.length > 1 && (
@@ -83,11 +83,11 @@ export default function VehicleRequestCard({ request, onClick, badges = null, fo
                         {badges}
                     </Stack>
 
-                    <Typography sx={{ fontWeight: 800, color: "#0F172A", lineHeight: 1.35 }}>{requestTitle(t, request)}</Typography>
+                    <Typography sx={{ fontWeight: 800, color: "neutral.900", lineHeight: 1.35 }}>{requestTitle(t, request)}</Typography>
                     <Typography sx={{ fontWeight: 700, color, mt: 0.25 }}>{budgetLabel(t, request, i18n.language)}</Typography>
 
                     {facts.length > 0 && (
-                        <Typography variant="body2" sx={{ color: "#475569", mt: 0.5 }}>
+                        <Typography variant="body2" sx={{ color: "neutral.600", mt: 0.5 }}>
                             {facts.join(" · ")}
                         </Typography>
                     )}
@@ -98,7 +98,7 @@ export default function VehicleRequestCard({ request, onClick, badges = null, fo
                             dir="auto"
                             sx={{
                                 mt: 1,
-                                color: "#334155",
+                                color: "neutral.700",
                                 fontStyle: "italic",
                                 display: "-webkit-box",
                                 WebkitLineClamp: 2,
@@ -120,13 +120,13 @@ export default function VehicleRequestCard({ request, onClick, badges = null, fo
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     aria-label={t("requests.details.photo", "Photo {{number}}", { number: index + 1 })}
-                                    sx={{ width: { xs: 88, sm: 112 }, height: { xs: 88, sm: 112 }, borderRadius: "12px", backgroundImage: `url(${src})`, backgroundSize: "cover", backgroundPosition: "center", border: "1px solid #E2E8F0" }}
+                                    sx={{ width: { xs: 88, sm: 112 }, height: { xs: 88, sm: 112 }, borderRadius: "12px", backgroundImage: `url(${src})`, backgroundSize: "cover", backgroundPosition: "center", border: "1px solid var(--ms-E2E8F0)" }}
                                 />
                             ))}
                         </Stack>
                     )}
 
-                    <Stack direction="row" spacing={2} useFlexGap sx={{ mt: 1.25, color: "#64748B", flexWrap: "wrap" }}>
+                    <Stack direction="row" spacing={2} useFlexGap sx={{ mt: 1.25, color: "neutral.500", flexWrap: "wrap" }}>
                         <Stack direction="row" spacing={0.5} sx={{ alignItems: "center" }}>
                             <PlaceOutlinedIcon sx={{ fontSize: 16 }} />
                             <Typography variant="caption">{[request.neighborhoods, cityName(t, request.city)].filter(Boolean).join(", ")}</Typography>

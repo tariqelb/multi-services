@@ -50,7 +50,7 @@ const REPORT_TYPES = [
         descriptionKey: "types.feedback.description",
         icon: <FeedbackOutlined />,
         color: "#2563eb",
-        background: "#eff6ff",
+        bgcolor: "tint.EFF6FF",
     },
     {
         value: "bug",
@@ -58,7 +58,7 @@ const REPORT_TYPES = [
         descriptionKey: "types.bug.description",
         icon: <BugReportOutlined />,
         color: "#dc2626",
-        background: "#fef2f2",
+        bgcolor: "tint.FEF2F2",
     },
     {
         value: "user_report",
@@ -66,7 +66,7 @@ const REPORT_TYPES = [
         descriptionKey: "types.userReport.description",
         icon: <PersonOffOutlined />,
         color: "#9333ea",
-        background: "#faf5ff",
+        bgcolor: "tint.FAF5FF",
     },
     {
         value: "other",
@@ -74,7 +74,7 @@ const REPORT_TYPES = [
         descriptionKey: "types.other.description",
         icon: <ReportProblemOutlined />,
         color: "#d97706",
-        background: "#fffbeb",
+        bgcolor: "tint.FFFBEB",
     },
 ];
 
@@ -389,8 +389,8 @@ export default function FeedbackPage() {
                         width: 48,
                         height: 48,
                         borderRadius: "12px",
-                        bgcolor: "#EFF6FF",
-                        color: "#1D4ED8",
+                        bgcolor: "tint.EFF6FF",
+                        color: "tintText.1D4ED8",
                     }}
                 >
                     <FeedbackOutlined sx={{ fontSize: 27 }} />
@@ -418,7 +418,7 @@ export default function FeedbackPage() {
                         variant="outlined"
                         sx={{
                             borderRadius: "16px",
-                            borderColor: "#E2E8F0",
+                            borderColor: "neutral.200",
                         }}
                     >
                         <CardContent sx={{ p: { xs: 2.5, md: 3.5 } }}>
@@ -488,7 +488,7 @@ export default function FeedbackPage() {
                                                             alignItems: "center",
                                                             justifyContent: "center",
                                                             borderRadius: "10px",
-                                                            bgcolor: "#fff",
+                                                            bgcolor: "background.paper",
                                                             color: type.color,
                                                             border: "1px solid",
                                                             borderColor: selected
@@ -550,7 +550,7 @@ export default function FeedbackPage() {
                         variant="outlined"
                         sx={{
                             borderRadius: "16px",
-                            borderColor: "#E2E8F0",
+                            borderColor: "neutral.200",
                         }}
                     >
                         <CardContent sx={{ p: { xs: 2.5, md: 3.5 } }}>

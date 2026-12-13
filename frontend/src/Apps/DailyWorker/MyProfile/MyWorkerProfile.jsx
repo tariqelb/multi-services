@@ -204,7 +204,7 @@ function NoWorkerProfile() {
     const { t } = useTranslation();
     const navigate = useNavigate();
     return (
-        <Stack spacing={1.5} sx={{ alignItems: "center", textAlign: "center", py: 5, px: 2, border: "1px dashed #CBD5E1", borderRadius: 3 }}>
+        <Stack spacing={1.5} sx={{ alignItems: "center", textAlign: "center", py: 5, px: 2, border: "1px dashed var(--ms-CBD5E1)", borderRadius: 3 }}>
             <EngineeringOutlinedIcon sx={{ fontSize: 52, color: "primary.main" }} />
             <Typography variant="h6" sx={{ fontWeight: 800 }}>
                 {t("workersApp.mine.emptyTitle", "You have no worker profile yet")}

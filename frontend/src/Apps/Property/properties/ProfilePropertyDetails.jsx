@@ -38,12 +38,12 @@ function InfoItem({ label, value }) {
     return (
         <Box
             sx={{
-                bgcolor: "#f1f5f9",
+                bgcolor: "neutral.100",
                 borderRadius: 2,
                 p: 2,
                 minWidth: 0,
                 textAlign: "center",
-                border: "1px solid #e2e8f0",
+                border: "1px solid var(--ms-E2E8F0)",
                 height: "100%",
                 boxSizing: "border-box",
             }}
@@ -52,7 +52,7 @@ function InfoItem({ label, value }) {
                 sx={{
                     fontWeight: 700,
                     fontSize: "1.15rem",
-                    color: "#0f172a",
+                    color: "neutral.900",
                     overflowWrap: "anywhere",
                 }}
             >
@@ -61,7 +61,7 @@ function InfoItem({ label, value }) {
 
             <Typography
                 variant="caption"
-                sx={{ color: "#64748B", fontWeight: 600 }}
+                sx={{ color: "neutral.500", fontWeight: 600 }}
             >
                 {label}
             </Typography>
@@ -76,34 +76,34 @@ function getStatusStyles(status) {
         case "available":
         case "active":
             return {
-                bgcolor: "#dcfce7",
-                color: "#15803d",
+                bgcolor: "tint.DCFCE7",
+                color: "tintText.15803D",
             };
 
         case "pending":
             return {
-                bgcolor: "#fef9c3",
-                color: "#a16207",
+                bgcolor: "tint.FEF9C3",
+                color: "tintText.A16207",
             };
 
         case "sold":
         case "rented":
         case "unavailable":
             return {
-                bgcolor: "#fee2e2",
-                color: "#b91c1c",
+                bgcolor: "tint.FEE2E2",
+                color: "tintText.B91C1C",
             };
 
         case "inactive":
             return {
-                bgcolor: "#f1f5f9",
-                color: "#475569",
+                bgcolor: "neutral.100",
+                color: "neutral.600",
             };
 
         default:
             return {
-                bgcolor: "#f1f5f9",
-                color: "#475569",
+                bgcolor: "neutral.100",
+                color: "neutral.600",
             };
     }
 }

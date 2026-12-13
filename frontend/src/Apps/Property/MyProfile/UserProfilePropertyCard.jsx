@@ -59,34 +59,34 @@ function getStatusStyles(status) {
         case "available":
         case "active":
             return {
-                bgcolor: "#dcfce7",
-                color: "#15803d",
+                bgcolor: "tint.DCFCE7",
+                color: "tintText.15803D",
             };
 
         case "pending":
             return {
-                bgcolor: "#fef9c3",
-                color: "#a16207",
+                bgcolor: "tint.FEF9C3",
+                color: "tintText.A16207",
             };
 
         case "sold":
         case "rented":
         case "unavailable":
             return {
-                bgcolor: "#fee2e2",
-                color: "#b91c1c",
+                bgcolor: "tint.FEE2E2",
+                color: "tintText.B91C1C",
             };
 
         case "inactive":
             return {
-                bgcolor: "#f1f5f9",
-                color: "#475569",
+                bgcolor: "neutral.100",
+                color: "neutral.600",
             };
 
         default:
             return {
-                bgcolor: "#f1f5f9",
-                color: "#475569",
+                bgcolor: "neutral.100",
+                color: "neutral.600",
             };
     }
 }
@@ -242,10 +242,10 @@ export default function UserProfileCard({
                     display: "flex",
                     flexDirection: { xs: "column", sm: "row" },
                     borderRadius: "16px",
-                    borderColor: "#e2e8f0",
+                    borderColor: "neutral.200",
                     boxShadow: "0 4px 12px rgba(0,0,0,0.03)",
                     overflow: "hidden",
-                    bgcolor: "#ffffff",
+                    bgcolor: "background.paper",
                     transition: "all 0.2s ease",
                     "&:hover": {
                         boxShadow: "0 8px 24px rgba(0,0,0,0.08)",
@@ -261,7 +261,7 @@ export default function UserProfileCard({
                         minWidth: 0,
                         position: "relative",
                         overflow: "hidden",
-                        bgcolor: "#e2e8f0",
+                        bgcolor: "neutral.200",
                     }}
                 >
                     <CardMedia
@@ -301,7 +301,7 @@ export default function UserProfileCard({
                                 <Typography
                                     variant="caption"
                                     sx={{
-                                        color: "#64748B",
+                                        color: "neutral.500",
                                         fontWeight: 600,
                                     }}
                                 >
@@ -314,7 +314,7 @@ export default function UserProfileCard({
                                     variant="h6"
                                     sx={{
                                         fontWeight: 700,
-                                        color: "#0f172a",
+                                        color: "neutral.900",
                                         mt: 0.5,
                                     }}
                                 >
@@ -383,8 +383,8 @@ export default function UserProfileCard({
                                     sx={{
                                         height: 28,
                                         px: 0.5,
-                                        bgcolor: "#F1F5F9",
-                                        color: "#334155",
+                                        bgcolor: "neutral.100",
+                                        color: "neutral.700",
                                         fontWeight: 700,
                                         fontSize: "0.78rem",
                                         borderRadius: "16px",
@@ -400,7 +400,7 @@ export default function UserProfileCard({
                                 direction="row"
                                 spacing={0.5}
                                 sx={{ alignItems: "center",
-                                    color: "#64748B",
+                                    color: "neutral.500",
                                     mb: 2,
                                 }}
                             >
@@ -425,7 +425,7 @@ export default function UserProfileCard({
                             direction="row"
                             spacing={3}
                             sx={{
-                                color: "#475569",
+                                color: "neutral.600",
                                 mb: 2,
                                 typography: "body2",
                                 fontWeight: 600,
@@ -477,7 +477,7 @@ export default function UserProfileCard({
                             justifyContent: "flex-end",
                             alignItems: "center",
                             pt: 2,
-                            borderTop: "1px solid #f1f5f9",
+                            borderTop: "1px solid var(--ms-F1F5F9)",
                             mt: "auto",
                             width: "100%",
                             overflowX: "auto",
@@ -533,8 +533,8 @@ export default function UserProfileCard({
                                 sx={{
                                     textTransform: "none",
                                     fontWeight: 700,
-                                    borderColor: "#E2E8F0",
-                                    color: "#0f172a",
+                                    borderColor: "neutral.200",
+                                    color: "neutral.900",
                                     whiteSpace: "nowrap",
                                     flexShrink: 0,
                                     px: { xs: 0.8, sm: 1.5 },
@@ -610,8 +610,8 @@ export default function UserProfileCard({
                                 sx={{
                                     textTransform: "none",
                                     fontWeight: 700,
-                                    borderColor: "#E2E8F0",
-                                    color: "#334155",
+                                    borderColor: "neutral.200",
+                                    color: "neutral.700",
                                     whiteSpace: "nowrap",
                                     flexShrink: 0,
                                     px: { xs: 0.8, sm: 1.5 },
@@ -681,7 +681,7 @@ export default function UserProfileCard({
                         sx={{
                             textTransform: "none",
                             fontWeight: 600,
-                            color: "#64748B",
+                            color: "neutral.500",
                         }}
                     >
                         {t("properties.profileCard.cancel")}

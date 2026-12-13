@@ -437,7 +437,7 @@ export default function NotificationsPage() {
                                                 fontSize: "0.8rem",
                                                 whiteSpace: "nowrap",
                                                 color: "primary.main",
-                                                borderColor: "#BFDBFE",
+                                                borderColor: "tint.BFDBFE",
                                                 "&:hover": {
                                                     borderColor: "primary.main",
                                                     backgroundColor: "action.hover",

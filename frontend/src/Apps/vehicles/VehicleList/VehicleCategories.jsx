@@ -40,7 +40,7 @@ const CAR_CATEGORIES = [
     { key: "coupe", file: "coupe", icon: SportsScoreRoundedIcon, color: "#DC2626" },
     { key: "convertible", file: "convertible", icon: WbSunnyRoundedIcon, color: "#F59E0B" },
     { key: "minivan", file: "minivan", icon: FamilyRestroomRoundedIcon, color: "#DB2777" },
-    { key: "van", file: "van", icon: AirportShuttleRoundedIcon, color: "#475569" },
+    { key: "van", file: "van", icon: AirportShuttleRoundedIcon, color: "neutral.600" },
     { key: "pickup", file: "pickup", icon: LocalShippingRoundedIcon, color: "#15803D" },
 ];
 

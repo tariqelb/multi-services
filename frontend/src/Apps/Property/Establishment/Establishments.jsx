@@ -243,14 +243,14 @@ export default function Establishments() {
                         textAlign: "center",
                         py: 8,
                         px: 2,
-                        bgcolor: "#f8fafc",
+                        bgcolor: "neutral.50",
                         borderRadius: 3,
                     }}
                 >
                     <Hotel
                         sx={{
                             fontSize: 55,
-                            color: "#94a3b8",
+                            color: "neutral.400",
                             mb: 2,
                         }}
                     />

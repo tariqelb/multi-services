@@ -16,8 +16,8 @@ export default function AppointmentListItem({ appointment }) {
     return (
         <Paper variant="outlined" onClick={() => navigate(`/services-companies/appointments/${appointment.id}`)} sx={{ p: 1.5, borderRadius: "14px", cursor: "pointer", "&:hover": { boxShadow: 3 } }}>
             <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
-                <Box sx={{ width: 64, flexShrink: 0, textAlign: "center", borderRadius: "12px", bgcolor: "#F5F3FF", py: 0.75 }}>
-                    <Typography sx={{ fontWeight: 900, color: "#5B21B6", lineHeight: 1.1 }}>{new Intl.DateTimeFormat(lang === "ar" ? "ar-MA" : lang === "fr" ? "fr-FR" : "en-GB", { day: "numeric", month: "short" }).format(start)}</Typography>
+                <Box sx={{ width: 64, flexShrink: 0, textAlign: "center", borderRadius: "12px", bgcolor: "tint.F5F3FF", py: 0.75 }}>
+                    <Typography sx={{ fontWeight: 900, color: "tintText.5B21B6", lineHeight: 1.1 }}>{new Intl.DateTimeFormat(lang === "ar" ? "ar-MA" : lang === "fr" ? "fr-FR" : "en-GB", { day: "numeric", month: "short" }).format(start)}</Typography>
                     <Typography variant="caption" sx={{ fontWeight: 700 }} dir="ltr">{timeOf(start, lang)}</Typography>
                 </Box>
                 {appointment.company && <CompanyLogo company={appointment.company} size={40} />}

@@ -130,7 +130,7 @@ export default function SocialLinksSettings() {
         <Card variant="outlined" ref={cardRef} id="social-links" sx={{ borderRadius: "16px", scrollMarginTop: "5rem" }}>
             <CardContent sx={{ p: { xs: 3, md: 4.5 } }}>
                 <Stack direction="row" spacing={2.5} sx={{ alignItems: "center", mb: 3 }}>
-                    <Box sx={{ width: 52, height: 52, borderRadius: "10px", bgcolor: "#FDF2F8", color: "#BE185D", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                    <Box sx={{ width: 52, height: 52, borderRadius: "10px", bgcolor: "tint.FDF2F8", color: "tintText.BE185D", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
                         <ShareOutlinedIcon sx={{ fontSize: 26 }} />
                     </Box>
                     <Box sx={{ flex: 1 }}>

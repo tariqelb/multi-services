@@ -62,7 +62,7 @@ export default function TransporterBanner() {
                         size="large"
                         startIcon={<SwapHorizRoundedIcon />}
                         onClick={() => navigate("/transporter/trips")}
-                        sx={{ color: "#FDE68A", borderColor: "rgba(253,230,138,0.7)", fontWeight: 700, "&:hover": { borderColor: "#FDE68A", bgcolor: "rgba(253,230,138,0.08)" } }}
+                        sx={{ color: "#FDE68A", borderColor: "rgba(253,230,138,0.7)", fontWeight: 700, "&:hover": { borderColor: "tint.FDE68A", bgcolor: "rgba(253,230,138,0.08)" } }}
                     >
                         {t("transporterApp.banner.trips", "Return trips: trucks with free space")}
                     </Button>

@@ -74,9 +74,9 @@ export default function RoommateMapCard({
             sx={{
                 width: 250,
                 overflow: "hidden",
-                backgroundColor: "#fff",
+                backgroundColor: "background.paper",
                 borderRadius: 2,
-                color: "#1E293B",
+                color: "neutral.800",
             }}
         >
             {imageUrl && (
@@ -226,9 +226,9 @@ export default function RoommateMapCard({
 //             sx={{
 //                 width: 250,
 //                 overflow: "hidden",
-//                 backgroundColor: "#fff",
+//                 backgroundColor: "background.paper",
 //                 borderRadius: 2,
-//                 color: "#1E293B",
+//                 color: "neutral.800",
 //             }}
 //         >
 //             {imageUrl && (

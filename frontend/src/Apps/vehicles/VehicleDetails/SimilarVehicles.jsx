@@ -44,7 +44,7 @@ export default function SimilarVehicles({ vehicleId, isMoto }) {
 
     return (
         <Box component="section" sx={{ mt: 5 }}>
-            <Typography variant="h6" sx={{ fontWeight: 700, mb: 3, color: "#0f172a" }}>
+            <Typography variant="h6" sx={{ fontWeight: 700, mb: 3, color: "neutral.900" }}>
                 {isMoto ? t("vehiclesApp.similar.motoTitle", "Similar Motos") : t("vehiclesApp.similar.title", "Similar Vehicles")}
             </Typography>
 

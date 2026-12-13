@@ -20,11 +20,11 @@ export default function VehicleMapCard({ vehicle, onViewDetails }) {
     const facts = [type, vehicle.year, optionLabel(t, "listingType", vehicle.listingType)].filter(Boolean).join(" · ");
 
     return (
-        <Box sx={{ width: 250, overflow: "hidden", bgcolor: "#fff", borderRadius: 2, color: "#1f2937" }}>
+        <Box sx={{ width: 250, overflow: "hidden", bgcolor: "background.paper", borderRadius: 2, color: "#1f2937" }}>
             {image ? (
                 <Box component="img" src={image} alt={vehicle.title} sx={{ width: "100%", height: 135, objectFit: "cover", display: "block" }} />
             ) : (
-                <Box sx={{ height: 135, display: "grid", placeItems: "center", bgcolor: "#f1f5f9", color: "#94a3b8", "& svg": { fontSize: 44 } }}>
+                <Box sx={{ height: 135, display: "grid", placeItems: "center", bgcolor: "neutral.100", color: "neutral.400", "& svg": { fontSize: 44 } }}>
                     {isMoto ? <TwoWheelerOutlinedIcon /> : <DirectionsCarOutlinedIcon />}
                 </Box>
             )}
@@ -33,7 +33,7 @@ export default function VehicleMapCard({ vehicle, onViewDetails }) {
                 <Typography sx={{ fontWeight: 700, fontSize: 14, mb: 0.5, lineHeight: 1.3 }}>{vehicle.title}</Typography>
                 <Typography sx={{ color: "text.secondary", fontSize: 12 }}>{formatCity(vehicle, i18n.language)}</Typography>
                 {vehicle.approximate && (
-                    <Box sx={{ display: "flex", alignItems: "center", gap: 0.5, mt: 0.5, color: "#a16207", fontSize: 11, fontWeight: 600 }}>
+                    <Box sx={{ display: "flex", alignItems: "center", gap: 0.5, mt: 0.5, color: "tintText.A16207", fontSize: 11, fontWeight: 600 }}>
                         <PlaceOutlinedIcon sx={{ fontSize: 14 }} />
                         {t("vehiclesApp.map.approximateNote", "Approximate position (city centre)")}
                     </Box>

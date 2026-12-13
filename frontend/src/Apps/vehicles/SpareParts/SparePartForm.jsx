@@ -73,16 +73,16 @@ const toggleGroupSx = {
         textTransform: "none",
         fontWeight: 600,
         fontSize: { xs: "0.72rem", sm: "0.88rem" },
-        color: "#64748B",
-        border: "1px solid #E2E8F0",
+        color: "neutral.500",
+        border: "1px solid var(--ms-E2E8F0)",
         borderRadius: "10px !important",
-        "&.Mui-selected": { color: "#2563EB", bgcolor: "#EFF6FF", borderColor: "#93C5FD" },
+        "&.Mui-selected": { color: "#2563EB", bgcolor: "tint.EFF6FF", borderColor: "#93C5FD" },
     },
 };
 
 function FieldLabel({ children, required }) {
     return (
-        <Typography variant="body2" sx={{ fontWeight: 650, color: "#334155", mb: 1.5 }}>
+        <Typography variant="body2" sx={{ fontWeight: 650, color: "neutral.700", mb: 1.5 }}>
             {children}
             {required && " *"}
         </Typography>
@@ -130,7 +130,7 @@ function Switcher({ name, label, values, set }) {
         <FormControlLabel
             control={<Switch checked={Boolean(values[name])} onChange={(event) => set(name, event.target.checked)} />}
             label={
-                <Typography variant="body2" sx={{ color: "#475569" }}>
+                <Typography variant="body2" sx={{ color: "neutral.600" }}>
                     {label}
                 </Typography>
             }

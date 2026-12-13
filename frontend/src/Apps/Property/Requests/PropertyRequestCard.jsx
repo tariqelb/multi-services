@@ -50,11 +50,11 @@ export default function PropertyRequestCard({ request, onClick, badges = null, f
                         {badges}
                     </Stack>
 
-                    <Typography sx={{ fontWeight: 800, color: "#0F172A", lineHeight: 1.35 }}>{requestTitle(t, request)}</Typography>
+                    <Typography sx={{ fontWeight: 800, color: "neutral.900", lineHeight: 1.35 }}>{requestTitle(t, request)}</Typography>
                     <Typography sx={{ fontWeight: 700, color, mt: 0.25 }}>{budgetLabel(t, request, i18n.language)}</Typography>
 
                     {facts.length > 0 && (
-                        <Typography variant="body2" sx={{ color: "#475569", mt: 0.5 }}>
+                        <Typography variant="body2" sx={{ color: "neutral.600", mt: 0.5 }}>
                             {facts.join(" · ")}
                         </Typography>
                     )}
@@ -65,7 +65,7 @@ export default function PropertyRequestCard({ request, onClick, badges = null, f
                             dir="auto"
                             sx={{
                                 mt: 1,
-                                color: "#334155",
+                                color: "neutral.700",
                                 fontStyle: "italic",
                                 display: "-webkit-box",
                                 WebkitLineClamp: 2,
@@ -77,7 +77,7 @@ export default function PropertyRequestCard({ request, onClick, badges = null, f
                         </Typography>
                     )}
 
-                    <Stack direction="row" spacing={2} useFlexGap sx={{ mt: 1.25, color: "#64748B", flexWrap: "wrap" }}>
+                    <Stack direction="row" spacing={2} useFlexGap sx={{ mt: 1.25, color: "neutral.500", flexWrap: "wrap" }}>
                         <Stack direction="row" spacing={0.5} sx={{ alignItems: "center" }}>
                             <PlaceOutlinedIcon sx={{ fontSize: 16 }} />
                             <Typography variant="caption">{[request.neighborhoods, cityName(t, request.city)].filter(Boolean).join(", ")}</Typography>

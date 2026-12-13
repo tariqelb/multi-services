@@ -146,7 +146,7 @@ export default function TripsPage() {
     const routeText = [applied.from ? cityName(applied.from, lang) : t("transporterApp.trips.anyCity", "any city"), applied.to ? cityName(applied.to, lang) : t("transporterApp.trips.anyCity", "any city")].join(" → ");
 
     return (
-        <Box component="main" sx={{ flex: 1, minWidth: 0, width: "100%", bgcolor: "#F5F7FB", minHeight: "calc(100vh - 4rem)", overflowX: "clip" }}>
+        <Box component="main" sx={{ flex: 1, minWidth: 0, width: "100%", bgcolor: "background.default", minHeight: "calc(100vh - 4rem)", overflowX: "clip" }}>
             <TripsBanner />
             <Box ref={listRef} sx={{ ...pagePaddingSx, scrollMarginTop: 80 }}>
                 <FilterPanel title={t("transporterApp.trips.filters", "Find a trip on your way")} activeCount={activeCount} onClear={() => setParams({})} clearLabel={t("transporterApp.list.clear", "Clear")}>
@@ -208,7 +208,7 @@ export default function TripsPage() {
                 <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between", mt: 3, mb: 2, gap: 1, flexWrap: "wrap" }}>
                     <Box>
                         <Typography variant="h5" sx={{ fontWeight: 700, fontSize: { xs: "1.2rem", md: "1.45rem" } }}>{t("transporterApp.trips.title", "Return trips")}</Typography>
-                        <Typography variant="body2" sx={{ color: "#64748B" }}>{t("transporterApp.trips.count", "{{count}} trips", { count: pagination.total || 0 })}</Typography>
+                        <Typography variant="body2" sx={{ color: "neutral.500" }}>{t("transporterApp.trips.count", "{{count}} trips", { count: pagination.total || 0 })}</Typography>
                     </Box>
                     {routeChosen && (
                         <Button variant="outlined" startIcon={<NotificationsActiveRoundedIcon />} onClick={saveAlert}>

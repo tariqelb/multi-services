@@ -112,8 +112,8 @@ export default function Footer() {
                 mt: "auto",
                 position: "relative",
                 overflow: "hidden",
-                bgcolor: "#ffffff",
-                borderTop: "1px solid #E2E8F0",
+                bgcolor: "background.paper",
+                borderTop: "1px solid var(--ms-E2E8F0)",
                 backgroundSize: "cover",
                 backgroundPosition: "center",
                 backgroundRepeat: "no-repeat",
@@ -219,8 +219,8 @@ export default function Footer() {
                                         display: "flex",
                                         alignItems: "center",
                                         justifyContent: "center",
-                                        bgcolor: "#F5F7FB",
-                                        border: "1px solid #E2E8F0",
+                                        bgcolor: "background.default",
+                                        border: "1px solid var(--ms-E2E8F0)",
                                         color: "text.secondary",
                                         transition: "all 0.2s ease",
                                         "&:hover": {
@@ -370,7 +370,7 @@ export default function Footer() {
                 <Divider
                     sx={{
                         my: 4,
-                        borderColor: "#E2E8F0",
+                        borderColor: "neutral.200",
                     }}
                 />
 

@@ -234,7 +234,7 @@ function GalleryArrow({ direction, onClick, label, size = 40 }) {
                 bgcolor: "rgba(255,255,255,0.92)",
                 color: "text.primary",
                 boxShadow: theme.customShadows?.sm,
-                "&:hover": { bgcolor: "#fff" },
+                "&:hover": { bgcolor: "background.paper" },
             }}
         >
             <Icon />

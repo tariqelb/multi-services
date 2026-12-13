@@ -50,7 +50,7 @@ function DishEditor({ dish, onChange, onRemove, onMove, first, last, errors, pre
     const set = (patch) => onChange({ ...dish, ...patch });
     const hasSizes = dish.sizes.length > 0;
     return (
-        <Paper variant="outlined" sx={{ p: { xs: 1.25, sm: 1.5 }, borderRadius: "12px", bgcolor: dish.available ? "#fff" : "#F8FAFC" }}>
+        <Paper variant="outlined" sx={{ p: { xs: 1.25, sm: 1.5 }, borderRadius: "12px", bgcolor: dish.available ? "background.paper" : "neutral.50" }}>
             <Stack direction="row" spacing={1.5} sx={{ alignItems: "flex-start" }}>
                 <Box sx={{ position: "relative", flexShrink: 0 }}>
                     <Box
@@ -63,7 +63,7 @@ function DishEditor({ dish, onChange, onRemove, onMove, first, last, errors, pre
                         {preview ? <Box component="img" src={preview} alt="" sx={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <AddAPhotoRoundedIcon />}
                     </Box>
                     {preview && (
-                        <IconButton size="small" onClick={() => set({ photoFile: null, removePhoto: true })} aria-label={t("business.brand.remove", "Remove")} sx={{ position: "absolute", top: -8, insetInlineEnd: -8, bgcolor: "#fff", boxShadow: 1, width: 22, height: 22, "&:hover": { bgcolor: "#fff" } }}>
+                        <IconButton size="small" onClick={() => set({ photoFile: null, removePhoto: true })} aria-label={t("business.brand.remove", "Remove")} sx={{ position: "absolute", top: -8, insetInlineEnd: -8, bgcolor: "background.paper", boxShadow: 1, width: 22, height: 22, "&:hover": { bgcolor: "background.paper" } }}>
                             <CloseRoundedIcon sx={{ fontSize: 14 }} />
                         </IconButton>
                     )}

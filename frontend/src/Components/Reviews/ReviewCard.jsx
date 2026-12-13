@@ -54,9 +54,9 @@ export default function ReviewCard({ review, person = review.reviewer, onChanged
     };
 
     return (
-        <Box sx={{ p: { xs: 1.5, sm: 2 }, borderRadius: 3, border: highlight ? "2px solid" : "1px solid", borderColor: highlight ? "primary.light" : "divider", bgcolor: highlight ? "#EFF6FF" : "background.paper" }}>
+        <Box sx={{ p: { xs: 1.5, sm: 2 }, borderRadius: 3, border: highlight ? "2px solid" : "1px solid", borderColor: highlight ? "primary.light" : "divider", bgcolor: highlight ? "tint.EFF6FF" : "background.paper" }}>
             <Stack direction="row" spacing={1.5}>
-                <Avatar src={getImageUrl(person?.profileImage) || undefined} alt={personName(person)} sx={{ width: 42, height: 42, bgcolor: "#DBEAFE", color: "#1D4ED8", fontWeight: 800 }}>
+                <Avatar src={getImageUrl(person?.profileImage) || undefined} alt={personName(person)} sx={{ width: 42, height: 42, bgcolor: "tint.DBEAFE", color: "tintText.1D4ED8", fontWeight: 800 }}>
                     {(person?.firstName || "?").charAt(0).toUpperCase()}
                 </Avatar>
                 <Box sx={{ minWidth: 0, flex: 1 }}>
@@ -82,7 +82,7 @@ export default function ReviewCard({ review, person = review.reviewer, onChanged
                     {criteria.length > 0 && (
                         <Stack direction="row" spacing={0.75} useFlexGap sx={{ flexWrap: "wrap", mt: 0.75 }}>
                             {criteria.map(([key, value]) => (
-                                <Chip key={key} size="small" label={`${criteriaLabel(t, key)} ${value}/5`} sx={{ height: 22, bgcolor: "#F1F5F9" }} />
+                                <Chip key={key} size="small" label={`${criteriaLabel(t, key)} ${value}/5`} sx={{ height: 22, bgcolor: "neutral.100" }} />
                             ))}
                         </Stack>
                     )}
@@ -97,7 +97,7 @@ export default function ReviewCard({ review, person = review.reviewer, onChanged
                     </Typography>
 
                     {review.reply && !replying && (
-                        <Box sx={{ mt: 1.25, p: 1.25, borderRadius: 2, bgcolor: "#F8FAFC", borderInlineStart: "3px solid #94A3B8" }}>
+                        <Box sx={{ mt: 1.25, p: 1.25, borderRadius: 2, bgcolor: "neutral.50", borderInlineStart: "3px solid #94A3B8" }}>
                             <Typography variant="caption" sx={{ fontWeight: 800, color: "text.secondary" }}>
                                 {t("reviews.replyTitle", "Answer")}
                             </Typography>

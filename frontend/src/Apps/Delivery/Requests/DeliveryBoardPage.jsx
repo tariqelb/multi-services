@@ -108,7 +108,7 @@ export default function DeliveryBoardPage({ jobs = false }) {
             ) : (
                 board?.profile && (
                     <Stack spacing={2} sx={{ my: 2.5 }}>
-                        <Paper variant="outlined" sx={{ p: 2, borderRadius: "16px", bgcolor: board.profile.available ? "#F0FDF4" : "#fff", borderColor: board.profile.available ? "#86EFAC" : "divider" }}>
+                        <Paper variant="outlined" sx={{ p: 2, borderRadius: "16px", bgcolor: board.profile.available ? "tint.F0FDF4" : "background.paper", borderColor: board.profile.available ? "#86EFAC" : "divider" }}>
                             <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5} sx={{ alignItems: { sm: "center" }, justifyContent: "space-between" }}>
                                 <Box>
                                     <Typography sx={{ fontWeight: 800 }}>

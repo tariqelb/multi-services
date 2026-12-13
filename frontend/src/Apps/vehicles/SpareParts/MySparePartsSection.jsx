@@ -122,10 +122,10 @@ export default function MySparePartsSection({ onPartsChange }) {
             )}
 
             <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 1, mb: 3 }}>
-                <Typography variant="h5" sx={{ fontWeight: 700, color: "#0F172A" }}>
+                <Typography variant="h5" sx={{ fontWeight: 700, color: "neutral.900" }}>
                     {t("vehiclesApp.parts.myTitle", "My spare parts")}
                 </Typography>
-                <Typography variant="body2" sx={{ color: "#64748B", fontWeight: 600 }}>
+                <Typography variant="body2" sx={{ color: "neutral.500", fontWeight: 600 }}>
                     {t("vehiclesApp.mine.count", "{{count}} listings", { count: filtered.length })}
                 </Typography>
             </Box>
@@ -135,11 +135,11 @@ export default function MySparePartsSection({ onPartsChange }) {
                     <CircularProgress />
                 </Box>
             ) : filtered.length === 0 ? (
-                <Box sx={{ py: 6, px: 2, textAlign: "center", border: "1px dashed #CBD5E1", borderRadius: "16px", bgcolor: "#F5F7FB" }}>
-                    <Typography variant="h6" sx={{ fontWeight: 600, color: "#334155", mb: 1 }}>
+                <Box sx={{ py: 6, px: 2, textAlign: "center", border: "1px dashed var(--ms-CBD5E1)", borderRadius: "16px", bgcolor: "background.default" }}>
+                    <Typography variant="h6" sx={{ fontWeight: 600, color: "neutral.700", mb: 1 }}>
                         {parts.length > 0 ? t("vehiclesApp.mine.noMatch", "No listing matches these filters") : t("vehiclesApp.parts.mineEmpty", "You have not published a spare part yet")}
                     </Typography>
-                    <Typography variant="body2" sx={{ color: "#64748B", mb: 2 }}>
+                    <Typography variant="body2" sx={{ color: "neutral.500", mb: 2 }}>
                         {t("vehiclesApp.mine.emptySubtitle", "Your listings will appear here once published.")}
                     </Typography>
                     {parts.length > 0 ? (

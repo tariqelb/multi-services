@@ -112,12 +112,12 @@ export default function SavedListingsTab({ type, onCountChange }) {
             )}
 
             {items.length === 0 ? (
-                <Box sx={{ py: 6, px: 2, textAlign: "center", border: "1px dashed #CBD5E1", borderRadius: "16px", bgcolor: "#F5F7FB" }}>
+                <Box sx={{ py: 6, px: 2, textAlign: "center", border: "1px dashed var(--ms-CBD5E1)", borderRadius: "16px", bgcolor: "background.default" }}>
                     <BookmarksOutlinedIcon sx={{ fontSize: 44, color: "text.disabled", mb: 1 }} />
-                    <Typography variant="h6" sx={{ fontWeight: 600, color: "#334155", mb: 1 }}>
+                    <Typography variant="h6" sx={{ fontWeight: 600, color: "neutral.700", mb: 1 }}>
                         {t(...texts.empty)}
                     </Typography>
-                    <Typography variant="body2" sx={{ color: "#64748B", mb: 2 }}>
+                    <Typography variant="body2" sx={{ color: "neutral.500", mb: 2 }}>
                         {t("savedListings.emptyHint", "Open a listing and press “Save” to keep it here.")}
                     </Typography>
                     <Button variant="contained" startIcon={<SearchRoundedIcon />} onClick={() => navigate(texts.path)} sx={{ textTransform: "none" }}>

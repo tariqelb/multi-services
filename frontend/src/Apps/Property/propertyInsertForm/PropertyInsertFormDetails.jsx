@@ -124,7 +124,7 @@ export default function PropertyInsertFormDetails({
                         sx={{
                             mb: 1.2,
                             fontWeight: 650,
-                            color: "#334155",
+                            color: "neutral.700",
                         }}
                     >
                         {t("properties.insert.details.transactionType")}
@@ -147,23 +147,23 @@ export default function PropertyInsertFormDetails({
                                 minWidth: 0,
                                 py: 1.4,
                                 px: 2,
-                                border: "1px solid #E2E8F0",
+                                border: "1px solid var(--ms-E2E8F0)",
                                 borderRadius: "10px !important",
                                 textTransform: "none",
                                 fontWeight: 650,
-                                color: "#64748B",
+                                color: "neutral.500",
                                 transition: "all 0.2s ease",
                                 "&:hover": {
-                                    bgcolor: "#EFF6FF",
-                                    borderColor: "#BFDBFE",
+                                    bgcolor: "tint.EFF6FF",
+                                    borderColor: "tint.BFDBFE",
                                 },
                                 "&.Mui-selected": {
-                                    bgcolor: "#EFF6FF",
+                                    bgcolor: "tint.EFF6FF",
                                     color: "#2563EB",
                                     borderColor: "#93C5FD",
                                 },
                                 "&.Mui-selected:hover": {
-                                    bgcolor: "#EFF6FF",
+                                    bgcolor: "tint.EFF6FF",
                                 },
                             },
                         }}
@@ -225,7 +225,7 @@ export default function PropertyInsertFormDetails({
 
                     <Typography
                         variant="subtitle1"
-                        sx={{ fontWeight: 600, color: "#0F172A" }}
+                        sx={{ fontWeight: 600, color: "neutral.900" }}
                     >
                         {t("properties.insert.details.location.title")}
                     </Typography>
@@ -233,7 +233,7 @@ export default function PropertyInsertFormDetails({
 
                 <Typography
                     variant="body2"
-                    sx={{ color: "#64748B", mt: 0.5 }}
+                    sx={{ color: "neutral.500", mt: 0.5 }}
                 >
                     {t("properties.insert.details.location.subtitle")}
                 </Typography>
@@ -367,7 +367,7 @@ export default function PropertyInsertFormDetails({
 
                     <Typography
                         variant="subtitle1"
-                        sx={{ fontWeight: 600, color: "#0F172A" }}
+                        sx={{ fontWeight: 600, color: "neutral.900" }}
                     >
                         {t("properties.insert.details.specifications.title")}
                     </Typography>
@@ -375,7 +375,7 @@ export default function PropertyInsertFormDetails({
 
                 <Typography
                     variant="body2"
-                    sx={{ color: "#64748B", mt: 0.5 }}
+                    sx={{ color: "neutral.500", mt: 0.5 }}
                 >
                     {t("properties.insert.details.specifications.subtitle")}
                 </Typography>
@@ -490,7 +490,7 @@ export default function PropertyInsertFormDetails({
 
                             <Typography
                                 variant="subtitle1"
-                                sx={{ fontWeight: 600, color: "#0F172A" }}
+                                sx={{ fontWeight: 600, color: "neutral.900" }}
                             >
                                 {t("properties.insert.details.rental.title")}
                             </Typography>
@@ -498,7 +498,7 @@ export default function PropertyInsertFormDetails({
 
                         <Typography
                             variant="body2"
-                            sx={{ color: "#64748B", mt: 0.5 }}
+                            sx={{ color: "neutral.500", mt: 0.5 }}
                         >
                             {t("properties.insert.details.rental.subtitle")}
                         </Typography>
@@ -535,7 +535,7 @@ export default function PropertyInsertFormDetails({
                                     minHeight: 56,
                                     display: "flex",
                                     alignItems: "center",
-                                    border: "1px solid #E2E8F0",
+                                    border: "1px solid var(--ms-E2E8F0)",
                                     borderRadius: 2,
                                     px: 1.5,
                                 }}
@@ -565,7 +565,7 @@ export default function PropertyInsertFormDetails({
                                     minHeight: 56,
                                     display: "flex",
                                     alignItems: "center",
-                                    border: "1px solid #E2E8F0",
+                                    border: "1px solid var(--ms-E2E8F0)",
                                     borderRadius: 2,
                                     px: 1.5,
                                 }}

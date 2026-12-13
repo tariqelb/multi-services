@@ -94,7 +94,7 @@ export default function VoiceRecorder({ value, onChange }) {
     };
 
     return (
-        <Box sx={{ p: 2, borderRadius: 3, border: "1px dashed", borderColor: recording ? "error.main" : "divider", bgcolor: recording ? "#FEF2F2" : "#FBFCFE" }}>
+        <Box sx={{ p: 2, borderRadius: 3, border: "1px dashed", borderColor: recording ? "error.main" : "divider", bgcolor: recording ? "tint.FEF2F2" : "#FBFCFE" }}>
             {recording ? (
                 <Stack spacing={1.25}>
                     <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>

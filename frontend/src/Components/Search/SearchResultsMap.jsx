@@ -276,7 +276,7 @@ export default function SearchResultsMap({ results, city, activeId, onActiveChan
                     overflow: "hidden",
                     border: "1px solid",
                     borderColor: "divider",
-                    bgcolor: "#E2E8F0",
+                    bgcolor: "neutral.200",
                 }}
             >
                 <Box ref={containerRef} dir="ltr" sx={{ position: "absolute", inset: 0 }} />
@@ -329,17 +329,17 @@ function ResultPanel({ result, number, isRtl, onClose, onOpen, format }) {
                 flexDirection: "column",
             }}
         >
-            <Box sx={{ position: "relative", aspectRatio: "16 / 9", bgcolor: "#E2E8F0", flexShrink: 0 }}>
+            <Box sx={{ position: "relative", aspectRatio: "16 / 9", bgcolor: "neutral.200", flexShrink: 0 }}>
                 {image && <Box component="img" src={image} alt="" sx={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />}
                 <IconButton
                     size="small"
                     onClick={onClose}
                     aria-label={t("searchMap.close", "Close")}
-                    sx={{ position: "absolute", top: 8, insetInlineEnd: 8, bgcolor: "rgba(255,255,255,.92)", "&:hover": { bgcolor: "#fff" } }}
+                    sx={{ position: "absolute", top: 8, insetInlineEnd: 8, bgcolor: "rgba(255,255,255,.92)", "&:hover": { bgcolor: "background.paper" } }}
                 >
                     <CloseRoundedIcon fontSize="small" />
                 </IconButton>
-                <Box sx={{ position: "absolute", top: 8, insetInlineStart: 8, minWidth: 28, height: 28, px: 0.75, borderRadius: "14px", bgcolor: color, color: "#fff", fontWeight: 800, display: "grid", placeItems: "center", border: "2px solid #fff" }}>
+                <Box sx={{ position: "absolute", top: 8, insetInlineStart: 8, minWidth: 28, height: 28, px: 0.75, borderRadius: "14px", bgcolor: color, color: "#fff", fontWeight: 800, display: "grid", placeItems: "center", border: "2px solid var(--ms-FFFFFF)" }}>
                     {number}
                 </Box>
             </Box>

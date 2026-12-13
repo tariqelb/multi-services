@@ -412,7 +412,7 @@ export default function TopBar({ sidebarOpen, setSidebarOpen }) {
 
 
     return (
-        <header className="sticky top-0 z-[60] flex h-16 w-full shrink-0 items-center justify-between border-b border-slate-200 bg-white px-2 sm:px-4 md:px-6">
+        <header className="sticky top-0 z-[60] flex h-16 w-full shrink-0 items-center justify-between border-b border-slate-200 bg-white px-2 sm:px-4 md:px-6 dark:border-slate-700 dark:bg-slate-900">
 
             {/* Brand and mobile sidebar button */}
             <div className="flex min-w-0 items-center gap-1.5 sm:gap-3">
@@ -428,7 +428,7 @@ export default function TopBar({ sidebarOpen, setSidebarOpen }) {
                             : "Open sidebar"
                     }
                     aria-expanded={sidebarOpen}
-                    className="shrink-0 rounded-[10px] p-2 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-700 md:hidden"
+                    className="shrink-0 rounded-[10px] p-2 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-700 md:hidden dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-200"
                 >
                     {sidebarOpen ? (
                         <X size={20} />
@@ -441,7 +441,7 @@ export default function TopBar({ sidebarOpen, setSidebarOpen }) {
                     to="/"
                     className="flex min-w-0 items-center gap-2 sm:gap-3"
                 >
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-[10px] bg-[#0B2E5C] shadow-sm">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-[10px] bg-[#0B2E5C] shadow-sm dark:bg-slate-100">
                         <img
                             src={logo}
                             alt="MultiService logo"
@@ -449,7 +449,7 @@ export default function TopBar({ sidebarOpen, setSidebarOpen }) {
                         />
                     </div>
 
-                    <span className="truncate text-base font-bold tracking-tight text-slate-900 sm:text-xl">
+                    <span className="truncate text-base font-bold tracking-tight text-slate-900 sm:text-xl dark:text-slate-100">
                         MultiServices
                     </span>
                 </Link>
@@ -472,7 +472,7 @@ export default function TopBar({ sidebarOpen, setSidebarOpen }) {
                         aria-label={t("language.change", "Change language")}
                         aria-expanded={languageOpen}
                         aria-haspopup="menu"
-                        className="flex items-center gap-1.5 rounded-[10px] px-2 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 sm:gap-2"
+                        className="flex items-center gap-1.5 rounded-[10px] px-2 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 sm:gap-2 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
                     >
                         <Languages size={19} />
 
@@ -482,7 +482,7 @@ export default function TopBar({ sidebarOpen, setSidebarOpen }) {
 
                         <ChevronDown
                             size={14}
-                            className={`transition-transform ${
+                            className={`transition-transform${
                                 languageOpen ? "rotate-180" : ""
                             }`}
                         />
@@ -495,7 +495,7 @@ export default function TopBar({ sidebarOpen, setSidebarOpen }) {
                             onPointerDown={(event) =>
                                 event.stopPropagation()
                             }
-                            className="absolute end-0 z-[70] mt-2 w-36 overflow-hidden rounded-xl border border-slate-200 bg-white py-1 shadow-xl"
+                            className="absolute end-0 z-[70] mt-2 w-36 overflow-hidden rounded-xl border border-slate-200 bg-white py-1 shadow-xl dark:border-slate-700 dark:bg-slate-900"
                         >
                             {languages.map((language) => {
                                 const selected =
@@ -513,10 +513,10 @@ export default function TopBar({ sidebarOpen, setSidebarOpen }) {
                                                 language.code
                                             )
                                         }
-                                        className={`flex w-full items-center justify-between px-4 py-2.5 text-sm transition-colors hover:bg-slate-50 disabled:cursor-wait disabled:opacity-50 ${
+                                        className={`flex w-full items-center justify-between px-4 py-2.5 text-sm transition-colors hover:bg-slate-50 disabled:cursor-wait disabled:opacity-50 dark:hover:bg-slate-800${
                                             selected
-                                                ? "bg-blue-50 font-semibold text-blue-700"
-                                                : "text-slate-700"
+                                                ? "bg-blue-50 font-semibold text-blue-700 dark:bg-blue-950/50 dark:text-blue-300"
+                                                : "text-slate-700 dark:text-slate-300"
                                         }`}
                                     >
                                         <span>
@@ -541,7 +541,7 @@ export default function TopBar({ sidebarOpen, setSidebarOpen }) {
                 {/* User profile */}
                 <div
                     ref={profileRef}
-                    className="relative border-s border-slate-200 ps-2 sm:ps-3 md:ps-4"
+                    className="relative border-s border-slate-200 ps-2 sm:ps-3 md:ps-4 dark:border-slate-700"
                 >
                     <button
                         type="button"
@@ -552,7 +552,7 @@ export default function TopBar({ sidebarOpen, setSidebarOpen }) {
                         }}
                         aria-expanded={profileOpen}
                         aria-haspopup="menu"
-                        className="flex items-center gap-1.5 rounded-[10px] p-1 transition-colors hover:bg-slate-100 sm:gap-3 sm:p-1.5"
+                        className="flex items-center gap-1.5 rounded-[10px] p-1 transition-colors hover:bg-slate-100 sm:gap-3 sm:p-1.5 dark:hover:bg-slate-800"
                     >
                         {avatarUrl && !avatarError ? (
                             <img
@@ -575,18 +575,18 @@ export default function TopBar({ sidebarOpen, setSidebarOpen }) {
                         )}
 
                         <div className="hidden max-w-36 text-start leading-tight sm:block">
-                            <p className="truncate text-sm font-semibold text-slate-800">
+                            <p className="truncate text-sm font-semibold text-slate-800 dark:text-slate-200">
                                 {displayName}
                             </p>
 
-                            <p className="truncate text-xs text-slate-500">
+                            <p className="truncate text-xs text-slate-500 dark:text-slate-400">
                                 {role}
                             </p>
                         </div>
 
                         <ChevronDown
                             size={16}
-                            className={`hidden shrink-0 text-slate-500 transition-transform sm:block ${
+                            className={`hidden shrink-0 text-slate-500 transition-transform sm:block dark:text-slate-400${
                                 profileOpen ? "rotate-180" : ""
                             }`}
                         />
@@ -595,28 +595,28 @@ export default function TopBar({ sidebarOpen, setSidebarOpen }) {
                     {profileOpen && (
                         <div
                             role="menu"
-                            className="absolute end-0 mt-3 max-h-[calc(100dvh-5rem)] w-[min(16rem,calc(100vw-1rem))] overflow-y-auto rounded-xl border border-slate-200 bg-white py-2 shadow-xl"
+                            className="absolute end-0 mt-3 max-h-[calc(100dvh-5rem)] w-[min(16rem,calc(100vw-1rem))] overflow-y-auto rounded-xl border border-slate-200 bg-white py-2 shadow-xl dark:border-slate-700 dark:bg-slate-900"
                         >
-                            <div className="border-b border-slate-100 px-4 py-3">
-                                <p className="truncate text-sm font-semibold text-slate-900">
+                            <div className="border-b border-slate-100 px-4 py-3 dark:border-slate-800">
+                                <p className="truncate text-sm font-semibold text-slate-900 dark:text-slate-100">
                                     {displayName}
                                 </p>
 
-                                <p className="truncate text-xs text-slate-500">
+                                <p className="truncate text-xs text-slate-500 dark:text-slate-400">
                                     {email}
                                 </p>
                             </div>
 
                             {/* Phones: the language is chosen here (no room in the top bar). */}
-                            <div className="border-b border-slate-100 px-4 py-3 sm:hidden">
-                                <p className="mb-2 flex items-center gap-2 text-xs font-semibold text-slate-500">
+                            <div className="border-b border-slate-100 px-4 py-3 sm:hidden dark:border-slate-800">
+                                <p className="mb-2 flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
                                     <Languages size={14} />
                                     {t("language.title", "Language")}
                                 </p>
                                 <div
                                     role="radiogroup"
                                     aria-label={t("language.select", "Select language")}
-                                    className="grid grid-cols-3 gap-1 rounded-lg bg-slate-100 p-1"
+                                    className="grid grid-cols-3 gap-1 rounded-lg bg-slate-100 p-1 dark:bg-slate-800"
                                 >
                                     {languages.map((language) => {
                                         const selected = currentLanguage === language.code;
@@ -628,8 +628,8 @@ export default function TopBar({ sidebarOpen, setSidebarOpen }) {
                                                 aria-checked={selected}
                                                 disabled={languageSaving}
                                                 onClick={() => handleLanguageChange(language.code)}
-                                                className={`truncate rounded-md px-1 py-1.5 text-xs font-semibold transition-colors disabled:cursor-wait disabled:opacity-50 ${
-                                                    selected ? "bg-white text-blue-700 shadow-sm" : "text-slate-600 hover:text-slate-900"
+                                                className={`truncate rounded-md px-1 py-1.5 text-xs font-semibold transition-colors disabled:cursor-wait disabled:opacity-50${
+                                                    selected ? "bg-white text-blue-700 shadow-sm dark:bg-slate-900 dark:text-blue-300" : "text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
                                                 }`}
                                             >
                                                 {language.label}
@@ -653,7 +653,7 @@ export default function TopBar({ sidebarOpen, setSidebarOpen }) {
                                             onClick={() =>
                                                 setProfileOpen(false)
                                             }
-                                            className="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-700 transition-colors hover:bg-slate-50 hover:text-blue-600"
+                                            className="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-700 transition-colors hover:bg-slate-50 hover:text-blue-600 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-blue-400"
                                         >
                                             <Icon size={18} />
                                             {label}
@@ -662,12 +662,12 @@ export default function TopBar({ sidebarOpen, setSidebarOpen }) {
                                 )}
                             </div>
 
-                            <div className="border-t border-slate-100 pt-2">
+                            <div className="border-t border-slate-100 pt-2 dark:border-slate-800">
                                 <button
                                     type="button"
                                     role="menuitem"
                                     onClick={handleLogout}
-                                    className="flex w-full items-center gap-3 px-4 py-2.5 text-sm text-red-600 transition-colors hover:bg-red-50"
+                                    className="flex w-full items-center gap-3 px-4 py-2.5 text-sm text-red-600 transition-colors hover:bg-red-50 dark:hover:bg-red-950/40"
                                 >
                                     <LogOut size={18} />
                                     {t("topbar.logout")}

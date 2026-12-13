@@ -134,16 +134,17 @@ export default function MainSideBar() {
         <aside
             className="
                 relative z-30
-                flex h-14 w-full shrink-0
+                flex h-[60px] w-full shrink-0
                 box-border
                 overflow-hidden
                 bg-[#0B2E5C]
+                dark:bg-linear-to-b dark:from-[#0A1C3C] dark:to-[#071430]
                 shadow-sm
 
                 md:sticky md:top-16
                 md:h-[calc(100vh-4rem)]
-                md:w-[64px]
-                md:min-w-[64px]
+                md:w-[72px]
+                md:min-w-[72px]
                 md:flex-col
                 md:overflow-visible
             "
@@ -182,17 +183,17 @@ export default function MainSideBar() {
                             onClick={() => navigate(service.path)}
                             className={`
                                 group relative
-                                flex h-10 w-10 min-w-10 shrink-0
+                                flex h-11 w-11 min-w-11 shrink-0
                                 items-center justify-center
-                                rounded-xl
+                                rounded-[13px]
                                 transition-all duration-200
 
-                                md:h-11 md:w-11 md:min-w-11
+                                md:h-[50px] md:w-[50px] md:min-w-[50px] md:rounded-[15px]
 
                                 ${
                                     active
-                                        ? "bg-white text-[#0B2E5C] shadow-md"
-                                        : "text-white/75 hover:bg-white/15 hover:text-white"
+                                        ? "bg-white text-[#0B2E5C] shadow-md dark:bg-[#2563EB] dark:text-white dark:shadow-[0_4px_14px_rgba(37,99,235,0.45)]"
+                                        : "text-white/75 hover:bg-white/15 hover:text-white dark:text-[#A8BBD6] dark:hover:bg-white/10"
                                 }
                             `}
                         >
@@ -233,16 +234,16 @@ export default function MainSideBar() {
                         onClick={() => navigate(access.firstPath || "/admin")}
                         className={`
                             group relative
-                            flex h-10 w-10 min-w-10 shrink-0
+                            flex h-11 w-11 min-w-11 shrink-0
                             items-center justify-center
-                            rounded-xl
+                            rounded-[13px]
                             transition-all duration-200
                             ms-auto md:ms-0 md:mt-auto
-                            md:h-11 md:w-11 md:min-w-11
+                            md:h-[50px] md:w-[50px] md:min-w-[50px] md:rounded-[15px]
                             border
                             ${
                                 adminActive
-                                    ? "border-white bg-white text-[#0B2E5C] shadow-md"
+                                    ? "border-white bg-white text-[#0B2E5C] shadow-md dark:border-[#2563EB] dark:bg-[#2563EB] dark:text-white"
                                     : "border-white/20 text-amber-300 hover:bg-white/15 hover:text-amber-200"
                             }
                         `}

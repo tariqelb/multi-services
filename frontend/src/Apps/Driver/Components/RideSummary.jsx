@@ -43,7 +43,7 @@ export default function RideSummary({ request, showMapLinks = false, compact = f
     return (
         <Stack spacing={compact ? 1 : 1.5}>
             {line(TripOriginRoundedIcon, "#16A34A", parcel ? t("driverApp.parcel.collectAt", "Collect the parcel at") : t("driverApp.ride.from", "Pickup"), request.pickup)}
-            <Box sx={{ borderInlineStart: "2px dashed #CBD5E1", height: compact ? 8 : 12, marginInlineStart: "9px" }} />
+            <Box sx={{ borderInlineStart: "2px dashed var(--ms-CBD5E1)", height: compact ? 8 : 12, marginInlineStart: "9px" }} />
             {line(PlaceRoundedIcon, "#DC2626", parcel ? t("driverApp.parcel.deliverTo", "Deliver to") : t("driverApp.ride.to", "Destination"), request.destination)}
             <Stack direction="row" spacing={0.75} useFlexGap sx={{ flexWrap: "wrap", pt: 0.5 }}>
                 <Chip
@@ -72,7 +72,7 @@ export default function RideSummary({ request, showMapLinks = false, compact = f
                 {request.distanceKm != null && <Chip size="small" variant="outlined" icon={<StraightenRoundedIcon />} label={t("driverApp.ride.distance", "≈ {{km}} km", { km: request.distanceKm })} />}
             </Stack>
             {parcel && (
-                <Box sx={{ bgcolor: "#F5F3FF", border: "1px solid #DDD6FE", p: 1.5, borderRadius: 2 }}>
+                <Box sx={{ bgcolor: "tint.F5F3FF", border: "1px solid var(--ms-DDD6FE)", p: 1.5, borderRadius: 2 }}>
                     <Typography sx={{ fontWeight: 800, overflowWrap: "anywhere" }}>{parcel.description}</Typography>
                     {parcel.pickupNote && (
                         <Typography variant="body2" sx={{ mt: 0.5, overflowWrap: "anywhere" }}>
@@ -95,7 +95,7 @@ export default function RideSummary({ request, showMapLinks = false, compact = f
                 </Box>
             )}
             {request.note && (
-                <Typography variant="body2" sx={{ color: "text.secondary", bgcolor: "#F8FAFC", p: 1.25, borderRadius: 2, overflowWrap: "anywhere" }}>
+                <Typography variant="body2" sx={{ color: "text.secondary", bgcolor: "neutral.50", p: 1.25, borderRadius: 2, overflowWrap: "anywhere" }}>
                     “{request.note}”
                 </Typography>
             )}

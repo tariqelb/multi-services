@@ -91,9 +91,9 @@ export default function VehiclePublicationsTab({ userId, category }) {
     if (vehicles.length === 0) {
         const Icon = isPart ? BuildOutlined : isMoto ? TwoWheelerOutlined : DirectionsCarOutlined;
         return (
-            <Stack spacing={1} sx={{ alignItems: "center", textAlign: "center", py: 6, border: "1px dashed #CBD5E1", borderRadius: 3, bgcolor: "#F8FAFC" }}>
+            <Stack spacing={1} sx={{ alignItems: "center", textAlign: "center", py: 6, border: "1px dashed var(--ms-CBD5E1)", borderRadius: 3, bgcolor: "neutral.50" }}>
                 <Icon sx={{ fontSize: 44, color: "text.disabled" }} />
-                <Typography sx={{ fontWeight: 600, color: "#334155" }}>
+                <Typography sx={{ fontWeight: 600, color: "neutral.700" }}>
                     {isPart
                         ? t("vehiclesApp.profile.emptyParts", "No spare part published")
                         : isMoto

@@ -17,16 +17,16 @@ import {
 import FeedbackOutlinedIcon from "@mui/icons-material/FeedbackOutlined";
 
 const statusStyles = {
-    open: { bgcolor: "#dbeafe", color: "#1d4ed8" },
-    in_progress: { bgcolor: "#fef3c7", color: "#92400e" },
-    resolved: { bgcolor: "#dcfce7", color: "#166534" },
-    closed: { bgcolor: "#f1f5f9", color: "#475569" },
+    open: { bgcolor: "tint.DBEAFE", color: "tintText.1D4ED8" },
+    in_progress: { bgcolor: "tint.FEF3C7", color: "tintText.92400E" },
+    resolved: { bgcolor: "tint.DCFCE7", color: "tintText.166534" },
+    closed: { bgcolor: "neutral.100", color: "neutral.600" },
 };
 
 const priorityStyles = {
-    low: { bgcolor: "#f1f5f9", color: "#475569" },
-    medium: { bgcolor: "#fef3c7", color: "#92400e" },
-    high: { bgcolor: "#fee2e2", color: "#b91c1c" },
+    low: { bgcolor: "neutral.100", color: "neutral.600" },
+    medium: { bgcolor: "tint.FEF3C7", color: "tintText.92400E" },
+    high: { bgcolor: "tint.FEE2E2", color: "tintText.B91C1C" },
 };
 
 const formatLabel = (value = "") =>
@@ -77,9 +77,9 @@ export default function FeedbackList({
     return (
         <Box
             sx={{
-                border: "1px solid #e2e8f0",
+                border: "1px solid var(--ms-E2E8F0)",
                 borderRadius: 3,
-                bgcolor: "#fff",
+                bgcolor: "background.paper",
                 overflow: "hidden",
                 minWidth: 0,
             }}
@@ -89,7 +89,7 @@ export default function FeedbackList({
                 sx={{
                     px: 2,
                     py: 1.75,
-                    borderBottom: "1px solid #e2e8f0",
+                    borderBottom: "1px solid var(--ms-E2E8F0)",
                     display: "flex",
                     justifyContent: "space-between",
                     alignItems: "center",
@@ -101,7 +101,7 @@ export default function FeedbackList({
                     direction="row"
                     spacing={1} sx={{ alignItems: "center" }}
                 >
-                    <Typography sx={{ fontWeight: 700, color: "#0f172a" }}>
+                    <Typography sx={{ fontWeight: 700, color: "neutral.900" }}>
                         {t("adminFeedback.list.submissions")}
                     </Typography>
 
@@ -110,7 +110,7 @@ export default function FeedbackList({
                         size="small"
                         sx={{
                             fontWeight: 700,
-                            bgcolor: "#eff6ff",
+                            bgcolor: "tint.EFF6FF",
                             color: "#2563eb",
                         }}
                     />
@@ -157,7 +157,7 @@ export default function FeedbackList({
                     },
 
                     "&::-webkit-scrollbar-track": {
-                        bgcolor: "#f1f5f9",
+                        bgcolor: "neutral.100",
                     },
 
                     "&::-webkit-scrollbar-thumb": {
@@ -180,8 +180,8 @@ export default function FeedbackList({
                             elevation={0}
                             square
                             sx={{
-                                borderBottom: "1px solid #f1f5f9",
-                                bgcolor: isSelected ? "#eff6ff" : "#fff",
+                                borderBottom: "1px solid var(--ms-F1F5F9)",
+                                bgcolor: isSelected ? "tint.EFF6FF" : "background.paper",
                                 borderLeft: isSelected
                                     ? "3px solid #2563eb"
                                     : "3px solid transparent",
@@ -192,7 +192,7 @@ export default function FeedbackList({
                                 sx={{
                                     p: 2,
                                     "&:hover": {
-                                        bgcolor: "#f8fafc",
+                                        bgcolor: "neutral.50",
                                     },
                                 }}
                             >
@@ -217,7 +217,7 @@ export default function FeedbackList({
                                             />
 
                                             <Typography
-                                                sx={{ fontWeight: 700, color: "#1e293b",
+                                                sx={{ fontWeight: 700, color: "neutral.800",
                                                     minWidth: 0,
                                                     overflow: "hidden",
                                                     textOverflow: "ellipsis",

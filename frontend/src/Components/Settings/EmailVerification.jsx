@@ -101,7 +101,7 @@ function EmailVerification() {
                 {t("auth.verifyEmail.verifyYourEmail", "Verify your email")}
             </h2>
 
-            <p className="mb-6 text-center text-sm text-slate-600">
+            <p className="mb-6 text-center text-sm text-slate-600 dark:text-slate-300">
                 {t("auth.verifyEmail.weSentA6digitVerification", "We sent a 6-digit verification code to:")}
                 <span className="mt-1 block break-all font-semibold text-black">
                     {email}
@@ -115,7 +115,7 @@ function EmailVerification() {
                 <div className="flex flex-col gap-2">
                     <label
                         htmlFor="verificationCode"
-                        className="text-sm font-semibold text-slate-700"
+                        className="text-sm font-semibold text-slate-700 dark:text-slate-300"
                     >
                         {t("auth.verifyEmail.verificationCode", "Verification code")}
                     </label>
@@ -130,10 +130,10 @@ function EmailVerification() {
                         onChange={handleCodeChange}
                         maxLength={6}
                         required
-                        className="h-14 w-full rounded-[10px] border border-slate-600 bg-white px-4 text-center text-2xl font-bold tracking-[0.5em] text-black outline-none transition-colors focus:border-blue-600"
+                        className="h-14 w-full rounded-[10px] border border-slate-600 bg-white px-4 text-center text-2xl font-bold tracking-[0.5em] text-black outline-none transition-colors focus:border-blue-600 dark:bg-slate-900"
                     />
 
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-slate-500 dark:text-slate-400">
                         {t("auth.verifyEmail.theVerificationCodeExpiresAfter", "The verification code expires after 10 minutes.")}
                     </p>
                 </div>
@@ -166,7 +166,7 @@ function EmailVerification() {
             </form>
 
             <div className="mt-5 text-center">
-                <p className="text-sm text-slate-600">
+                <p className="text-sm text-slate-600 dark:text-slate-300">
                     {t("auth.verifyEmail.didntReceiveTheCode", "Didn't receive the code?")}
                 </p>
 
@@ -184,7 +184,7 @@ function EmailVerification() {
                 <button
                     type="button"
                     onClick={() => dispatch(activeFormAction("signup"))}
-                    className="text-sm text-slate-600 hover:text-blue-600"
+                    className="text-sm text-slate-600 hover:text-blue-600 dark:text-slate-300 dark:hover:text-blue-400"
                 >
                     {t("auth.verifyEmail.backToSignup", "Back to signup")}
                 </button>

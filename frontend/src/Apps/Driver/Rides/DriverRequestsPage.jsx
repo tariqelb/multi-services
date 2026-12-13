@@ -183,11 +183,11 @@ export default function DriverRequestsPage({ parcelsOnly = false }) {
             {tab === "now" && profile && (
                 <Paper
                     variant="outlined"
-                    sx={{ p: { xs: 2, sm: 2.5 }, borderRadius: "16px", mb: 2.5, bgcolor: online ? "#F0FDF4" : "#fff", borderColor: online ? "#86EFAC" : "divider" }}
+                    sx={{ p: { xs: 2, sm: 2.5 }, borderRadius: "16px", mb: 2.5, bgcolor: online ? "tint.F0FDF4" : "background.paper", borderColor: online ? "#86EFAC" : "divider" }}
                 >
                     <Stack direction={{ xs: "column", sm: "row" }} spacing={2} sx={{ alignItems: { sm: "center" } }}>
                         <Box sx={{ flex: 1 }}>
-                            <Typography sx={{ fontWeight: 900, fontSize: "1.15rem", color: online ? "#166534" : "text.primary" }}>
+                            <Typography sx={{ fontWeight: 900, fontSize: "1.15rem", color: online ? "tintText.166534" : "text.primary" }}>
                                 {online ? t("driverApp.requests.youAreOnline", "You are online") : t("driverApp.requests.youAreOffline", "You are offline")}
                             </Typography>
                             <Typography variant="body2" sx={{ color: "text.secondary" }}>

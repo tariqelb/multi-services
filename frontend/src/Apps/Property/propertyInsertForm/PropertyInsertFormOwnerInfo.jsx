@@ -40,7 +40,7 @@ export default function PropertyInsertFormOwnerInfo({
                 variant="body2"
                 sx={{
                     fontWeight: 650,
-                    color: "#334155",
+                    color: "neutral.700",
                     mb: 1.5,
                 }}
             >
@@ -69,12 +69,12 @@ export default function PropertyInsertFormOwnerInfo({
                             xs: "0.72rem",
                             sm: "0.88rem",
                         },
-                        color: "#64748B",
-                        border: "1px solid #E2E8F0",
+                        color: "neutral.500",
+                        border: "1px solid var(--ms-E2E8F0)",
                         borderRadius: "10px !important",
                         "&.Mui-selected": {
                             color: "#2563EB",
-                            bgcolor: "#EFF6FF",
+                            bgcolor: "tint.EFF6FF",
                             borderColor: "#93C5FD",
                         },
                     },
@@ -146,7 +146,7 @@ export default function PropertyInsertFormOwnerInfo({
                             label={
                                 <Typography
                                     variant="body2"
-                                    sx={{ color: "#475569" }}
+                                    sx={{ color: "neutral.600" }}
                                 >
                                     {t("properties.insert.ownerInfo.showEmail")}
                                 </Typography>

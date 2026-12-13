@@ -61,7 +61,7 @@ export default function MyTaxiList({ kind }) {
             driven: [t("driverApp.requests.emptyHistory", "No ride yet."), t("driverApp.nav.requests", "Ride requests"), "/driver/requests", null],
         }[kind];
         return (
-            <Stack spacing={1.5} sx={{ alignItems: "center", textAlign: "center", py: 5, px: 2, border: "1px dashed #CBD5E1", borderRadius: 3 }}>
+            <Stack spacing={1.5} sx={{ alignItems: "center", textAlign: "center", py: 5, px: 2, border: "1px dashed var(--ms-CBD5E1)", borderRadius: 3 }}>
                 <Typography sx={{ fontWeight: 700 }}>{empty[0]}</Typography>
                 <Button variant="contained" startIcon={empty[3]} onClick={() => navigate(empty[2])}>{empty[1]}</Button>
             </Stack>

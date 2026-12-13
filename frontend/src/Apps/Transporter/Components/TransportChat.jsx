@@ -68,7 +68,7 @@ export default function TransportChat({ requestId, transporterId = "", height = 
 
     return (
         <Stack spacing={1.25}>
-            <Box ref={listRef} sx={{ height, overflowY: "auto", bgcolor: "#F8FAFC", borderRadius: 2, p: 1.25, border: "1px solid", borderColor: "divider" }}>
+            <Box ref={listRef} sx={{ height, overflowY: "auto", bgcolor: "neutral.50", borderRadius: 2, p: 1.25, border: "1px solid", borderColor: "divider" }}>
                 {state.loading ? (
                     <Box sx={{ display: "grid", placeItems: "center", height: "100%" }}>
                         <CircularProgress size={24} />
@@ -87,9 +87,9 @@ export default function TransportChat({ requestId, transporterId = "", height = 
                                         px: 1.5,
                                         py: 0.75,
                                         borderRadius: 2.5,
-                                        bgcolor: message.mine ? "#2563EB" : "#fff",
+                                        bgcolor: message.mine ? "#2563EB" : "background.paper",
                                         color: message.mine ? "#fff" : "text.primary",
-                                        border: message.mine ? "none" : "1px solid #E2E8F0",
+                                        border: message.mine ? "none" : "1px solid var(--ms-E2E8F0)",
                                     }}
                                 >
                                     <Typography variant="body2" dir="auto" sx={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>{message.text}</Typography>

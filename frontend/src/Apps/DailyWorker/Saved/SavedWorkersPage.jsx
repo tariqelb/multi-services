@@ -67,7 +67,7 @@ export default function SavedWorkersPage() {
                         ))}
                     </Box>
                 ) : !workers.length ? (
-                    <Stack spacing={1.25} sx={{ alignItems: "center", textAlign: "center", py: 6, px: 2, border: "1px dashed #CBD5E1", borderRadius: 3 }}>
+                    <Stack spacing={1.25} sx={{ alignItems: "center", textAlign: "center", py: 6, px: 2, border: "1px dashed var(--ms-CBD5E1)", borderRadius: 3 }}>
                         <BookmarkBorderRoundedIcon sx={{ fontSize: 48, color: "#0D9488" }} />
                         <Typography variant="h6" sx={{ fontWeight: 800 }}>
                             {t("workersApp.saved.emptyTitle", "No saved profile yet")}

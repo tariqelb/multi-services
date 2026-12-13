@@ -93,7 +93,7 @@ export default function PinMap({ value, city, onChange, color = "#16A34A", label
 
     return (
         <Box>
-            <Box sx={{ position: "relative", height, borderRadius: 2, overflow: "hidden", border: "1px solid", borderColor: "divider", bgcolor: "#E2E8F0" }}>
+            <Box sx={{ position: "relative", height, borderRadius: 2, overflow: "hidden", border: "1px solid", borderColor: "divider", bgcolor: "neutral.200" }}>
                 <Box ref={containerRef} dir="ltr" sx={{ position: "absolute", inset: 0 }} />
                 {ready && !point && (
                     <Box sx={{ position: "absolute", top: 10, left: "50%", transform: "translateX(-50%)", bgcolor: "rgba(17,24,39,.85)", color: "#fff", px: 1.5, py: 0.5, borderRadius: 5, pointerEvents: "none", maxWidth: "85%", textAlign: "center" }}>

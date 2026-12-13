@@ -33,15 +33,15 @@ function Photos({ images, title }) {
             <Box component="img" src={current.path} alt={title} sx={{ width: "100%", maxHeight: { xs: 280, sm: 440 }, objectFit: "contain", display: "block" }} />
             {images.length > 1 && (
                 <>
-                    <IconButton aria-label={t("portfolio.previous", "Previous photo")} onClick={() => go(-1)} sx={{ position: "absolute", top: "50%", left: 8, transform: "translateY(-50%)", bgcolor: "rgba(255,255,255,.85)", "&:hover": { bgcolor: "#fff" } }}>
+                    <IconButton aria-label={t("portfolio.previous", "Previous photo")} onClick={() => go(-1)} sx={{ position: "absolute", top: "50%", left: 8, transform: "translateY(-50%)", bgcolor: "rgba(255,255,255,.85)", "&:hover": { bgcolor: "background.paper" } }}>
                         <ChevronLeftRoundedIcon />
                     </IconButton>
-                    <IconButton aria-label={t("portfolio.next", "Next photo")} onClick={() => go(1)} sx={{ position: "absolute", top: "50%", right: 8, transform: "translateY(-50%)", bgcolor: "rgba(255,255,255,.85)", "&:hover": { bgcolor: "#fff" } }}>
+                    <IconButton aria-label={t("portfolio.next", "Next photo")} onClick={() => go(1)} sx={{ position: "absolute", top: "50%", right: 8, transform: "translateY(-50%)", bgcolor: "rgba(255,255,255,.85)", "&:hover": { bgcolor: "background.paper" } }}>
                         <ChevronRightRoundedIcon />
                     </IconButton>
                     <Stack direction="row" spacing={0.75} sx={{ position: "absolute", bottom: 10, left: 0, right: 0, justifyContent: "center" }}>
                         {images.map((image, i) => (
-                            <Box key={image.path} onClick={() => setIndex(i)} sx={{ width: 8, height: 8, borderRadius: "50%", cursor: "pointer", bgcolor: i === index ? "#fff" : "rgba(255,255,255,.5)" }} />
+                            <Box key={image.path} onClick={() => setIndex(i)} sx={{ width: 8, height: 8, borderRadius: "50%", cursor: "pointer", bgcolor: i === index ? "background.paper" : "rgba(255,255,255,.5)" }} />
                         ))}
                     </Stack>
                 </>

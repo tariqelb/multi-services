@@ -54,7 +54,7 @@ function SentItem({ item, onOpen }) {
             <Stack direction="row" spacing={2} sx={{ alignItems: "flex-start" }}>
                 <Box
                     onClick={onOpen}
-                    sx={{ width: 88, height: 66, borderRadius: 2, bgcolor: isOffer ? "#EEF2FF" : "#E2E8F0", flexShrink: 0, cursor: "pointer", overflow: "hidden", display: "grid", placeItems: "center", color: "#818CF8" }}
+                    sx={{ width: 88, height: 66, borderRadius: 2, bgcolor: isOffer ? "tint.EEF2FF" : "neutral.200", flexShrink: 0, cursor: "pointer", overflow: "hidden", display: "grid", placeItems: "center", color: "#818CF8" }}
                 >
                     {image ? <Box component="img" src={image} alt="" sx={{ width: "100%", height: "100%", objectFit: "cover" }} /> : isOffer ? <PersonSearchOutlinedIcon /> : null}
                 </Box>
@@ -253,7 +253,7 @@ export default function MyMaterials({ embedded = false, section } = {}) {
     if (embedded) return content;
 
     return (
-        <Box component="main" sx={{ flex: 1, minWidth: 0, width: "100%", bgcolor: "#F5F7FB", minHeight: "calc(100vh - 4rem)" }}>
+        <Box component="main" sx={{ flex: 1, minWidth: 0, width: "100%", bgcolor: "background.default", minHeight: "calc(100vh - 4rem)" }}>
             <Box sx={pagePaddingSx}>
                 <PageHeader
                     icon={<Inventory2OutlinedIcon />}

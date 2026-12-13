@@ -40,7 +40,7 @@ export default function SaveRestaurantButton({ restaurantId, variant = "icon", o
     }
     return (
         <Tooltip title={label}>
-            <IconButton component="span" size="small" aria-label={label} onClick={toggle} disabled={busy} sx={{ bgcolor: "rgba(255,255,255,.94)", boxShadow: "0 2px 6px rgba(15,23,42,.18)", "&:hover": { bgcolor: "#fff" }, ...sx }}>
+            <IconButton component="span" size="small" aria-label={label} onClick={toggle} disabled={busy} sx={{ bgcolor: "rgba(255,255,255,.94)", boxShadow: "0 2px 6px rgba(15,23,42,.18)", "&:hover": { bgcolor: "background.paper" }, ...sx }}>
                 {saved ? <BookmarkRoundedIcon sx={{ color: COLOR }} /> : <BookmarkBorderRoundedIcon />}
             </IconButton>
         </Tooltip>

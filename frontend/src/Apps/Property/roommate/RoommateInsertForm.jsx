@@ -176,11 +176,11 @@ export default function RoommateInsertForm({ onAddListing, listingId = null, onS
     const fieldSx = {
         "& .MuiOutlinedInput-root": {
             borderRadius: "10px",
-            backgroundColor: "#ffffff",
+            backgroundColor: "background.paper",
             transition: "all 0.2s ease",
 
             "& fieldset": {
-                borderColor: "#E2E8F0",
+                borderColor: "neutral.200",
             },
 
             "&:hover fieldset": {

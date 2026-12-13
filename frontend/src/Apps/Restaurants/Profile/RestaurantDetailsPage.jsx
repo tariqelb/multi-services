@@ -74,7 +74,7 @@ function Menu({ menu = [] }) {
                         label={item.name}
                         onClick={() => setSection(item.id)}
                         variant={section === item.id ? "filled" : "outlined"}
-                        sx={{ flexShrink: 0, fontWeight: 700, ...(section === item.id ? { bgcolor: COLOR, color: "#fff", "&:hover": { bgcolor: "#B91C1C" } } : { bgcolor: "#fff" }) }}
+                        sx={{ flexShrink: 0, fontWeight: 700, ...(section === item.id ? { bgcolor: COLOR, color: "#fff", "&:hover": { bgcolor: "#B91C1C" } } : { bgcolor: "background.paper" }) }}
                     />
                 ))}
             </Stack>
@@ -153,9 +153,9 @@ export default function RestaurantDetailsPage() {
     };
 
     return (
-        <Box component="main" sx={{ minWidth: 0, bgcolor: "#F5F7FB", minHeight: "calc(100vh - 4rem)" }}>
+        <Box component="main" sx={{ minWidth: 0, bgcolor: "background.default", minHeight: "calc(100vh - 4rem)" }}>
             <Box sx={{ position: "relative", height: { xs: 150, md: 230 }, background: restaurant.cover?.path ? `center / cover no-repeat url(${getImageUrl(restaurant.cover.path)})` : `linear-gradient(135deg, #450A0A, ${COLOR} 60%, #FB923C)` }}>
-                <IconButton onClick={() => navigate(-1)} aria-label={t("restaurantApp.actions.back", "Back")} sx={{ position: "absolute", top: 12, insetInlineStart: 12, bgcolor: "rgba(255,255,255,.92)", "&:hover": { bgcolor: "#fff" } }}>
+                <IconButton onClick={() => navigate(-1)} aria-label={t("restaurantApp.actions.back", "Back")} sx={{ position: "absolute", top: 12, insetInlineStart: 12, bgcolor: "rgba(255,255,255,.92)", "&:hover": { bgcolor: "background.paper" } }}>
                     <ArrowBackRoundedIcon sx={{ transform: i18n.dir?.() === "rtl" ? "scaleX(-1)" : "none" }} />
                 </IconButton>
             </Box>
@@ -163,7 +163,7 @@ export default function RestaurantDetailsPage() {
             <Box sx={{ ...pagePaddingSx, maxWidth: 1200, mx: "auto", mt: { xs: -6, md: -8 }, position: "relative" }}>
                 <Paper variant="outlined" sx={{ p: { xs: 2, md: 3 }, borderRadius: "20px", boxShadow: "0 12px 30px rgba(15,23,42,.08)" }}>
                     <Stack direction={{ xs: "column", md: "row" }} spacing={{ xs: 2, md: 3 }} sx={{ alignItems: { md: "flex-end" } }}>
-                        <RestaurantLogo restaurant={restaurant} size={104} sx={{ mt: { md: -9 }, border: "4px solid #fff" }} />
+                        <RestaurantLogo restaurant={restaurant} size={104} sx={{ mt: { md: -9 }, border: "4px solid var(--ms-FFFFFF)" }} />
                         <Box sx={{ flex: 1, minWidth: 0 }}>
                             <Typography component="h1" sx={{ fontWeight: 900, fontSize: { xs: "1.6rem", md: "2rem" }, lineHeight: 1.2 }}>{restaurant.name}</Typography>
                             <Typography sx={{ color: COLOR, fontWeight: 700, mt: 0.5 }}>
@@ -180,7 +180,7 @@ export default function RestaurantDetailsPage() {
                             </Stack>
                             <Stack direction="row" spacing={1} useFlexGap sx={{ mt: 1, flexWrap: "wrap", alignItems: "center" }}>
                                 <ModeChips services={restaurant.services} />
-                                {restaurant.avgPrice != null && <Chip size="small" label={t("restaurantApp.card.avgPrice", "~{{price}} / person", { price: money(t, restaurant.avgPrice, lang) })} sx={{ fontWeight: 700, bgcolor: "#FEF3C7", color: "#92400E" }} />}
+                                {restaurant.avgPrice != null && <Chip size="small" label={t("restaurantApp.card.avgPrice", "~{{price}} / person", { price: money(t, restaurant.avgPrice, lang) })} sx={{ fontWeight: 700, bgcolor: "tint.FEF3C7", color: "tintText.92400E" }} />}
                             </Stack>
                         </Box>
                         <Stack spacing={1} sx={{ minWidth: { md: 220 } }}>

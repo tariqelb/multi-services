@@ -26,18 +26,18 @@ function getStatusStyles(status) {
     const normalizedStatus = String(status || "Available").toLowerCase();
 
     const styles = {
-        available: { bgcolor: "#dcfce7", color: "#15803d" },
-        active: { bgcolor: "#dcfce7", color: "#15803d" },
-        pending: { bgcolor: "#fef9c3", color: "#a16207" },
-        sold: { bgcolor: "#fee2e2", color: "#b91c1c" },
-        rented: { bgcolor: "#fee2e2", color: "#b91c1c" },
-        unavailable: { bgcolor: "#fee2e2", color: "#b91c1c" },
-        inactive: { bgcolor: "#f1f5f9", color: "#475569" },
+        available: { bgcolor: "tint.DCFCE7", color: "tintText.15803D" },
+        active: { bgcolor: "tint.DCFCE7", color: "tintText.15803D" },
+        pending: { bgcolor: "tint.FEF9C3", color: "tintText.A16207" },
+        sold: { bgcolor: "tint.FEE2E2", color: "tintText.B91C1C" },
+        rented: { bgcolor: "tint.FEE2E2", color: "tintText.B91C1C" },
+        unavailable: { bgcolor: "tint.FEE2E2", color: "tintText.B91C1C" },
+        inactive: { bgcolor: "neutral.100", color: "neutral.600" },
     };
 
     return styles[normalizedStatus] || {
-        bgcolor: "#f1f5f9",
-        color: "#475569",
+        bgcolor: "neutral.100",
+        color: "neutral.600",
     };
 }
 
@@ -157,10 +157,10 @@ export default function SavedPropertyCard({
                 height: { xs: "auto", sm: 280 },
                 minHeight: { xs: 280, sm: 280 },
                 borderRadius: "16px",
-                borderColor: "#e2e8f0",
+                borderColor: "neutral.200",
                 boxShadow: "0 4px 12px rgba(0,0,0,0.03)",
                 overflow: "hidden",
-                bgcolor: "#ffffff",
+                bgcolor: "background.paper",
                 transition: "all 0.2s ease",
                 "&:hover": {
                     boxShadow: "0 8px 24px rgba(0,0,0,0.08)",
@@ -174,7 +174,7 @@ export default function SavedPropertyCard({
                     height: { xs: 180, sm: 280 },
                     flexShrink: 0,
                     position: "relative",
-                    bgcolor: "#e2e8f0",
+                    bgcolor: "neutral.200",
                     overflow: "hidden",
                 }}
             >
@@ -214,7 +214,7 @@ export default function SavedPropertyCard({
                             <Typography
                                 variant="caption"
                                 sx={{
-                                    color: "#64748B",
+                                    color: "neutral.500",
                                     fontWeight: 600,
                                 }}
                             >
@@ -227,7 +227,7 @@ export default function SavedPropertyCard({
                                 variant="h6"
                                 sx={{
                                     fontWeight: 700,
-                                    color: "#0f172a",
+                                    color: "neutral.900",
                                     mt: 0.5,
                                     overflowWrap: "anywhere",
                                 }}
@@ -293,7 +293,7 @@ export default function SavedPropertyCard({
                             direction="row"
                             spacing={0.5}
                             sx={{ alignItems: "center",
-                                color: "#64748B",
+                                color: "neutral.500",
                                 mb: 2,
                             }}
                         >
@@ -318,7 +318,7 @@ export default function SavedPropertyCard({
                         direction="row"
                         spacing={3}
                         sx={{
-                            color: "#475569",
+                            color: "neutral.600",
                             mb: 2,
                             typography: "body2",
                             fontWeight: 600,
@@ -356,7 +356,7 @@ export default function SavedPropertyCard({
                         justifyContent: "flex-end",
                         alignItems: "center",
                         pt: 2,
-                        borderTop: "1px solid #f1f5f9",
+                        borderTop: "1px solid var(--ms-F1F5F9)",
                         mt: "auto",
                     }}
                 >

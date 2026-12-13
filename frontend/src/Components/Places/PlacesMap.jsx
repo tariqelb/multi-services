@@ -61,7 +61,7 @@ export default function PlacesMap({ places = [], height = 220, line = true, lege
 
     return (
         <Box>
-            <Box sx={{ position: "relative", height, borderRadius: 2, overflow: "hidden", border: "1px solid", borderColor: "divider", bgcolor: "#E2E8F0" }}>
+            <Box sx={{ position: "relative", height, borderRadius: 2, overflow: "hidden", border: "1px solid", borderColor: "divider", bgcolor: "neutral.200" }}>
                 <Box ref={containerRef} dir="ltr" sx={{ position: "absolute", inset: 0 }} />
             </Box>
             {legend && shown.some((place) => place.label) && (

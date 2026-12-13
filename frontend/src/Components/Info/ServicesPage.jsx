@@ -343,7 +343,7 @@ function ServiceSection({ service, index, text }) {
         <Box
             id={`service-${id}`}
             component="section"
-            sx={{ scrollMarginTop: 120, py: { xs: 6, md: 9 }, bgcolor: flip ? "#F8FAFC" : "background.paper" }}
+            sx={{ scrollMarginTop: 120, py: { xs: 6, md: 9 }, bgcolor: flip ? "neutral.50" : "background.paper" }}
         >
             <Container maxWidth="lg">
                 <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "repeat(2, minmax(0, 1fr))" }, gap: { xs: 4, md: 8 }, alignItems: "center" }}>
@@ -443,7 +443,7 @@ export default function ServicesPage() {
             )}
 
             {/* How it works */}
-            <Box sx={{ py: { xs: 6, md: 9 }, bgcolor: "#F8FAFC" }}>
+            <Box sx={{ py: { xs: 6, md: 9 }, bgcolor: "neutral.50" }}>
                 <Container maxWidth="lg">
                     <SectionTitle>{page.how.title}</SectionTitle>
                     <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "repeat(3, minmax(0, 1fr))" }, gap: 2.5 }}>
@@ -491,7 +491,7 @@ export default function ServicesPage() {
             </Box>
 
             {/* FAQ */}
-            <Box sx={{ py: { xs: 6, md: 9 }, bgcolor: "#F8FAFC" }}>
+            <Box sx={{ py: { xs: 6, md: 9 }, bgcolor: "neutral.50" }}>
                 <Container maxWidth="md">
                     <SectionTitle>{page.faq.title}</SectionTitle>
                     <Stack spacing={1.25}>

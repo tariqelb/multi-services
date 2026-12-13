@@ -126,7 +126,7 @@ export default function FurnishedSimilarProperties({
                 sx={{
                     fontWeight: 700,
                     mb: 3,
-                    color: "#0f172a",
+                    color: "neutral.900",
                 }}
             >
                 {t("properties.furnished.similar.title", {

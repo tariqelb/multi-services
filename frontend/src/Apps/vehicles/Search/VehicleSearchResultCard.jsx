@@ -32,7 +32,7 @@ export default function VehicleSearchResultCard({ result, index, active, onHover
             }}
         >
             <CardActionArea onClick={() => onOpen?.(result)} sx={{ height: "100%", display: "flex", flexDirection: "column", alignItems: "stretch" }}>
-                <Box sx={{ position: "relative", aspectRatio: "16 / 10", bgcolor: "#E2E8F0", overflow: "hidden" }}>
+                <Box sx={{ position: "relative", aspectRatio: "16 / 10", bgcolor: "neutral.200", overflow: "hidden" }}>
                     {image && (
                         <Box component="img" src={image} alt="" loading="lazy" sx={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
                     )}
@@ -53,7 +53,7 @@ export default function VehicleSearchResultCard({ result, index, active, onHover
                             fontSize: "0.85rem",
                             display: "grid",
                             placeItems: "center",
-                            border: "2px solid #fff",
+                            border: "2px solid var(--ms-FFFFFF)",
                             boxShadow: "0 2px 6px rgba(0,0,0,.25)",
                         }}
                     >
@@ -68,7 +68,7 @@ export default function VehicleSearchResultCard({ result, index, active, onHover
                 </Box>
 
                 <Stack spacing={0.6} sx={{ p: 1.5, flex: 1 }}>
-                    <Typography sx={{ fontWeight: 800, color: "#0F172A", fontSize: "1rem" }}>
+                    <Typography sx={{ fontWeight: 800, color: "neutral.900", fontSize: "1rem" }}>
                         {formatPrice(result, t, i18n.language)}
                     </Typography>
 

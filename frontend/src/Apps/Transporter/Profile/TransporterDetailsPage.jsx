@@ -79,7 +79,7 @@ export default function TransporterDetailsPage() {
             <Box sx={{ display: "grid", gap: 2.5, gridTemplateColumns: { xs: "minmax(0,1fr)", md: "minmax(0,1.6fr) minmax(0,1fr)" }, alignItems: "start" }}>
                 <Stack spacing={2.5} sx={{ minWidth: 0 }}>
                     <Paper variant="outlined" sx={{ borderRadius: "16px", overflow: "hidden" }}>
-                        <Box sx={{ aspectRatio: "16 / 9", bgcolor: "#E0F2FE", display: "grid", placeItems: "center" }}>
+                        <Box sx={{ aspectRatio: "16 / 9", bgcolor: "tint.E0F2FE", display: "grid", placeItems: "center" }}>
                             {images.length ? (
                                 <Box component="img" src={getImageUrl(images[photo]?.path)} alt="" sx={{ width: "100%", height: "100%", objectFit: "cover" }} />
                             ) : (
@@ -154,7 +154,7 @@ export default function TransporterDetailsPage() {
                                 <RatingLine rating={transporter.rating} rides={transporter.completedJobs} />
                             </Box>
                         </Stack>
-                        {transporter.available && <Chip size="small" sx={{ mt: 1.5, bgcolor: "#DCFCE7", color: "#166534", fontWeight: 700 }} label={t("transporterApp.availableNow", "Available now")} />}
+                        {transporter.available && <Chip size="small" sx={{ mt: 1.5, bgcolor: "tint.DCFCE7", color: "tintText.166534", fontWeight: 700 }} label={t("transporterApp.availableNow", "Available now")} />}
                         <Stack spacing={0.75} sx={{ mt: 1.5 }}>
                             <Stack direction="row" spacing={0.75} sx={{ alignItems: "center", color: "text.secondary" }}>
                                 <PlaceOutlinedIcon sx={{ fontSize: 18 }} />
@@ -168,7 +168,7 @@ export default function TransporterDetailsPage() {
                                 </Typography>
                             )}
                             {transporter.price?.from > 0 && (
-                                <Typography sx={{ fontWeight: 800, color: "#0E7490", mt: 0.5 }}>
+                                <Typography sx={{ fontWeight: 800, color: "tintText.0E7490", mt: 0.5 }}>
                                     {t("transporterApp.card.from", "From {{price}}", { price: money(t, transporter.price.from, lang) })} {unitLabel(t, transporter.price.unit)}
                                 </Typography>
                             )}

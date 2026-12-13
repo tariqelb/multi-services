@@ -36,7 +36,7 @@ function StatTile({ icon, label, value, note, onClick }) {
             onClick={onClick}
             sx={{ p: 2, borderRadius: 3, cursor: onClick ? "pointer" : "default", display: "flex", gap: 1.5, alignItems: "center", minWidth: 0, transition: "border-color .2s", "&:hover": onClick ? { borderColor: "primary.main" } : undefined }}
         >
-            <Box sx={{ width: 40, height: 40, borderRadius: 2, display: "grid", placeItems: "center", bgcolor: "#FEF9C3", color: "#A16207", flexShrink: 0 }}>{icon}</Box>
+            <Box sx={{ width: 40, height: 40, borderRadius: 2, display: "grid", placeItems: "center", bgcolor: "tint.FEF9C3", color: "tintText.A16207", flexShrink: 0 }}>{icon}</Box>
             <Box sx={{ minWidth: 0 }}>
                 <Typography sx={{ fontWeight: 800, fontSize: 22, lineHeight: 1.1 }}>{value}</Typography>
                 <Typography variant="body2" sx={{ color: "text.secondary", lineHeight: 1.3 }}>

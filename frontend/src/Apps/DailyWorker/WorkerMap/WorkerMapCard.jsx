@@ -26,7 +26,7 @@ export default function WorkerMapCard({ worker, options, onViewDetails }) {
         : t("workersApp.map.areaNote", "Approximate area");
 
     return (
-        <Box sx={{ width: 260, overflow: "hidden", bgcolor: "#fff", borderRadius: 2, color: "#1f2937" }}>
+        <Box sx={{ width: 260, overflow: "hidden", bgcolor: "background.paper", borderRadius: 2, color: "#1f2937" }}>
             {placeImage && <Box component="img" src={placeImage} alt={place} sx={{ width: "100%", height: 120, objectFit: "cover", display: "block" }} />}
 
             <Box sx={{ p: 1.5 }}>
@@ -49,7 +49,7 @@ export default function WorkerMapCard({ worker, options, onViewDetails }) {
                 </Typography>
                 {worker.experienceYears > 0 && <Typography sx={{ fontSize: 12, color: "text.secondary" }}>{experienceText(t, worker.experienceYears)}</Typography>}
 
-                <Box sx={{ display: "flex", alignItems: "center", gap: 0.5, mt: 0.75, fontSize: 12, fontWeight: 600, color: isWorkshop ? "#1D4ED8" : "#a16207" }}>
+                <Box sx={{ display: "flex", alignItems: "center", gap: 0.5, mt: 0.75, fontSize: 12, fontWeight: 600, color: isWorkshop ? "tintText.1D4ED8" : "tintText.A16207" }}>
                     {isWorkshop ? <StorefrontOutlinedIcon sx={{ fontSize: 15 }} /> : <PlaceOutlinedIcon sx={{ fontSize: 15 }} />}
                     <Box component="span" sx={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                         {place}

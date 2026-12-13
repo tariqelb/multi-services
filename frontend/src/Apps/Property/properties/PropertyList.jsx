@@ -373,7 +373,7 @@ export default function PropertyList({
                     variant="h5"
                     sx={{
                         fontWeight: 700,
-                        color: "#0F172A",
+                        color: "neutral.900",
                         fontSize: {
                             xs: "1.2rem",
                             sm: "1.4rem",
@@ -392,7 +392,7 @@ export default function PropertyList({
                 <Typography
                     variant="body2"
                     sx={{
-                        color: "#64748B",
+                        color: "neutral.500",
                         flexShrink: 0,
                     }}
                 >
@@ -409,9 +409,9 @@ export default function PropertyList({
                         py: { xs: 4, sm: 6 },
                         px: { xs: 1.5, sm: 2 },
                         textAlign: "center",
-                        border: "1px dashed #CBD5E1",
+                        border: "1px dashed var(--ms-CBD5E1)",
                         borderRadius: "16px",
-                        backgroundColor: "#F5F7FB",
+                        backgroundColor: "background.default",
                         width: "100%",
                         boxSizing: "border-box",
                         overflowWrap: "anywhere",
@@ -421,7 +421,7 @@ export default function PropertyList({
                         variant="h6"
                         sx={{
                             fontWeight: 600,
-                            color: "#334155",
+                            color: "neutral.700",
                             mb: 1,
                             fontSize: {
                                 xs: "1rem",
@@ -435,7 +435,7 @@ export default function PropertyList({
                     <Typography
                         variant="body2"
                         sx={{
-                            color: "#64748B",
+                            color: "neutral.500",
                             mb: 2,
                         }}
                     >

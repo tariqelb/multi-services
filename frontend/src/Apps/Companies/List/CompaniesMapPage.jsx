@@ -269,10 +269,10 @@ export default function CompaniesMapPage() {
             {mapError ? (
                 <Alert severity="info">{t("searchMap.missingKey", "The map is not configured (VITE_MAPTILER_API_KEY).")}</Alert>
             ) : (
-                <Box sx={{ position: "relative", height: { xs: "60vh", md: 520 }, minHeight: 360, borderRadius: "16px", overflow: "hidden", border: "1px solid", borderColor: "divider", bgcolor: "#E2E8F0" }}>
+                <Box sx={{ position: "relative", height: { xs: "60vh", md: 520 }, minHeight: 360, borderRadius: "16px", overflow: "hidden", border: "1px solid", borderColor: "divider", bgcolor: "neutral.200" }}>
                     <Box ref={containerRef} dir="ltr" sx={{ position: "absolute", inset: 0 }} />
                     {ready && params && !loading && !markers.length && (
-                        <Box sx={{ position: "absolute", left: "50%", top: 14, transform: "translateX(-50%)", bgcolor: "#fff", borderRadius: 2, boxShadow: 3, px: 2, py: 1, maxWidth: "88%", textAlign: "center", zIndex: 2 }}>
+                        <Box sx={{ position: "absolute", left: "50%", top: 14, transform: "translateX(-50%)", bgcolor: "background.paper", borderRadius: 2, boxShadow: 3, px: 2, py: 1, maxWidth: "88%", textAlign: "center", zIndex: 2 }}>
                             <Typography sx={{ fontWeight: 700 }}>{t("companyApp.map.none", "No company with an address on the map here yet.")}</Typography>
                             <Button size="small" color="secondary" onClick={() => navigate(`/services-companies${q ? `?q=${encodeURIComponent(q)}` : ""}`)}>
                                 {t("companyApp.map.seeList", "See the list of companies")}

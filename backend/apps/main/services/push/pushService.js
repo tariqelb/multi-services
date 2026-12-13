@@ -7,7 +7,7 @@
 
 import PushDevice from "../../models/PushDevice.js";
 import User from "../../models/User.js";
-import { isPushConfigured, sendToToken } from "./fcm.js";
+import { isPushConfigured, notificationLogoUrl, sendToToken } from "./fcm.js";
 
 /** Saves (or moves to this user) the phone's token. */
 export async function registerDevice(userId, token, platform = "android") {
@@ -26,7 +26,8 @@ export async function pushToUser(userId, payload) {
         ]);
         if (!devices.length || !user || user.accountStatus === "suspended" || user.notificationPreferences?.push?.enabled === false) return 0;
 
-        const results = await Promise.all(devices.map((device) => sendToToken(device.token, payload).catch((error) => ({ ok: false, error }))));
+        const message = { image: notificationLogoUrl(), ...payload };
+        const results = await Promise.all(devices.map((device) => sendToToken(device.token, message).catch((error) => ({ ok: false, error }))));
         const stale = devices.filter((device, index) => results[index]?.invalidToken).map((device) => device.token);
         if (stale.length) await PushDevice.deleteMany({ token: { $in: stale } });
         return results.filter((result) => result?.ok).length;

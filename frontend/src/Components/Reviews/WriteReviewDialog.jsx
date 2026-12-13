@@ -67,7 +67,7 @@ export default function WriteReviewDialog({ open, onClose, onSubmit, kind = "dea
                             <Typography sx={{ fontWeight: 700 }}>{t("reviews.write.details", "Details (optional)")}</Typography>
                             <Box sx={{ display: "grid", gap: 0.75, gridTemplateColumns: { xs: "minmax(0,1fr)", sm: "repeat(2, minmax(0,1fr))" }, mt: 0.5 }}>
                                 {criteria.map((key) => (
-                                    <Stack key={key} direction="row" spacing={1} sx={{ alignItems: "center", justifyContent: "space-between", p: 0.75, borderRadius: 2, bgcolor: "#F8FAFC", minWidth: 0 }}>
+                                    <Stack key={key} direction="row" spacing={1} sx={{ alignItems: "center", justifyContent: "space-between", p: 0.75, borderRadius: 2, bgcolor: "neutral.50", minWidth: 0 }}>
                                         <Typography variant="body2" sx={{ fontWeight: 600, minWidth: 0 }} noWrap>
                                             {criteriaLabel(t, key)}
                                         </Typography>

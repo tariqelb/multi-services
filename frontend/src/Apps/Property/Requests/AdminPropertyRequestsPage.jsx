@@ -98,12 +98,12 @@ export default function AdminPropertyRequestsPage() {
                     <CircularProgress />
                 </Box>
             ) : data.requests.length === 0 ? (
-                <Box sx={{ py: 7, textAlign: "center", border: "1px dashed #CBD5E1", borderRadius: "16px", bgcolor: "#F8FAFC" }}>
-                    <Typography sx={{ fontWeight: 700, color: "#475569" }}>{t("requests.admin.empty", "No request for these filters.")}</Typography>
+                <Box sx={{ py: 7, textAlign: "center", border: "1px dashed var(--ms-CBD5E1)", borderRadius: "16px", bgcolor: "neutral.50" }}>
+                    <Typography sx={{ fontWeight: 700, color: "neutral.600" }}>{t("requests.admin.empty", "No request for these filters.")}</Typography>
                 </Box>
             ) : (
                 <>
-                    <Typography variant="body2" sx={{ color: "#64748B", fontWeight: 600, mb: 1.5 }}>
+                    <Typography variant="body2" sx={{ color: "neutral.500", fontWeight: 600, mb: 1.5 }}>
                         {t("requests.admin.count", "{{count}} request(s)", { count: data.pagination.total || 0 })}
                     </Typography>
                     <Stack spacing={2}>
@@ -116,7 +116,7 @@ export default function AdminPropertyRequestsPage() {
                                     request={request}
                                     onClick={request.status === "active" ? () => navigate(requestPath(request)) : undefined}
                                     footer={
-                                        <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5} sx={{ pt: 1.5, borderTop: "1px solid #E2E8F0", justifyContent: "space-between", alignItems: { sm: "center" } }}>
+                                        <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5} sx={{ pt: 1.5, borderTop: "1px solid var(--ms-E2E8F0)", justifyContent: "space-between", alignItems: { sm: "center" } }}>
                                             <Stack direction="row" spacing={1.25} sx={{ alignItems: "center", minWidth: 0 }}>
                                                 <Avatar src={owner?.profileImage ? getImageUrl(owner.profileImage) : undefined} sx={{ width: 32, height: 32 }}>
                                                     {name.charAt(0)}
@@ -125,7 +125,7 @@ export default function AdminPropertyRequestsPage() {
                                                     <Typography variant="body2" sx={{ fontWeight: 700 }} noWrap>
                                                         {name}
                                                     </Typography>
-                                                    <Typography variant="caption" sx={{ color: "#64748B" }} noWrap>
+                                                    <Typography variant="caption" sx={{ color: "neutral.500" }} noWrap>
                                                         {[owner?.email, t("requests.admin.stats", "{{recipients}} notified · {{replies}} replies", { recipients: request.recipientsCount, replies: request.responsesCount })]
                                                             .filter(Boolean)
                                                             .join(" · ")}

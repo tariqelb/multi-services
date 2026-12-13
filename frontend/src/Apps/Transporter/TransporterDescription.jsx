@@ -35,31 +35,31 @@ export default function TransporterDescription() {
                 </div>
 
                 <section className="mt-8">
-                    <h2 className="text-xl font-bold text-slate-900">{t("transporter.sectionTitle")}</h2>
+                    <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100">{t("transporter.sectionTitle")}</h2>
                     <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                         {features.map((feature) => {
                             const Icon = feature.icon;
                             return (
-                                <div key={feature.key} className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
+                                <div key={feature.key} className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md dark:border-slate-800 dark:bg-slate-900">
                                     <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-50 text-cyan-700">
                                         <Icon size={24} />
                                     </div>
-                                    <h3 className="font-bold text-slate-900">{t(`transporter.features.${feature.key}.title`)}</h3>
-                                    <p className="mt-2 text-sm leading-6 text-slate-500">{t(`transporter.features.${feature.key}.description`)}</p>
+                                    <h3 className="font-bold text-slate-900 dark:text-slate-100">{t(`transporter.features.${feature.key}.title`)}</h3>
+                                    <p className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">{t(`transporter.features.${feature.key}.description`)}</p>
                                 </div>
                             );
                         })}
                     </div>
                 </section>
 
-                <section className="mt-8 rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
-                    <h2 className="text-lg font-bold text-slate-900">{t("transporter.meanwhileTitle")}</h2>
-                    <p className="mt-2 text-sm leading-6 text-slate-500">{t("transporter.meanwhileText")}</p>
+                <section className="mt-8 rounded-2xl border border-slate-100 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                    <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">{t("transporter.meanwhileTitle")}</h2>
+                    <p className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">{t("transporter.meanwhileText")}</p>
                     <div className="mt-4 flex flex-wrap gap-3">
                         <Link to="/driver/trips" className="rounded-xl bg-sky-700 px-4 py-2 text-sm font-bold text-white hover:bg-sky-800">
                             {t("transporter.sharedTrips")}
                         </Link>
-                        <Link to="/daily-worker" className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-bold text-slate-700 hover:bg-slate-50">
+                        <Link to="/daily-worker" className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800">
                             {t("transporter.dailyWorker")}
                         </Link>
                     </div>

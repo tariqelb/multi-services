@@ -54,10 +54,10 @@ const float = keyframes`
 `;
 
 const card = {
-    bgcolor: "#fff",
+    bgcolor: "background.paper",
     borderRadius: "16px",
     boxShadow: "0 10px 30px rgba(15,23,42,0.10)",
-    border: "1px solid #EEF2F7",
+    border: "1px solid var(--ms-EEF2F7)",
 };
 
 // Animation only while visible and when motion is allowed.
@@ -93,21 +93,21 @@ function PropertyDemo({ demo, color, active }) {
                     sx={{
                         height: 150,
                         position: "relative",
-                        background: `linear-gradient(160deg, #BFDBFE 0%, #93C5FD 45%, #FDE68A 100%)`,
+                        background: `linear-gradient(160deg, var(--ms-BFDBFE) 0%, #93C5FD 45%, var(--ms-FDE68A) 100%)`,
                     }}
                 >
                     {/* Simple building drawing */}
-                    <Box sx={{ position: "absolute", insetInlineStart: 28, bottom: 0, width: 120, height: 104, bgcolor: "#F8FAFC", borderRadius: "6px 6px 0 0" }}>
+                    <Box sx={{ position: "absolute", insetInlineStart: 28, bottom: 0, width: 120, height: 104, bgcolor: "neutral.50", borderRadius: "6px 6px 0 0" }}>
                         {[0, 1, 2].map((row) =>
                             [0, 1, 2].map((col) => (
                                 <Box
                                     key={`${row}-${col}`}
-                                    sx={{ position: "absolute", top: 14 + row * 28, insetInlineStart: 14 + col * 34, width: 22, height: 16, borderRadius: "3px", bgcolor: row === 1 && col === 1 ? "#FDE68A" : "#BFDBFE" }}
+                                    sx={{ position: "absolute", top: 14 + row * 28, insetInlineStart: 14 + col * 34, width: 22, height: 16, borderRadius: "3px", bgcolor: row === 1 && col === 1 ? "tint.FDE68A" : "tint.BFDBFE" }}
                                 />
                             ))
                         )}
                     </Box>
-                    <Box sx={{ position: "absolute", insetInlineStart: 160, bottom: 0, width: 70, height: 70, bgcolor: "#E2E8F0", borderRadius: "6px 6px 0 0" }} />
+                    <Box sx={{ position: "absolute", insetInlineStart: 160, bottom: 0, width: 70, height: 70, bgcolor: "neutral.200", borderRadius: "6px 6px 0 0" }} />
                     <Box
                         sx={{
                             position: "absolute",
@@ -116,7 +116,7 @@ function PropertyDemo({ demo, color, active }) {
                             width: 36,
                             height: 36,
                             borderRadius: "50%",
-                            bgcolor: "#fff",
+                            bgcolor: "background.paper",
                             display: "grid",
                             placeItems: "center",
                             boxShadow: "0 4px 12px rgba(0,0,0,0.12)",
@@ -151,12 +151,12 @@ function PropertyDemo({ demo, color, active }) {
                     width: { xs: 132, sm: 150 },
                     height: { xs: 92, sm: 112 },
                     overflow: "hidden",
-                    background: "repeating-linear-gradient(45deg,#ECFDF5 0 14px,#F0FDF4 14px 28px)",
+                    background: "repeating-linear-gradient(45deg,var(--ms-ECFDF5) 0 14px,var(--ms-F0FDF4) 14px 28px)",
                     ...run(active, `${float} 4s ease-in-out infinite`),
                 }}
             >
-                <Box sx={{ position: "absolute", top: 46, left: 0, right: 0, height: 10, bgcolor: "#fff" }} />
-                <Box sx={{ position: "absolute", left: 64, top: 0, bottom: 0, width: 9, bgcolor: "#fff" }} />
+                <Box sx={{ position: "absolute", top: 46, left: 0, right: 0, height: 10, bgcolor: "background.paper" }} />
+                <Box sx={{ position: "absolute", left: 64, top: 0, bottom: 0, width: 9, bgcolor: "background.paper" }} />
                 {[[22, 18], [96, 22], [40, 70], [110, 76]].map(([x, y], index) => (
                     <PlaceRoundedIcon
                         key={index}
@@ -171,7 +171,7 @@ function PropertyDemo({ demo, color, active }) {
                         }}
                     />
                 ))}
-                <Typography sx={{ position: "absolute", bottom: 6, insetInlineStart: 8, fontSize: "0.68rem", fontWeight: 700, color: "#065F46" }}>
+                <Typography sx={{ position: "absolute", bottom: 6, insetInlineStart: 8, fontSize: "0.68rem", fontWeight: 700, color: "tintText.065F46" }}>
                     {demo.near}
                 </Typography>
             </Box>
@@ -208,7 +208,7 @@ function VehiclesDemo({ demo, color, active }) {
                                 alignItems: "center",
                                 p: 1,
                                 borderRadius: "12px",
-                                border: "1px solid #EEF2F7",
+                                border: "1px solid var(--ms-EEF2F7)",
                                 opacity: visible ? 1 : 0,
                                 transform: visible ? "none" : "translateY(8px)",
                                 transition: "all .45s ease",
@@ -256,7 +256,7 @@ function WorkerDemo({ demo, color, active }) {
                         </Stack>
                     </Box>
                 </Stack>
-                <Box sx={{ mt: 1.5, display: "inline-flex", alignItems: "center", gap: 0.75, px: 1.25, py: 0.4, borderRadius: "999px", bgcolor: "#DCFCE7", color: "#15803D", fontSize: "0.75rem", fontWeight: 700 }}>
+                <Box sx={{ mt: 1.5, display: "inline-flex", alignItems: "center", gap: 0.75, px: 1.25, py: 0.4, borderRadius: "999px", bgcolor: "tint.DCFCE7", color: "tintText.15803D", fontSize: "0.75rem", fontWeight: 700 }}>
                     <Box sx={{ width: 8, height: 8, borderRadius: "50%", bgcolor: "#22C55E" }} />
                     {demo.available}
                 </Box>
@@ -273,7 +273,7 @@ function WorkerDemo({ demo, color, active }) {
                                     width: 26,
                                     height: 26,
                                     borderRadius: "50%",
-                                    border: "2px solid #fff",
+                                    border: "2px solid var(--ms-FFFFFF)",
                                     marginInlineStart: index ? "-8px" : 0,
                                     bgcolor: [color, "#F59E0B", "#6366F1"][index],
                                     opacity: index < answers ? 1 : 0.15,
@@ -305,12 +305,12 @@ function TaxiDemo({ demo, color, active }) {
 
     return (
         <Box sx={{ ...card, p: 2, width: "100%", maxWidth: 380, mx: "auto" }}>
-            <Stack spacing={0.75} sx={{ p: 1.25, borderRadius: "12px", bgcolor: "#F8FAFC" }}>
+            <Stack spacing={0.75} sx={{ p: 1.25, borderRadius: "12px", bgcolor: "neutral.50" }}>
                 <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
                     <Box sx={{ width: 10, height: 10, borderRadius: "50%", border: `3px solid ${color}` }} />
                     <Typography sx={{ fontWeight: 700, fontSize: "0.88rem" }}>{demo.from}</Typography>
                 </Stack>
-                <Box sx={{ width: 2, height: 12, bgcolor: "#CBD5E1", marginInlineStart: "4px" }} />
+                <Box sx={{ width: 2, height: 12, bgcolor: "neutral.300", marginInlineStart: "4px" }} />
                 <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
                     <PlaceRoundedIcon sx={{ fontSize: 14, color, marginInlineStart: "-2px" }} />
                     <Typography sx={{ fontWeight: 700, fontSize: "0.88rem" }}>{demo.to}</Typography>
@@ -341,7 +341,7 @@ function TaxiDemo({ demo, color, active }) {
                                 transition: "all .45s ease",
                             }}
                         >
-                            <Box sx={{ width: 32, height: 32, borderRadius: "50%", bgcolor: "#FEF9C3", display: "grid", placeItems: "center", flexShrink: 0 }}>
+                            <Box sx={{ width: 32, height: 32, borderRadius: "50%", bgcolor: "tint.FEF9C3", display: "grid", placeItems: "center", flexShrink: 0 }}>
                                 <LocalTaxiRoundedIcon sx={{ fontSize: 18, color }} />
                             </Box>
                             <Box sx={{ flex: 1, minWidth: 0 }}>
@@ -394,7 +394,7 @@ function TransporterDemo({ demo, color, active }) {
                 <Box sx={{ position: "relative", height: 34, mt: 2, direction: "ltr" }}>
                     <Box sx={{ position: "absolute", top: 16, left: 0, right: 0, height: 3, borderRadius: 2, background: `repeating-linear-gradient(90deg, ${alpha(color, 0.5)} 0 10px, transparent 10px 18px)` }} />
                     <Box sx={{ position: "absolute", top: 11, left: 0, width: 12, height: 12, borderRadius: "50%", bgcolor: color }} />
-                    <Box sx={{ position: "absolute", top: 11, right: 0, width: 12, height: 12, borderRadius: "50%", border: `3px solid ${color}`, bgcolor: "#fff" }} />
+                    <Box sx={{ position: "absolute", top: 11, right: 0, width: 12, height: 12, borderRadius: "50%", border: `3px solid ${color}`, bgcolor: "background.paper" }} />
                     <LocalShippingRoundedIcon
                         sx={{
                             position: "absolute",
@@ -408,14 +408,14 @@ function TransporterDemo({ demo, color, active }) {
                 </Box>
 
                 <Typography sx={{ mt: 1, fontSize: "0.75rem", fontWeight: 700, color: "text.secondary" }}>{demo.load}</Typography>
-                <Box sx={{ mt: 0.5, height: 10, borderRadius: 5, bgcolor: "#F1F5F9", overflow: "hidden" }}>
+                <Box sx={{ mt: 0.5, height: 10, borderRadius: 5, bgcolor: "neutral.100", overflow: "hidden" }}>
                     <Box sx={{ height: "100%", width: "72%", borderRadius: 5, background: `linear-gradient(90deg, ${alpha(color, 0.6)}, ${color})`, ...run(active, `${fill} 2.4s ease-out`) }} />
                 </Box>
             </Box>
 
             <Stack direction="row" spacing={1.25} sx={{ ...card, p: 1.5, alignItems: "center", justifyContent: "space-between" }}>
                 <Typography sx={{ fontWeight: 700, fontSize: "0.88rem" }}>{demo.ret}</Typography>
-                <Box sx={{ px: 1.25, py: 0.4, borderRadius: "999px", bgcolor: "#DCFCE7", color: "#15803D", fontWeight: 900, fontSize: "0.85rem", ...run(active, `${float} 2.6s ease-in-out infinite`) }}>
+                <Box sx={{ px: 1.25, py: 0.4, borderRadius: "999px", bgcolor: "tint.DCFCE7", color: "tintText.15803D", fontWeight: 900, fontSize: "0.85rem", ...run(active, `${float} 2.6s ease-in-out infinite`) }}>
                     {demo.save}
                 </Box>
             </Stack>
@@ -476,7 +476,7 @@ function DeliveryDemo({ demo, color, active }) {
                 <Typography sx={{ fontSize: "0.78rem", fontWeight: 700, color }}>{demo.code}</Typography>
                 <Stack direction="row" spacing={0.5} sx={{ direction: "ltr" }}>
                     {["4", "8", "2", "1"].map((digit, index) => (
-                        <Box key={index} sx={{ width: 26, height: 32, borderRadius: "8px", bgcolor: "#fff", border: `1.5px solid ${alpha(color, 0.35)}`, display: "grid", placeItems: "center", fontWeight: 900, color }}>
+                        <Box key={index} sx={{ width: 26, height: 32, borderRadius: "8px", bgcolor: "background.paper", border: `1.5px solid ${alpha(color, 0.35)}`, display: "grid", placeItems: "center", fontWeight: 900, color }}>
                             {digit}
                         </Box>
                     ))}
@@ -608,7 +608,7 @@ function RestaurantDemo({ demo, color, active }) {
                                     <Box sx={{ flex: 1, minWidth: 0 }}>
                                         <Typography noWrap sx={{ fontWeight: 700, fontSize: "0.84rem" }}>{name}</Typography>
                                         <Typography sx={{ fontSize: "0.7rem", color: "text.secondary" }} noWrap>
-                                            {place} · <Box component="span" sx={{ color: "#15803D", fontWeight: 700 }}>{demo.open}</Box>
+                                            {place} · <Box component="span" sx={{ color: "tintText.15803D", fontWeight: 700 }}>{demo.open}</Box>
                                         </Typography>
                                     </Box>
                                     <Typography sx={{ fontWeight: 900, fontSize: "0.86rem", whiteSpace: "nowrap", color }} dir="ltr">{price}</Typography>
@@ -659,7 +659,7 @@ export default function ServiceDemo({ id, demo, color, active, example }) {
                 borderRadius: "28px",
                 p: { xs: 2.5, sm: 4 },
                 pb: id === "property" ? { xs: 11, sm: 7 } : { xs: 2.5, sm: 4 },
-                background: `radial-gradient(120% 120% at 0% 0%, ${alpha(color, 0.18)} 0%, ${alpha(color, 0.05)} 55%, #fff 100%)`,
+                background: `radial-gradient(120% 120% at 0% 0%, ${alpha(color, 0.18)} 0%, ${alpha(color, 0.05)} 55%, var(--ms-FFFFFF) 100%)`,
                 border: "1px solid",
                 borderColor: alpha(color, 0.15),
                 minHeight: { md: 340 },
@@ -677,7 +677,7 @@ export default function ServiceDemo({ id, demo, color, active, example }) {
                     py: 0.25,
                     borderRadius: "999px",
                     bgcolor: "rgba(255,255,255,0.85)",
-                    border: "1px solid #E2E8F0",
+                    border: "1px solid var(--ms-E2E8F0)",
                     fontSize: "0.68rem",
                     fontWeight: 700,
                     color: "text.secondary",

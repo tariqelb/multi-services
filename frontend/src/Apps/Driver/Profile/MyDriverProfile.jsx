@@ -97,7 +97,7 @@ function DriverSettings({ profile, onChanged, setNotice }) {
 
     return (
         <>
-            <Panel sx={{ bgcolor: profile.online ? "#F0FDF4" : undefined, borderColor: profile.online ? "#86EFAC" : undefined }}>
+            <Panel sx={{ bgcolor: profile.online ? "tint.F0FDF4" : undefined, borderColor: profile.online ? "#86EFAC" : undefined }}>
                 <Typography variant="h6" sx={{ fontWeight: 700 }}>
                     {profile.online ? t("driverApp.requests.youAreOnline", "You are online") : t("driverApp.requests.youAreOffline", "You are offline")}
                 </Typography>
@@ -164,7 +164,7 @@ function NoDriverProfile() {
     const { t } = useTranslation();
     const navigate = useNavigate();
     return (
-        <Stack spacing={1.5} sx={{ alignItems: "center", textAlign: "center", py: 5, px: 2, border: "1px dashed #CBD5E1", borderRadius: 3 }}>
+        <Stack spacing={1.5} sx={{ alignItems: "center", textAlign: "center", py: 5, px: 2, border: "1px dashed var(--ms-CBD5E1)", borderRadius: 3 }}>
             <LocalTaxiRoundedIcon sx={{ fontSize: 52, color: "#CA8A04" }} />
             <Typography variant="h6" sx={{ fontWeight: 800 }}>{t("driverApp.me.emptyTitle", "You are a taxi driver?")}</Typography>
             <Typography sx={{ color: "text.secondary", maxWidth: 520 }}>

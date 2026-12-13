@@ -13,7 +13,7 @@ import ExpandMoreRoundedIcon from "@mui/icons-material/ExpandMoreRounded";
 
 import { NEAR_ME_RADII } from "./areaGeometry";
 
-const buttonSx = { bgcolor: "#fff", textTransform: "none", fontWeight: 700, whiteSpace: "nowrap", "&:hover": { bgcolor: "#F8FAFC" } };
+const buttonSx = { bgcolor: "background.paper", textTransform: "none", fontWeight: 700, whiteSpace: "nowrap", "&:hover": { bgcolor: "neutral.50" } };
 
 export default function MapAreaToolbar({ area, onAreaChange, drawing, onStartDrawing, onCancelDrawing, count }) {
     const { t } = useTranslation();
@@ -68,7 +68,7 @@ export default function MapAreaToolbar({ area, onAreaChange, drawing, onStartDra
                         <Button variant="outlined" size="small" startIcon={<GestureRoundedIcon />} onClick={onStartDrawing} sx={buttonSx}>
                             {area?.type === "polygon" ? t("mapArea.redraw", "Draw again") : t("mapArea.draw", "Draw an area")}
                         </Button>
-                        <ButtonGroup variant="outlined" size="small" sx={{ bgcolor: "#fff" }}>
+                        <ButtonGroup variant="outlined" size="small" sx={{ bgcolor: "background.paper" }}>
                             <Button
                                 startIcon={locating ? <CircularProgress size={16} /> : <MyLocationRoundedIcon />}
                                 disabled={locating}

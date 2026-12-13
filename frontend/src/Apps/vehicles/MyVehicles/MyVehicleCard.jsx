@@ -35,10 +35,10 @@ import { STATUSES_BY_LISTING_TYPE } from "../vehicleOptions";
 import { formatCity, formatDate, formatNumber, optionLabel } from "../vehicleFormat";
 
 const STATUS_STYLES = {
-    Available: { bgcolor: "#dcfce7", color: "#15803d" },
-    Sold: { bgcolor: "#fee2e2", color: "#b91c1c" },
-    Rented: { bgcolor: "#fee2e2", color: "#b91c1c" },
-    Inactive: { bgcolor: "#f1f5f9", color: "#475569" },
+    Available: { bgcolor: "tint.DCFCE7", color: "tintText.15803D" },
+    Sold: { bgcolor: "tint.FEE2E2", color: "tintText.B91C1C" },
+    Rented: { bgcolor: "tint.FEE2E2", color: "tintText.B91C1C" },
+    Inactive: { bgcolor: "neutral.100", color: "neutral.600" },
 };
 
 const chipSx = { height: 28, px: 0.5, fontWeight: 700, fontSize: "0.78rem", borderRadius: "16px" };
@@ -122,10 +122,10 @@ export default function MyVehicleCard({ vehicle, onStatusChange, onDelete, baseP
                     display: "flex",
                     flexDirection: { xs: "column", sm: "row" },
                     borderRadius: "16px",
-                    borderColor: "#e2e8f0",
+                    borderColor: "neutral.200",
                     boxShadow: "0 4px 12px rgba(0,0,0,0.03)",
                     overflow: "hidden",
-                    bgcolor: "#ffffff",
+                    bgcolor: "background.paper",
                     transition: "all 0.2s ease",
                     "&:hover": { boxShadow: "0 8px 24px rgba(0,0,0,0.08)" },
                 }}
@@ -136,10 +136,10 @@ export default function MyVehicleCard({ vehicle, onStatusChange, onDelete, baseP
                         width: { xs: "100%", sm: 300 },
                         height: { xs: 200, sm: 260 },
                         flex: { xs: "0 0 200px", sm: "0 0 300px" },
-                        bgcolor: "#e2e8f0",
+                        bgcolor: "neutral.200",
                         display: "grid",
                         placeItems: "center",
-                        color: "#94a3b8",
+                        color: "neutral.400",
                         "& > svg": { fontSize: 56 },
                     }}
                 >
@@ -162,10 +162,10 @@ export default function MyVehicleCard({ vehicle, onStatusChange, onDelete, baseP
                         sx={{ justifyContent: "space-between", alignItems: "flex-start", mb: 1 }}
                     >
                         <Box sx={{ minWidth: 0, flexGrow: 1 }}>
-                            <Typography variant="caption" sx={{ color: "#64748B", fontWeight: 600 }}>
+                            <Typography variant="caption" sx={{ color: "neutral.500", fontWeight: 600 }}>
                                 {[date && `${t("vehiclesApp.mine.publishedOn", "Published on")} ${date}`, type].filter(Boolean).join(" • ")}
                             </Typography>
-                            <Typography variant="h6" sx={{ fontWeight: 700, color: "#0f172a", mt: 0.5, overflowWrap: "anywhere" }}>
+                            <Typography variant="h6" sx={{ fontWeight: 700, color: "neutral.900", mt: 0.5, overflowWrap: "anywhere" }}>
                                 {vehicle.title}
                             </Typography>
                             <Typography variant="h6" sx={{ fontWeight: 700, color: "#2563EB", whiteSpace: "nowrap" }}>
@@ -190,7 +190,7 @@ export default function MyVehicleCard({ vehicle, onStatusChange, onDelete, baseP
                     </Stack>
 
                     {vehicle.city && (
-                        <Stack direction="row" spacing={0.5} sx={{ alignItems: "center", color: "#64748B", mb: 2 }}>
+                        <Stack direction="row" spacing={0.5} sx={{ alignItems: "center", color: "neutral.500", mb: 2 }}>
                             <LocationOnIcon sx={{ fontSize: 16, color: "#2563EB" }} />
                             <Typography variant="body2" sx={{ fontWeight: 600 }}>
                                 {formatCity(vehicle, language)}
@@ -199,7 +199,7 @@ export default function MyVehicleCard({ vehicle, onStatusChange, onDelete, baseP
                     )}
 
                     {facts.length > 0 && (
-                        <Stack direction="row" spacing={3} useFlexGap sx={{ color: "#475569", mb: 2, typography: "body2", fontWeight: 600, flexWrap: "wrap", rowGap: 1 }}>
+                        <Stack direction="row" spacing={3} useFlexGap sx={{ color: "neutral.600", mb: 2, typography: "body2", fontWeight: 600, flexWrap: "wrap", rowGap: 1 }}>
                             {facts.map((fact) => (
                                 <Box key={fact.label}>
                                     {fact.label}: <strong>{fact.value}</strong>
@@ -209,7 +209,7 @@ export default function MyVehicleCard({ vehicle, onStatusChange, onDelete, baseP
                     )}
 
                     {/* Actions */}
-                    <Box sx={{ display: "flex", justifyContent: "flex-end", pt: 2, borderTop: "1px solid #f1f5f9", mt: "auto", overflowX: "auto" }}>
+                    <Box sx={{ display: "flex", justifyContent: "flex-end", pt: 2, borderTop: "1px solid var(--ms-F1F5F9)", mt: "auto", overflowX: "auto" }}>
                         <Stack direction="row" spacing={{ xs: 0.75, sm: 1.5 }} sx={{ justifyContent: "flex-end", alignItems: "center", flexWrap: "nowrap" }}>
                             <Button variant="contained" size="small" startIcon={<EditNoteIcon />} onClick={() => navigate(`${basePath}/${vehicle._id}/edit`)} sx={actionSx}>
                                 {t("vehiclesApp.mine.edit", "Edit")}
@@ -221,7 +221,7 @@ export default function MyVehicleCard({ vehicle, onStatusChange, onDelete, baseP
                                 disabled={updating}
                                 startIcon={updating ? <CircularProgress size={14} /> : <EditIcon />}
                                 onClick={(event) => setStatusAnchor(event.currentTarget)}
-                                sx={{ ...actionSx, borderColor: "#E2E8F0", color: "#0f172a" }}
+                                sx={{ ...actionSx, borderColor: "neutral.200", color: "neutral.900" }}
                             >
                                 {updating ? t("vehiclesApp.mine.updating", "Updating...") : t("vehiclesApp.mine.editStatus", "Edit status")}
                             </Button>
@@ -244,7 +244,7 @@ export default function MyVehicleCard({ vehicle, onStatusChange, onDelete, baseP
                                 size="small"
                                 startIcon={<VisibilityIcon />}
                                 onClick={() => navigate(`${basePath}/${vehicle._id}`)}
-                                sx={{ ...actionSx, borderColor: "#E2E8F0", color: "#334155" }}
+                                sx={{ ...actionSx, borderColor: "neutral.200", color: "neutral.700" }}
                             >
                                 {t("vehiclesApp.mine.viewDetails", "View details")}
                             </Button>
@@ -265,7 +265,7 @@ export default function MyVehicleCard({ vehicle, onStatusChange, onDelete, baseP
                     </DialogContentText>
                 </DialogContent>
                 <DialogActions sx={{ p: 2 }}>
-                    <Button onClick={() => setDeleteOpen(false)} disabled={deleting} sx={{ textTransform: "none", fontWeight: 600, color: "#64748B" }}>
+                    <Button onClick={() => setDeleteOpen(false)} disabled={deleting} sx={{ textTransform: "none", fontWeight: 600, color: "neutral.500" }}>
                         {t("vehiclesApp.mine.cancel", "Cancel")}
                     </Button>
                     <Button

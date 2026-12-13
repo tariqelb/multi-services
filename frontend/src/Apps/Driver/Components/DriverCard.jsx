@@ -23,7 +23,7 @@ export default function DriverCard({ driver, onClick, onFavoriteChange, footer =
     return (
         <Card variant="outlined" sx={{ position: "relative", height: "100%", display: "flex", flexDirection: "column", borderRadius: "16px", transition: "box-shadow .15s, transform .15s", "&:hover": { boxShadow: "0 10px 24px rgba(15,23,42,.10)", transform: "translateY(-2px)" } }}>
             <CardActionArea onClick={onClick} sx={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "stretch", justifyContent: "flex-start" }}>
-                <Box sx={{ position: "relative", aspectRatio: "16 / 9", bgcolor: "#FEF9C3", display: "grid", placeItems: "center", overflow: "hidden" }}>
+                <Box sx={{ position: "relative", aspectRatio: "16 / 9", bgcolor: "tint.FEF9C3", display: "grid", placeItems: "center", overflow: "hidden" }}>
                     {photo ? (
                         <Box component="img" src={photo} alt="" loading="lazy" sx={{ width: "100%", height: "100%", objectFit: "cover" }} />
                     ) : (
@@ -37,8 +37,8 @@ export default function DriverCard({ driver, onClick, onFavoriteChange, footer =
                             top: 10,
                             insetInlineStart: 10,
                             fontWeight: 700,
-                            bgcolor: driver.online ? "#DCFCE7" : "rgba(255,255,255,.92)",
-                            color: driver.online ? "#166534" : "#64748B",
+                            bgcolor: driver.online ? "tint.DCFCE7" : "rgba(255,255,255,.92)",
+                            color: driver.online ? "tintText.166534" : "neutral.500",
                         }}
                     />
                     {driver.taxiNumber && (

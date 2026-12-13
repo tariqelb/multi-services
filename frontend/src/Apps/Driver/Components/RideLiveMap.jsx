@@ -22,7 +22,7 @@ const hasPoint = (place) => place?.lat != null && place?.lng != null;
 
 function dot(color, label) {
     const element = document.createElement("div");
-    element.style.cssText = `width:22px;height:22px;border-radius:50%;background:${color};border:3px solid #fff;box-shadow:0 2px 6px rgba(15,23,42,.35);`;
+    element.style.cssText = `width:22px;height:22px;border-radius:50%;background:${color};border:3px solid var(--ms-FFFFFF);box-shadow:0 2px 6px rgba(15,23,42,.35);`;
     element.setAttribute("aria-label", label);
     return element;
 }
@@ -128,7 +128,7 @@ export default function RideLiveMap({ request, live }) {
                     <Chip size="small" variant="outlined" label={t("driverApp.live.waiting", "Waiting for the driver's position…")} />
                 )}
             </Stack>
-            <Box sx={{ position: "relative", height: { xs: 280, md: 340 }, borderRadius: "14px", overflow: "hidden", border: "1px solid", borderColor: "divider", bgcolor: "#E2E8F0" }}>
+            <Box sx={{ position: "relative", height: { xs: 280, md: 340 }, borderRadius: "14px", overflow: "hidden", border: "1px solid", borderColor: "divider", bgcolor: "neutral.200" }}>
                 <Box ref={containerRef} dir="ltr" sx={{ position: "absolute", inset: 0 }} />
             </Box>
         </Box>

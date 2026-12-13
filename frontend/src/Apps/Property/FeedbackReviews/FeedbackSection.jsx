@@ -198,11 +198,11 @@ export default function FeedbackSection() {
                         textAlign: "center",
                         py: 8,
                         px: 2,
-                        border: "1px dashed #cbd5e1",
+                        border: "1px dashed var(--ms-CBD5E1)",
                         borderRadius: 3,
                     }}
                 >
-                    <Typography sx={{ fontWeight: 600, color: "#334155" }}>
+                    <Typography sx={{ fontWeight: 600, color: "neutral.700" }}>
                         {t("adminFeedback.empty.title")}
                     </Typography>
 

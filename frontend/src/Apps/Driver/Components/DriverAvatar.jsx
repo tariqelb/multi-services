@@ -18,7 +18,7 @@ export default function DriverAvatar({ person, size = 48, online = false }) {
             overlap="circular"
             anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
             variant="dot"
-            sx={{ "& .MuiBadge-dot": { bgcolor: "#22C55E", width: size / 4, height: size / 4, borderRadius: "50%", border: "2px solid #fff" } }}
+            sx={{ "& .MuiBadge-dot": { bgcolor: "#22C55E", width: size / 4, height: size / 4, borderRadius: "50%", border: "2px solid var(--ms-FFFFFF)" } }}
         >
             {avatar}
         </Badge>

@@ -214,14 +214,14 @@ export default function SavedPropertiesList({ onViewDetails, embedded = false })
                     textAlign: "center",
                     px: 3,
                     py: 6,
-                    backgroundColor: embedded ? "#F5F7FB" : "#ffffff",
-                    ...(embedded && { border: "1px dashed #CBD5E1", borderRadius: "16px" }),
+                    backgroundColor: embedded ? "background.default" : "background.paper",
+                    ...(embedded && { border: "1px dashed var(--ms-CBD5E1)", borderRadius: "16px" }),
                 }}
             >
                 <BookmarkRemove
                     sx={{
                         fontSize: { xs: 65, md: 85 },
-                        color: "#94a3b8",
+                        color: "neutral.400",
                         mb: 2,
                     }}
                 />
@@ -230,7 +230,7 @@ export default function SavedPropertiesList({ onViewDetails, embedded = false })
                     variant="h5"
                     sx={{
                         fontWeight: 700,
-                        color: "#0F172A",
+                        color: "neutral.900",
                         mb: 1,
                     }}
                 >
@@ -240,7 +240,7 @@ export default function SavedPropertiesList({ onViewDetails, embedded = false })
                 <Typography
                     variant="body1"
                     sx={{
-                        color: "#64748B",
+                        color: "neutral.500",
                         maxWidth: 420,
                         mb: 3,
                     }}
@@ -307,7 +307,7 @@ export default function SavedPropertiesList({ onViewDetails, embedded = false })
                     variant="h5"
                     sx={{
                         fontWeight: 700,
-                        color: "#0F172A",
+                        color: "neutral.900",
                     }}
                 >
                     {selectedCategory === "All Properties"
@@ -319,7 +319,7 @@ export default function SavedPropertiesList({ onViewDetails, embedded = false })
 
                 <Typography
                     variant="body2"
-                    sx={{ color: "#64748B", fontWeight: 600 }}
+                    sx={{ color: "neutral.500", fontWeight: 600 }}
                 >
                     {filteredSavedRecords.length}{" "}
                     {filteredSavedRecords.length === 1
@@ -352,16 +352,16 @@ export default function SavedPropertiesList({ onViewDetails, embedded = false })
                         width: "100%",
                         py: 6,
                         textAlign: "center",
-                        border: "1px dashed #CBD5E1",
+                        border: "1px dashed var(--ms-CBD5E1)",
                         borderRadius: "16px",
-                        backgroundColor: "#F5F7FB",
+                        backgroundColor: "background.default",
                     }}
                 >
                     <Typography
                         variant="h6"
                         sx={{
                             fontWeight: 600,
-                            color: "#334155",
+                            color: "neutral.700",
                             mb: 1,
                         }}
                     >
@@ -370,7 +370,7 @@ export default function SavedPropertiesList({ onViewDetails, embedded = false })
 
                     <Typography
                         variant="body2"
-                        sx={{ color: "#64748B", mb: 2 }}
+                        sx={{ color: "neutral.500", mb: 2 }}
                     >
                         {t("properties.savedList.noCategorySubtitle")}
                     </Typography>

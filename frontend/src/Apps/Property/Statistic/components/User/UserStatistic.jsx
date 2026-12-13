@@ -9,7 +9,7 @@ export default function UserStatistic({ icon, label, value }) {
                 alignItems: "center",
                 gap: 1.5,
                 p: 2,
-                bgcolor: "#F5F7FB",
+                bgcolor: "background.default",
                 borderRadius: 2,
                 minWidth: 0,
             }}

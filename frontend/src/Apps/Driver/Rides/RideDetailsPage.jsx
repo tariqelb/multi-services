@@ -143,7 +143,7 @@ function OfferCard({ offer, onAccept, onDecline, busy, onChat, unread = 0 }) {
                     </Box>
                 </Stack>
                 <Box sx={{ textAlign: { sm: "end" } }}>
-                    <Typography sx={{ fontWeight: 900, fontSize: "1.5rem", color: "#0F172A" }}>{money(t, offer.price, lang)}</Typography>
+                    <Typography sx={{ fontWeight: 900, fontSize: "1.5rem", color: "neutral.900" }}>{money(t, offer.price, lang)}</Typography>
                     {offer.etaMinutes != null && (
                         <Typography variant="body2" sx={{ color: "text.secondary" }}>
                             {t("driverApp.offer.eta", "At the pickup in {{count}} min", { count: offer.etaMinutes })}

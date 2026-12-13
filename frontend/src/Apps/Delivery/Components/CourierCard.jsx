@@ -25,10 +25,10 @@ export default function CourierCard({ courier, onClick, onSavedChange, footer = 
     return (
         <Card variant="outlined" sx={{ position: "relative", height: "100%", display: "flex", flexDirection: "column", borderRadius: "16px", transition: "box-shadow .15s, transform .15s", "&:hover": { boxShadow: "0 10px 24px rgba(15,23,42,.10)", transform: "translateY(-2px)" } }}>
             <CardActionArea onClick={onClick} sx={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "stretch", justifyContent: "flex-start" }}>
-                <Box sx={{ position: "relative", aspectRatio: "16 / 9", bgcolor: "#FCE7F3", display: "grid", placeItems: "center", overflow: "hidden" }}>
+                <Box sx={{ position: "relative", aspectRatio: "16 / 9", bgcolor: "tint.FCE7F3", display: "grid", placeItems: "center", overflow: "hidden" }}>
                     {photo ? <Box component="img" src={photo} alt="" loading="lazy" sx={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <DeliveryRiderSvgIcon sx={{ fontSize: 76, color: "#DB2777" }} />}
                     {courier.available && (
-                        <Chip size="small" label={t("deliveryApp.availableNow", "Available now")} sx={{ position: "absolute", top: 10, insetInlineStart: 10, fontWeight: 700, bgcolor: "#DCFCE7", color: "#166534" }} />
+                        <Chip size="small" label={t("deliveryApp.availableNow", "Available now")} sx={{ position: "absolute", top: 10, insetInlineStart: 10, fontWeight: 700, bgcolor: "tint.DCFCE7", color: "tintText.166534" }} />
                     )}
                     <Chip
                         size="small"
@@ -51,7 +51,7 @@ export default function CourierCard({ courier, onClick, onSavedChange, footer = 
                             {(courier.neighbourhoods || []).length > 2 ? ` +${courier.neighbourhoods.length - 2}` : ""}
                         </Typography>
                     </Stack>
-                    <Stack direction="row" spacing={0.5} sx={{ alignItems: "center", color: courier.worksNow ? "#166534" : "text.secondary", minWidth: 0 }}>
+                    <Stack direction="row" spacing={0.5} sx={{ alignItems: "center", color: courier.worksNow ? "tintText.166534" : "text.secondary", minWidth: 0 }}>
                         <ScheduleRoundedIcon sx={{ fontSize: 17 }} />
                         <Typography variant="body2" noWrap>{hoursText(t, courier)}</Typography>
                     </Stack>
@@ -63,7 +63,7 @@ export default function CourierCard({ courier, onClick, onSavedChange, footer = 
                         <Chip size="small" variant="outlined" icon={<ScaleRoundedIcon />} label={kg(t, courier.vehicle?.capacityKg, lang)} />
                         {courier.approxDistanceKm != null && <Chip size="small" color="secondary" variant="outlined" icon={<NearMeRoundedIcon />} label={t("deliveryApp.map.distance", "≈ {{km}} km", { km: courier.approxDistanceKm })} />}
                         {courier.price?.from != null && (
-                            <Typography variant="body2" sx={{ marginInlineStart: "auto", fontWeight: 800, color: "#BE185D" }}>
+                            <Typography variant="body2" sx={{ marginInlineStart: "auto", fontWeight: 800, color: "tintText.BE185D" }}>
                                 {priceText(t, courier, lang)}
                             </Typography>
                         )}

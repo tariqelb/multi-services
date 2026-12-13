@@ -23,7 +23,7 @@ export default function TransporterAlertsSummary({ alerts = {}, stacked = false,
         <Paper variant="outlined" sx={{ p: { xs: 1.75, sm: 2 }, borderRadius: "16px", ...sx }}>
             <Stack direction={stacked ? "column" : { xs: "column", sm: "row" }} spacing={1.5} sx={{ alignItems: stacked ? "stretch" : { sm: "center" }, justifyContent: "space-between" }}>
                 <Stack direction="row" spacing={1.25} sx={{ alignItems: "flex-start", minWidth: 0 }}>
-                    <Box sx={{ width: 38, height: 38, borderRadius: 2, flexShrink: 0, display: "grid", placeItems: "center", bgcolor: on ? "#ECFEFF" : "#F1F5F9", color: on ? "#0891B2" : "text.disabled" }}>
+                    <Box sx={{ width: 38, height: 38, borderRadius: 2, flexShrink: 0, display: "grid", placeItems: "center", bgcolor: on ? "tint.ECFEFF" : "neutral.100", color: on ? "#0891B2" : "text.disabled" }}>
                         {on ? <NotificationsActiveRoundedIcon /> : <NotificationsOffOutlinedIcon />}
                     </Box>
                     <Box sx={{ minWidth: 0 }}>

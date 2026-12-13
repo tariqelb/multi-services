@@ -191,9 +191,9 @@ export default function SavedVehiclesPage() {
                     <CircularProgress />
                 </Box>
             ) : filtered.length === 0 ? (
-                <Box sx={{ py: 6, px: 2, textAlign: "center", border: "1px dashed #CBD5E1", borderRadius: "16px", bgcolor: "#F5F7FB" }}>
+                <Box sx={{ py: 6, px: 2, textAlign: "center", border: "1px dashed var(--ms-CBD5E1)", borderRadius: "16px", bgcolor: "background.default" }}>
                     <BookmarksOutlinedIcon sx={{ fontSize: 44, color: "text.disabled", mb: 1 }} />
-                    <Typography variant="h6" sx={{ fontWeight: 600, color: "#334155", mb: 1 }}>
+                    <Typography variant="h6" sx={{ fontWeight: 600, color: "neutral.700", mb: 1 }}>
                         {current.length > 0
                             ? t("vehiclesApp.mine.noMatch", "No listing matches these filters")
                             : isParts
@@ -202,7 +202,7 @@ export default function SavedVehiclesPage() {
                               ? t("vehiclesApp.saved.emptyMotos", "No saved moto or bike yet")
                               : t("vehiclesApp.saved.empty", "No saved vehicle yet")}
                     </Typography>
-                    <Typography variant="body2" sx={{ color: "#64748B", mb: 2 }}>
+                    <Typography variant="body2" sx={{ color: "neutral.500", mb: 2 }}>
                         {t("vehiclesApp.saved.emptyHint", "Open a listing and press “Save this vehicle” to keep it here.")}
                     </Typography>
                     {current.length > 0 ? (

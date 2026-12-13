@@ -52,7 +52,7 @@ export default function SaveWorkerButton({ workerId, variant = "icon", size = "m
                 disabled={busy}
                 aria-label={label}
                 aria-pressed={saved}
-                sx={{ bgcolor: "rgba(255,255,255,.94)", boxShadow: 1, "&:hover": { bgcolor: "#fff" }, ...sx }}
+                sx={{ bgcolor: "rgba(255,255,255,.94)", boxShadow: 1, "&:hover": { bgcolor: "background.paper" }, ...sx }}
             >
                 {icon}
             </IconButton>

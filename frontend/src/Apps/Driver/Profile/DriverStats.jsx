@@ -77,7 +77,7 @@ export default function DriverStats() {
                 {stats.days.map((day) => (
                     <Tooltip key={day.date} title={`${day.date} · ${money(t, day.earnings, lang)} · ${rides(day.rides)}`}>
                         <Box sx={{ flex: 1, height: "100%", display: "flex", alignItems: "flex-end" }}>
-                            <Box sx={{ width: "100%", height: `${Math.max(3, (day.earnings / max) * 100)}%`, borderRadius: "6px 6px 2px 2px", bgcolor: day.earnings ? "#FACC15" : "#E2E8F0" }} />
+                            <Box sx={{ width: "100%", height: `${Math.max(3, (day.earnings / max) * 100)}%`, borderRadius: "6px 6px 2px 2px", bgcolor: day.earnings ? "#FACC15" : "neutral.200" }} />
                         </Box>
                     </Tooltip>
                 ))}

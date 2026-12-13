@@ -8,7 +8,7 @@ export { SOCIAL_NETWORKS, WEEK_DAYS, dayLabel, hasContact, hoursByDay } from "..
 
 export const COLOR = "#DC2626";
 export const DARK = "#B91C1C";
-export const SOFT = "#FEE2E2";
+export const SOFT = "tint.FEE2E2"; // pale red (dark tint in dark mode); only used as bgcolor
 /** Buttons in the colour of the service. */
 export const filledSx = { bgcolor: COLOR, color: "#fff", "&:hover": { bgcolor: DARK } };
 export const outlinedSx = { color: COLOR, borderColor: "rgba(220,38,38,.45)", "&:hover": { borderColor: COLOR, bgcolor: "rgba(220,38,38,.06)" } };

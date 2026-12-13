@@ -24,6 +24,7 @@ import TransporterAlertSettings from "../../Apps/Transporter/Components/Transpor
 import TripAlertSettings from "../../Apps/Transporter/Trips/TripAlertSettings";
 import CourierAlertSettings from "../../Apps/Delivery/Components/CourierAlertSettings";
 import PushNotificationSettings from "./PushNotificationSettings";
+import AppearanceSettings from "./AppearanceSettings";
 
 const emptyProfile = {
     firstName: "",
@@ -685,6 +686,9 @@ export default function SettingsPage() {
                     onSave={saveEmailPreferences}
                     onRetry={loadPreferences}
                 />
+
+                {/* Light / dark */}
+                <AppearanceSettings />
 
                 {/* Android app only */}
                 <PushNotificationSettings />

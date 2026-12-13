@@ -71,7 +71,7 @@ export default function DriverDetailsPage() {
                 {t("driverApp.nav.drivers", "Taxi drivers")}
             </Button>
 
-            <Paper variant="outlined" sx={{ p: { xs: 2, sm: 3 }, borderRadius: "18px", mb: 2.5, background: "linear-gradient(135deg, #FFFBEB 0%, #FFFFFF 60%)" }}>
+            <Paper variant="outlined" sx={{ p: { xs: 2, sm: 3 }, borderRadius: "18px", mb: 2.5, background: "linear-gradient(135deg, var(--ms-FFFBEB) 0%, var(--ms-FFFFFF) 60%)" }}>
                 <Stack direction={{ xs: "column", sm: "row" }} spacing={2.5} sx={{ alignItems: { sm: "center" } }}>
                     <DriverAvatar person={driver} size={88} online={driver.online} />
                     <Box sx={{ flex: 1, minWidth: 0 }}>

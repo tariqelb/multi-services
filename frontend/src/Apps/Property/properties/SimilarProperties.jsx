@@ -70,7 +70,7 @@ export default function SimilarProperties({
                 sx={{
                     fontWeight: 700,
                     mb: 3,
-                    color: "#0f172a",
+                    color: "neutral.900",
                 }}
             >
                 {t("properties.similar.title")}

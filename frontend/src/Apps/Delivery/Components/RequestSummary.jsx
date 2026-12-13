@@ -46,7 +46,7 @@ export default function RequestSummary({ request, compact = false }) {
     return (
         <Stack spacing={compact ? 1 : 1.5}>
             {line(TripOriginRoundedIcon, "#16A34A", t("deliveryApp.request.from", "From"), request.pickup)}
-            <Box sx={{ borderInlineStart: "2px dashed #CBD5E1", height: compact ? 8 : 12, marginInlineStart: "9px" }} />
+            <Box sx={{ borderInlineStart: "2px dashed var(--ms-CBD5E1)", height: compact ? 8 : 12, marginInlineStart: "9px" }} />
             {line(PlaceRoundedIcon, "#DC2626", t("deliveryApp.request.to", "To"), request.destination)}
             <Stack direction="row" spacing={0.75} useFlexGap sx={{ flexWrap: "wrap" }}>
                 {request.when === "scheduled" && request.scheduledAt ? (
@@ -66,7 +66,7 @@ export default function RequestSummary({ request, compact = false }) {
                 {request.budget ? <Chip size="small" variant="outlined" icon={<PaidOutlinedIcon />} label={t("deliveryApp.request.budgetShort", "Budget {{price}}", { price: money(t, request.budget, lang) })} /> : null}
             </Stack>
             {request.errand?.buy && (
-                <Box sx={{ bgcolor: "#FDF2F8", border: "1px solid #FBCFE8", p: 1.5, borderRadius: 2 }}>
+                <Box sx={{ bgcolor: "tint.FDF2F8", border: "1px solid var(--ms-FBCFE8)", p: 1.5, borderRadius: 2 }}>
                     <Stack direction="row" spacing={0.75} sx={{ alignItems: "center", mb: 0.5 }}>
                         <ShoppingBasketOutlinedIcon sx={{ fontSize: 18, color: "#DB2777" }} />
                         <Typography sx={{ fontWeight: 800 }}>
@@ -78,7 +78,7 @@ export default function RequestSummary({ request, compact = false }) {
                 </Box>
             )}
             {!compact && request.description && (
-                <Box sx={{ bgcolor: "#F8FAFC", border: "1px solid #E2E8F0", p: 1.5, borderRadius: 2 }}>
+                <Box sx={{ bgcolor: "neutral.50", border: "1px solid var(--ms-E2E8F0)", p: 1.5, borderRadius: 2 }}>
                     <Typography sx={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>{request.description}</Typography>
                 </Box>
             )}

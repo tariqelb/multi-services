@@ -72,7 +72,7 @@ export default function DeleteAccount({
             variant="outlined"
             sx={{
                 borderRadius: "16px",
-                borderColor: isPending ? "#fcd34d" : "#fecaca",
+                borderColor: isPending ? "#fcd34d" : "tint.FECACA",
             }}
         >
             <CardContent sx={{ p: { xs: 3, md: 4.5 } }}>
@@ -86,8 +86,8 @@ export default function DeleteAccount({
                             width: 52,
                             height: 52,
                             borderRadius: "10px",
-                            bgcolor: isPending ? "#fef3c7" : "#fef2f2",
-                            color: isPending ? "#92400e" : "#dc2626",
+                            bgcolor: isPending ? "tint.FEF3C7" : "tint.FEF2F2",
+                            color: isPending ? "tintText.92400E" : "#dc2626",
                             display: "flex",
                             alignItems: "center",
                             justifyContent: "center",

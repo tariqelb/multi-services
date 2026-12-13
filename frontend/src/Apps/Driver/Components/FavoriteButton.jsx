@@ -46,7 +46,7 @@ export default function FavoriteButton({ driverId, isFavorite = false, onChange,
                 disabled={busy}
                 aria-label={label}
                 aria-pressed={favorite}
-                sx={{ bgcolor: "rgba(255,255,255,.92)", "&:hover": { bgcolor: "#fff" }, ...sx }}
+                sx={{ bgcolor: "rgba(255,255,255,.92)", "&:hover": { bgcolor: "background.paper" }, ...sx }}
             >
                 {favorite ? <FavoriteRoundedIcon sx={{ color: "#E11D48" }} /> : <FavoriteBorderRoundedIcon />}
             </IconButton>

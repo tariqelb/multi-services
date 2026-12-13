@@ -112,7 +112,7 @@ export default function CompaniesPage({ savedOnly = false }) {
     const flags = ["verified", "openNow", "onMap"];
 
     return (
-        <Box component="main" sx={{ flex: 1, minWidth: 0, width: "100%", bgcolor: "#F5F7FB", minHeight: "calc(100vh - 4rem)", overflowX: "clip" }}>
+        <Box component="main" sx={{ flex: 1, minWidth: 0, width: "100%", bgcolor: "background.default", minHeight: "calc(100vh - 4rem)", overflowX: "clip" }}>
             {!savedOnly && <Banner />}
             <Box ref={listRef} sx={{ ...pagePaddingSx, scrollMarginTop: 80 }}>
                 {!savedOnly && (
@@ -125,7 +125,7 @@ export default function CompaniesPage({ savedOnly = false }) {
                                 color={applied.category === item.value ? "secondary" : "default"}
                                 variant={applied.category === item.value ? "filled" : "outlined"}
                                 onClick={() => apply({ category: applied.category === item.value ? "" : item.value })}
-                                sx={{ flexShrink: 0, fontWeight: 600, bgcolor: applied.category === item.value ? undefined : "#fff" }}
+                                sx={{ flexShrink: 0, fontWeight: 600, bgcolor: applied.category === item.value ? undefined : "background.paper" }}
                             />
                         ))}
                     </Stack>
@@ -201,7 +201,7 @@ export default function CompaniesPage({ savedOnly = false }) {
                         {savedOnly ? t("companyApp.saved.title", "Saved companies") : applied.category ? categoryLabel(t, applied.category) : t("companyApp.list.title", "Companies and agencies")}
                     </Typography>
                     <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
-                        <Typography variant="body2" sx={{ color: "#64748B" }}>{t("companyApp.list.count", "{{count}} companies", { count: pagination.total || 0 })}</Typography>
+                        <Typography variant="body2" sx={{ color: "neutral.500" }}>{t("companyApp.list.count", "{{count}} companies", { count: pagination.total || 0 })}</Typography>
                         {!savedOnly && (
                             <Button size="small" variant="outlined" color="secondary" startIcon={<TravelExploreRoundedIcon />} onClick={() => navigate(`/services-companies/map?${new URLSearchParams(Object.fromEntries(["city", "category", "q"].filter((key) => applied[key]).map((key) => [key, applied[key]]))).toString()}`)}>
                                 {t("companyApp.banner.map", "On the map")}

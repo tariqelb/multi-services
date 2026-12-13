@@ -299,7 +299,7 @@ export default function FurnishedPropertyList({
                             variant="h5"
                             sx={{
                                 fontWeight: 800,
-                                color: "#0F172A",
+                                color: "neutral.900",
                                 fontSize: {
                                     xs: "1.3rem",
                                     sm: "1.55rem",
@@ -316,7 +316,7 @@ export default function FurnishedPropertyList({
                         <Typography
                             variant="body2"
                             sx={{
-                                color: "#64748B",
+                                color: "neutral.500",
                                 mt: 0.5,
                             }}
                         >
@@ -371,7 +371,7 @@ export default function FurnishedPropertyList({
                         variant="h5"
                         sx={{
                             fontWeight: 700,
-                            color: "#0F172A",
+                            color: "neutral.900",
                             fontSize: {
                                 xs: "1.15rem",
                                 sm: "1.35rem",
@@ -384,7 +384,7 @@ export default function FurnishedPropertyList({
                     <Typography
                         variant="body2"
                         sx={{
-                            color: "#64748B",
+                            color: "neutral.500",
                             mt: 0.5,
                         }}
                     >
@@ -422,9 +422,9 @@ export default function FurnishedPropertyList({
                         py: { xs: 4, sm: 6 },
                         px: { xs: 1.5, sm: 2 },
                         textAlign: "center",
-                        border: "1px dashed #CBD5E1",
+                        border: "1px dashed var(--ms-CBD5E1)",
                         borderRadius: "16px",
-                        backgroundColor: "#FFFFFF",
+                        backgroundColor: "background.paper",
                         width: "100%",
                         boxSizing: "border-box",
                         overflowWrap: "anywhere",
@@ -434,7 +434,7 @@ export default function FurnishedPropertyList({
                         variant="h6"
                         sx={{
                             fontWeight: 600,
-                            color: "#334155",
+                            color: "neutral.700",
                             mb: 1,
                             fontSize: {
                                 xs: "1rem",
@@ -451,7 +451,7 @@ export default function FurnishedPropertyList({
                     <Typography
                         variant="body2"
                         sx={{
-                            color: "#64748B",
+                            color: "neutral.500",
                             mb: 2,
                         }}
                     >

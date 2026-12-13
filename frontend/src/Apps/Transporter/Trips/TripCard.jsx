@@ -38,7 +38,7 @@ export default function TripCard({ trip, onClick, footer = null }) {
                 <SpaceBar trip={trip} />
                 <Stack direction="row" spacing={1} useFlexGap sx={{ alignItems: "center", flexWrap: "wrap" }}>
                     <Typography sx={{ fontWeight: 900, fontSize: "1.05rem", lineHeight: 1.2 }}>{tripPriceText(t, trip.price, lang)}</Typography>
-                    {trip.price?.lastCallOn && <Chip size="small" icon={<BoltRoundedIcon />} label={t("transporterApp.trips.lastCall", "Last call")} sx={{ height: 22, bgcolor: "#FEF3C7", color: "#92400E", fontWeight: 800, "& .MuiChip-icon": { color: "#D97706", fontSize: 16 } }} />}
+                    {trip.price?.lastCallOn && <Chip size="small" icon={<BoltRoundedIcon />} label={t("transporterApp.trips.lastCall", "Last call")} sx={{ height: 22, bgcolor: "tint.FEF3C7", color: "tintText.92400E", fontWeight: 800, "& .MuiChip-icon": { color: "#D97706", fontSize: 16 } }} />}
                 </Stack>
                 {(trip.transporter || (trip.isOwner && trip.stats)) && (
                     <Stack direction="row" spacing={1.25} sx={{ alignItems: "center", mt: "auto", pt: 1.25, borderTop: "1px solid", borderColor: "divider" }}>

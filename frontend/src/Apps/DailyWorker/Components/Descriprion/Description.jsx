@@ -61,7 +61,7 @@ export default function Description() {
                 </div>
 
                 <section className="mt-8">
-                    <h2 className="text-xl font-bold text-slate-900">
+                    <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100">
                         {t("dailyWorker.sectionTitle")}
                     </h2>
 
@@ -72,19 +72,19 @@ export default function Description() {
                             return (
                                 <div
                                     key={feature.key}
-                                    className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+                                    className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md dark:border-slate-800 dark:bg-slate-900"
                                 >
                                     <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
                                         <Icon size={24} />
                                     </div>
 
-                                    <h3 className="font-bold text-slate-900">
+                                    <h3 className="font-bold text-slate-900 dark:text-slate-100">
                                         {t(
                                             `dailyWorker.features.${feature.key}.title`
                                         )}
                                     </h3>
 
-                                    <p className="mt-2 text-sm leading-6 text-slate-500">
+                                    <p className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">
                                         {t(
                                             `dailyWorker.features.${feature.key}.description`
                                         )}

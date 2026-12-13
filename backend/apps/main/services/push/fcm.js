@@ -112,8 +112,14 @@ export const RINGING_TYPES = new Set([
 /** Android channel of a notification type. Pure. */
 export const channelFor = (type) => (RINGING_TYPES.has(String(type || "")) ? "requests" : "default");
 
+/** The colored logo of the website (https://<site>/icons/notification-logo.png), or "". */
+export function notificationLogoUrl(env = process.env) {
+    const site = String(env.FRONTEND_URL || env.FRONTEND_URLS || "").split(",").map((item) => item.trim()).find(Boolean);
+    return site ? `${site.replace(/\/+$/, "")}/icons/notification-logo.png` : "";
+}
+
 /** The FCM message for one phone. Pure. data values must be strings. */
-export function buildMessage(token, { title, body, link = "", data = {} }) {
+export function buildMessage(token, { title, body, link = "", data = {}, image = "" }) {
     const ringing = channelFor(data.type) === "requests";
     const stringData = Object.fromEntries(
         Object.entries({ ...data, link }).filter(([, value]) => value !== undefined && value !== null).map(([key, value]) => [key, typeof value === "string" ? value : JSON.stringify(value)]),
@@ -125,9 +131,14 @@ export function buildMessage(token, { title, body, link = "", data = {} }) {
             data: stringData,
             android: {
                 priority: "HIGH",
-                notification: ringing
-                    ? { channel_id: "requests", icon: "ic_stat_notify", color: "#2563EB", sound: "ride_request", default_vibrate_timings: true, notification_priority: "PRIORITY_MAX", visibility: "PUBLIC" }
-                    : { channel_id: "default", icon: "ic_stat_notify", color: "#2563EB", sound: "default" },
+                notification: {
+                    ...(ringing
+                        ? { channel_id: "requests", icon: "ic_stat_notify", color: "#2563EB", sound: "ride_request", default_vibrate_timings: true, notification_priority: "PRIORITY_MAX", visibility: "PUBLIC" }
+                        : { channel_id: "default", icon: "ic_stat_notify", color: "#2563EB", sound: "default" }),
+                    // The colored logo, shown on the right of the notification
+                    // (the small icon on the left is always white on Android).
+                    ...(image ? { image } : {}),
+                },
             },
         },
     };

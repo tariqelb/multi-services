@@ -47,7 +47,7 @@ export default function WantedCard({ wanted, options, onClick, footer }) {
             }}
         >
             <CardActionArea onClick={onClick} sx={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "stretch" }}>
-                <Box sx={{ position: "relative", height: 120, bgcolor: "#EEF2FF", flexShrink: 0 }}>
+                <Box sx={{ position: "relative", height: 120, bgcolor: "tint.EEF2FF", flexShrink: 0 }}>
                     {image ? (
                         <Box component="img" src={image} alt="" loading="lazy" sx={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
                     ) : (
@@ -79,7 +79,7 @@ export default function WantedCard({ wanted, options, onClick, footer }) {
                             {wanted.title}
                         </Typography>
                     </Box>
-                    <Typography sx={{ fontWeight: 800, color: "#0F766E" }}>{budgetText(t, wanted, lang)}</Typography>
+                    <Typography sx={{ fontWeight: 800, color: "tintText.0F766E" }}>{budgetText(t, wanted, lang)}</Typography>
 
                     <Stack spacing={0.5} sx={{ color: "text.secondary", mt: "auto" }}>
                         {when && (

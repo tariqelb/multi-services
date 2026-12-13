@@ -47,7 +47,7 @@ export default function WorkerOfferCard({ worker, options, onClick, onSavedChang
             <CardActionArea onClick={onClick} sx={{ height: "100%", display: "flex", flexDirection: "column", alignItems: "stretch" }}>
                 {/* Picture: newest portfolio photo, or the default picture (man / woman). */}
                 {/* 4:3 picture, so the photo is seen whole (not only its top). */}
-                <Box sx={{ position: "relative", aspectRatio: "4 / 3", bgcolor: "#E2E8F0", flexShrink: 0 }}>
+                <Box sx={{ position: "relative", aspectRatio: "4 / 3", bgcolor: "neutral.200", flexShrink: 0 }}>
                     <Box
                         component="img"
                         src={cover}
@@ -106,7 +106,7 @@ export default function WorkerOfferCard({ worker, options, onClick, onSavedChang
                 {specialties.length > 0 && (
                     <Stack direction="row" useFlexGap sx={{ flexWrap: "wrap", gap: 0.75 }}>
                         {specialties.slice(0, 3).map((name) => (
-                            <Chip key={name} label={name} size="small" sx={{ bgcolor: "#F1F5F9", fontWeight: 600, maxWidth: "100%" }} />
+                            <Chip key={name} label={name} size="small" sx={{ bgcolor: "neutral.100", fontWeight: 600, maxWidth: "100%" }} />
                         ))}
                         {specialties.length > 3 && <Chip label={`+${specialties.length - 3}`} size="small" variant="outlined" />}
                     </Stack>
@@ -126,7 +126,7 @@ export default function WorkerOfferCard({ worker, options, onClick, onSavedChang
                     {(worker.acceptsUrgent || worker.teamMode === "team" || worker.worksAtNight) && (
                         <Stack direction="row" useFlexGap sx={{ alignItems: "center", flexWrap: "wrap", columnGap: 1.5, rowGap: 0.5 }}>
                             {worker.acceptsUrgent && (
-                                <Stack direction="row" spacing={0.5} sx={{ alignItems: "center", color: "#B45309" }}>
+                                <Stack direction="row" spacing={0.5} sx={{ alignItems: "center", color: "tintText.B45309" }}>
                                     <BoltRoundedIcon sx={{ fontSize: 18 }} />
                                     <Typography variant="body2" sx={{ fontWeight: 600 }}>
                                         {t("workersApp.card.urgent", "Urgent jobs")}
@@ -134,7 +134,7 @@ export default function WorkerOfferCard({ worker, options, onClick, onSavedChang
                                 </Stack>
                             )}
                             {worker.worksAtNight && (
-                                <Stack direction="row" spacing={0.5} sx={{ alignItems: "center", color: "#4338CA" }}>
+                                <Stack direction="row" spacing={0.5} sx={{ alignItems: "center", color: "tintText.4338CA" }}>
                                     <BedtimeOutlinedIcon sx={{ fontSize: 18 }} />
                                     <Typography variant="body2" sx={{ fontWeight: 600 }}>
                                         {t("workersApp.card.night", "Night work")}
@@ -156,7 +156,7 @@ export default function WorkerOfferCard({ worker, options, onClick, onSavedChang
 
                 <Stack direction="row" sx={{ alignItems: "flex-end", justifyContent: "space-between", gap: 1 }}>
                     <Box sx={{ minWidth: 0 }}>
-                        <Typography variant="h6" sx={{ fontWeight: 800, color: "#0F172A", fontSize: "1.05rem", lineHeight: 1.3 }}>
+                        <Typography variant="h6" sx={{ fontWeight: 800, color: "neutral.900", fontSize: "1.05rem", lineHeight: 1.3 }}>
                             {priceText(t, worker, lang)}
                         </Typography>
                         {worker.negotiable && (

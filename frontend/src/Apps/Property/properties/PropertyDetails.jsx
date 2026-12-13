@@ -115,50 +115,50 @@ function getStatusStyles(status, t) {
         case "available":
         case "active":
             return {
-                bgcolor: "#dcfce7",
-                color: "#15803d",
+                bgcolor: "tint.DCFCE7",
+                color: "tintText.15803D",
                 label: t("properties.details.status.available"),
             };
 
         case "pending":
             return {
-                bgcolor: "#fef9c3",
-                color: "#a16207",
+                bgcolor: "tint.FEF9C3",
+                color: "tintText.A16207",
                 label: t("properties.details.status.pending"),
             };
 
         case "sold":
             return {
-                bgcolor: "#fee2e2",
-                color: "#b91c1c",
+                bgcolor: "tint.FEE2E2",
+                color: "tintText.B91C1C",
                 label: t("properties.details.status.sold"),
             };
 
         case "rented":
             return {
-                bgcolor: "#fee2e2",
-                color: "#b91c1c",
+                bgcolor: "tint.FEE2E2",
+                color: "tintText.B91C1C",
                 label: t("properties.details.status.rented"),
             };
 
         case "unavailable":
             return {
-                bgcolor: "#fee2e2",
-                color: "#b91c1c",
+                bgcolor: "tint.FEE2E2",
+                color: "tintText.B91C1C",
                 label: t("properties.details.status.unavailable"),
             };
 
         case "inactive":
             return {
-                bgcolor: "#f1f5f9",
-                color: "#475569",
+                bgcolor: "neutral.100",
+                color: "neutral.600",
                 label: t("properties.card.inactive", "Inactive"),
             };
 
         default:
             return {
-                bgcolor: "#f1f5f9",
-                color: "#475569",
+                bgcolor: "neutral.100",
+                color: "neutral.600",
                 label: status,
             };
     }

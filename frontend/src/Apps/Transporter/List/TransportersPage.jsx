@@ -98,7 +98,7 @@ export default function TransportersPage({ savedOnly = false }) {
     const flags = ["available", "helpers", "covered", ...(savedOnly ? [] : ["saved"])];
 
     return (
-        <Box component="main" sx={{ flex: 1, minWidth: 0, width: "100%", bgcolor: "#F5F7FB", minHeight: "calc(100vh - 4rem)", overflowX: "clip" }}>
+        <Box component="main" sx={{ flex: 1, minWidth: 0, width: "100%", bgcolor: "background.default", minHeight: "calc(100vh - 4rem)", overflowX: "clip" }}>
             {!savedOnly && <TransporterBanner />}
             <Box ref={listRef} sx={{ ...pagePaddingSx, scrollMarginTop: 80 }}>
                 <FilterPanel
@@ -175,7 +175,7 @@ export default function TransportersPage({ savedOnly = false }) {
                     <Typography variant="h5" sx={{ fontWeight: 700, fontSize: { xs: "1.2rem", md: "1.45rem" } }}>
                         {savedOnly ? t("transporterApp.saved.title", "Saved transporters") : t("transporterApp.list.title", "Transporters")}
                     </Typography>
-                    <Typography variant="body2" sx={{ color: "#64748B" }}>
+                    <Typography variant="body2" sx={{ color: "neutral.500" }}>
                         {t("transporterApp.list.count", "{{count}} transporters", { count: pagination.total || 0 })}
                     </Typography>
                 </Stack>

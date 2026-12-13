@@ -54,7 +54,7 @@ export default function PropertyMapCard({
             sx={{
                 width: 250,
                 overflow: "hidden",
-                backgroundColor: "#fff",
+                backgroundColor: "background.paper",
                 borderRadius: 2,
             }}
         >
@@ -80,8 +80,8 @@ export default function PropertyMapCard({
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
-                        backgroundColor: "#f1f5f9",
-                        color: "#64748b",
+                        backgroundColor: "neutral.100",
+                        color: "neutral.500",
                     }}
                 >
                     {t("findMap.cards.noImage")}
@@ -104,7 +104,7 @@ export default function PropertyMapCard({
                                 py: 0.25,
                                 borderRadius: 5,
                                 backgroundColor: "#fff3cd",
-                                color: "#a16207",
+                                color: "tintText.A16207",
                                 fontSize: "10px",
                                 fontWeight: 700,
                                 whiteSpace: "nowrap",
@@ -208,7 +208,7 @@ export default function PropertyMapCard({
 //             sx={{
 //                 width: 250,
 //                 overflow: "hidden",
-//                 backgroundColor: "#fff",
+//                 backgroundColor: "background.paper",
 //                 borderRadius: 2,
 //             }}
 //         >
@@ -234,8 +234,8 @@ export default function PropertyMapCard({
 //                         display: "flex",
 //                         alignItems: "center",
 //                         justifyContent: "center",
-//                         backgroundColor: "#f1f5f9",
-//                         color: "#64748b",
+//                         backgroundColor: "neutral.100",
+//                         color: "neutral.500",
 //                     }}
 //                 >
 //                     No image available

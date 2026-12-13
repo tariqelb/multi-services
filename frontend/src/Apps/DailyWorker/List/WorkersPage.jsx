@@ -123,7 +123,7 @@ export default function WorkersPage() {
     const quickValue = QUICK_KEYS.filter((key) => applied[key]);
 
     return (
-        <Box component="main" sx={{ flex: 1, minWidth: 0, width: "100%", bgcolor: "#F5F7FB", minHeight: "calc(100vh - 4rem)", overflowX: "clip" }}>
+        <Box component="main" sx={{ flex: 1, minWidth: 0, width: "100%", bgcolor: "background.default", minHeight: "calc(100vh - 4rem)", overflowX: "clip" }}>
             <WorkersBanner />
             <WorkerCategories selected={applied.trade} onSelect={chooseCategory} />
 
@@ -242,10 +242,10 @@ export default function WorkersPage() {
 
                 <Stack direction="row" sx={{ alignItems: { xs: "flex-start", sm: "center" }, justifyContent: "space-between", flexWrap: "wrap", gap: 1.5, mt: { xs: 2.5, sm: 3 }, mb: { xs: 2, sm: 3 } }}>
                     <Box sx={{ minWidth: 0 }}>
-                        <Typography variant="h5" sx={{ fontWeight: 700, color: "#0F172A", fontSize: { xs: "1.2rem", sm: "1.4rem", md: "1.5rem" } }}>
+                        <Typography variant="h5" sx={{ fontWeight: 700, color: "neutral.900", fontSize: { xs: "1.2rem", sm: "1.4rem", md: "1.5rem" } }}>
                             {applied.trade && tradeValue ? tradeValue.label : t("workersApp.list.title", "Workers")}
                         </Typography>
-                        <Typography variant="body2" sx={{ color: "#64748B" }}>
+                        <Typography variant="body2" sx={{ color: "neutral.500" }}>
                             {t("workersApp.list.count", "{{count}} offers", { count: pagination.total || 0 })}
                         </Typography>
                     </Box>

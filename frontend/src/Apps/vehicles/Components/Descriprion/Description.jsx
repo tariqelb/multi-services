@@ -61,11 +61,11 @@ export default function Description() {
                 </div>
 
                 <div className="mt-8">
-                    <h2 className="text-xl font-bold text-slate-900">
+                    <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100">
                         {t("vehicles.sectionTitle")}
                     </h2>
 
-                    <p className="mt-2 text-sm text-slate-500">
+                    <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
                         {t("vehicles.sectionDescription")}
                     </p>
 
@@ -76,19 +76,19 @@ export default function Description() {
                             return (
                                 <div
                                     key={feature.key}
-                                    className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+                                    className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md dark:border-slate-800 dark:bg-slate-900"
                                 >
-                                    <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-[#0B2E5C]">
+                                    <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-[#0B2E5C] dark:bg-blue-950/50">
                                         <Icon size={24} />
                                     </div>
 
-                                    <h3 className="font-bold text-slate-900">
+                                    <h3 className="font-bold text-slate-900 dark:text-slate-100">
                                         {t(
                                             `vehicles.features.${feature.key}.title`
                                         )}
                                     </h3>
 
-                                    <p className="mt-2 text-sm leading-6 text-slate-500">
+                                    <p className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">
                                         {t(
                                             `vehicles.features.${feature.key}.description`
                                         )}

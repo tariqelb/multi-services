@@ -174,7 +174,7 @@ export default function TripDetailsPage() {
                 <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1.3fr 1fr" }, gap: 2, mt: 2, alignItems: "center" }}>
                     <SpaceBar trip={trip} showTotal />
                     <Box sx={{ textAlign: { sm: "end" } }}>
-                        {trip.price?.lastCallOn && <Chip size="small" icon={<BoltRoundedIcon />} label={t("transporterApp.trips.lastCallOn", "Last call price")} sx={{ mb: 0.5, bgcolor: "#FEF3C7", color: "#92400E", fontWeight: 800, "& .MuiChip-icon": { color: "#D97706" } }} />}
+                        {trip.price?.lastCallOn && <Chip size="small" icon={<BoltRoundedIcon />} label={t("transporterApp.trips.lastCallOn", "Last call price")} sx={{ mb: 0.5, bgcolor: "tint.FEF3C7", color: "tintText.92400E", fontWeight: 800, "& .MuiChip-icon": { color: "#D97706" } }} />}
                         <Typography sx={{ fontWeight: 900, fontSize: "1.35rem" }}>{tripPriceText(t, trip.price, lang)}</Typography>
                         {trip.price?.lastCallOn && trip.price.amount ? (
                             <Typography variant="caption" sx={{ color: "text.secondary", textDecoration: "line-through" }}>{tripPriceText(t, { mode: trip.price.mode, amount: trip.price.amount }, lang)}</Typography>
@@ -185,7 +185,7 @@ export default function TripDetailsPage() {
                 <Divider sx={{ my: 2 }} />
                 <Typography variant="body2" sx={{ fontWeight: 700, mb: 0.75 }}>{t("transporterApp.trips.takes", "Takes")}</Typography>
                 <Stack direction="row" spacing={0.75} useFlexGap sx={{ flexWrap: "wrap" }}>
-                    {(trip.goods || []).length ? trip.goods.map((item) => <Chip key={item} size="small" label={serviceLabel(t, item)} sx={{ bgcolor: "#E0F2FE" }} />) : <Chip size="small" label={t("transporterApp.trips.anything", "Anything")} sx={{ bgcolor: "#E0F2FE" }} />}
+                    {(trip.goods || []).length ? trip.goods.map((item) => <Chip key={item} size="small" label={serviceLabel(t, item)} sx={{ bgcolor: "tint.E0F2FE" }} />) : <Chip size="small" label={t("transporterApp.trips.anything", "Anything")} sx={{ bgcolor: "tint.E0F2FE" }} />}
                 </Stack>
                 {trip.refused && <Typography variant="body2" sx={{ mt: 1, color: "#B91C1C" }}>{t("transporterApp.trips.refusedText", "Does not take: {{text}}", { text: trip.refused })}</Typography>}
                 {trip.note && <Typography sx={{ mt: 1.5, color: "text.secondary", overflowWrap: "anywhere" }}>“{trip.note}”</Typography>}
@@ -320,8 +320,8 @@ export default function TripDetailsPage() {
                                     { icon: <ConfirmationNumberRoundedIcon />, value: trip.stats?.bookings, label: t("transporterApp.trips.statBookings", "Bookings") },
                                     { icon: <NotificationsActiveOutlinedIcon />, value: trip.stats?.alerted, label: t("transporterApp.trips.statAlerted", "Clients told") },
                                 ].map((stat) => (
-                                    <Box key={stat.label} sx={{ p: 1.25, borderRadius: 2, bgcolor: "#F1F5F9" }}>
-                                        <Stack direction="row" spacing={0.75} sx={{ alignItems: "center", color: "#0E7490" }}>
+                                    <Box key={stat.label} sx={{ p: 1.25, borderRadius: 2, bgcolor: "neutral.100" }}>
+                                        <Stack direction="row" spacing={0.75} sx={{ alignItems: "center", color: "tintText.0E7490" }}>
                                             {stat.icon}
                                             <Typography sx={{ fontWeight: 900, fontSize: "1.2rem", color: "text.primary" }}>{stat.value || 0}</Typography>
                                         </Stack>

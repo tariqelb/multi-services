@@ -121,7 +121,7 @@ export default function MiddleContent({ activeNav }) {
                                 sx={{
                                     borderRadius: "16px",
                                     boxShadow: "none",
-                                    border: "1px solid #E2E8F0",
+                                    border: "1px solid var(--ms-E2E8F0)",
                                     overflow: "hidden",
                                     width: "100%",
                                     minWidth: 0,
@@ -195,8 +195,8 @@ export default function MiddleContent({ activeNav }) {
                                                     insetInlineStart: 14,
                                                     zIndex: 3,
                                                     height: 28,
-                                                    bgcolor: "#FEF3C7",
-                                                    color: "#92400E",
+                                                    bgcolor: "tint.FEF3C7",
+                                                    color: "tintText.92400E",
                                                     fontWeight: 700,
                                                     fontSize: "0.75rem",
                                                     borderRadius: "7px",
@@ -256,7 +256,7 @@ export default function MiddleContent({ activeNav }) {
                                         sx={{
                                             width: "100%",
                                             minWidth: 0,
-                                            bgcolor: "white",
+                                            bgcolor: "background.paper",
                                             p: {
                                                 xs: 2,
                                                 sm: 2.5,
@@ -285,7 +285,7 @@ export default function MiddleContent({ activeNav }) {
                                             variant="h6"
                                             sx={{
                                                 fontWeight: 700,
-                                                color: "#0F172A",
+                                                color: "neutral.900",
                                                 fontSize: {
                                                     xs: "1rem",
                                                     sm: "1.05rem",
@@ -303,7 +303,7 @@ export default function MiddleContent({ activeNav }) {
                                         <Typography
                                             variant="body2"
                                             sx={{
-                                                color: "#64748B",
+                                                color: "neutral.500",
                                                 mt: 0.5,
                                                 fontSize: {
                                                     xs: "0.8rem",

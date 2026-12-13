@@ -93,7 +93,7 @@ export default function QuoteRequestPage() {
                 subtitle={t("companyApp.quote.subtitle", "Describe your need once. Companies answer with their price, what is included and when they can start; you compare and choose, or not.")}
             />
             {company && (
-                <Box sx={{ p: 2, mb: 2, borderRadius: "14px", border: "1px solid", borderColor: "divider", bgcolor: "#F5F3FF" }}>
+                <Box sx={{ p: 2, mb: 2, borderRadius: "14px", border: "1px solid", borderColor: "divider", bgcolor: "tint.F5F3FF" }}>
                     <Stack direction="row" spacing={1.5} sx={{ alignItems: "center" }}>
                         <CompanyLogo company={company} size={44} />
                         <Box sx={{ flex: 1, minWidth: 0 }}>

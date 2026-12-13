@@ -88,10 +88,10 @@ export default function CompanyDetailsPage() {
     const firstPin = located[0];
 
     return (
-        <Box component="main" sx={{ minWidth: 0, bgcolor: "#F5F7FB", minHeight: "calc(100vh - 4rem)" }}>
+        <Box component="main" sx={{ minWidth: 0, bgcolor: "background.default", minHeight: "calc(100vh - 4rem)" }}>
             {/* Cover */}
             <Box sx={{ position: "relative", height: { xs: 150, md: 230 }, background: company.cover?.path ? `center / cover no-repeat url(${getImageUrl(company.cover.path)})` : `linear-gradient(135deg, #2E1065, ${COLOR} 60%, #A78BFA)` }}>
-                <IconButton onClick={() => navigate(-1)} aria-label={t("companyApp.actions.back", "Back")} sx={{ position: "absolute", top: 12, insetInlineStart: 12, bgcolor: "rgba(255,255,255,.92)", "&:hover": { bgcolor: "#fff" } }}>
+                <IconButton onClick={() => navigate(-1)} aria-label={t("companyApp.actions.back", "Back")} sx={{ position: "absolute", top: 12, insetInlineStart: 12, bgcolor: "rgba(255,255,255,.92)", "&:hover": { bgcolor: "background.paper" } }}>
                     <ArrowBackRoundedIcon sx={{ transform: i18n.dir?.() === "rtl" ? "scaleX(-1)" : "none" }} />
                 </IconButton>
             </Box>
@@ -99,7 +99,7 @@ export default function CompanyDetailsPage() {
             <Box sx={{ ...pagePaddingSx, maxWidth: 1200, mx: "auto", mt: { xs: -6, md: -8 }, position: "relative" }}>
                 <Paper variant="outlined" sx={{ p: { xs: 2, md: 3 }, borderRadius: "20px", boxShadow: "0 12px 30px rgba(15,23,42,.08)" }}>
                     <Stack direction={{ xs: "column", md: "row" }} spacing={{ xs: 2, md: 3 }} sx={{ alignItems: { md: "flex-end" } }}>
-                        <CompanyLogo company={company} size={104} sx={{ mt: { md: -9 }, border: "4px solid #fff" }} />
+                        <CompanyLogo company={company} size={104} sx={{ mt: { md: -9 }, border: "4px solid var(--ms-FFFFFF)" }} />
                         <Box sx={{ flex: 1, minWidth: 0 }}>
                             <Stack direction="row" spacing={1} useFlexGap sx={{ alignItems: "center", flexWrap: "wrap" }}>
                                 <Typography component="h1" sx={{ fontWeight: 900, fontSize: { xs: "1.6rem", md: "2rem" }, lineHeight: 1.2 }}>{company.name}</Typography>
@@ -163,7 +163,7 @@ export default function CompanyDetailsPage() {
                                 {company.subServices?.length > 0 && (
                                     <Stack direction="row" useFlexGap sx={{ gap: 0.75, flexWrap: "wrap", mt: 2 }}>
                                         {company.subServices.map((item) => (
-                                            <Chip key={item} label={item} sx={{ bgcolor: "#EDE9FE", color: "#5B21B6", fontWeight: 600 }} />
+                                            <Chip key={item} label={item} sx={{ bgcolor: "tint.EDE9FE", color: "tintText.5B21B6", fontWeight: 600 }} />
                                         ))}
                                     </Stack>
                                 )}
@@ -205,7 +205,7 @@ export default function CompanyDetailsPage() {
                                     <Box sx={{ display: "grid", gridTemplateColumns: { xs: "repeat(2, minmax(0,1fr))", md: "repeat(4, minmax(0,1fr))" }, gap: 1.5 }}>
                                         {(company.listings || []).map((item) => (
                                             <Paper key={`${item.kind}-${item.id}`} variant="outlined" onClick={() => navigate(item.link)} sx={{ borderRadius: "12px", overflow: "hidden", cursor: "pointer", "&:hover": { boxShadow: 3 } }}>
-                                                <Box sx={{ aspectRatio: "4 / 3", bgcolor: "#EDE9FE", background: item.image ? `center / cover no-repeat url(${getImageUrl(item.image)})` : undefined }} />
+                                                <Box sx={{ aspectRatio: "4 / 3", bgcolor: "tint.EDE9FE", background: item.image ? `center / cover no-repeat url(${getImageUrl(item.image)})` : undefined }} />
                                                 <Box sx={{ p: 1 }}>
                                                     <Typography variant="body2" sx={{ fontWeight: 700 }} noWrap>{item.title}</Typography>
                                                     {item.price != null && <Typography variant="caption" sx={{ color: COLOR, fontWeight: 800 }}>{money(t, item.price, lang)}</Typography>}
