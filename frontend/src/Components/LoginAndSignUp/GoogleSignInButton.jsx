@@ -14,6 +14,7 @@ import { useTranslation } from "react-i18next";
 import axiosInstance from "../../api/axiosInstance";
 import { loginFailure, loginSuccess } from "../../redux/actions/loginFormAction";
 import { takeAfterLogin } from "./afterLogin";
+import { isNativeApp } from "../../native/platform";
 
 const CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID;
 const SCRIPT_SRC = "https://accounts.google.com/gsi/client";
@@ -41,7 +42,7 @@ function loadGoogleScript() {
     return scriptPromise;
 }
 
-export default function GoogleSignInButton({ text = "continue_with" }) {
+function GoogleWebButton({ text = "continue_with" }) {
     const { t, i18n } = useTranslation();
     const dispatch = useDispatch();
     const navigate = useNavigate();
@@ -155,4 +156,12 @@ export default function GoogleSignInButton({ text = "continue_with" }) {
             )}
         </div>
     );
+}
+
+// Google blocks its sign-in inside apps (web views): in the Android app the
+// button is hidden for now (email and password work); a native Google
+// sign-in can come later.
+export default function GoogleSignInButton(props) {
+    if (isNativeApp()) return null;
+    return <GoogleWebButton {...props} />;
 }

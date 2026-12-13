@@ -36,6 +36,7 @@ import {
     TaskAlt,
     LightbulbOutlined,
 } from "@mui/icons-material";
+import { siteUrl } from "../../../native/platform";
 
 const REPORT_TYPES = [
     {
@@ -97,7 +98,7 @@ function readListingReport(searchParams) {
 
     return {
         path,
-        url: `${window.location.origin}${path}`,
+        url: `${siteUrl()}${path}`,
         title: (searchParams.get("title") || "").slice(0, 100),
         owner: (searchParams.get("owner") || "").slice(0, 100),
     };

@@ -5,6 +5,8 @@
 // (photo, title, price) for WhatsApp, Facebook, Telegram... and sends the
 // person to the real page. Keep the types in step with the backend adapters.
 
+import { siteUrl } from "../../native/platform";
+
 export const SHARE_PAGES = {
     property: "/properties",
     roommate: "/roommates",
@@ -27,8 +29,8 @@ const shortLang = (lang) => {
 
 /** The link to share for an item. */
 export function shareUrl(type, id, lang) {
-    const origin = typeof window === "undefined" ? "" : window.location.origin;
-    return `${origin}/s/${encodeURIComponent(type)}/${encodeURIComponent(id)}?lang=${shortLang(lang)}`;
+    // The website's address, also inside the Android app (not https://localhost).
+    return `${siteUrl()}/s/${encodeURIComponent(type)}/${encodeURIComponent(id)}?lang=${shortLang(lang)}`;
 }
 
 /** The page of the application for a share link (frontend fallback). */

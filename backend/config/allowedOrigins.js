@@ -6,7 +6,7 @@
 // Set in .env (comma separated):
 //   FRONTEND_URLS=https://your-site.vercel.app,https://www.your-domain.ma
 // FRONTEND_URL (single address) is also read. Local Vite addresses are
-// allowed outside production.
+// allowed outside production. The mobile app's origins are always allowed.
 
 const DEV_ORIGINS = [
     "http://localhost:5173",
@@ -14,6 +14,9 @@ const DEV_ORIGINS = [
     "http://localhost:4173",
     "http://127.0.0.1:5173",
 ];
+
+// The Android / iPhone app (Capacitor) serves its pages from these addresses.
+const APP_ORIGINS = ["https://localhost", "capacitor://localhost", "http://localhost"];
 
 const normalize = (origin) => String(origin || "").trim().replace(/\/+$/, "");
 
@@ -25,12 +28,10 @@ export function getAllowedOrigins() {
         .map(normalize)
         .filter(Boolean);
 
-    return [
-        ...new Set([
-            ...configured,
-            ...(process.env.NODE_ENV !== "production" ? DEV_ORIGINS : []),
-        ]),
-    ];
+    const list = [...configured, ...(process.env.NODE_ENV !== "production" ? DEV_ORIGINS : [])];
+
+    // Nothing configured: empty list = every website allowed (see app.js), as before.
+    return list.length ? [...new Set([...list, ...APP_ORIGINS])] : [];
 }
 
 export function isOriginAllowed(origin, allowed = getAllowedOrigins()) {

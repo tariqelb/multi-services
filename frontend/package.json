@@ -9,12 +9,18 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "vehicle-photos": "node scripts/download-vehicle-photos.mjs",
-    "worker-photos": "node scripts/download-worker-photos.mjs"
+    "worker-photos": "node scripts/download-worker-photos.mjs",
+    "build:android": "vite build --mode android",
+    "android:sync": "vite build --mode android && cap sync android",
+    "android:open": "cap open android",
+    "android:setup": "node scripts/android-setup.mjs"
   },
   "overrides": {
     "minimatch": "^11.0.1"
   },
   "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
     "@emotion/cache": "^11.14.0",
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
@@ -44,6 +50,7 @@
   },
   "devDependencies": {
     "@babel/core": "^7.29.7",
+    "@capacitor/cli": "^7.0.0",
     "@eslint/js": "^10.0.1",
     "@rolldown/plugin-babel": "^0.2.3",
     "@types/react": "^19.2.18",
