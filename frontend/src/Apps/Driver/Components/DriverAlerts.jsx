@@ -58,14 +58,16 @@ export default function DriverAlerts() {
         const message = t(`driverApp.alerts.${event.key}`, event.text);
         const prefs = readAlertPrefs();
         const soundOn = event.tone === "parcel" ? prefs.sound && prefs.parcelSound !== false : prefs.sound;
+        // The browser keeps sound off until the first tap: say so once.
+        let muted = false;
         if (event.sound && soundOn) {
-            playAlertSound({ urgent: event.urgent, tone: event.tone });
+            muted = !playAlertSound({ urgent: event.urgent, tone: event.tone });
             vibrate(event.urgent ? [300, 120, 300, 120, 300] : [200]);
         }
         if (document.hidden) showSystemNotification({ title: t("driverApp.alerts.title", "MultiServices Taxi"), body: message, tag: link, onClick: () => navigate(link) });
         // Already on that page: it refreshes itself, no message needed (except "your taxi is close").
         if (location.pathname === link && !event.always) return;
-        setAlert({ message, link, severity: event.severity, parcel: event.tone === "parcel", at: Date.now() });
+        setAlert({ message: muted ? `${message} ${t("alerts.tapForSound", "(Tap the screen once to hear the ring tones.)")}` : message, link, severity: event.severity, parcel: event.tone === "parcel", at: Date.now() });
     });
 
     return (

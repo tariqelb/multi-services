@@ -58,7 +58,9 @@ export async function startPush(navigate) {
         const PushNotifications = await loadPlugin();
 
         // Android 8+: the channel the backend sends to ("default"), with sound.
-        await PushNotifications.createChannel({ id: "default", name: "MultiServices", description: "Requests, orders, alerts and messages", importance: 4, visibility: 1, vibration: true }).catch(() => {});
+        await PushNotifications.createChannel({ id: "default", name: "MultiServices", description: "Orders, alerts and messages", importance: 4, visibility: 1, vibration: true }).catch(() => {});
+        // New taxi / delivery / transport requests: rings with the app's ring tone (res/raw/ride_request.wav).
+        await PushNotifications.createChannel({ id: "requests", name: "New requests", description: "Taxi, delivery and transport requests (ring tone)", importance: 5, visibility: 1, vibration: true, sound: "ride_request.wav", lights: true, lightColor: "#2563EB" }).catch(() => {});
 
         await PushNotifications.addListener("registration", ({ value }) => {
             try {

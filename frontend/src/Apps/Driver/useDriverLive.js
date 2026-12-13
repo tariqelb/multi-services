@@ -23,9 +23,21 @@ export default function useDriverLive(onUpdate, { match, pollMs = 0, enabled = t
         };
         socket.on("driver:update", handle);
         const timer = pollMs ? setInterval(() => callback.current?.({ type: "poll" }), pollMs) : null;
+        // Lists: catch up at once after a lost connection or when the phone
+        // wakes up / the app comes back (events sent meanwhile were missed).
+        const catchUp = () => callback.current?.({ type: "poll" });
+        const onVisible = () => document.visibilityState === "visible" && catchUp();
+        if (pollMs) {
+            socket.on("connect", catchUp);
+            document.addEventListener("visibilitychange", onVisible);
+        }
         return () => {
             socket.off("driver:update", handle);
             if (timer) clearInterval(timer);
+            if (pollMs) {
+                socket.off("connect", catchUp);
+                document.removeEventListener("visibilitychange", onVisible);
+            }
         };
     }, [enabled, pollMs]);
 }

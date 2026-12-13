@@ -3323,7 +3323,8 @@
             "created": "Alerte créée avec succès.",
             "archived": "Alerte archivée avec succès.",
             "restored": "Alerte restaurée avec succès."
-        }
+        },
+        "tapForSound": "(Touchez l'écran une fois pour entendre les sonneries.)"
     },
     "dailyWorker": {
         "sidebar": {
@@ -3663,7 +3664,8 @@
     "language": {
         "available": "Langues disponibles",
         "change": "Changer de langue",
-        "select": "Choisir la langue"
+        "select": "Choisir la langue",
+        "title": "Langue"
     },
     "navigation": {
         "mainServices": "Navigation des services principaux"

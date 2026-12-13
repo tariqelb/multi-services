@@ -50,14 +50,16 @@ export default function TransporterAlerts() {
         if (!event) return;
         const link = payload.requestId ? `/transporter/requests/${payload.requestId}` : payload.tripId ? `/transporter/trips/${payload.tripId}` : "/transporter";
         const message = t(`transporterApp.alerts.${event.key}`, event.text);
+        // The browser keeps sound off until the first tap: say so.
+        let muted = false;
         if (event.sound && readAlertPrefs().sound) {
-            playAlertSound({ urgent: event.urgent, tone: event.tone });
+            muted = !playAlertSound({ urgent: event.urgent, tone: event.tone });
             vibrate(event.urgent ? [300, 120, 300, 120, 300] : [200]);
         }
         if (document.hidden) showSystemNotification({ title: t("transporterApp.alerts.title", "MultiServices Transporter"), body: message, tag: link, onClick: () => navigate(link) });
         // Already on that page: it refreshes itself.
         if (location.pathname === link) return;
-        setAlert({ message, link, severity: event.severity, at: Date.now() });
+        setAlert({ message: muted ? `${message} ${t("alerts.tapForSound", "(Tap the screen once to hear the ring tones.)")}` : message, link, severity: event.severity, at: Date.now() });
     });
 
     return (

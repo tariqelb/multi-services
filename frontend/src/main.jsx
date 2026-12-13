@@ -8,12 +8,16 @@ import "./index.css";
 import "./i18n";
 import { registerServiceWorker } from "./pwa/registerServiceWorker";
 import { setupNativeApp } from "./native/nativeSetup";
+import { installAudioUnlock } from "./Components/Alerts/alertSound";
 
 // Installable app (home-screen icon, offline page).
 registerServiceWorker();
 
 // Android app: status bar, splash screen, back button.
 setupNativeApp();
+
+// Ring tones (taxi, delivery, transport): sound unlocked at the first tap.
+installAudioUnlock();
 
 createRoot(document.getElementById("root")).render(
     <StrictMode>

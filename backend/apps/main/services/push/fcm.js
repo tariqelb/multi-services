@@ -7,6 +7,9 @@
 // Configuration (back4app environment variables), one of:
 //   FIREBASE_SERVICE_ACCOUNT = the whole service-account JSON (or base64 of it)
 //   or FIREBASE_PROJECT_ID + FIREBASE_CLIENT_EMAIL + FIREBASE_PRIVATE_KEY
+//   or, when a host limits the length of a variable, the key in pieces:
+//   FIREBASE_PRIVATE_KEY_1, FIREBASE_PRIVATE_KEY_2, ... (joined in order;
+//   the "BEGIN/END PRIVATE KEY" lines and line breaks may be left out)
 // Without them, pushes are skipped (the app still works).
 
 import crypto from "node:crypto";
@@ -28,6 +31,27 @@ function parseServiceAccount(raw) {
     }
 }
 
+/** FIREBASE_PRIVATE_KEY_1, _2, ... joined in order ("" when none). */
+function joinKeyParts(env) {
+    const parts = [];
+    for (let index = 1; index <= 20 && env[`FIREBASE_PRIVATE_KEY_${index}`]; index += 1) parts.push(String(env[`FIREBASE_PRIVATE_KEY_${index}`]).trim());
+    return parts.join("");
+}
+
+/**
+ * A PEM key from what was pasted: "\n" typed as two characters, quotes, or
+ * only the base64 body (no BEGIN/END lines, no line breaks). Pure.
+ */
+export function normalizePrivateKey(value) {
+    let key = String(value || "").trim().replace(/^["']|["']$/g, "").replace(/\\n/g, "\n");
+    if (!key) return "";
+    if (!key.includes("PRIVATE KEY")) {
+        const body = key.replace(/\s+/g, "");
+        key = `-----BEGIN PRIVATE KEY-----\n${body.match(/.{1,64}/g).join("\n")}\n-----END PRIVATE KEY-----\n`;
+    }
+    return key;
+}
+
 /** { projectId, clientEmail, privateKey } or null when push is not configured. */
 export function firebaseCredentials(env = process.env) {
     if (env === process.env && cachedCredentials !== undefined) return cachedCredentials;
@@ -35,8 +59,7 @@ export function firebaseCredentials(env = process.env) {
     const credentials = {
         projectId: account?.project_id || env.FIREBASE_PROJECT_ID || "",
         clientEmail: account?.client_email || env.FIREBASE_CLIENT_EMAIL || "",
-        // Keys pasted in one line keep "\n" as two characters.
-        privateKey: String(account?.private_key || env.FIREBASE_PRIVATE_KEY || "").replace(/\\n/g, "\n"),
+        privateKey: normalizePrivateKey(account?.private_key || env.FIREBASE_PRIVATE_KEY || joinKeyParts(env)),
     };
     const result = credentials.projectId && credentials.clientEmail && credentials.privateKey.includes("PRIVATE KEY") ? credentials : null;
     if (env === process.env) cachedCredentials = result;
@@ -72,8 +95,26 @@ const clip = (value, max) => {
     return text.length > max ? `${text.slice(0, max - 1)}…` : text;
 };
 
+// New requests for taxi drivers, delivery men and transporters (and "your
+// price was accepted"): Android channel "requests", which rings with the
+// app's ring tone (res/raw/ride_request.wav) even when the app is closed.
+export const RINGING_TYPES = new Set([
+    "driver_ride_request",
+    "driver_parcel_request",
+    "driver_offer_accepted",
+    "driver_ride_near",
+    "delivery_request",
+    "delivery_offer_accepted",
+    "transport_request",
+    "transport_offer_accepted",
+]);
+
+/** Android channel of a notification type. Pure. */
+export const channelFor = (type) => (RINGING_TYPES.has(String(type || "")) ? "requests" : "default");
+
 /** The FCM message for one phone. Pure. data values must be strings. */
 export function buildMessage(token, { title, body, link = "", data = {} }) {
+    const ringing = channelFor(data.type) === "requests";
     const stringData = Object.fromEntries(
         Object.entries({ ...data, link }).filter(([, value]) => value !== undefined && value !== null).map(([key, value]) => [key, typeof value === "string" ? value : JSON.stringify(value)]),
     );
@@ -84,7 +125,9 @@ export function buildMessage(token, { title, body, link = "", data = {} }) {
             data: stringData,
             android: {
                 priority: "HIGH",
-                notification: { channel_id: "default", icon: "ic_stat_notify", color: "#2563EB", sound: "default" },
+                notification: ringing
+                    ? { channel_id: "requests", icon: "ic_stat_notify", color: "#2563EB", sound: "ride_request", default_vibrate_timings: true, notification_priority: "PRIORITY_MAX", visibility: "PUBLIC" }
+                    : { channel_id: "default", icon: "ic_stat_notify", color: "#2563EB", sound: "default" },
             },
         },
     };

@@ -43,14 +43,16 @@ export default function CourierAlerts() {
         if (!event) return;
         const link = payload.requestId ? `/delivery-man/requests/${payload.requestId}` : "/delivery-man";
         const message = t(`deliveryApp.alerts.${event.key}`, event.text);
+        // The browser keeps sound off until the first tap: say so.
+        let muted = false;
         if (event.sound && readAlertPrefs().sound) {
-            playAlertSound({ urgent: event.urgent, tone: event.tone });
+            muted = !playAlertSound({ urgent: event.urgent, tone: event.tone });
             vibrate(event.urgent ? [300, 120, 300, 120, 300] : [200]);
         }
         if (document.hidden) showSystemNotification({ title: t("deliveryApp.alerts.title", "MultiServices Delivery man"), body: message, tag: link, onClick: () => navigate(link) });
         // Already on that page: it refreshes itself.
         if (location.pathname === link) return;
-        setAlert({ message, link, severity: event.severity, at: Date.now() });
+        setAlert({ message: muted ? `${message} ${t("alerts.tapForSound", "(Tap the screen once to hear the ring tones.)")}` : message, link, severity: event.severity, at: Date.now() });
     });
 
     return (

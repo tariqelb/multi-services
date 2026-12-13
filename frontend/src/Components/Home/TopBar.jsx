@@ -458,10 +458,10 @@ export default function TopBar({ sidebarOpen, setSidebarOpen }) {
             {/* Language, notifications and user profile */}
             <div className="flex shrink-0 items-center gap-1.5 sm:gap-3 md:gap-4">
 
-                {/* Language selector */}
+                {/* Language selector (tablets and computers; on phones it is in the profile menu) */}
                 <div
                     ref={languageRef}
-                    className="relative"
+                    className="relative hidden sm:block"
                 >
                     <button
                         type="button"
@@ -595,7 +595,7 @@ export default function TopBar({ sidebarOpen, setSidebarOpen }) {
                     {profileOpen && (
                         <div
                             role="menu"
-                            className="absolute end-0 mt-3 w-[min(16rem,calc(100vw-1rem))] overflow-hidden rounded-xl border border-slate-200 bg-white py-2 shadow-xl"
+                            className="absolute end-0 mt-3 max-h-[calc(100dvh-5rem)] w-[min(16rem,calc(100vw-1rem))] overflow-y-auto rounded-xl border border-slate-200 bg-white py-2 shadow-xl"
                         >
                             <div className="border-b border-slate-100 px-4 py-3">
                                 <p className="truncate text-sm font-semibold text-slate-900">
@@ -605,6 +605,38 @@ export default function TopBar({ sidebarOpen, setSidebarOpen }) {
                                 <p className="truncate text-xs text-slate-500">
                                     {email}
                                 </p>
+                            </div>
+
+                            {/* Phones: the language is chosen here (no room in the top bar). */}
+                            <div className="border-b border-slate-100 px-4 py-3 sm:hidden">
+                                <p className="mb-2 flex items-center gap-2 text-xs font-semibold text-slate-500">
+                                    <Languages size={14} />
+                                    {t("language.title", "Language")}
+                                </p>
+                                <div
+                                    role="radiogroup"
+                                    aria-label={t("language.select", "Select language")}
+                                    className="grid grid-cols-3 gap-1 rounded-lg bg-slate-100 p-1"
+                                >
+                                    {languages.map((language) => {
+                                        const selected = currentLanguage === language.code;
+                                        return (
+                                            <button
+                                                key={language.code}
+                                                type="button"
+                                                role="radio"
+                                                aria-checked={selected}
+                                                disabled={languageSaving}
+                                                onClick={() => handleLanguageChange(language.code)}
+                                                className={`truncate rounded-md px-1 py-1.5 text-xs font-semibold transition-colors disabled:cursor-wait disabled:opacity-50 ${
+                                                    selected ? "bg-white text-blue-700 shadow-sm" : "text-slate-600 hover:text-slate-900"
+                                                }`}
+                                            >
+                                                {language.label}
+                                            </button>
+                                        );
+                                    })}
+                                </div>
                             </div>
 
                             <div className="py-2">

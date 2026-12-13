@@ -3325,7 +3325,8 @@
             "created": "Alert created successfully.",
             "archived": "Alert archived successfully.",
             "restored": "Alert restored successfully."
-        }
+        },
+        "tapForSound": "(Tap the screen once to hear the ring tones.)"
     },
     "dailyWorker": {
         "sidebar": {
@@ -3663,7 +3664,8 @@
     "language": {
         "available": "Available languages",
         "change": "Change language",
-        "select": "Select language"
+        "select": "Select language",
+        "title": "Language"
     },
     "navigation": {
         "mainServices": "Main services navigation"
