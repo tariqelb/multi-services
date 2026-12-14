@@ -11,6 +11,9 @@ import PageLayout from "../Home/PageLayout";
 import AccountProfile from "./AccountProfile";
 import SettingEmailNotifications from "./SettingEmailNotifications";
 import WhatsappNotifications from "./WhatsappNotifications";
+
+// WhatsApp alerts are paused (round 93). WhatsApp number verification stays.
+const SHOW_WHATSAPP_ALERTS = false;
 import ChangePassword from "./ChangePassword";
 import DeleteAccount from "./DeleteAccount";
 import ContactVerification from "./ContactVerification";
@@ -693,7 +696,9 @@ export default function SettingsPage() {
                 {/* Android app only */}
                 <PushNotificationSettings />
 
-                <WhatsappNotifications
+                {/* WhatsApp alerts are paused (round 93): users get in-app and phone
+                    notifications. Set SHOW_WHATSAPP_ALERTS to true to bring the card back. */}
+                {SHOW_WHATSAPP_ALERTS && <WhatsappNotifications
                     settings={preferences.whatsapp}
                     setSettings={updateWhatsApp}
                     whatsappNumber={savedProfile?.whatsappNumber ?? ""}
@@ -702,7 +707,7 @@ export default function SettingsPage() {
                     saving={whatsappSaving}
                     error={preferencesError}
                     onSave={saveWhatsappPreferences}
-                />
+                />}
 
                 <AlertSettings hideWithoutProfile defaultOpen sx={{ mb: 0 }} />
 

@@ -64,6 +64,13 @@ const visitSessionSchema = new mongoose.Schema(
                         required: true,
                         maxlength: 300,
                     },
+                    // Browser tab that viewed the page (two tabs open at once
+                    // must not count as page changes every heartbeat).
+                    tabId: {
+                        type: String,
+                        default: "",
+                        maxlength: 40,
+                    },
                     visitedAt: {
                         type: Date,
                         required: true,

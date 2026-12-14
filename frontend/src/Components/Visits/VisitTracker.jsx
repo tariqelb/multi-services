@@ -17,6 +17,22 @@ function getVisitorId() {
     return visitorId;
 }
 
+// One id per browser tab (kept on reload, new for each tab), so two open
+// tabs are not counted as page changes at every heartbeat.
+const TAB_ID_KEY = "marketplace_tab_id";
+function getTabId() {
+    try {
+        let tabId = sessionStorage.getItem(TAB_ID_KEY);
+        if (!tabId) {
+            tabId = crypto.randomUUID().replace(/-/g, "").slice(0, 16);
+            sessionStorage.setItem(TAB_ID_KEY, tabId);
+        }
+        return tabId;
+    } catch {
+        return "";
+    }
+}
+
 export default function VisitTracker() {
     const location = useLocation();
 
@@ -48,6 +64,7 @@ export default function VisitTracker() {
                     "/property/dashboard/visits/heartbeat",
                     {
                         visitorId,
+                        tabId: getTabId(),
                         page:
                             window.location.pathname +
                             window.location.search,

@@ -1913,7 +1913,9 @@
             "restaurantMine": "My restaurant",
             "restaurantReviews": "Restaurant reviews",
             "restaurantProfile": "A restaurant"
-        }
+        },
+        "pageViewsLabelOne": "page",
+        "olderPagesHidden": "{{count}} earlier pages not shown (only the last {{kept}} are kept)"
     },
     "footer": {
         "description": "One platform for everyday life in Morocco: property, vehicles, daily workers, taxis, transporters, delivery men, service companies and agencies, and snacks and restaurants.",
@@ -11262,15 +11264,7 @@
         "off": "Off",
         "blocked": "Notifications are blocked for MultiServices on this phone. Open Android Settings → Apps → MultiServices → Notifications and allow them.",
         "loadError": "Unable to load this setting.",
-        "saveError": "Unable to save. Try again.",
-        "test": {
-            "button": "Send me a test notification",
-            "notConfigured": "The server cannot send notifications yet (Firebase is not set up): {{problem}}",
-            "noDevice": "This phone is not registered yet. Allow notifications, close the app completely, open it again, then try again.",
-            "sent": "Sent to {{count}} phone(s). Leave the app (Home button): the notification appears in a few seconds.",
-            "turnedOff": "Note: notifications are turned off above, so real notifications are not sent.",
-            "failed": "Firebase refused the notification: {{reason}}"
-        }
+        "saveError": "Unable to save. Try again."
     },
     "appearance": {
         "title": "Appearance",

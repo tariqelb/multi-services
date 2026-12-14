@@ -13,13 +13,19 @@
 //   WHATSAPP_ALERT_TEMPLATE      name of the approved template (e.g. listing_alert)
 //   WHATSAPP_TEMPLATE_LANGUAGES  languages the template exists in, first = default (e.g. fr,ar,en)
 //   WHATSAPP_API_VERSION         Graph API version (default v21.0)
+//   WHATSAPP_ALERTS              "true" to send WhatsApp alerts. Off by default (round 93):
+//                                users get in-app + phone (push) notifications instead.
+//                                WhatsApp number verification is not affected.
 
 import axios from "axios";
 
 import { normalizePhoneNumber } from "../utils/whatsapp.js";
 
+/** WhatsApp alerts are paused unless WHATSAPP_ALERTS=true. */
+export const whatsappAlertsOn = () => process.env.WHATSAPP_ALERTS === "true";
+
 export const isWhatsAppConfigured = () =>
-    Boolean(process.env.WHATSAPP_TOKEN && process.env.WHATSAPP_PHONE_NUMBER_ID && process.env.WHATSAPP_ALERT_TEMPLATE);
+    whatsappAlertsOn() && Boolean(process.env.WHATSAPP_TOKEN && process.env.WHATSAPP_PHONE_NUMBER_ID && process.env.WHATSAPP_ALERT_TEMPLATE);
 
 /** Template language for the user's language (the first configured one when missing). */
 export function templateLanguage(language) {

@@ -112,17 +112,20 @@ export default function CompanyAlertSettings({ alerts: initial, whatsappAvailabl
                         {t("companyApp.alertSettings.test", "Test the ring tone")}
                     </Button>
                 </Stack>
-                <Row
-                    checked={Boolean(alerts.whatsapp)}
-                    disabled={!whatsappAvailable}
-                    onChange={(value) => save({ whatsapp: value })}
-                    title={t("companyApp.alertSettings.whatsapp", "WhatsApp message for each new quote request")}
-                    hint={
-                        whatsappAvailable
-                            ? t("companyApp.alertSettings.whatsappHint", "Useful when the app is closed. At most one message every 10 minutes.")
-                            : t("companyApp.alertSettings.whatsappOff", "Verify your WhatsApp number in Settings to turn it on.")
-                    }
-                />
+                {/* WhatsApp alerts are paused (round 93): shown only if the server turns them back on. */}
+                {whatsappAvailable && (
+                    <Row
+                        checked={Boolean(alerts.whatsapp)}
+                        disabled={!whatsappAvailable}
+                        onChange={(value) => save({ whatsapp: value })}
+                        title={t("companyApp.alertSettings.whatsapp", "WhatsApp message for each new quote request")}
+                        hint={
+                            whatsappAvailable
+                                ? t("companyApp.alertSettings.whatsappHint", "Useful when the app is closed. At most one message every 10 minutes.")
+                                : t("companyApp.alertSettings.whatsappOff", "Verify your WhatsApp number in Settings to turn it on.")
+                        }
+                    />
+                )}
                 {permission !== "granted" && permission !== "unsupported" && (
                     <Alert
                         severity="info"

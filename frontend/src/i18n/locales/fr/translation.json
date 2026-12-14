@@ -2005,7 +2005,9 @@
             "restaurantMine": "Mon restaurant",
             "restaurantReviews": "Avis restaurants",
             "restaurantProfile": "Un restaurant"
-        }
+        },
+        "pageViewsLabelOne": "page",
+        "olderPagesHidden": "{{count}} pages précédentes non affichées (seules les {{kept}} dernières sont gardées)"
     },
     "footer": {
         "description": "Une seule plateforme pour la vie quotidienne au Maroc : immobilier, véhicules, travailleurs journaliers, taxis, transporteurs, livreurs, entreprises et agences de services, et snacks et restaurants.",
@@ -11268,15 +11270,7 @@
         "off": "Désactivées",
         "blocked": "Les notifications de MultiServices sont bloquées sur ce téléphone. Ouvrez Paramètres Android → Applications → MultiServices → Notifications et autorisez-les.",
         "loadError": "Impossible de charger ce réglage.",
-        "saveError": "Enregistrement impossible. Réessayez.",
-        "test": {
-            "button": "M'envoyer une notification de test",
-            "notConfigured": "Le serveur ne peut pas encore envoyer de notifications (Firebase n'est pas configuré) : {{problem}}",
-            "noDevice": "Ce téléphone n'est pas encore enregistré. Autorisez les notifications, fermez complètement l'application, rouvrez-la, puis réessayez.",
-            "sent": "Envoyée à {{count}} téléphone(s). Quittez l'application (bouton Accueil) : la notification apparaît en quelques secondes.",
-            "turnedOff": "Attention : les notifications sont désactivées ci-dessus, les vraies notifications ne sont donc pas envoyées.",
-            "failed": "Firebase a refusé la notification : {{reason}}"
-        }
+        "saveError": "Enregistrement impossible. Réessayez."
     },
     "appearance": {
         "title": "Apparence",

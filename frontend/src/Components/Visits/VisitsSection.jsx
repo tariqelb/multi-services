@@ -112,6 +112,8 @@ function VisitorCard({ visitor, locale }) {
 
     const name = visitor.fullName || t("visitsSection.anonymousVisitor", "Anonymous visitor");
     const pageHistory = visitor.pageHistory || [];
+    // Only the last 200 pages are kept: number them from their real position.
+    const hiddenPages = Math.max(0, (visitor.pageViews || 0) - pageHistory.length);
 
     return (
         <Card
@@ -164,7 +166,7 @@ function VisitorCard({ visitor, locale }) {
                         <Chip
                             size="small"
                             variant="outlined"
-                            label={`${visitor.pageViews || 0} ${t("visitsSection.pageViewsLabel", "pages")}`}
+                            label={`${visitor.pageViews || 0} ${visitor.pageViews === 1 ? t("visitsSection.pageViewsLabelOne", "page") : t("visitsSection.pageViewsLabel", "pages")}`}
                         />
 
                         <Chip
@@ -202,6 +204,14 @@ function VisitorCard({ visitor, locale }) {
                             title={t("visitsSection.sessionStarted", "Session started")}
                         />
 
+                        {hiddenPages > 0 && (
+                            <JourneyItem
+                                time=""
+                                dot={<TimelineDot variant="outlined" color="grey" />}
+                                title={t("visitsSection.olderPagesHidden", "{{count}} earlier pages not shown (only the last {{kept}} are kept)", { count: hiddenPages, kept: pageHistory.length })}
+                            />
+                        )}
+
                         {pageHistory.map((page, index) => (
                             <JourneyItem
                                 key={`${page.path}-${index}`}
@@ -213,7 +223,7 @@ function VisitorCard({ visitor, locale }) {
                                 }
                                 title={(() => {
                                     const info = describePage(page.path, t);
-                                    return `#${index + 1} · ${info.serviceName} · ${info.name}`;
+                                    return `#${hiddenPages + index + 1} · ${info.serviceName} · ${info.name}`;
                                 })()}
                             >
                                 <Typography

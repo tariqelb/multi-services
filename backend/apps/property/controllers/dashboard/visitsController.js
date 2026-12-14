@@ -38,6 +38,38 @@ const sanitizePage = (page) =>
         ? page.slice(0, 300)
         : "";
 
+const sanitizeTabId = (tabId) =>
+    typeof tabId === "string" && /^[\w-]{1,40}$/.test(tabId) ? tabId : "";
+
+/**
+ * Applies one heartbeat of one browser tab to the page history (pure, tested).
+ * Each tab is followed on its own: a heartbeat for the page this tab is
+ * already on only adds time, even if another tab reported another page in
+ * between. Before, two open tabs (e.g. /setting and /driver/rides/…) were
+ * counted as a new page every 30 s: 3 546 "pages" in one session.
+ * Returns true when a new page view was added.
+ */
+export function applyHeartbeat(history, { tabId = "", page, now, maxCountedSeconds = MAX_COUNTED_INTERVAL_SECONDS }) {
+    let tabEntry = null;
+    for (let index = history.length - 1; index >= 0; index -= 1) {
+        if ((history[index].tabId || "") === tabId) {
+            tabEntry = history[index];
+            break;
+        }
+    }
+
+    if (tabEntry && (!page || tabEntry.path === page)) {
+        const elapsed = Math.floor((now.getTime() - new Date(tabEntry.lastSeenAt).getTime()) / 1000);
+        if (elapsed > 0 && elapsed <= maxCountedSeconds) tabEntry.durationSeconds = (tabEntry.durationSeconds || 0) + elapsed;
+        tabEntry.lastSeenAt = now;
+        return false;
+    }
+    if (!page) return false;
+
+    history.push({ path: page, tabId, visitedAt: now, lastSeenAt: now, durationSeconds: 0 });
+    return true;
+}
+
 // "/properties?city=Agadir" -> "/properties"
 const stripQuery = (pathExpression) => ({
     $arrayElemAt: [
@@ -70,6 +102,7 @@ export const trackVisit = async (req, res) => {
 
     try {
         const { visitorId, page } = req.body;
+        const tabId = sanitizeTabId(req.body.tabId);
 
         if (!isValidVisitorId(visitorId)) {
             return res.status(400).json({
@@ -121,6 +154,7 @@ export const trackVisit = async (req, res) => {
                     ? [
                         {
                             path: currentPage,
+                            tabId,
                             visitedAt: now,
                             lastSeenAt: now,
                             durationSeconds: 0,
@@ -161,44 +195,10 @@ export const trackVisit = async (req, res) => {
             session.pageHistory = [];
         }
 
-        const lastHistoryEntry =
-            session.pageHistory[session.pageHistory.length - 1];
-
-        if (currentPage && currentPage !== session.lastPage) {
-            if (lastHistoryEntry) {
-                lastHistoryEntry.lastSeenAt = previousHeartbeat || now;
-
-                if (isCountedInterval) {
-                    lastHistoryEntry.durationSeconds += elapsedSeconds;
-                }
-            }
-
-            session.pageHistory.push({
-                path: currentPage,
-                visitedAt: now,
-                lastSeenAt: now,
-                durationSeconds: 0,
-            });
-
+        if (applyHeartbeat(session.pageHistory, { tabId, page: currentPage, now })) {
             session.pageViews += 1;
-            session.lastPage = currentPage;
-        } else if (lastHistoryEntry) {
-            lastHistoryEntry.lastSeenAt = now;
-
-            if (isCountedInterval) {
-                lastHistoryEntry.durationSeconds += elapsedSeconds;
-            }
-        } else if (currentPage) {
-            session.pageHistory.push({
-                path: currentPage,
-                visitedAt: now,
-                lastSeenAt: now,
-                durationSeconds: 0,
-            });
-
-            session.pageViews = Math.max(session.pageViews || 0, 1);
-            session.lastPage = currentPage;
         }
+        if (currentPage) session.lastPage = currentPage;
 
         // Prevent unbounded document growth on very long sessions.
         if (session.pageHistory.length > MAX_PAGE_HISTORY) {

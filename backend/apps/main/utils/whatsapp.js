@@ -34,8 +34,12 @@ export function getWhatsAppPreferencesView(user) {
     const switches = user?.notificationPreferences?.whatsapp || {};
     const { number, verified } = getUserWhatsApp(user);
 
+    // WhatsApp alerts are paused unless WHATSAPP_ALERTS=true (round 93):
+    // the user's switches are kept but read as off.
+    const alertsOn = process.env.WHATSAPP_ALERTS === "true";
+
     return {
-        enabled: switches.enabled ?? false,
+        enabled: alertsOn && (switches.enabled ?? false),
         propertyAlerts: switches.propertyAlerts ?? false,
         vehicleAlerts: switches.vehicleAlerts ?? false,
         // Read-only copies, kept for older screens. The source is

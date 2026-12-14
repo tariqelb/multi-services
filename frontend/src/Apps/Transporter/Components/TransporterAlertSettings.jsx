@@ -107,17 +107,20 @@ export default function TransporterAlertSettings({ alerts: initial, whatsappAvai
                         {t("transporterApp.alertSettings.test", "Test the ring tone")}
                     </Button>
                 </Stack>
-                <Row
-                    checked={Boolean(alerts.whatsapp)}
-                    disabled={!whatsappAvailable}
-                    onChange={(value) => save({ whatsapp: value })}
-                    title={t("transporterApp.alertSettings.whatsapp", "WhatsApp message for each new request")}
-                    hint={
-                        whatsappAvailable
-                            ? t("transporterApp.alertSettings.whatsappHint", "Useful when the app is closed. At most one message every 5 minutes.")
-                            : t("transporterApp.alertSettings.whatsappOff", "Verify your WhatsApp number in Settings to turn it on.")
-                    }
-                />
+                {/* WhatsApp alerts are paused (round 93): shown only if the server turns them back on. */}
+                {whatsappAvailable && (
+                    <Row
+                        checked={Boolean(alerts.whatsapp)}
+                        disabled={!whatsappAvailable}
+                        onChange={(value) => save({ whatsapp: value })}
+                        title={t("transporterApp.alertSettings.whatsapp", "WhatsApp message for each new request")}
+                        hint={
+                            whatsappAvailable
+                                ? t("transporterApp.alertSettings.whatsappHint", "Useful when the app is closed. At most one message every 5 minutes.")
+                                : t("transporterApp.alertSettings.whatsappOff", "Verify your WhatsApp number in Settings to turn it on.")
+                        }
+                    />
+                )}
                 {permission !== "granted" && permission !== "unsupported" && (
                     <Alert
                         severity="info"

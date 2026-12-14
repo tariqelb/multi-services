@@ -7,7 +7,6 @@
 // hideWithoutProfile: nothing shown for a user who is not a taxi driver (Settings page).
 
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Alert, Box, Button, Chip, Collapse, FormControlLabel, Paper, Stack, Switch, Typography } from "@mui/material";
 import NotificationsActiveRoundedIcon from "@mui/icons-material/NotificationsActiveRounded";
@@ -20,7 +19,6 @@ import { askSystemPermission, playAlertSound, readAlertPrefs, saveAlertPrefs, sy
 
 export default function AlertSettings({ defaultOpen = false, hideWithoutProfile = false, sx }) {
     const { t } = useTranslation();
-    const navigate = useNavigate();
     const [open, setOpen] = useState(defaultOpen);
     const [alerts, setAlerts] = useState(null);
     const [channels, setChannels] = useState({ whatsapp: false, sms: false });
@@ -125,34 +123,39 @@ export default function AlertSettings({ defaultOpen = false, hideWithoutProfile 
 
                     {alerts && (
                         <>
-                            <FormControlLabel
-                                disabled={!channels.whatsapp && !alerts.whatsapp}
-                                control={<Switch checked={Boolean(alerts.whatsapp)} onChange={(event) => save({ whatsapp: event.target.checked })} />}
-                                label={
-                                    <Box>
-                                        <Typography sx={{ fontWeight: 600 }}>{t("driverApp.alertSettings.whatsapp", "WhatsApp message for each new request")}</Typography>
-                                        <Typography variant="caption" sx={{ color: "text.secondary" }}>
-                                            {channels.whatsapp
-                                                ? t("driverApp.alertSettings.whatsappHint", "Useful when the app is closed. At most one message every 5 minutes.")
-                                                : t("driverApp.alertSettings.whatsappOff", "Needs a verified WhatsApp number (Settings).")}
-                                        </Typography>
-                                    </Box>
-                                }
-                            />
-                            <FormControlLabel
-                                disabled={!channels.sms && !alerts.sms}
-                                control={<Switch checked={Boolean(alerts.sms)} onChange={(event) => save({ sms: event.target.checked })} />}
-                                label={
-                                    <Box>
-                                        <Typography sx={{ fontWeight: 600 }}>{t("driverApp.alertSettings.sms", "SMS for each new request")}</Typography>
-                                        <Typography variant="caption" sx={{ color: "text.secondary" }}>
-                                            {channels.sms
-                                                ? t("driverApp.alertSettings.smsHint", "Sent only when no WhatsApp message was sent. At most one every 5 minutes.")
-                                                : t("driverApp.alertSettings.smsOff", "Not available for now (needs a verified phone number).")}
-                                        </Typography>
-                                    </Box>
-                                }
-                            />
+                            {/* WhatsApp / SMS alerts are paused (round 93): shown only if the server turns them back on. */}
+                            {channels.whatsapp && (
+                                <FormControlLabel
+                                    disabled={!channels.whatsapp && !alerts.whatsapp}
+                                    control={<Switch checked={Boolean(alerts.whatsapp)} onChange={(event) => save({ whatsapp: event.target.checked })} />}
+                                    label={
+                                        <Box>
+                                            <Typography sx={{ fontWeight: 600 }}>{t("driverApp.alertSettings.whatsapp", "WhatsApp message for each new request")}</Typography>
+                                            <Typography variant="caption" sx={{ color: "text.secondary" }}>
+                                                {channels.whatsapp
+                                                    ? t("driverApp.alertSettings.whatsappHint", "Useful when the app is closed. At most one message every 5 minutes.")
+                                                    : t("driverApp.alertSettings.whatsappOff", "Needs a verified WhatsApp number (Settings).")}
+                                            </Typography>
+                                        </Box>
+                                    }
+                                />
+                            )}
+                            {channels.sms && (
+                                <FormControlLabel
+                                    disabled={!channels.sms && !alerts.sms}
+                                    control={<Switch checked={Boolean(alerts.sms)} onChange={(event) => save({ sms: event.target.checked })} />}
+                                    label={
+                                        <Box>
+                                            <Typography sx={{ fontWeight: 600 }}>{t("driverApp.alertSettings.sms", "SMS for each new request")}</Typography>
+                                            <Typography variant="caption" sx={{ color: "text.secondary" }}>
+                                                {channels.sms
+                                                    ? t("driverApp.alertSettings.smsHint", "Sent only when no WhatsApp message was sent. At most one every 5 minutes.")
+                                                    : t("driverApp.alertSettings.smsOff", "Not available for now (needs a verified phone number).")}
+                                            </Typography>
+                                        </Box>
+                                    }
+                                />
+                            )}
                             <Divider />
                             <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
                                 <Inventory2OutlinedIcon sx={{ color: "#7C3AED" }} />
@@ -186,11 +189,6 @@ export default function AlertSettings({ defaultOpen = false, hideWithoutProfile 
                                     {t("driverApp.alertSettings.testParcel", "Test the parcel tone")}
                                 </Button>
                             </Stack>
-                            {!channels.whatsapp && (
-                                <Box>
-                                    <Button size="small" onClick={() => navigate("/setting")}>{t("driverApp.form.settings", "Settings")}</Button>
-                                </Box>
-                            )}
                         </>
                     )}
                     {error && <Alert severity="error">{error}</Alert>}
