@@ -8,11 +8,19 @@ import { useEffect, useState } from "react";
 
 import axiosInstance from "../../api/axiosInstance";
 import { currentPosition } from "../../Components/Places/placeUtils";
+import { startLocationJob, stopLocationJob } from "../../native/backgroundLocation";
 
 const EVERY_MS = 3 * 60 * 1000;
 
-export default function useCourierLocation(enabled) {
+// Android app: the position is also sent with the phone locked (background
+// location). `stopWhenOff`: this page knows the delivery man is not available
+// any more, so the background sharing stops at once.
+export default function useCourierLocation(enabled, { stopWhenOff = false } = {}) {
     const [state, setState] = useState("idle"); // idle | shared | denied
+    useEffect(() => {
+        if (enabled) startLocationJob("courier");
+        else if (stopWhenOff) stopLocationJob("courier");
+    }, [enabled, stopWhenOff]);
     useEffect(() => {
         if (!enabled) return undefined;
         let stopped = false;

@@ -144,6 +144,14 @@ function buildRoommateAlertMessage({
 }
 
 /**
+ * SMS alerts (taxi requests, roommate alerts…) are paused unless SMS_ALERTS=true
+ * (round 94: not enough SMS balance). Verification codes are NOT affected.
+ */
+export const smsAlertsOn = () => process.env.SMS_ALERTS === "true";
+
+const pausedResult = () => ({ sent: false, skipped: true, reason: "SMS alerts are paused (SMS_ALERTS is not true).", channel: "sms" });
+
+/**
  * Send a roommate listing alert using a normal SMS.
  */
 export async function sendRoommateAlertSMS({
@@ -151,6 +159,7 @@ export async function sendRoommateAlertSMS({
     roommateListing,
     language = "en",
 }) {
+    if (!smsAlertsOn()) return pausedResult();
     if (!roommateListing?._id) {
         throw new Error("A valid roommate listing is required.");
     }
@@ -291,6 +300,7 @@ export async function resendVerificationSms({ sessionId }) {
  * `key` makes the send idempotent (the same key is sent once).
  */
 export async function sendTextSms({ to, message, key = "" }) {
+    if (!smsAlertsOn()) return pausedResult();
     const recipient = normalizePhoneNumber(to);
     const idempotencyKey = createHash("sha256").update(`text-sms:${key || message}:${recipient}`).digest("hex");
     const result = await envoiSmsRequest("/messages", { to: recipient, message: String(message || "").slice(0, 480) }, { "Idempotency-Key": idempotencyKey });

@@ -12,11 +12,11 @@
 import DriverProfile from "../models/DriverProfile.js";
 import User from "../../main/models/User.js";
 import { isWhatsAppConfigured, sendWhatsAppAlert } from "../../main/services/whatsappService.js";
-import { isSmsConfigured, sendTextSms } from "../../main/services/smsService.js";
+import { isSmsConfigured, sendTextSms, smsAlertsOn } from "../../main/services/smsService.js";
 import { getUserWhatsApp } from "../../main/utils/whatsapp.js";
 import { LIMITS } from "../utils/driverOptions.js";
 
-export const smsAlertsEnabled = () => process.env.DRIVER_SMS_ALERTS === "true" && isSmsConfigured();
+export const smsAlertsEnabled = () => smsAlertsOn() && process.env.DRIVER_SMS_ALERTS === "true" && isSmsConfigured();
 export const whatsappAlertsEnabled = () => isWhatsAppConfigured();
 
 const TEXTS = {

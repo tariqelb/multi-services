@@ -29,6 +29,8 @@ import RequestsMap from "../Components/RequestsMap";
 import AlertSettings from "../Components/AlertSettings";
 import useDriverLive from "../useDriverLive";
 import { currentPosition, langOf, money } from "../driverFormat";
+import { startLocationJob, stopLocationJob } from "../../../native/backgroundLocation";
+import BackgroundLocationNotice from "../../../native/BackgroundLocationNotice";
 
 const HEARTBEAT_MS = 4 * 60 * 1000;
 
@@ -129,6 +131,13 @@ export default function DriverRequestsPage({ parcelsOnly = false }) {
         }
     };
 
+    // Android app: online = the position keeps being sent with the phone locked.
+    useEffect(() => {
+        if (profile === undefined) return;
+        if (profile?.online) startLocationJob("driverOnline");
+        else stopLocationJob("driverOnline");
+    }, [profile]);
+
     // Online and on this page: keep the position and "last seen" fresh.
     useEffect(() => {
         if (!profile?.online) return undefined;
@@ -205,6 +214,7 @@ export default function DriverRequestsPage({ parcelsOnly = false }) {
                                     label={profile.hasLocation ? t("driverApp.requests.locationOn", "Position shared: nearby requests first") : t("driverApp.requests.locationOff", "No position: all requests of your city")}
                                 />
                             )}
+                            {online && <BackgroundLocationNotice />}
                         </Box>
                         {profile.status !== "active" ? (
                             <Button variant="outlined" onClick={() => navigate("/driver/me")}>{t("driverApp.requests.hiddenProfile", "Your profile is hidden")}</Button>

@@ -19,6 +19,7 @@ import DoneAll from "@mui/icons-material/DoneAll";
 import Delete from "@mui/icons-material/Delete";
 import Circle from "@mui/icons-material/Circle";
 
+import { alpha } from "@mui/material/styles";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
@@ -422,9 +423,18 @@ export default function NotificationMenu() {
                                     py: 1.5,
                                     px: { xs: 1.5, sm: 2 },
                                     gap: 1.25,
-                                    bgcolor: notification.isRead
+                                    borderRadius: 0,
+                                    // Unread: soft blue tint + blue edge, readable in light and dark.
+                                    bgcolor: (theme) => notification.isRead
                                         ? "background.paper"
-                                        : "#F5F9FF",
+                                        : alpha(theme.palette.primary.main, theme.palette.mode === "dark" ? 0.14 : 0.06),
+                                    borderInlineStart: "3px solid",
+                                    borderInlineStartColor: notification.isRead ? "transparent" : "primary.main",
+                                    borderBottom: "1px solid",
+                                    borderBottomColor: "divider",
+                                    "&:hover": {
+                                        bgcolor: (theme) => alpha(theme.palette.primary.main, theme.palette.mode === "dark" ? 0.22 : 0.1),
+                                    },
                                 }}
                             >
                                 <Circle
@@ -446,7 +456,7 @@ export default function NotificationMenu() {
                                 >
                                     <Typography
                                         variant="body2"
-                                        sx={{ fontWeight: notification.isRead ? 500 : 700, overflowWrap: "anywhere" }}
+                                        sx={{ fontWeight: notification.isRead ? 500 : 700, color: "text.primary", overflowWrap: "anywhere" }}
                                     >
                                         {notification.title}
                                     </Typography>
@@ -463,7 +473,8 @@ export default function NotificationMenu() {
 
                                     <Typography
                                         variant="caption"
-                                        sx={{ color: "text.disabled",
+                                        sx={{ color: "text.secondary",
+                                            opacity: 0.85,
                                             display: "block",
                                             mt: 0.75,
                                         }}
@@ -489,6 +500,8 @@ export default function NotificationMenu() {
                                         sx={{
                                             mt: -0.5,
                                             flexShrink: 0,
+                                            color: "text.secondary",
+                                            "&:hover": { color: "error.main" },
                                         }}
                                     >
                                         <Delete fontSize="small" />

@@ -11274,5 +11274,169 @@
         "dark": "Dark",
         "nowDark": "Your device is in dark mode now.",
         "nowLight": "Your device is in light mode now."
+    },
+    "settingsHelp": {
+        "toggle": "What do these settings do?",
+        "on": "On",
+        "off": "Off",
+        "push": {
+            "phone": {
+                "name": "Notifications on this phone",
+                "on": "Requests, orders, alerts and messages appear in the phone's notification bar, even when the app is closed. Ride and delivery requests ring.",
+                "off": "Nothing appears outside the app. You still see everything in the bell inside the app."
+            }
+        },
+        "email": {
+            "enable": {
+                "name": "Email notifications",
+                "on": "We may send you alert emails (only the alerts turned on below).",
+                "off": "No alert email at all. Account emails (codes, password) are still sent."
+            },
+            "property": {
+                "name": "Property and roommate alerts",
+                "on": "An email for each new property or roommate listing that matches one of your saved alerts.",
+                "off": "No email. Matches still appear in your notifications."
+            },
+            "vehicle": {
+                "name": "Vehicle alerts",
+                "on": "An email for each new vehicle, moto or bike that matches one of your vehicle alerts.",
+                "off": "No email. Matches still appear in your notifications."
+            }
+        },
+        "taxi": {
+            "sound": {
+                "name": "Sound and vibration",
+                "on": "This device rings and vibrates for each new ride request.",
+                "off": "Silent. Requests still appear in Ride requests and in your notifications."
+            },
+            "system": {
+                "name": "Notifications of this device",
+                "on": "A notification is shown even when the page is in the background.",
+                "off": "You only see requests while the page is open."
+            },
+            "parcels": {
+                "name": "I carry parcels",
+                "on": "Clients of your city can send you parcels going your way.",
+                "off": "You receive no parcel requests."
+            },
+            "parcelAlerts": {
+                "name": "Notification and ring tone for parcels",
+                "on": "Each parcel request rings with its own tone.",
+                "off": "Parcel requests stay in your list, without sound."
+            }
+        },
+        "transporter": {
+            "requests": {
+                "name": "Notify me of new requests",
+                "on": "You are notified of each request that matches your city, vehicle and services.",
+                "off": "No notification. Requests are still on the requests page."
+            },
+            "sound": {
+                "name": "Ring tone and vibration",
+                "on": "This device rings for each new request.",
+                "off": "The notification arrives without sound."
+            }
+        },
+        "trips": {
+            "route": {
+                "name": "Alert on a route",
+                "on": "You are notified when a truck or van with free space posts a trip on this route.",
+                "off": "The route is kept but you are not notified. Delete removes it."
+            }
+        },
+        "courier": {
+            "requests": {
+                "name": "Notify me of new requests",
+                "on": "You are notified of each delivery request that matches your city, vehicle and services.",
+                "off": "No notification. Requests are still on the requests page."
+            },
+            "sound": {
+                "name": "Ring tone and vibration",
+                "on": "This device rings for each new delivery request.",
+                "off": "The notification arrives without sound."
+            }
+        },
+        "requests": {
+            "receive": {
+                "name": "Receive requests",
+                "on": "You are notified when someone posts \"I am looking for…\" matching your fields and cities.",
+                "off": "Your choices are kept, you receive nothing."
+            },
+            "inApp": {
+                "name": "In-app notification",
+                "on": "Matching requests appear in your bell and on your phone.",
+                "off": "Not shown in the app."
+            },
+            "email": {
+                "name": "Email",
+                "on": "You also receive an email.",
+                "off": "No email."
+            }
+        },
+        "public": {
+            "contact": {
+                "name": "Contact details (phone, email…)",
+                "on": "Visitors of your public profiles see this detail.",
+                "off": "Hidden. People contact you through the app."
+            },
+            "requests": {
+                "name": "My active requests",
+                "on": "A \"Requests\" tab on your public profiles shows what you are looking for.",
+                "off": "Your requests are not shown on your profiles."
+            },
+            "social": {
+                "name": "Social media links (Public / Private)",
+                "on": "Public: the link is shown on your public profiles.",
+                "off": "Private: the link is saved but only you see it."
+            }
+        }
+    },
+    "settingsCategories": {
+        "account": {
+            "label": "Account & security",
+            "description": "Your profile, verified contacts, password and account deletion."
+        },
+        "notifications": {
+            "label": "Notifications",
+            "description": "How MultiServices tells you about new things: on your phone and by email."
+        },
+        "services": {
+            "label": "My services",
+            "description": "Alerts of the services you offer: taxi, transporter, delivery man, and requests for owners, agencies and dealers."
+        },
+        "public": {
+            "label": "Public profile",
+            "description": "What visitors see on your public profiles."
+        },
+        "appearance": {
+            "label": "Appearance",
+            "description": "Light or dark colors."
+        },
+        "servicesHint": "Taxi, transporter and delivery settings appear here once you have a profile for that service."
+    },
+    "backgroundLocation": {
+        "openSettings": "Settings",
+        "denied": "Location is refused for MultiServices: clients near you cannot find you. Allow it in Settings → Location → Allow while using the app.",
+        "on": "Your position is shared even with the phone locked. You can leave the app: the notification \"MultiServices\" shows it is on.",
+        "starting": "Finding your position…",
+        "battery": "Tip: in the phone's battery settings, set MultiServices to \"No restrictions\" so it is never stopped."
+    },
+    "photoPicker": {
+        "title": "Add a photo",
+        "camera": "Take a photo",
+        "gallery": "Choose from gallery",
+        "galleryMany": "You can select several photos (up to {{count}}).",
+        "files": "Other files",
+        "denied": "The camera or the photos are refused for MultiServices. Allow them in the phone's Settings → Apps → MultiServices → Permissions.",
+        "failed": "Unable to get the photo. Try again."
+    },
+    "offline": {
+        "bar": "No internet connection. Some actions will not work until it is back.",
+        "title": "No internet connection",
+        "text": "Check your mobile data or Wi-Fi. The app comes back by itself when the connection returns.",
+        "retry": "Retry"
+    },
+    "nativeApp": {
+        "backAgain": "Press back again to leave"
     }
 }

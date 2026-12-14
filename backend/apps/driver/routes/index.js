@@ -4,6 +4,7 @@
 //   GET    /api/driver/options                 choices of the forms
 //   GET    /api/driver/me                      my driver profile (PUT publish / update, DELETE)
 //   PATCH  /api/driver/me/online               go online / offline { online, location? }
+//                                              { keepAlive: true, location } refreshes an online driver only (app in background)
 //   PATCH  /api/driver/me/visibility           { status: active | hidden }
 //   GET    /api/driver/drivers                 public list ?city, area, toCity, online, language, ac, minSeats, q, sort, page
 //   GET    /api/driver/drivers/:id             public profile

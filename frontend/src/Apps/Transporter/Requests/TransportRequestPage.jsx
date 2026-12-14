@@ -56,6 +56,7 @@ import useTransportThreads from "../Components/useTransportThreads";
 import useTransporterLive from "../useTransporterLive";
 import MatchingTrips from "../Trips/MatchingTrips";
 import { CANCEL_REASONS, JOB_NEXT, JOB_STEPS, formatDateTime, fullName, kg, langOf, money, nextLabel, requestStatusLabel, stepLabel, toneOf, vehicleLabel } from "../transporterFormat";
+import useKeepAwake from "../../../native/useKeepAwake";
 
 const localInput = (date) => {
     const pad = (value) => String(value).padStart(2, "0");
@@ -268,6 +269,9 @@ export default function TransportRequestPage() {
             setBusy(false);
         }
     };
+
+    // The chosen one, during the job: the screen stays on.
+    useKeepAwake(Boolean(request?.role === "chosen" && request.status === "accepted" && !["delivered", "cancelled"].includes(request.jobStatus)));
 
     if (!request && error) return <Box sx={pagePaddingSx}><Alert severity="error">{error}</Alert></Box>;
     if (!request) return <Box sx={{ display: "grid", placeItems: "center", minHeight: 320 }}><CircularProgress /></Box>;

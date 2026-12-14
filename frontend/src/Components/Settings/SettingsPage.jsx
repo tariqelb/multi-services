@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import SettingsOutlinedIcon from "@mui/icons-material/SettingsOutlined";
 import { useDispatch, useSelector } from "react-redux";
 import { useTranslation } from "react-i18next";
+import { useLocation, useNavigate } from "react-router-dom";
 import { Alert, Stack } from "@mui/material";
 
 import axiosInstance from "../../api/axiosInstance";
@@ -12,8 +13,6 @@ import AccountProfile from "./AccountProfile";
 import SettingEmailNotifications from "./SettingEmailNotifications";
 import WhatsappNotifications from "./WhatsappNotifications";
 
-// WhatsApp alerts are paused (round 93). WhatsApp number verification stays.
-const SHOW_WHATSAPP_ALERTS = false;
 import ChangePassword from "./ChangePassword";
 import DeleteAccount from "./DeleteAccount";
 import ContactVerification from "./ContactVerification";
@@ -28,6 +27,9 @@ import TripAlertSettings from "../../Apps/Transporter/Trips/TripAlertSettings";
 import CourierAlertSettings from "../../Apps/Delivery/Components/CourierAlertSettings";
 import PushNotificationSettings from "./PushNotificationSettings";
 import AppearanceSettings from "./AppearanceSettings";
+import { SettingsTabs, CategoryHeader } from "./SettingsCategories";
+import { categoryFromLocation } from "./settingsCategoryList";
+import { SHOW_WHATSAPP_SMS_ALERTS } from "./externalAlerts";
 
 const emptyProfile = {
     firstName: "",
@@ -98,6 +100,11 @@ const normalizeWhatsApp = (data = {}) => ({
 
 export default function SettingsPage() {
     const { t } = useTranslation();
+    const location = useLocation();
+    const navigate = useNavigate();
+    // ?tab=notifications, or an old link like /setting#courier-alerts picks its tab.
+    const category = categoryFromLocation(location);
+    const changeCategory = (next) => navigate({ pathname: location.pathname, search: `?tab=${next}` }, { replace: true });
     const dispatch = useDispatch();
 
     const authUser = useSelector(
@@ -639,116 +646,134 @@ export default function SettingsPage() {
                 </Alert>
             )}
 
-            <Stack spacing={4}>
-                <AccountProfile
-                    profile={profile}
-                    setProfile={setProfile}
-                    profileLoading={profileLoading}
-                    profileSaving={profileSaving}
-                    profileError={profileError}
-                    savedProfile={savedProfile}
-                    onSave={saveProfile}
-                    onRetry={loadProfile}
-                    onNotice={setNotice}
-                    onImageChanged={setProfileImageChanged}
-                />
+            <SettingsTabs value={category} onChange={changeCategory} />
 
-                <ContactVerification
-                    email={profile.email}
-                    emailVerified={profile.emailVerified}
-                    phoneNumber={profile.phoneNumber}
-                    phoneVerified={profile.phoneVerified}
-                    whatsappNumber={savedProfile?.whatsappNumber ?? profile.whatsappNumber}
-                    whatsappVerified={profile.whatsappVerified}
-                    onSendWhatsAppCode={sendWhatsAppVerificationCode}
-                    onConfirmWhatsAppCode={confirmWhatsAppVerificationCode}
-                    onSendEmailCode={sendEmailVerificationCode}
-                    onConfirmEmailCode={confirmEmailVerificationCode}
-                    onSendPhoneCode={sendPhoneVerificationCode}
-                    onResendPhoneCode={resendPhoneVerificationCode}
-                    onConfirmPhoneCode={confirmPhoneVerificationCode}
-                />
+            <CategoryHeader id={category} />
 
-                <SettingEmailNotifications
-                    settings={preferences.email}
-                    setSettings={(update) =>
-                        setPreferences((previous) => ({
-                            ...previous,
-                            email:
-                                typeof update === "function"
-                                    ? update(previous.email)
-                                    : {
-                                          ...previous.email,
-                                          ...update,
-                                      },
-                        }))
-                    }
-                    loading={preferencesLoading}
-                    saving={emailSaving}
-                    error={preferencesError}
-                    onSave={saveEmailPreferences}
-                    onRetry={loadPreferences}
-                />
+            {category === "account" && (
+                <Stack spacing={4}>
+                    <AccountProfile
+                        profile={profile}
+                        setProfile={setProfile}
+                        profileLoading={profileLoading}
+                        profileSaving={profileSaving}
+                        profileError={profileError}
+                        savedProfile={savedProfile}
+                        onSave={saveProfile}
+                        onRetry={loadProfile}
+                        onNotice={setNotice}
+                        onImageChanged={setProfileImageChanged}
+                    />
+                    <ContactVerification
+                        email={profile.email}
+                        emailVerified={profile.emailVerified}
+                        phoneNumber={profile.phoneNumber}
+                        phoneVerified={profile.phoneVerified}
+                        whatsappNumber={savedProfile?.whatsappNumber ?? profile.whatsappNumber}
+                        whatsappVerified={profile.whatsappVerified}
+                        onSendWhatsAppCode={sendWhatsAppVerificationCode}
+                        onConfirmWhatsAppCode={confirmWhatsAppVerificationCode}
+                        onSendEmailCode={sendEmailVerificationCode}
+                        onConfirmEmailCode={confirmEmailVerificationCode}
+                        onSendPhoneCode={sendPhoneVerificationCode}
+                        onResendPhoneCode={resendPhoneVerificationCode}
+                        onConfirmPhoneCode={confirmPhoneVerificationCode}
+                    />
+                    <ChangePassword
+                        passwords={passwords}
+                        setPasswords={setPasswords}
+                        error={passwordError}
+                        success={passwordSuccess}
+                        loading={passwordLoading}
+                        onSubmit={changePassword}
+                        hasPassword={savedProfile?.hasPassword !== false}
+                    />
+                    <DeleteAccount
+                        confirmation={deleteConfirmation}
+                        setConfirmation={setDeleteConfirmation}
+                        visible={deleteDialogVisible}
+                        setVisible={setDeleteDialogVisible}
+                        onConfirm={handleRequestDeletion}
+                        onCancelDeletion={handleCancelDeletion}
+                        scheduledDeletionAt={scheduledDeletionAt}
+                        loading={deletionLoading}
+                        error={deletionError}
+                    />
+                </Stack>
+            )}
 
-                {/* Light / dark */}
-                <AppearanceSettings />
+            {category === "notifications" && (
+                <Stack spacing={4}>
+                    {/* Android app only */}
+                    <PushNotificationSettings />
 
-                {/* Android app only */}
-                <PushNotificationSettings />
+                    <SettingEmailNotifications
+                        settings={preferences.email}
+                        setSettings={(update) =>
+                            setPreferences((previous) => ({
+                                ...previous,
+                                email:
+                                    typeof update === "function"
+                                        ? update(previous.email)
+                                        : {
+                                              ...previous.email,
+                                              ...update,
+                                          },
+                            }))
+                        }
+                        loading={preferencesLoading}
+                        saving={emailSaving}
+                        error={preferencesError}
+                        onSave={saveEmailPreferences}
+                        onRetry={loadPreferences}
+                    />
 
-                {/* WhatsApp alerts are paused (round 93): users get in-app and phone
-                    notifications. Set SHOW_WHATSAPP_ALERTS to true to bring the card back. */}
-                {SHOW_WHATSAPP_ALERTS && <WhatsappNotifications
-                    settings={preferences.whatsapp}
-                    setSettings={updateWhatsApp}
-                    whatsappNumber={savedProfile?.whatsappNumber ?? ""}
-                    whatsappVerified={profile.whatsappVerified}
-                    loading={preferencesLoading}
-                    saving={whatsappSaving}
-                    error={preferencesError}
-                    onSave={saveWhatsappPreferences}
-                />}
+                    {/* WhatsApp alerts are paused (round 93): users get in-app and phone
+                        notifications. See externalAlerts.js to bring the card back. */}
+                    {SHOW_WHATSAPP_SMS_ALERTS && <WhatsappNotifications
+                        settings={preferences.whatsapp}
+                        setSettings={updateWhatsApp}
+                        whatsappNumber={savedProfile?.whatsappNumber ?? ""}
+                        whatsappVerified={profile.whatsappVerified}
+                        loading={preferencesLoading}
+                        saving={whatsappSaving}
+                        error={preferencesError}
+                        onSave={saveWhatsappPreferences}
+                    />}
+                </Stack>
+            )}
 
-                <AlertSettings hideWithoutProfile defaultOpen sx={{ mb: 0 }} />
+            {category === "services" && (
+                <Stack spacing={4}>
+                    <Alert severity="info" variant="outlined" sx={{ borderRadius: "12px" }}>
+                        {t("settingsCategories.servicesHint", "Taxi, transporter and delivery settings appear here once you have a profile for that service.")}
+                    </Alert>
 
-                <TransporterAlertSettings />
+                    <AlertSettings hideWithoutProfile defaultOpen sx={{ mb: 0 }} />
 
-                {/* Return trips: tell me when a truck goes on my route */}
-                <TripAlertSettings />
+                    <TransporterAlertSettings />
 
-                {/* Delivery man: new delivery requests (only with a delivery man profile) */}
-                <CourierAlertSettings />
+                    {/* Return trips: tell me when a truck goes on my route */}
+                    <TripAlertSettings />
 
-                {/* What visitors see on my public profiles */}
-                <PublicVisibilitySettings />
+                    {/* Delivery man: new delivery requests (only with a delivery man profile) */}
+                    <CourierAlertSettings />
 
-                <SocialLinksSettings />
+                    {/* Owners, agencies, dealers: receive "I am looking for..." requests */}
+                    <ProfessionalProfileSettings />
+                </Stack>
+            )}
 
-                {/* Owners, agencies, dealers: receive "I am looking for..." requests */}
-                <ProfessionalProfileSettings />
+            {category === "public" && (
+                <Stack spacing={4}>
+                    {/* What visitors see on my public profiles */}
+                    <PublicVisibilitySettings />
 
-                <ChangePassword
-                    passwords={passwords}
-                    setPasswords={setPasswords}
-                    error={passwordError}
-                    success={passwordSuccess}
-                    loading={passwordLoading}
-                    onSubmit={changePassword}
-                    hasPassword={savedProfile?.hasPassword !== false}
-                />
+                    <SocialLinksSettings />
+                </Stack>
+            )}
 
-                <DeleteAccount
-                    confirmation={deleteConfirmation}
-                    setConfirmation={setDeleteConfirmation}
-                    visible={deleteDialogVisible}
-                    setVisible={setDeleteDialogVisible}
-                    onConfirm={handleRequestDeletion}
-                    onCancelDeletion={handleCancelDeletion}
-                    scheduledDeletionAt={scheduledDeletionAt}
-                    loading={deletionLoading}
-                    error={deletionError}
-                />
-            </Stack>
+            {category === "appearance" && <AppearanceSettings />}
         </PageLayout>
     );
 }

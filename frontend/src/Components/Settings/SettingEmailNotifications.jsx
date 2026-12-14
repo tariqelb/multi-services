@@ -15,6 +15,7 @@ import {
 } from "@mui/material";
 
 import { EmailOutlined } from "@mui/icons-material";
+import SettingHelp from "./SettingHelp";
 
 export default function SettingEmailNotifications({
     settings = {},
@@ -216,6 +217,7 @@ export default function SettingEmailNotifications({
                         ? t("settings.emailNotifications.saving")
                         : t("settings.emailNotifications.save")}
                 </Button>
+                <SettingHelp section="email" items={["enable", "property", "vehicle"]} />
             </CardContent>
         </Card>
     );

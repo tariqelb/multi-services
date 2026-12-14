@@ -12,6 +12,7 @@ import NotificationsActiveOutlinedIcon from "@mui/icons-material/NotificationsAc
 import axiosInstance from "../../api/axiosInstance";
 import { isNativeApp } from "../../native/platform";
 import { enablePush, pushLastError, pushPermission } from "../../native/pushNotifications";
+import SettingHelp from "./SettingHelp";
 
 export default function PushNotificationSettings() {
     const { t } = useTranslation();
@@ -84,6 +85,7 @@ export default function PushNotificationSettings() {
                         {error && <Alert severity="error">{error}</Alert>}
                     </Stack>
                 )}
+                <SettingHelp section="push" items={["phone"]} />
             </CardContent>
         </Card>
     );

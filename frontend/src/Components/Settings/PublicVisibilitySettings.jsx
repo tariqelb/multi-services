@@ -12,6 +12,7 @@ import PublicOutlinedIcon from "@mui/icons-material/PublicOutlined";
 import VisibilityOutlinedIcon from "@mui/icons-material/VisibilityOutlined";
 
 import axiosInstance from "../../api/axiosInstance";
+import SettingHelp from "./SettingHelp";
 
 const FIELDS = [
     { key: "email", label: "Email address" },
@@ -142,6 +143,7 @@ export default function PublicVisibilitySettings() {
                         </Stack>
                     </Stack>
                 )}
+                <SettingHelp section="public" items={["contact", "requests"]} />
             </CardContent>
         </Card>
     );

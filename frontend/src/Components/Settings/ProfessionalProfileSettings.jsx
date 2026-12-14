@@ -49,6 +49,7 @@ import {
     categoryLabel,
     propertyTypeLabel,
 } from "./professionalProfileOptions";
+import SettingHelp from "./SettingHelp";
 
 const EMPTY = {
     receiveRequests: false,
@@ -372,6 +373,7 @@ export default function ProfessionalProfileSettings() {
                         </Box>
                     </Stack>
                 )}
+                <SettingHelp section="requests" items={["receive", "inApp", "email"]} />
             </CardContent>
         </Card>
     );

@@ -11280,5 +11280,169 @@
         "dark": "Sombre",
         "nowDark": "Votre appareil est actuellement en mode sombre.",
         "nowLight": "Votre appareil est actuellement en mode clair."
+    },
+    "settingsHelp": {
+        "toggle": "À quoi servent ces réglages ?",
+        "on": "Activé",
+        "off": "Désactivé",
+        "push": {
+            "phone": {
+                "name": "Notifications sur ce téléphone",
+                "on": "Demandes, commandes, alertes et messages apparaissent dans la barre de notifications, même application fermée. Les demandes de course et de livraison sonnent.",
+                "off": "Rien n'apparaît hors de l'application. Vous voyez toujours tout dans la cloche de l'application."
+            }
+        },
+        "email": {
+            "enable": {
+                "name": "Notifications par e-mail",
+                "on": "Nous pouvons vous envoyer des e-mails d'alerte (seulement les alertes activées ci-dessous).",
+                "off": "Aucun e-mail d'alerte. Les e-mails du compte (codes, mot de passe) sont toujours envoyés."
+            },
+            "property": {
+                "name": "Alertes immobilier et colocation",
+                "on": "Un e-mail pour chaque nouvelle annonce immobilière ou de colocation qui correspond à vos alertes.",
+                "off": "Pas d'e-mail. Les correspondances apparaissent toujours dans vos notifications."
+            },
+            "vehicle": {
+                "name": "Alertes véhicules",
+                "on": "Un e-mail pour chaque nouveau véhicule, moto ou vélo qui correspond à vos alertes.",
+                "off": "Pas d'e-mail. Les correspondances apparaissent toujours dans vos notifications."
+            }
+        },
+        "taxi": {
+            "sound": {
+                "name": "Son et vibration",
+                "on": "Cet appareil sonne et vibre pour chaque nouvelle demande de course.",
+                "off": "Silencieux. Les demandes apparaissent toujours dans Demandes de course et dans vos notifications."
+            },
+            "system": {
+                "name": "Notifications de cet appareil",
+                "on": "Une notification s'affiche même quand la page est en arrière-plan.",
+                "off": "Vous voyez les demandes seulement quand la page est ouverte."
+            },
+            "parcels": {
+                "name": "Je transporte des colis",
+                "on": "Les clients de votre ville peuvent vous envoyer des colis sur votre chemin.",
+                "off": "Vous ne recevez aucune demande de colis."
+            },
+            "parcelAlerts": {
+                "name": "Notification et sonnerie pour les colis",
+                "on": "Chaque demande de colis sonne avec sa propre sonnerie.",
+                "off": "Les demandes de colis restent dans votre liste, sans son."
+            }
+        },
+        "transporter": {
+            "requests": {
+                "name": "Me prévenir des nouvelles demandes",
+                "on": "Vous êtes prévenu de chaque demande qui correspond à votre ville, votre véhicule et vos services.",
+                "off": "Pas de notification. Les demandes restent sur la page des demandes."
+            },
+            "sound": {
+                "name": "Sonnerie et vibration",
+                "on": "Cet appareil sonne pour chaque nouvelle demande.",
+                "off": "La notification arrive sans son."
+            }
+        },
+        "trips": {
+            "route": {
+                "name": "Alerte sur un trajet",
+                "on": "Vous êtes prévenu quand un camion ou une camionnette avec de la place publie un trajet sur cette route.",
+                "off": "Le trajet est gardé mais vous n'êtes pas prévenu. Supprimer l'efface."
+            }
+        },
+        "courier": {
+            "requests": {
+                "name": "Me prévenir des nouvelles demandes",
+                "on": "Vous êtes prévenu de chaque demande de livraison qui correspond à votre ville, votre véhicule et vos services.",
+                "off": "Pas de notification. Les demandes restent sur la page des demandes."
+            },
+            "sound": {
+                "name": "Sonnerie et vibration",
+                "on": "Cet appareil sonne pour chaque nouvelle demande de livraison.",
+                "off": "La notification arrive sans son."
+            }
+        },
+        "requests": {
+            "receive": {
+                "name": "Recevoir des demandes",
+                "on": "Vous êtes prévenu quand quelqu'un publie « Je cherche… » dans vos domaines et vos villes.",
+                "off": "Vos choix sont gardés, vous ne recevez rien."
+            },
+            "inApp": {
+                "name": "Notification dans l'application",
+                "on": "Les demandes correspondantes apparaissent dans la cloche et sur votre téléphone.",
+                "off": "Rien dans l'application."
+            },
+            "email": {
+                "name": "E-mail",
+                "on": "Vous recevez aussi un e-mail.",
+                "off": "Pas d'e-mail."
+            }
+        },
+        "public": {
+            "contact": {
+                "name": "Coordonnées (téléphone, e-mail…)",
+                "on": "Les visiteurs de vos profils publics voient cette information.",
+                "off": "Masquée. Les gens vous contactent via l'application."
+            },
+            "requests": {
+                "name": "Mes demandes actives",
+                "on": "Un onglet « Demandes » sur vos profils publics montre ce que vous cherchez.",
+                "off": "Vos demandes ne sont pas affichées sur vos profils."
+            },
+            "social": {
+                "name": "Réseaux sociaux (Public / Privé)",
+                "on": "Public : le lien est affiché sur vos profils publics.",
+                "off": "Privé : le lien est enregistré mais vous seul le voyez."
+            }
+        }
+    },
+    "settingsCategories": {
+        "account": {
+            "label": "Compte et sécurité",
+            "description": "Votre profil, vos contacts vérifiés, votre mot de passe et la suppression du compte."
+        },
+        "notifications": {
+            "label": "Notifications",
+            "description": "Comment MultiServices vous prévient : sur votre téléphone et par e-mail."
+        },
+        "services": {
+            "label": "Mes services",
+            "description": "Les alertes des services que vous proposez : taxi, transporteur, livreur, et demandes pour propriétaires, agences et vendeurs."
+        },
+        "public": {
+            "label": "Profil public",
+            "description": "Ce que les visiteurs voient sur vos profils publics."
+        },
+        "appearance": {
+            "label": "Apparence",
+            "description": "Couleurs claires ou sombres."
+        },
+        "servicesHint": "Les réglages taxi, transporteur et livreur apparaissent ici dès que vous avez un profil pour ce service."
+    },
+    "backgroundLocation": {
+        "openSettings": "Paramètres",
+        "denied": "La localisation est refusée pour MultiServices : les clients proches ne vous trouvent pas. Autorisez-la dans Paramètres → Localisation → Autoriser pendant l'utilisation.",
+        "on": "Votre position est partagée même téléphone verrouillé. Vous pouvez quitter l'application : la notification « MultiServices » montre que c'est actif.",
+        "starting": "Recherche de votre position…",
+        "battery": "Astuce : dans les réglages de batterie du téléphone, mettez MultiServices sur « Aucune restriction » pour qu'elle ne soit jamais arrêtée."
+    },
+    "photoPicker": {
+        "title": "Ajouter une photo",
+        "camera": "Prendre une photo",
+        "gallery": "Choisir dans la galerie",
+        "galleryMany": "Vous pouvez choisir plusieurs photos (jusqu'à {{count}}).",
+        "files": "Autres fichiers",
+        "denied": "L'appareil photo ou les photos sont refusés pour MultiServices. Autorisez-les dans Paramètres du téléphone → Applications → MultiServices → Autorisations.",
+        "failed": "Impossible de récupérer la photo. Réessayez."
+    },
+    "offline": {
+        "bar": "Pas de connexion internet. Certaines actions ne marchent pas tant qu'elle n'est pas revenue.",
+        "title": "Pas de connexion internet",
+        "text": "Vérifiez vos données mobiles ou le Wi-Fi. L'application revient d'elle-même quand la connexion revient.",
+        "retry": "Réessayer"
+    },
+    "nativeApp": {
+        "backAgain": "Appuyez encore sur retour pour quitter"
     }
 }

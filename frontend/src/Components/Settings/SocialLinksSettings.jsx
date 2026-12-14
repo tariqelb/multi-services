@@ -31,6 +31,7 @@ import VisibilityOutlinedIcon from "@mui/icons-material/VisibilityOutlined";
 
 import axiosInstance from "../../api/axiosInstance";
 import { SOCIAL_PLATFORMS, platformLabel, platformOf } from "../Profile/socialPlatforms";
+import SettingHelp from "./SettingHelp";
 
 const DEFAULT_MAX = 10;
 
@@ -279,6 +280,7 @@ export default function SocialLinksSettings() {
                         </Stack>
                     </Stack>
                 )}
+                <SettingHelp section="public" items={["social"]} />
             </CardContent>
         </Card>
     );

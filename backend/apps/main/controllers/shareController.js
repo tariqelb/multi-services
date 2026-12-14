@@ -1,6 +1,7 @@
 // backend/apps/main/controllers/shareController.js
 //
-// GET /api/s/:type/:id?lang=fr — the page behind a share link. The frontend
+// GET /api/s/:type/:id?lang=fr — the page behind a share link.
+// ?format=json -> { path } of the real page (used by the Android app). The frontend
 // shares https://<site>/s/:type/:id; the site sends /s/... here (vercel.json
 // rewrite, vite proxy in development). Messaging apps read the preview card;
 // people are sent to the real page (after signing in if needed).
@@ -48,6 +49,12 @@ export async function getSharePage(req, res) {
     // A person (not a preview robot) opened the link: one visit from a share.
     if (card && !isPreviewBot(req.get("user-agent"))) {
         recordShareEvent({ kind: "open", type: req.params.type, itemId: req.params.id, ownerId: card.ownerId, ip: req.ip, userAgent: req.get("user-agent") });
+    }
+
+    // The Android app opened a share link: it only needs the page to show.
+    if (req.query.format === "json") {
+        res.set("Cache-Control", "no-store");
+        return res.status(200).json({ success: true, path: card?.path || "/", title: card?.title || "" });
     }
 
     // Unknown, hidden or removed item: the general card, then the home page.

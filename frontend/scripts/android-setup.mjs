@@ -12,7 +12,11 @@
 // - dark mode: Android must not darken the pages by itself (the app has its
 //   own dark mode, Settings → Appearance); the theme still follows the phone
 //   so "Automatic" knows when the phone is in dark mode
-// The camera and background location are added by the next steps.
+// - background location: foreground service permissions and the texts of
+//   its permanent notification (strings.xml)
+// - camera: storage permissions for old Android versions (photo sheet)
+// - app links: links to the website open the app (host from VITE_SITE_URL
+//   in .env.android); the website must serve .well-known/assetlinks.json
 // Safe to run several times.
 
 import { cpSync, existsSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
@@ -33,11 +37,19 @@ const PERMISSIONS = [
     "android.permission.ACCESS_COARSE_LOCATION",
     "android.permission.ACCESS_FINE_LOCATION",
     "android.permission.POST_NOTIFICATIONS",
+    // Background location (online taxi driver, ride in progress, available delivery man)
+    "android.permission.FOREGROUND_SERVICE",
+    "android.permission.FOREGROUND_SERVICE_LOCATION",
 ];
 // Inside <application>: Firebase uses our icon and channel when the app is closed.
 const APPLICATION_META = [
     '<meta-data android:name="com.google.firebase.messaging.default_notification_icon" android:resource="@drawable/ic_stat_notify" />',
     '<meta-data android:name="com.google.firebase.messaging.default_notification_channel_id" android:value="default" />',
+];
+// Camera plugin: storage, only on the old Android versions that need it.
+const LIMITED_PERMISSIONS = [
+    '<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />',
+    '<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29" />',
 ];
 const FEATURES = ['<uses-feature android:name="android.hardware.location.gps" android:required="false" />'];
 
@@ -48,6 +60,13 @@ for (const permission of PERMISSIONS) {
     if (!manifest.includes(`"${permission}"`)) {
         manifest = manifest.replace("</manifest>", `    <uses-permission android:name="${permission}" />\n</manifest>`);
         added.push(permission);
+    }
+}
+for (const line of LIMITED_PERMISSIONS) {
+    const name = line.match(/android:name="([^"]+)"/)[1];
+    if (!manifest.includes(`"${name}"`)) {
+        manifest = manifest.replace("</manifest>", `    ${line}\n</manifest>`);
+        added.push(name);
     }
 }
 for (const feature of FEATURES) {
@@ -142,5 +161,61 @@ if (existsSync(stylesPath)) {
         console.log("styles.xml updated (follows the phone, no automatic darkening).");
     } else {
         console.log("styles.xml already up to date.");
+    }
+}
+
+// Background location: name of the notification channel, and our small
+// white icon for the permanent "MultiServices is using your location" notification.
+const stringsPath = path.join(root, "android/app/src/main/res/values/strings.xml");
+if (existsSync(stringsPath)) {
+    let strings = readFileSync(stringsPath, "utf8");
+    const STRINGS = {
+        capacitor_background_geolocation_notification_channel_name: "Location sharing",
+        capacitor_background_geolocation_notification_icon: "drawable/ic_stat_notify",
+        capacitor_background_geolocation_notification_color: "#2563EB",
+    };
+    const before = strings;
+    for (const [name, value] of Object.entries(STRINGS)) {
+        if (!strings.includes(`name="${name}"`)) strings = strings.replace("</resources>", `    <string name="${name}">${value}</string>\n</resources>`);
+    }
+    if (strings !== before) {
+        writeFileSync(stringsPath, strings);
+        console.log("strings.xml updated (location sharing notification).");
+    }
+}
+
+// App links: https://<website>/... opens the app when it is installed.
+function siteHost() {
+    for (const file of [".env.android", ".env.android.local"]) {
+        const envPath = path.join(root, file);
+        if (!existsSync(envPath)) continue;
+        const match = readFileSync(envPath, "utf8").match(/^VITE_SITE_URL\s*=\s*"?([^"\n]+)"?/m);
+        if (match) {
+            try {
+                return new URL(match[1].trim()).hostname;
+            } catch {
+                /* not a URL */
+            }
+        }
+    }
+    return "multi-services-frontend.vercel.app";
+}
+{
+    const host = siteHost();
+    let current = readFileSync(manifestPath, "utf8");
+    if (!current.includes(`android:host="${host}"`)) {
+        const filter = `
+            <!-- App links: links to the website open the app (assetlinks.json on the website) -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="${host}" />
+            </intent-filter>
+`;
+        // Inside the main activity, after its launcher intent-filter.
+        current = current.replace(/(<category android:name="android.intent.category.LAUNCHER" \/>\s*<\/intent-filter>)/, `$1\n${filter}`);
+        writeFileSync(manifestPath, current);
+        console.log(`AndroidManifest.xml: links to https://${host} open the app.`);
     }
 }

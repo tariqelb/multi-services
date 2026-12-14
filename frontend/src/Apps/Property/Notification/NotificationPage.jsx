@@ -19,6 +19,7 @@ import NotificationsActive from "@mui/icons-material/NotificationsActive";
 import DoneAll from "@mui/icons-material/DoneAll";
 import Visibility from "@mui/icons-material/Visibility";
 
+import { alpha } from "@mui/material/styles";
 import { useNavigate } from "react-router-dom";
 import axiosInstance from "../../../api/axiosInstance";
 import { socket } from "../.././../Socket/Socket";
@@ -336,12 +337,12 @@ export default function NotificationsPage() {
                             key={notification._id}
                             sx={{
                                 p: { xs: 2, sm: 2.5 },
-                                borderColor: notification.isRead
-                                    ? "divider"
-                                    : "#BFDBFE",
-                                bgcolor: notification.isRead
-                                    ? "background.paper"
-                                    : "#F5F9FF",
+                                borderColor: (theme) => notification.isRead
+                                    ? theme.palette.divider
+                                    : alpha(theme.palette.primary.main, theme.palette.mode === "dark" ? 0.45 : 0.3),
+                                bgcolor: (theme) => notification.isRead
+                                    ? theme.palette.background.paper
+                                    : alpha(theme.palette.primary.main, theme.palette.mode === "dark" ? 0.12 : 0.05),
                             }}
                         >
                             <Stack

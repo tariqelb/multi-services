@@ -14,6 +14,7 @@ import AddRoundedIcon from "@mui/icons-material/AddRounded";
 import axiosInstance from "../../../api/axiosInstance";
 import moroccanCities from "../../../data/moroccanCities";
 import { cityName, langOf } from "../transporterFormat";
+import SettingHelp from "../../../Components/Settings/SettingHelp";
 
 export const TRIP_ALERTS_ANCHOR = "trip-alerts";
 
@@ -123,6 +124,7 @@ export default function TripAlertSettings({ sx }) {
                 ))}
                 {alerts && !alerts.length && <Typography variant="body2" sx={{ color: "text.secondary" }}>{t("transporterApp.trips.noAlerts", "No route alert yet.")}</Typography>}
             </Stack>
+            <SettingHelp section="trips" items={["route"]} />
         </Paper>
     );
 }

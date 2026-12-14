@@ -16,6 +16,8 @@ import Divider from "@mui/material/Divider";
 
 import axiosInstance from "../../../api/axiosInstance";
 import { askSystemPermission, playAlertSound, readAlertPrefs, saveAlertPrefs, systemPermission } from "../driverAlerts";
+import SettingHelp from "../../../Components/Settings/SettingHelp";
+import { SHOW_WHATSAPP_SMS_ALERTS } from "../../../Components/Settings/externalAlerts";
 
 export default function AlertSettings({ defaultOpen = false, hideWithoutProfile = false, sx }) {
     const { t } = useTranslation();
@@ -124,7 +126,7 @@ export default function AlertSettings({ defaultOpen = false, hideWithoutProfile 
                     {alerts && (
                         <>
                             {/* WhatsApp / SMS alerts are paused (round 93): shown only if the server turns them back on. */}
-                            {channels.whatsapp && (
+                            {SHOW_WHATSAPP_SMS_ALERTS && channels.whatsapp && (
                                 <FormControlLabel
                                     disabled={!channels.whatsapp && !alerts.whatsapp}
                                     control={<Switch checked={Boolean(alerts.whatsapp)} onChange={(event) => save({ whatsapp: event.target.checked })} />}
@@ -140,7 +142,7 @@ export default function AlertSettings({ defaultOpen = false, hideWithoutProfile 
                                     }
                                 />
                             )}
-                            {channels.sms && (
+                            {SHOW_WHATSAPP_SMS_ALERTS && channels.sms && (
                                 <FormControlLabel
                                     disabled={!channels.sms && !alerts.sms}
                                     control={<Switch checked={Boolean(alerts.sms)} onChange={(event) => save({ sms: event.target.checked })} />}
@@ -193,6 +195,7 @@ export default function AlertSettings({ defaultOpen = false, hideWithoutProfile 
                     )}
                     {error && <Alert severity="error">{error}</Alert>}
                 </Stack>
+                <SettingHelp section="taxi" items={["sound", "system", "parcels", "parcelAlerts"]} />
             </Collapse>
         </Paper>
     );

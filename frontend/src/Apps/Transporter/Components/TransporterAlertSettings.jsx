@@ -14,6 +14,8 @@ import VolumeUpRoundedIcon from "@mui/icons-material/VolumeUpRounded";
 
 import axiosInstance from "../../../api/axiosInstance";
 import { askSystemPermission, playAlertSound, readAlertPrefs, saveAlertPrefs, systemPermission } from "../transporterAlerts";
+import SettingHelp from "../../../Components/Settings/SettingHelp";
+import { SHOW_WHATSAPP_SMS_ALERTS } from "../../../Components/Settings/externalAlerts";
 
 const Row = ({ checked, onChange, title, hint, disabled = false }) => (
     <FormControlLabel
@@ -108,7 +110,7 @@ export default function TransporterAlertSettings({ alerts: initial, whatsappAvai
                     </Button>
                 </Stack>
                 {/* WhatsApp alerts are paused (round 93): shown only if the server turns them back on. */}
-                {whatsappAvailable && (
+                {SHOW_WHATSAPP_SMS_ALERTS && whatsappAvailable && (
                     <Row
                         checked={Boolean(alerts.whatsapp)}
                         disabled={!whatsappAvailable}
@@ -139,6 +141,7 @@ export default function TransporterAlertSettings({ alerts: initial, whatsappAvai
                 )}
                 {error && <Alert severity="error">{error}</Alert>}
             </Stack>
+            <SettingHelp section="transporter" items={["requests", "sound"]} />
         </Paper>
     );
 }

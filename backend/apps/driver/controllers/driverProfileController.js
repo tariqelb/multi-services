@@ -223,6 +223,21 @@ export const setMyOnline = async (req, res) => {
     try {
         const online = req.body?.online === true || req.body?.online === "true";
         const point = cleanPoint(req.body?.location);
+
+        // { keepAlive: true } (the Android app in the background): refresh the
+        // position of a driver who is ALREADY online, never put him online again
+        // (he may have gone offline from another device).
+        if (req.body?.keepAlive === true) {
+            const set = { lastSeenAt: new Date() };
+            if (point) Object.assign(set, { location: point, locationUpdatedAt: new Date() });
+            const kept = await DriverProfile.findOneAndUpdate(
+                { userId: req.user.userId, online: true, status: "active" },
+                { $set: set },
+                { returnDocument: "after" }
+            ).lean();
+            return res.status(200).json({ success: true, online: Boolean(kept && isOnline(kept)), lastSeenAt: kept?.lastSeenAt || null, hasLocation: kept?.location?.lat != null });
+        }
+
         const update = { online, lastSeenAt: new Date() };
         if (point) Object.assign(update, { location: point, locationUpdatedAt: new Date() });
         if (!online) Object.assign(update, { location: { lat: null, lng: null }, locationUpdatedAt: null });

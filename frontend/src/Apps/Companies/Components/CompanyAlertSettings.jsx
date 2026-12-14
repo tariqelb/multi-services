@@ -14,6 +14,7 @@ import VolumeUpRoundedIcon from "@mui/icons-material/VolumeUpRounded";
 
 import axiosInstance from "../../../api/axiosInstance";
 import { askSystemPermission, playAlertSound, readAlertPrefs, saveAlertPrefs, systemPermission } from "../companyAlerts";
+import { SHOW_WHATSAPP_SMS_ALERTS } from "../../../Components/Settings/externalAlerts";
 
 const Row = ({ checked, onChange, title, hint, disabled = false }) => (
     <FormControlLabel
@@ -113,7 +114,7 @@ export default function CompanyAlertSettings({ alerts: initial, whatsappAvailabl
                     </Button>
                 </Stack>
                 {/* WhatsApp alerts are paused (round 93): shown only if the server turns them back on. */}
-                {whatsappAvailable && (
+                {SHOW_WHATSAPP_SMS_ALERTS && whatsappAvailable && (
                     <Row
                         checked={Boolean(alerts.whatsapp)}
                         disabled={!whatsappAvailable}

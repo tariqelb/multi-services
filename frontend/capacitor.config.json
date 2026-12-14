@@ -8,7 +8,8 @@
   "android": {
     "allowMixedContent": false,
     "captureInput": true,
-    "adjustMarginsForEdgeToEdge": "auto"
+    "adjustMarginsForEdgeToEdge": "auto",
+    "useLegacyBridge": true
   },
   "plugins": {
     "SplashScreen": {

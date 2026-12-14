@@ -230,6 +230,10 @@ import AdminRolesPage from "./Components/Admin/AdminRolesPage";
 import { AdminUsersPage, AdminVisitsPage } from "./Components/Admin/AdminSectionPages";
 import { isAdminPath } from "./Components/Admin/adminSections";
 import { useTrackNavigation } from "./Components/navigation/navHistory";
+import NativePhotoPicker from "./native/NativePhotoPicker";
+import { setupAppLinks } from "./native/appLinks";
+import OfflineScreen from "./native/OfflineScreen";
+import PullToRefresh from "./native/PullToRefresh";
 
 // -----------------------------------------------------------------------------
 // Authentication loader
@@ -1258,9 +1262,18 @@ const router = createBrowserRouter([
 // -----------------------------------------------------------------------------
 
 export default function App() {
+    // Android app: links to the website open the right page of the app.
+    useEffect(() => setupAppLinks((path) => router.navigate(path)), []);
+
     return (
         <DirectionProvider>
             <RouterProvider router={router} />
+            {/* Android app: "Take a photo / Choose from gallery" for every photo field */}
+            <NativePhotoPicker />
+            {/* No internet: full screen in the app, a small bar on the website */}
+            <OfflineScreen />
+            {/* Android app: pull down from the top to reload the page */}
+            <PullToRefresh />
         </DirectionProvider>
     );
 }

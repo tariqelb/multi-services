@@ -55,6 +55,7 @@ import PhotoLibraryOutlinedIcon from "@mui/icons-material/PhotoLibraryOutlined";
 import axiosInstance from "../../../api/axiosInstance";
 import { currentPosition } from "../../../Components/Places/placeUtils";
 import useCourierLocation from "../useCourierLocation";
+import BackgroundLocationNotice from "../../../native/BackgroundLocationNotice";
 import { pagePaddingSx } from "../../../Components/ui/PageContainer";
 import { MySocialLinksCard } from "../../../Components/Profile/SocialLinks";
 import { PersonalInfoCard, ProfileHeaderCard, StatGrid } from "../../../Components/Profile/Summary/ProfileSummary";
@@ -172,7 +173,7 @@ function MyDeliveryList({ kind }) {
 /** Available now, request alerts, hide, delete: what only a courier profile has. */
 function CourierSettings({ profile, onChanged, setNotice }) {
     const { t, i18n } = useTranslation();
-    const location = useCourierLocation(Boolean(profile.available && profile.shareLocation && profile.status === "active"));
+    const location = useCourierLocation(Boolean(profile.available && profile.shareLocation && profile.status === "active"), { stopWhenOff: true });
     const lang = langOf(i18n);
     const navigate = useNavigate();
     const [busy, setBusy] = useState(false);
@@ -224,6 +225,7 @@ function CourierSettings({ profile, onChanged, setNotice }) {
                             : t("deliveryApp.me.locationOn", "While this page is open, your position is shared every few minutes. Clients only see an area of about 1 km.")}
                     </Alert>
                 )}
+                {profile.available && profile.shareLocation && <BackgroundLocationNotice sx={{ mt: 0, mb: 1.5 }} />}
                 <Button fullWidth variant="contained" color={profile.available ? "success" : "primary"} startIcon={<CampaignOutlinedIcon />} onClick={() => navigate("/delivery-man/board")}>
                     {t("deliveryApp.nav.board", "Requests for me")}
                 </Button>

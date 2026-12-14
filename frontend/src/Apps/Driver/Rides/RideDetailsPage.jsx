@@ -74,6 +74,8 @@ import {
     toneOf,
     useCountdown,
 } from "../driverFormat";
+import { locationJob, startLocationJob, stopLocationJob } from "../../../native/backgroundLocation";
+import useKeepAwake from "../../../native/useKeepAwake";
 
 const TONE_COLORS = { info: "#2563EB", success: "#16A34A", warning: "#D97706", error: "#DC2626", default: "#64748B" };
 const isLive = (request) => request && (request.status === "open" || (request.status === "accepted" && !["completed", "cancelled"].includes(request.rideStatus)));
@@ -316,6 +318,15 @@ export default function RideDetailsPage() {
     );
     // Chosen driver: share the position with the client while the ride goes on.
     const sharing = useLiveSharing(request?.id, request?.role === "chosen" && rideGoingOn(request));
+    // During the ride (driver and client): the screen stays on.
+    useKeepAwake(Boolean(request && rideGoingOn(request)));
+    // Android app: keep sharing with the phone locked until the ride ends.
+    const sharingOn = Boolean(request?.id && request?.role === "chosen" && rideGoingOn(request));
+    useEffect(() => {
+        if (!request?.id) return;
+        if (sharingOn) startLocationJob("ride", { requestId: request.id });
+        else if (locationJob("ride")?.requestId === request.id) stopLocationJob("ride");
+    }, [request?.id, sharingOn]);
 
     // The client's conversations with drivers (unread counts on the prices).
     const isClient = request?.role === "client";

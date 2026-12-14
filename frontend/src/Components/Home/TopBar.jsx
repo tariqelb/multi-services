@@ -40,6 +40,7 @@ import {
 import { MAIN_MENU, isMainServicePath, serviceForPath } from "./serviceNavigation";
 import { accessOf, isAdminPath } from "../Admin/adminSections";
 import { forgetPushDevice, startPush } from "../../native/pushNotifications";
+import { resumeLocationJobs, stopAllLocationJobs } from "../../native/backgroundLocation";
 
 // Admin pages: the profile menu opens the admin panel's global pages (only
 // the ones the user can access), then the account pages.
@@ -193,6 +194,12 @@ export default function TopBar({ sidebarOpen, setSidebarOpen }) {
     useEffect(() => {
         if (isAuthenticated) startPush(navigate);
     }, [isAuthenticated, navigate]);
+
+    // Android app: restart the background location jobs that were on
+    // (online driver, ride in progress, available delivery man).
+    useEffect(() => {
+        if (isAuthenticated) resumeLocationJobs();
+    }, [isAuthenticated]);
 
     // Socket connection.
     useEffect(() => {
@@ -364,6 +371,7 @@ export default function TopBar({ sidebarOpen, setSidebarOpen }) {
         try {
             // Android app: this phone stops receiving this account's pushes.
             await forgetPushDevice();
+            await stopAllLocationJobs();
             await axiosInstance.post("/auth/logout");
         } catch (error) {
             console.error(
