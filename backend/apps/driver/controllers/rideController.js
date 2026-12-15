@@ -57,6 +57,7 @@ import {
     notifyRideConfirmed,
     notifyRideStatus,
 } from "../services/rideNotifier.js";
+import { suggestRidePrice } from "../services/ridePricing.js";
 
 const badRequest = (res, errors) => res.status(400).json({ success: false, message: Object.values(errors)[0], errors });
 const notFound = (res) => res.status(404).json({ success: false, message: "Ride not found." });
@@ -451,6 +452,7 @@ export async function listRequestsForMe(req, res) {
                 baseCity: profile.baseCity,
                 acceptsParcels: profile.acceptsParcels !== false,
                 parcelAlerts: profile.alerts?.parcels !== false,
+                hasPricing: Boolean(profile.pricing?.perKm),
             },
             requests: visible.map((request) => {
                 const client = clientOf.get(String(request.clientId));
@@ -458,6 +460,8 @@ export async function listRequestsForMe(req, res) {
                 return {
                     ...toRequestView(request, { viewer: "driver", now, client: client && { ...client, rating: ratings.get(String(client._id)) || null }, myOffer: offer ? toOfferView(offer) : null }),
                     distanceFromMe: here && request.pickup?.lat != null ? distanceKm(here, request.pickup) : null,
+                    // From my prices (only me): pre-fills my price, I can change it.
+                    suggestedPrice: suggestRidePrice(profile.pricing, request, now),
                 };
             }),
         });
@@ -561,6 +565,7 @@ export async function getRideRequest(req, res) {
                 price: null,
                 rideStatus: "",
                 distanceFromMe: profile.location?.lat != null && request.pickup?.lat != null ? distanceKm(profile.location, request.pickup) : null,
+                suggestedPrice: suggestRidePrice(profile.pricing, request, now),
             },
         });
     } catch (error) {

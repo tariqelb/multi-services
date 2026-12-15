@@ -9,7 +9,7 @@
 // is confirmed ahead by the chosen driver.
 
 import { useCallback, useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { Link as RouterLink, useNavigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
     Alert,
@@ -19,6 +19,7 @@ import {
     CircularProgress,
     Divider,
     LinearProgress,
+    Link,
     Paper,
     Stack,
     Step,
@@ -76,6 +77,7 @@ import {
 } from "../driverFormat";
 import { locationJob, startLocationJob, stopLocationJob } from "../../../native/backgroundLocation";
 import useKeepAwake from "../../../native/useKeepAwake";
+import PaymentsRoundedIcon from "@mui/icons-material/PaymentsRounded";
 
 const TONE_COLORS = { info: "#2563EB", success: "#16A34A", warning: "#D97706", error: "#DC2626", default: "#64748B" };
 const isLive = (request) => request && (request.status === "open" || (request.status === "accepted" && !["completed", "cancelled"].includes(request.rideStatus)));
@@ -179,7 +181,9 @@ function OfferForm({ request, onSaved }) {
     const lang = langOf(i18n);
     const mine = request.myOffer;
     const [editing, setEditing] = useState(!mine || mine.status !== "pending");
-    const [price, setPrice] = useState(mine?.price ? String(mine.price) : "");
+    // My prices give a suggested price: it pre-fills the field, I can change it.
+    const suggestion = request.suggestedPrice || null;
+    const [price, setPrice] = useState(mine?.price ? String(mine.price) : suggestion ? String(suggestion.amount) : "");
     const [eta, setEta] = useState(mine?.etaMinutes != null ? String(mine.etaMinutes) : request.when === "now" ? "5" : "");
     const [message, setMessage] = useState(mine?.message || "");
     const [busy, setBusy] = useState(false);
@@ -230,6 +234,42 @@ function OfferForm({ request, onSaved }) {
     return (
         <Stack spacing={2}>
             <Typography sx={{ fontWeight: 800 }}>{t("driverApp.offer.yourPrice", "Your price for this ride")}</Typography>
+            {suggestion ? (
+                <Alert
+                    severity="info"
+                    icon={<PaymentsRoundedIcon />}
+                    action={
+                        String(suggestion.amount) !== price ? (
+                            <Button color="inherit" size="small" onClick={() => setPrice(String(suggestion.amount))}>
+                                {t("driverApp.offer.useSuggestion", "Use it")}
+                            </Button>
+                        ) : null
+                    }
+                >
+                    <Typography variant="body2" sx={{ fontWeight: 700 }}>
+                        {t("driverApp.offer.suggested", "Suggested price: {{price}}", { price: money(t, suggestion.amount, lang) })}
+                    </Typography>
+                    <Typography variant="caption" sx={{ display: "block" }}>
+                        {suggestion.minimumApplied
+                            ? t("driverApp.offer.suggestedMinimum", "Your minimum price (≈ {{km}} km of road).", { km: suggestion.roadKm })
+                            : [
+                                  t("driverApp.offer.suggestedKm", "≈ {{km}} km × {{perKm}}", { km: suggestion.roadKm, perKm: money(t, suggestion.perKm, lang) }),
+                                  suggestion.pickupFee ? t("driverApp.offer.suggestedFee", "+ {{fee}} pickup", { fee: money(t, suggestion.pickupFee, lang) }) : "",
+                                  suggestion.nightPercent ? t("driverApp.offer.suggestedNight", "+ {{percent}}% night", { percent: suggestion.nightPercent }) : "",
+                              ]
+                                  .filter(Boolean)
+                                  .join(" ")}
+                    </Typography>
+                </Alert>
+            ) : (
+                request.service !== "parcel" &&
+                request.distanceKm != null && (
+                    <Typography variant="body2" sx={{ color: "text.secondary" }}>
+                        {t("driverApp.offer.noPricing", "Tip: set your price per km and get a suggested price for each ride.")}{" "}
+                        <Link component={RouterLink} to="/setting?tab=services#taxi-pricing">{t("driverApp.offer.setPrices", "Set my prices")}</Link>
+                    </Typography>
+                )
+            )}
             <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5}>
                 <TextField
                     type="number"

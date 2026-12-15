@@ -328,7 +328,15 @@ export default function DriverRequestsPage({ parcelsOnly = false }) {
                                                 label={request.myOffer.status === "pending" ? t("driverApp.requests.yourPrice", "Your price: {{price}}", { price: money(t, request.myOffer.price, lang) }) : t("driverApp.offer.declined", "Declined")}
                                             />
                                         ) : (
-                                            <Chip size="small" color="warning" label={t("driverApp.requests.sendPrice", "Send a price")} />
+                                            <Chip
+                                                size="small"
+                                                color="warning"
+                                                label={
+                                                    request.suggestedPrice
+                                                        ? t("driverApp.requests.suggestedPrice", "Suggested: {{price}}", { price: money(t, request.suggestedPrice.amount, lang) })
+                                                        : t("driverApp.requests.sendPrice", "Send a price")
+                                                }
+                                            />
                                         )
                                     }
                                 />

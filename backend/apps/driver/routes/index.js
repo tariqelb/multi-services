@@ -14,6 +14,7 @@
 //   POST   /api/driver/requests/:id/confirm    scheduled ride: the chosen driver confirms ahead
 //   GET/POST /api/driver/requests/:id/chat     client <-> driver messages (see controllers/rideChatController.js)
 //   PATCH  /api/driver/me/alerts               { sound, whatsapp, sms }  how I am alerted of new requests
+//   PATCH  /api/driver/me/pricing              { perKm, pickupFee, minimum, nightPercent }  my prices (price suggestion)
 //   GET    /api/driver/me/stats                my rides, earnings, accepted prices
 //   GET    /api/driver/me/publications         counters: my trips, requests, bookings, rides, ratings
 //   PUT / DELETE /api/driver/favorites/:driverId   my favourite drivers (GET /drivers?favorites=true)
@@ -45,6 +46,7 @@ import {
     listMyReviews,
     setFavorite,
     setMyAlerts,
+    setMyPricing,
     setMyOnline,
     setMyVisibility,
 } from "../controllers/driverProfileController.js";
@@ -126,6 +128,7 @@ router.put("/me", authMiddleware, withCarImages, saveMyDriverProfile);
 router.patch("/me/online", authMiddleware, setMyOnline);
 router.patch("/me/visibility", authMiddleware, setMyVisibility);
 router.patch("/me/alerts", authMiddleware, setMyAlerts);
+router.patch("/me/pricing", authMiddleware, setMyPricing);
 router.get("/me/stats", authMiddleware, getMyStats);
 router.get("/me/publications", authMiddleware, getMyPublications);
 

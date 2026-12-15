@@ -30,6 +30,7 @@ import RideRequest from "../models/RideRequest.js";
 import { getUserWhatsApp } from "../../main/utils/whatsapp.js";
 import { smsAlertsEnabled, whatsappAlertsEnabled } from "../services/driverExternalAlerts.js";
 import { BLOCKED_MESSAGES, refuseIfBlocked } from "../services/taxiBlocks.js";
+import { pricingView, readPricing } from "../services/ridePricing.js";
 
 export const carImages = createImageUpload({ folder: "multi-services/driver-cars", field: "carImages", maxFiles: LIMITS.maxCarImages });
 
@@ -102,6 +103,7 @@ export function toDriverView(profile, { owner = null, now = new Date(), mine = f
                   switchedOnline: Boolean(profile.online),
                   lastSeenAt: profile.lastSeenAt,
                   alerts: alertsView(profile),
+                  pricing: pricingView(profile),
               }
             : {}),
     };
@@ -550,6 +552,22 @@ export const setMyAlerts = async (req, res) => {
     } catch (error) {
         console.error("[Driver] Alerts error:", error);
         return res.status(500).json({ success: false, message: "Unable to save your alert settings." });
+    }
+};
+
+/** PATCH /me/pricing { perKm, pickupFee, minimum, nightPercent } — my prices (private). */
+export const setMyPricing = async (req, res) => {
+    try {
+        const { values, errors } = readPricing(req.body || {});
+        if (errors) return badRequest(res, errors);
+        if (!Object.keys(values).length) return res.status(400).json({ success: false, message: "Nothing to change." });
+        const update = Object.fromEntries(Object.entries(values).map(([key, value]) => [`pricing.${key}`, value]));
+        const profile = await DriverProfile.findOneAndUpdate({ userId: req.user.userId }, { $set: update }, { returnDocument: "after" }).lean();
+        if (!profile) return res.status(404).json({ success: false, message: "Publish your driver profile first." });
+        return res.status(200).json({ success: true, pricing: pricingView(profile) });
+    } catch (error) {
+        console.error("[Driver] Pricing error:", error);
+        return res.status(500).json({ success: false, message: "Unable to save your prices." });
     }
 };
 

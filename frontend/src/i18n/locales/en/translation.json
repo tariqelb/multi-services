@@ -7859,7 +7859,15 @@
             "otherChosen": "The client chose another driver.",
             "closed": "This request is closed.",
             "noDriver": "No taxi driver of {{city}} is on the app yet. Keep the request open, share the app with taxi drivers you know, or try a shared trip.",
-            "reached": "Sent to {{count}} taxi driver(s)"
+            "reached": "Sent to {{count}} taxi driver(s)",
+            "useSuggestion": "Use it",
+            "suggested": "Suggested price: {{price}}",
+            "suggestedMinimum": "Your minimum price (≈ {{km}} km of road).",
+            "suggestedKm": "≈ {{km}} km × {{perKm}}",
+            "suggestedFee": "+ {{fee}} pickup",
+            "suggestedNight": "+ {{percent}}% night",
+            "noPricing": "Tip: set your price per km and get a suggested price for each ride.",
+            "setPrices": "Set my prices"
         },
         "ride": {
             "notFound": "Ride not found.",
@@ -7959,7 +7967,8 @@
                 "now": "Now",
                 "parcel": "Parcels",
                 "scheduled": "Booked for later"
-            }
+            },
+            "suggestedPrice": "Suggested: {{price}}"
         },
         "request": {
             "failed": "Unable to send your request.",
@@ -8297,6 +8306,21 @@
             "tabHistory": "My parcels history",
             "tabNow": "Parcels and current deliveries",
             "title": "Parcel requests"
+        },
+        "pricing": {
+            "title": "Taxi: my prices",
+            "subtitle": "With your price per km, each ride request comes with a suggested price. You send it as it is or change it. Clients never see these settings.",
+            "perKm": "Price per km",
+            "madPerKm": "MAD/km",
+            "pickupFee": "Pickup fee",
+            "minimum": "Minimum price",
+            "night": "Night rate (22:00–06:00)",
+            "noPerKm": "Enter a price per km to get suggested prices.",
+            "example": "Example: a 10 km ride costs {{day}} by day and {{night}} at night.",
+            "roadNote": "Requests give the straight-line distance: the suggestion adds about 30% for the real roads, then rounds to 5 MAD.",
+            "save": "Save my prices",
+            "saved": "Saved. Your next ride requests come with a suggested price.",
+            "failed": "Unable to save your prices."
         }
     },
     "mapArea": {
@@ -11388,6 +11412,28 @@
                 "name": "Social media links (Public / Private)",
                 "on": "Public: the link is shown on your public profiles.",
                 "off": "Private: the link is saved but only you see it."
+            }
+        },
+        "taxiPricing": {
+            "perKm": {
+                "name": "Price per km",
+                "on": "Each ride request comes with a suggested price: road km × your price per km (+ the fees below). It fills your price field.",
+                "off": "Empty: no suggestion, you type your price as before."
+            },
+            "pickupFee": {
+                "name": "Pickup fee",
+                "on": "This amount is added to every suggested price.",
+                "off": "0: nothing added."
+            },
+            "minimum": {
+                "name": "Minimum price",
+                "on": "A short ride is never suggested below this price.",
+                "off": "0: short rides can be suggested very cheap."
+            },
+            "night": {
+                "name": "Night rate",
+                "on": "Between 22:00 and 06:00 the suggestion goes up by this percentage (the time of the ride counts, also for booked rides).",
+                "off": "0: same price day and night."
             }
         }
     },

@@ -63,6 +63,7 @@ import FavoriteDriversList from "./FavoriteDriversList";
 import FavoriteBorderRoundedIcon from "@mui/icons-material/FavoriteBorderRounded";
 import { areaLabel, carText, cityName, langOf } from "../driverFormat";
 import ShareButton from "../../../Components/Share/ShareButton";
+import PricingSettings from "../Components/PricingSettings";
 
 const TABS = ["driven", "trips", "requests", "bookings", "favorites", "reviews", "portfolio"];
 
@@ -110,6 +111,7 @@ function DriverSettings({ profile, onChanged, setNotice }) {
             </Panel>
 
             <AlertSettings />
+            <PricingSettings sx={{ mb: 3 }} />
 
             <Panel>
                 <Typography variant="h6" sx={{ fontWeight: 700, mb: 1 }}>

@@ -7828,7 +7828,15 @@
             "youWereDeclined": "Le client a refusé votre prix.",
             "yourPrice": "Votre prix pour cette course",
             "noDriver": "Aucun chauffeur de taxi de {{city}} n'est encore sur l'application. Gardez la demande ouverte, partagez l'application avec des chauffeurs que vous connaissez ou essayez un trajet partagé.",
-            "reached": "Envoyée à {{count}} chauffeur(s) de taxi"
+            "reached": "Envoyée à {{count}} chauffeur(s) de taxi",
+            "useSuggestion": "L'utiliser",
+            "suggested": "Prix suggéré : {{price}}",
+            "suggestedMinimum": "Votre prix minimum (≈ {{km}} km de route).",
+            "suggestedKm": "≈ {{km}} km × {{perKm}}",
+            "suggestedFee": "+ {{fee}} de prise en charge",
+            "suggestedNight": "+ {{percent}} % de nuit",
+            "noPricing": "Astuce : indiquez votre prix au km et recevez un prix suggéré pour chaque course.",
+            "setPrices": "Régler mes tarifs"
         },
         "offline": "Hors ligne",
         "online": "En ligne",
@@ -7942,7 +7950,8 @@
                 "now": "Maintenant",
                 "parcel": "Colis",
                 "scheduled": "Réservées"
-            }
+            },
+            "suggestedPrice": "Suggéré : {{price}}"
         },
         "reviews": {
             "count": "{{count}} avis",
@@ -8303,6 +8312,21 @@
             "tabHistory": "Historique de mes colis",
             "tabNow": "Colis et livraisons en cours",
             "title": "Demandes de colis"
+        },
+        "pricing": {
+            "title": "Taxi : mes tarifs",
+            "subtitle": "Avec votre prix au km, chaque demande de course arrive avec un prix suggéré. Vous l'envoyez tel quel ou le modifiez. Les clients ne voient jamais ces réglages.",
+            "perKm": "Prix au km",
+            "madPerKm": "MAD/km",
+            "pickupFee": "Prise en charge",
+            "minimum": "Prix minimum",
+            "night": "Tarif de nuit (22h–6h)",
+            "noPerKm": "Indiquez un prix au km pour recevoir des prix suggérés.",
+            "example": "Exemple : une course de 10 km coûte {{day}} le jour et {{night}} la nuit.",
+            "roadNote": "Les demandes donnent la distance à vol d'oiseau : la suggestion ajoute environ 30 % pour les vraies routes, puis arrondit à 5 MAD.",
+            "save": "Enregistrer mes tarifs",
+            "saved": "Enregistré. Vos prochaines demandes de course arrivent avec un prix suggéré.",
+            "failed": "Impossible d'enregistrer vos tarifs."
         }
     },
     "mapArea": {
@@ -11394,6 +11418,28 @@
                 "name": "Réseaux sociaux (Public / Privé)",
                 "on": "Public : le lien est affiché sur vos profils publics.",
                 "off": "Privé : le lien est enregistré mais vous seul le voyez."
+            }
+        },
+        "taxiPricing": {
+            "perKm": {
+                "name": "Prix au km",
+                "on": "Chaque demande de course arrive avec un prix suggéré : km de route × votre prix au km (+ les frais ci-dessous). Il remplit votre champ de prix.",
+                "off": "Vide : pas de suggestion, vous tapez votre prix comme avant."
+            },
+            "pickupFee": {
+                "name": "Prise en charge",
+                "on": "Ce montant est ajouté à chaque prix suggéré.",
+                "off": "0 : rien n'est ajouté."
+            },
+            "minimum": {
+                "name": "Prix minimum",
+                "on": "Une course courte n'est jamais suggérée sous ce prix.",
+                "off": "0 : les courses courtes peuvent être suggérées très bon marché."
+            },
+            "night": {
+                "name": "Tarif de nuit",
+                "on": "Entre 22h et 6h la suggestion augmente de ce pourcentage (l'heure de la course compte, aussi pour les courses réservées).",
+                "off": "0 : même prix le jour et la nuit."
             }
         }
     },

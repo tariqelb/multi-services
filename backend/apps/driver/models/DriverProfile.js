@@ -54,6 +54,13 @@ const driverProfileSchema = new mongoose.Schema(
             sms: { type: Boolean, default: false },
             parcels: { type: Boolean, default: true }, // notification + ring tone for parcel requests
         },
+        // My prices (private): suggest a price for each ride request (services/ridePricing.js).
+        pricing: {
+            perKm: { type: Number, default: null, min: 0, max: 100 }, // null: no suggestion
+            pickupFee: { type: Number, default: 0, min: 0, max: 500 },
+            minimum: { type: Number, default: 0, min: 0, max: 2000 },
+            nightPercent: { type: Number, default: 0, min: 0, max: 200 }, // 22:00 - 06:00
+        },
         lastExternalAlertAt: { type: Date, default: null }, // last WhatsApp / SMS alert (not more than one per few minutes)
 
         status: { type: String, enum: ["active", "hidden", "blocked"], default: "active", index: true }, // "blocked": by an admin (see TaxiBlock)

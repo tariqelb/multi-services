@@ -30,6 +30,7 @@ import AppearanceSettings from "./AppearanceSettings";
 import { SettingsTabs, CategoryHeader } from "./SettingsCategories";
 import { categoryFromLocation } from "./settingsCategoryList";
 import { SHOW_WHATSAPP_SMS_ALERTS } from "./externalAlerts";
+import PricingSettings from "../../Apps/Driver/Components/PricingSettings";
 
 const emptyProfile = {
     firstName: "",
@@ -750,6 +751,9 @@ export default function SettingsPage() {
                     </Alert>
 
                     <AlertSettings hideWithoutProfile defaultOpen sx={{ mb: 0 }} />
+
+                    {/* Taxi: my prices -> suggested price on each ride request */}
+                    <PricingSettings hideWithoutProfile />
 
                     <TransporterAlertSettings />
 
