@@ -45,7 +45,7 @@ const emptyForm = () => ({
     services: [],
     extras: [],
     maxAdvance: "",
-    price: { from: "", perKm: "", night: "", urgent: "" },
+    price: { from: "", perKm: "", night: "", urgent: "", medium: "", large: "", buyForMe: "", waitAndReturn: "" },
     shareLocation: true,
 });
 const str = (value) => (value === null || value === undefined ? "" : String(value));
@@ -133,7 +133,10 @@ export default function CourierProfileForm() {
             setErrors({});
             setMessage("");
             const payload = new FormData();
-            payload.append("data", JSON.stringify({ ...form, keepImages: photos.filter((photo) => photo.filename).map((photo) => photo.filename) }));
+            // Prices are saved from Settings (PATCH /courier/me/pricing), not with the profile.
+            const fields = { ...form };
+            delete fields.price;
+            payload.append("data", JSON.stringify({ ...fields, keepImages: photos.filter((photo) => photo.filename).map((photo) => photo.filename) }));
             photos.filter((photo) => photo.file).forEach((photo) => payload.append("images", photo.file));
             await axiosInstance.put("/courier/me", payload);
             navigate("/delivery-man/me");
@@ -308,26 +311,18 @@ export default function CourierProfileForm() {
             </FormSection>
 
             <FormSection icon={<PaidOutlinedIcon />} title={t("deliveryApp.form.prices", "My prices")} number={5}>
+                <Alert
+                    severity="info"
+                    sx={{ mb: 2 }}
+                    action={
+                        <Button color="inherit" size="small" onClick={() => navigate("/setting?tab=services#delivery-pricing")}>
+                            {t("pricingShortcut.set", "Set my prices")}
+                        </Button>
+                    }
+                >
+                    {t("deliveryApp.form.pricesMoved", "Your prices (starting price, per km, extras) are set in Settings → My services, with explanations. They give a suggested price on each request.")}
+                </Alert>
                 <FormGrid>
-                    {[
-                        ["from", t("deliveryApp.form.priceFrom", "Starting price"), true, t("deliveryApp.form.priceFromHint", "What a short delivery costs.")],
-                        ["perKm", t("deliveryApp.form.perKm", "Per km"), false, t("deliveryApp.form.perKmHint", "Added for each km between the two places.")],
-                        ["urgent", t("deliveryApp.form.urgent", "Extra when urgent"), false, ""],
-                        ["night", t("deliveryApp.form.night", "Extra at night"), false, ""],
-                    ].map(([key, label, required, hint]) => (
-                        <TextField
-                            key={key}
-                            type="number"
-                            required={required}
-                            label={label}
-                            value={form.price[key] ?? ""}
-                            onChange={(event) => set("price", { ...form.price, [key]: event.target.value })}
-                            InputProps={{ endAdornment: <InputAdornment position="end">{t("deliveryApp.currency", "MAD")}</InputAdornment> }}
-                            inputProps={{ min: 0, step: key === "perKm" ? 0.5 : 1 }}
-                            error={Boolean(error(`price.${key}`))}
-                            helperText={error(`price.${key}`) || hint}
-                        />
-                    ))}
                     <FullRow>
                         <FormControlLabel
                             control={<Switch checked={form.shareLocation} onChange={(event) => set("shareLocation", event.target.checked)} />}

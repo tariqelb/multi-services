@@ -48,6 +48,7 @@ import {
     notifyOfferDeclined,
 } from "../services/deliveryNotifier.js";
 import { sendExternalDeliveryAlerts } from "../services/deliveryExternalAlerts.js";
+import { suggestDeliveryPrice } from "../services/deliveryPricing.js";
 
 const notFound = (res) => res.status(404).json({ success: false, message: "Request not found." });
 const MAX_CODE_TRIES = 5;
@@ -346,10 +347,16 @@ export async function listBoard(req, res) {
                 capacityKg: profile.vehicle?.capacityKg || 0,
                 shareLocation: profile.shareLocation !== false,
                 alerts: { requests: profile.alerts?.requests !== false, sound: profile.alerts?.sound !== false, whatsapp: Boolean(profile.alerts?.whatsapp) },
+                // My prices (summary on the board, set in Settings).
+                price: { from: profile.price?.from ?? null, perKm: profile.price?.perKm ?? null },
             },
             requests: requests
                 .filter((request) => offerOf.get(String(request._id))?.status !== "declined")
-                .map((request) => toRequestView(request, { viewer: "courier", now, client: userOf.get(String(request.clientId)), myOffer: offerOf.has(String(request._id)) ? toOfferView(offerOf.get(String(request._id))) : null })),
+                .map((request) => ({
+                    ...toRequestView(request, { viewer: "courier", now, client: userOf.get(String(request.clientId)), myOffer: offerOf.has(String(request._id)) ? toOfferView(offerOf.get(String(request._id))) : null }),
+                    // From my prices: pre-fills my price, I can change it.
+                    suggestedPrice: suggestDeliveryPrice(profile.price, { ...request, now }),
+                })),
         });
     } catch (error) {
         console.error("[Courier] Board error:", error);
@@ -432,7 +439,10 @@ export async function getDeliveryRequest(req, res) {
         if (request.status !== "open" && !myOffer) return notFound(res);
         return res.status(200).json({
             success: true,
-            request: toRequestView(request, { viewer: "courier", now, client: client && { ...client, rating }, myOffer: myOffer ? toOfferView(myOffer) : null }),
+            request: {
+                ...toRequestView(request, { viewer: "courier", now, client: client && { ...client, rating }, myOffer: myOffer ? toOfferView(myOffer) : null }),
+                suggestedPrice: suggestDeliveryPrice(profile.price, { ...request, now }),
+            },
         });
     } catch (error) {
         console.error("[Courier] Request details error:", error);

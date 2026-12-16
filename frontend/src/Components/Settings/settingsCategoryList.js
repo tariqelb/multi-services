@@ -20,6 +20,7 @@ const ANCHOR_CATEGORY = {
     "courier-alerts": "services",
     "taxi-alerts": "services",
     "taxi-pricing": "services",
+    "delivery-pricing": "services",
     "receive-requests": "services",
     "public-profile": "public",
     "social-links": "public",

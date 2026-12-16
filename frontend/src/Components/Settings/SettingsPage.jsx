@@ -31,6 +31,7 @@ import { SettingsTabs, CategoryHeader } from "./SettingsCategories";
 import { categoryFromLocation } from "./settingsCategoryList";
 import { SHOW_WHATSAPP_SMS_ALERTS } from "./externalAlerts";
 import PricingSettings from "../../Apps/Driver/Components/PricingSettings";
+import DeliveryPricingSettings from "../../Apps/Delivery/Components/DeliveryPricingSettings";
 
 const emptyProfile = {
     firstName: "",
@@ -762,6 +763,9 @@ export default function SettingsPage() {
 
                     {/* Delivery man: new delivery requests (only with a delivery man profile) */}
                     <CourierAlertSettings />
+
+                    {/* Delivery man: my prices -> suggested price on each request */}
+                    <DeliveryPricingSettings hideWithoutProfile />
 
                     {/* Owners, agencies, dealers: receive "I am looking for..." requests */}
                     <ProfessionalProfileSettings />

@@ -47,6 +47,11 @@ const courierProfileSchema = new mongoose.Schema(
             perKm: { type: Number, default: null },
             night: { type: Number, default: null }, // extra at night
             urgent: { type: Number, default: null }, // extra when urgent
+            // Optional extras (round 100): bigger loads and services that take more time.
+            medium: { type: Number, default: null }, // extra for a medium load
+            large: { type: Number, default: null }, // extra for a large load
+            buyForMe: { type: Number, default: null }, // extra for "buy for me"
+            waitAndReturn: { type: Number, default: null }, // extra for "wait and return"
         },
         // Available now (switches itself off after a few hours) and his position.
         available: { type: Boolean, default: false, index: true },

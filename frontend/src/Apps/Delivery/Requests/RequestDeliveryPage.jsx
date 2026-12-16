@@ -198,7 +198,9 @@ export default function RequestDeliveryPage() {
     const intercity = pickup.city && destination.city && pickup.city !== destination.city;
     const km = distanceKm(pickup, destination);
     // Estimated price with the chosen delivery man's prices (direct request).
-    const estimate = direct ? estimatePrice(direct.price, { distanceKm: km, urgent: when === "now" && urgent }) : null;
+    const estimate = direct
+        ? estimatePrice(direct.price, { distanceKm: km, urgent: when === "now" && urgent, when, scheduledAt: when === "scheduled" ? scheduledAt : null, loadSize, errand })
+        : null;
 
     return (
         <FormPage>

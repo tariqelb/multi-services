@@ -37,6 +37,7 @@ import {
     listCouriers,
     saveMyCourierProfile,
     setMyAlerts,
+    setMyPricing,
     setMyAvailable,
     setMyLocation,
     listCourierMap,
@@ -104,6 +105,7 @@ router.delete("/me", authMiddleware, deleteMyCourierProfile);
 router.patch("/me/available", authMiddleware, setMyAvailable);
 router.patch("/me/visibility", authMiddleware, setMyVisibility);
 router.patch("/me/alerts", authMiddleware, setMyAlerts);
+router.patch("/me/pricing", authMiddleware, setMyPricing);
 const locationLimiter = createRateLimiter({ name: "courier-location", windowMs: 60 * 1000, max: 20, key: (req) => req.user?.userId, message: "Too many position updates." });
 router.patch("/me/location", authMiddleware, locationLimiter, setMyLocation);
 router.get("/me/summary", authMiddleware, getMySummary);

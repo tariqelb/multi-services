@@ -43,8 +43,9 @@ import {
     VEHICLE_FEATURES,
     VEHICLE_TYPES,
 } from "../utils/deliveryOptions.js";
-import { buildCourierProfile, normalize, worksNow } from "../utils/deliveryValidation.js";
+import { buildCourierProfile, normalize, readCourierPricing, worksNow } from "../utils/deliveryValidation.js";
 import { whatsappAlertsEnabled } from "../services/deliveryExternalAlerts.js";
+import { PRICE_KEYS } from "../services/deliveryPricing.js";
 
 export const vehicleImages = createImageUpload({ folder: "multi-services/courier-vehicles", field: "images", maxFiles: LIMITS.maxImages });
 
@@ -114,12 +115,7 @@ export function toCourierView(profile, { owner = null, now = new Date(), mine = 
         services: profile.services || [],
         extras: profile.extras || [],
         maxAdvance: profile.maxAdvance || 0,
-        price: {
-            from: profile.price?.from ?? null,
-            perKm: profile.price?.perKm ?? null,
-            night: profile.price?.night ?? null,
-            urgent: profile.price?.urgent ?? null,
-        },
+        price: Object.fromEntries(PRICE_KEYS.map((key) => [key, profile.price?.[key] ?? null])),
         available: isAvailable(profile, now),
         status: profile.status,
         completedJobs: profile.completedJobs || 0,
@@ -324,6 +320,22 @@ export const setMyAlerts = async (req, res) => {
     } catch (error) {
         console.error("[Courier] Alerts error:", error);
         return res.status(500).json({ success: false, message: "Unable to save your alert settings." });
+    }
+};
+
+/** PATCH /me/pricing { from, perKm, night, urgent, medium, large, buyForMe, waitAndReturn } — my prices. */
+export const setMyPricing = async (req, res) => {
+    try {
+        const { values, errors } = readCourierPricing(req.body || {});
+        if (errors) return badRequest(res, errors);
+        if (!Object.keys(values).length) return res.status(400).json({ success: false, message: "Nothing to change." });
+        const update = Object.fromEntries(Object.entries(values).map(([key, value]) => [`price.${key}`, value]));
+        const profile = await CourierProfile.findOneAndUpdate({ userId: req.user.userId }, { $set: update }, { returnDocument: "after" }).lean();
+        if (!profile) return res.status(404).json({ success: false, message: "Publish your delivery man profile first." });
+        return res.status(200).json({ success: true, price: Object.fromEntries(PRICE_KEYS.map((key) => [key, profile.price?.[key] ?? null])) });
+    } catch (error) {
+        console.error("[Courier] Pricing error:", error);
+        return res.status(500).json({ success: false, message: "Unable to save your prices." });
     }
 };
 

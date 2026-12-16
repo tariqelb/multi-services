@@ -453,6 +453,7 @@ export async function listRequestsForMe(req, res) {
                 acceptsParcels: profile.acceptsParcels !== false,
                 parcelAlerts: profile.alerts?.parcels !== false,
                 hasPricing: Boolean(profile.pricing?.perKm),
+                pricing: { perKm: profile.pricing?.perKm ?? null, minimum: profile.pricing?.minimum || 0 },
             },
             requests: visible.map((request) => {
                 const client = clientOf.get(String(request.clientId));

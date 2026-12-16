@@ -20,7 +20,8 @@ import CourierAlertsSummary from "../Components/CourierAlertsSummary";
 import useCourierLive from "../useCourierLive";
 import useCourierLocation from "../useCourierLocation";
 import { currentPosition } from "../../../Components/Places/placeUtils";
-import { cityName, kg, langOf } from "../courierFormat";
+import { cityName, kg, langOf, money } from "../courierFormat";
+import PricingShortcut from "../../../Components/Settings/PricingShortcut";
 
 const KINDS = ["all", "city", "intercity", "direct"];
 
@@ -127,6 +128,17 @@ export default function DeliveryBoardPage({ jobs = false }) {
                             {board.profile.status !== "active" && <Alert severity="warning" sx={{ mt: 1.5 }}>{t("deliveryApp.board.hidden", "Your profile is hidden or blocked: you do not receive requests.")}</Alert>}
                         </Paper>
                         <CourierAlertsSummary alerts={board.profile.alerts} />
+                        {/* My prices: a suggested price on each request (set in Settings) */}
+                        <PricingShortcut
+                            isSet={board.profile.price?.from != null}
+                            summary={[
+                                t("deliveryApp.card.from", "From {{price}}", { price: money(t, board.profile.price?.from, lang) }),
+                                board.profile.price?.perKm ? t("deliveryApp.card.perKm", "+ {{price}}/km", { price: money(t, board.profile.price.perKm, lang) }) : "",
+                            ]
+                                .filter(Boolean)
+                                .join(" ")}
+                            anchor="delivery-pricing"
+                        />
                         <Stack direction="row" spacing={0.75} useFlexGap sx={{ flexWrap: "wrap" }}>
                             {KINDS.map((value) => (
                                 <Chip

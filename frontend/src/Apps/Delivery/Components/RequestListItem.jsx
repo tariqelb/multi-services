@@ -32,7 +32,7 @@ export default function RequestListItem({ request, onClick, extra = null }) {
                         )}
                     </Box>
                     <Stack spacing={0.5} sx={{ alignItems: { xs: "flex-start", sm: "flex-end" }, flexShrink: 0 }}>
-                        <Chip size="small" label={request.role === "courier" && request.status === "open" ? request.myOffer ? t("deliveryApp.board.priceSent", "Price sent: {{price}}", { price: money(t, request.myOffer.price, lang) }) : t("deliveryApp.board.sendPrice", "Send a price") : requestStatusLabel(t, request)} sx={{ fontWeight: 800, bgcolor: `${color}1A`, color }} />
+                        <Chip size="small" label={request.role === "courier" && request.status === "open" ? request.myOffer ? t("deliveryApp.board.priceSent", "Price sent: {{price}}", { price: money(t, request.myOffer.price, lang) }) : request.suggestedPrice ? t("deliveryApp.board.suggested", "Suggested: {{price}}", { price: money(t, request.suggestedPrice.amount, lang) }) : t("deliveryApp.board.sendPrice", "Send a price") : requestStatusLabel(t, request)} sx={{ fontWeight: 800, bgcolor: `${color}1A`, color }} />
                         {request.direct && <Chip size="small" color="secondary" variant="outlined" label={t("deliveryApp.request.direct", "Asked to you")} />}
                         {offers !== null && request.status === "open" && (
                             <Typography variant="caption" sx={{ color: "text.secondary" }}>

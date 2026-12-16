@@ -8320,7 +8320,9 @@
             "roadNote": "Requests give the straight-line distance: the suggestion adds about 30% for the real roads, then rounds to 5 MAD.",
             "save": "Save my prices",
             "saved": "Saved. Your next ride requests come with a suggested price.",
-            "failed": "Unable to save your prices."
+            "failed": "Unable to save your prices.",
+            "summaryPerKm": "{{price}}/km",
+            "summaryMinimum": "minimum {{price}}"
         }
     },
     "mapArea": {
@@ -9793,7 +9795,8 @@
                 "city": "Inside the city",
                 "intercity": "To nearby towns",
                 "direct": "Asked to me"
-            }
+            },
+            "suggested": "Suggested: {{price}}"
         },
         "cancel": {
             "confirm": "Cancel",
@@ -9921,7 +9924,14 @@
             "workDays": "Days I work",
             "workFrom": "From",
             "workTo": "To",
-            "workToHint": "After midnight is fine (e.g. 18:00 → 02:00)."
+            "workToHint": "After midnight is fine (e.g. 18:00 → 02:00).",
+            "nightHint": "Between 22:00 and 06:00.",
+            "medium": "Extra for a medium load",
+            "large": "Extra for a large load",
+            "buyForMeExtra": "Extra for “buy for me”",
+            "waitAndReturn": "Extra for “wait and return”",
+            "pricesHint": "Fill in what you like: each delivery request then comes with a suggested price (start + km + the extras that apply), already in your price. You send it as it is or change it. Empty extras are not added.",
+            "pricesMoved": "Your prices (starting price, per km, extras) are set in Settings → My services, with explanations. They give a suggested price on each request."
         },
         "jobs": {
             "current": "In progress",
@@ -10045,7 +10055,11 @@
             "title": "Send your price",
             "update": "Change my price",
             "wasDeclined": "The client declined your price.",
-            "withdraw": "Withdraw my price"
+            "withdraw": "Withdraw my price",
+            "useSuggestion": "Use it",
+            "suggested": "Suggested price: {{price}}",
+            "noPricing": "Tip: fill in your prices in your delivery profile and get a suggested price for each request.",
+            "setPrices": "Set my prices"
         },
         "place": {
             "contactHint": "Shown only to the delivery man you choose.",
@@ -10315,6 +10329,27 @@
             "private": "Only you see your addresses. The person's name and phone are saved too.",
             "saveButton": "Save",
             "failed": "Unable to save the address."
+        },
+        "suggest": {
+            "km": "≈ {{km}} km × {{perKm}}",
+            "urgent": "urgent",
+            "night": "night",
+            "medium": "medium load",
+            "large": "large load",
+            "buyForMe": "buy for me",
+            "waitAndReturn": "wait and return"
+        },
+        "pricing": {
+            "title": "Delivery: my prices",
+            "subtitle": "Clients see your starting price and price per km on your card. Each delivery request comes with a suggested price from these prices; you send it as it is or change it.",
+            "madPerKm": "MAD/km",
+            "base": "Base price",
+            "extras": "Extras (optional, empty = not added)",
+            "example": "Example: an urgent delivery of a large load, 5 km away, by day: {{price}}",
+            "noFrom": "Enter a starting price to get suggested prices.",
+            "save": "Save my prices",
+            "saved": "Saved. Your card shows your prices and each request comes with a suggested price.",
+            "failed": "Unable to save your prices."
         }
     },
     "deliveryAdmin": {
@@ -11435,6 +11470,23 @@
                 "on": "Between 22:00 and 06:00 the suggestion goes up by this percentage (the time of the ride counts, also for booked rides).",
                 "off": "0: same price day and night."
             }
+        },
+        "deliveryPricing": {
+            "from": {
+                "name": "Starting price",
+                "on": "Shown on your card and used as the base of every suggested price.",
+                "off": "Empty: no suggestion, and your card shows no price."
+            },
+            "perKm": {
+                "name": "Price per km",
+                "on": "Added for each km of road (straight line + 30%).",
+                "off": "Empty: the distance is not counted."
+            },
+            "extras": {
+                "name": "Extras (urgent, night, loads, buy for me, wait and return)",
+                "on": "Added only when the request needs it (urgent ticked, night time, medium/large load...).",
+                "off": "Empty: never added."
+            }
         }
     },
     "settingsCategories": {
@@ -11484,5 +11536,61 @@
     },
     "nativeApp": {
         "backAgain": "Press back again to leave"
+    },
+    "pricingGuide": {
+        "toggle": "How to fill in my prices",
+        "exampleTitle": "Example",
+        "taxi": {
+            "perKm": {
+                "title": "Price per km",
+                "text": "What you charge for each km of road. Think of a usual ride: if 10 km costs you about 30 MAD, enter 3."
+            },
+            "pickupFee": {
+                "title": "Pickup fee (optional)",
+                "text": "A fixed amount added to every ride, like the start of a meter. Leave it empty if you don't use one."
+            },
+            "minimum": {
+                "title": "Minimum price (optional)",
+                "text": "The least a ride can cost, so a 1 km ride is still worth it. For example 15 MAD."
+            },
+            "night": {
+                "title": "Night rate (optional)",
+                "text": "A percentage added between 22:00 and 06:00. For example 50 means +50% at night. Empty = same price day and night."
+            },
+            "example": "3 MAD/km, pickup 7 MAD, minimum 15 MAD, night 50%: a 10 km ride (≈ 13 km of road) is suggested at 45 MAD by day and 70 MAD at night.",
+            "note": "The request gives a straight-line distance: we add about 30% for the real roads, then round to 5 MAD. The suggestion only fills your price: you can always change it before sending."
+        },
+        "delivery": {
+            "from": {
+                "title": "Starting price (needed for suggestions)",
+                "text": "What a very short delivery costs you, for example 15 MAD. Clients see it on your card (\"From 15 MAD\")."
+            },
+            "perKm": {
+                "title": "Price per km (optional)",
+                "text": "Added for each km of road between pickup and delivery, for example 3 MAD."
+            },
+            "urgentNight": {
+                "title": "Urgent and night (optional)",
+                "text": "An amount added when the client asks for an urgent delivery, and another between 22:00 and 06:00."
+            },
+            "load": {
+                "title": "Medium and large loads (optional)",
+                "text": "An amount added for bigger parcels (a box, a TV...). Small parcels and documents get nothing extra."
+            },
+            "services": {
+                "title": "\"Buy for me\" and \"wait and return\" (optional)",
+                "text": "An amount added when you buy for the client, or wait and come back. Empty = not added."
+            },
+            "example": "Start 15 MAD, 3 MAD/km, urgent +10, large load +20: an urgent large parcel 5 km away (≈ 6.5 km of road) is suggested at 65 MAD.",
+            "note": "We add about 30% to the straight-line distance for the real roads and round to 5 MAD. The suggestion only fills your price: you can always change it before sending."
+        }
+    },
+    "pricingShortcut": {
+        "onTitle": "Suggested prices are on",
+        "offTitle": "Get a suggested price on every request",
+        "onText": "Your prices: {{summary}}. Each request comes with your price already filled in; you can change it before sending.",
+        "offText": "Set your prices once (price per km, minimum, extras...). Then each request comes with a suggested price already in your price field: you send it or change it.",
+        "change": "Change my prices",
+        "set": "Set my prices"
     }
 }

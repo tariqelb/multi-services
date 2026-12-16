@@ -31,6 +31,7 @@ import useDriverLive from "../useDriverLive";
 import { currentPosition, langOf, money } from "../driverFormat";
 import { startLocationJob, stopLocationJob } from "../../../native/backgroundLocation";
 import BackgroundLocationNotice from "../../../native/BackgroundLocationNotice";
+import PricingShortcut from "../../../Components/Settings/PricingShortcut";
 
 const HEARTBEAT_MS = 4 * 60 * 1000;
 
@@ -229,6 +230,21 @@ export default function DriverRequestsPage({ parcelsOnly = false }) {
             )}
 
             {tab === "now" && profile && <AlertSettings defaultOpen={parcelsOnly && profile.acceptsParcels === false} />}
+
+            {/* My prices: a suggested price on each ride request (set in Settings) */}
+            {tab === "now" && profile && !parcelsOnly && (
+                <PricingShortcut
+                    isSet={Boolean(profile.pricing?.perKm)}
+                    summary={[
+                        t("driverApp.pricing.summaryPerKm", "{{price}}/km", { price: money(t, profile.pricing?.perKm, lang) }),
+                        profile.pricing?.minimum ? t("driverApp.pricing.summaryMinimum", "minimum {{price}}", { price: money(t, profile.pricing.minimum, lang) }) : "",
+                    ]
+                        .filter(Boolean)
+                        .join(" · ")}
+                    anchor="taxi-pricing"
+                    sx={{ mb: 2 }}
+                />
+            )}
 
             <Tabs value={tab} onChange={(_, value) => setParams(value === "history" ? { tab: value } : {})} sx={{ mb: 2 }}>
                 <Tab value="now" label={parcelsOnly ? t("driverApp.parcels.tabNow", "Parcels and current deliveries") : t("driverApp.requests.tabNow", "Requests and current rides")} />

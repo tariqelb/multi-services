@@ -125,13 +125,48 @@ export function hoursText(t, courier) {
     return `${daysText} · ${courier?.workFrom || "09:00"}–${courier?.workTo || "21:00"}`;
 }
 
-/** Same estimate as the server: start + km × per km (+ urgent). null when he gives no price. */
-export function estimatePrice(price = {}, { distanceKm = null, urgent = false } = {}) {
-    if (price?.from == null) return null;
-    let total = Number(price.from);
-    if (distanceKm && price.perKm) total += distanceKm * price.perKm;
-    if (urgent && price.urgent) total += price.urgent;
-    return Math.round(total);
+// Same calculation as the server (backend apps/courier/services/deliveryPricing.js):
+// start + road km (straight line × 1.3) × per km + the extras that apply,
+// rounded to 5 MAD. null when he gives no starting price.
+export const ROAD_FACTOR = 1.3;
+export const PRICE_EXTRAS = ["urgent", "night", "medium", "large", "buyForMe", "waitAndReturn"];
+const moroccoHour = (date) => Number(new Intl.DateTimeFormat("en-GB", { hour: "2-digit", hour12: false, timeZone: "Africa/Casablanca" }).format(date)) % 24;
+const isNightAt = (date) => {
+    const hour = moroccoHour(date);
+    return hour >= 22 || hour < 6;
+};
+const positive = (value) => (Number.isFinite(Number(value)) && Number(value) > 0 ? Number(value) : 0);
+
+/** { amount, roadKm, from, perKm, extras: [{ key, amount }] } or null. */
+export function suggestDeliveryPrice(price = {}, request = {}) {
+    if (price?.from == null || price.from === "" || !Number.isFinite(Number(price.from))) return null;
+    const from = Number(price.from);
+    const perKm = positive(price.perKm);
+    const km = Number(request.distanceKm);
+    const roadKm = Number.isFinite(km) && km > 0 ? Math.round(km * ROAD_FACTOR * 10) / 10 : 0;
+    const time = request.when === "scheduled" && request.scheduledAt ? new Date(request.scheduledAt) : new Date();
+    const extras = [];
+    const add = (key, on) => on && positive(price[key]) && extras.push({ key, amount: positive(price[key]) });
+    add("urgent", Boolean(request.urgent));
+    add("night", isNightAt(time));
+    add("medium", request.loadSize === "medium");
+    add("large", request.loadSize === "large");
+    add("buyForMe", Boolean(request.errand?.buy) || (request.extras || []).includes("buyForMe"));
+    add("waitAndReturn", (request.extras || []).includes("waitAndReturn"));
+    const total = from + roadKm * perKm + extras.reduce((sum, extra) => sum + extra.amount, 0);
+    return { amount: Math.max(5, Math.round(total / 5) * 5), roadKm, from, perKm, extras };
+}
+
+/** The estimate amount (client side, direct request). */
+export const estimatePrice = (price, request) => suggestDeliveryPrice(price, request)?.amount ?? null;
+
+/** "15 MAD + ≈ 6.5 km × 3 MAD + urgent 10 MAD" */
+export function suggestionText(t, suggestion, lang) {
+    if (!suggestion) return "";
+    const parts = [money(t, suggestion.from, lang)];
+    if (suggestion.roadKm && suggestion.perKm) parts.push(t("deliveryApp.suggest.km", "≈ {{km}} km × {{perKm}}", { km: suggestion.roadKm, perKm: money(t, suggestion.perKm, lang) }));
+    for (const extra of suggestion.extras || []) parts.push(`${t(`deliveryApp.suggest.${extra.key}`, extra.key)} ${money(t, extra.amount, lang)}`);
+    return parts.join(" + ");
 }
 
 /** Straight-line distance in km between two { lat, lng } (null when one is missing). */

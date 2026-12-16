@@ -8326,7 +8326,9 @@
             "roadNote": "Les demandes donnent la distance à vol d'oiseau : la suggestion ajoute environ 30 % pour les vraies routes, puis arrondit à 5 MAD.",
             "save": "Enregistrer mes tarifs",
             "saved": "Enregistré. Vos prochaines demandes de course arrivent avec un prix suggéré.",
-            "failed": "Impossible d'enregistrer vos tarifs."
+            "failed": "Impossible d'enregistrer vos tarifs.",
+            "summaryPerKm": "{{price}}/km",
+            "summaryMinimum": "minimum {{price}}"
         }
     },
     "mapArea": {
@@ -9799,7 +9801,8 @@
                 "city": "Dans la ville",
                 "intercity": "Villes proches",
                 "direct": "Demandées à moi"
-            }
+            },
+            "suggested": "Suggéré : {{price}}"
         },
         "cancel": {
             "confirm": "Annuler",
@@ -9927,7 +9930,14 @@
             "workDays": "Jours de travail",
             "workFrom": "De",
             "workTo": "À",
-            "workToHint": "Après minuit possible (ex. 18:00 → 02:00)."
+            "workToHint": "Après minuit possible (ex. 18:00 → 02:00).",
+            "nightHint": "Entre 22h et 6h.",
+            "medium": "Supplément colis moyen",
+            "large": "Supplément gros colis",
+            "buyForMeExtra": "Supplément « achat pour vous »",
+            "waitAndReturn": "Supplément « attente et retour »",
+            "pricesHint": "Remplissez ce que vous voulez : chaque demande de livraison arrive avec un prix suggéré (départ + km + les suppléments qui s'appliquent), déjà dans votre prix. Vous l'envoyez tel quel ou le modifiez. Les suppléments vides ne sont pas ajoutés.",
+            "pricesMoved": "Vos tarifs (prix de départ, au km, suppléments) se règlent dans Paramètres → Mes services, avec des explications. Ils donnent un prix suggéré pour chaque demande."
         },
         "jobs": {
             "current": "En cours",
@@ -10051,7 +10061,11 @@
             "title": "Envoyez votre prix",
             "update": "Modifier mon prix",
             "wasDeclined": "Le client a refusé votre prix.",
-            "withdraw": "Retirer mon prix"
+            "withdraw": "Retirer mon prix",
+            "useSuggestion": "L'utiliser",
+            "suggested": "Prix suggéré : {{price}}",
+            "noPricing": "Astuce : remplissez vos tarifs dans votre profil de livreur et recevez un prix suggéré pour chaque demande.",
+            "setPrices": "Régler mes tarifs"
         },
         "place": {
             "contactHint": "Visible seulement par le livreur que vous choisissez.",
@@ -10321,6 +10335,27 @@
             "private": "Vous seul voyez vos adresses. Le nom et le téléphone de la personne sont aussi enregistrés.",
             "saveButton": "Enregistrer",
             "failed": "Impossible d'enregistrer l'adresse."
+        },
+        "suggest": {
+            "km": "≈ {{km}} km × {{perKm}}",
+            "urgent": "urgent",
+            "night": "nuit",
+            "medium": "colis moyen",
+            "large": "gros colis",
+            "buyForMe": "achat pour vous",
+            "waitAndReturn": "attente et retour"
+        },
+        "pricing": {
+            "title": "Livraison : mes tarifs",
+            "subtitle": "Les clients voient votre prix de départ et votre prix au km sur votre carte. Chaque demande de livraison arrive avec un prix suggéré à partir de ces tarifs ; vous l'envoyez tel quel ou le modifiez.",
+            "madPerKm": "MAD/km",
+            "base": "Prix de base",
+            "extras": "Suppléments (facultatifs, vide = non ajouté)",
+            "example": "Exemple : une livraison urgente d'un gros colis à 5 km, de jour : {{price}}",
+            "noFrom": "Indiquez un prix de départ pour recevoir des prix suggérés.",
+            "save": "Enregistrer mes tarifs",
+            "saved": "Enregistré. Votre carte montre vos tarifs et chaque demande arrive avec un prix suggéré.",
+            "failed": "Impossible d'enregistrer vos tarifs."
         }
     },
     "deliveryAdmin": {
@@ -11441,6 +11476,23 @@
                 "on": "Entre 22h et 6h la suggestion augmente de ce pourcentage (l'heure de la course compte, aussi pour les courses réservées).",
                 "off": "0 : même prix le jour et la nuit."
             }
+        },
+        "deliveryPricing": {
+            "from": {
+                "name": "Prix de départ",
+                "on": "Affiché sur votre carte et utilisé comme base de chaque prix suggéré.",
+                "off": "Vide : pas de suggestion, et votre carte ne montre pas de prix."
+            },
+            "perKm": {
+                "name": "Prix au km",
+                "on": "Ajouté pour chaque km de route (vol d'oiseau + 30 %).",
+                "off": "Vide : la distance n'est pas comptée."
+            },
+            "extras": {
+                "name": "Suppléments (urgent, nuit, colis, achat, attente)",
+                "on": "Ajoutés seulement quand la demande le demande (urgent coché, de nuit, colis moyen/gros...).",
+                "off": "Vide : jamais ajoutés."
+            }
         }
     },
     "settingsCategories": {
@@ -11490,5 +11542,61 @@
     },
     "nativeApp": {
         "backAgain": "Appuyez encore sur retour pour quitter"
+    },
+    "pricingGuide": {
+        "toggle": "Comment remplir mes tarifs",
+        "exampleTitle": "Exemple",
+        "taxi": {
+            "perKm": {
+                "title": "Prix au km",
+                "text": "Ce que vous prenez par km de route. Pensez à une course habituelle : si 10 km vous rapportent environ 30 MAD, mettez 3."
+            },
+            "pickupFee": {
+                "title": "Prise en charge (facultatif)",
+                "text": "Un montant fixe ajouté à chaque course, comme le départ d'un compteur. Laissez vide si vous n'en prenez pas."
+            },
+            "minimum": {
+                "title": "Prix minimum (facultatif)",
+                "text": "Le moins qu'une course peut coûter, pour qu'une course d'1 km vaille la peine. Par exemple 15 MAD."
+            },
+            "night": {
+                "title": "Tarif de nuit (facultatif)",
+                "text": "Un pourcentage ajouté entre 22h et 6h. Par exemple 50 = +50 % la nuit. Vide = même prix jour et nuit."
+            },
+            "example": "3 MAD/km, prise en charge 7 MAD, minimum 15 MAD, nuit 50 % : une course de 10 km (≈ 13 km de route) est suggérée à 45 MAD le jour et 70 MAD la nuit.",
+            "note": "La demande donne une distance à vol d'oiseau : on ajoute environ 30 % pour les vraies routes, puis on arrondit à 5 MAD. La suggestion remplit seulement votre prix : vous pouvez toujours le changer avant d'envoyer."
+        },
+        "delivery": {
+            "from": {
+                "title": "Prix de départ (nécessaire pour les suggestions)",
+                "text": "Ce que coûte une livraison très courte, par exemple 15 MAD. Les clients le voient sur votre carte (« À partir de 15 MAD »)."
+            },
+            "perKm": {
+                "title": "Prix au km (facultatif)",
+                "text": "Ajouté pour chaque km de route entre le retrait et la livraison, par exemple 3 MAD."
+            },
+            "urgentNight": {
+                "title": "Urgent et nuit (facultatif)",
+                "text": "Un montant ajouté quand le client demande une livraison urgente, et un autre entre 22h et 6h."
+            },
+            "load": {
+                "title": "Colis moyens et gros (facultatif)",
+                "text": "Un montant ajouté pour les colis plus gros (un carton, une télé...). Les petits colis et documents n'ont rien en plus."
+            },
+            "services": {
+                "title": "« Achat pour vous » et « attente et retour » (facultatif)",
+                "text": "Un montant ajouté quand vous achetez pour le client, ou attendez et revenez. Vide = non ajouté."
+            },
+            "example": "Départ 15 MAD, 3 MAD/km, urgent +10, gros colis +20 : un gros colis urgent à 5 km (≈ 6,5 km de route) est suggéré à 65 MAD.",
+            "note": "On ajoute environ 30 % à la distance à vol d'oiseau pour les vraies routes et on arrondit à 5 MAD. La suggestion remplit seulement votre prix : vous pouvez toujours le changer avant d'envoyer."
+        }
+    },
+    "pricingShortcut": {
+        "onTitle": "Les prix suggérés sont activés",
+        "offTitle": "Recevez un prix suggéré pour chaque demande",
+        "onText": "Vos tarifs : {{summary}}. Chaque demande arrive avec votre prix déjà rempli ; vous pouvez le changer avant d'envoyer.",
+        "offText": "Réglez vos tarifs une fois (prix au km, minimum, suppléments...). Ensuite chaque demande arrive avec un prix suggéré déjà dans votre champ de prix : vous l'envoyez ou le modifiez.",
+        "change": "Modifier mes tarifs",
+        "set": "Régler mes tarifs"
     }
 }

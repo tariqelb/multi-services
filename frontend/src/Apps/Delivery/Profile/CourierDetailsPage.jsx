@@ -31,7 +31,7 @@ import ContactButtons from "../Components/ContactButtons";
 import ProfileReviews from "../../../Components/Reviews/ProfileReviews";
 import UserPortfolio from "../../../Components/Profile/Portfolio/UserPortfolio";
 import SaveCourierButton from "../Components/SaveCourierButton";
-import { areaLabel, cityName, extraLabel, featureLabel, fullName, hoursText, kg, langOf, money, priceText, serviceLabel, vehicleLabel } from "../courierFormat";
+import { areaLabel, cityName, extraLabel, featureLabel, fullName, hoursText, kg, langOf, money, PRICE_EXTRAS, priceText, serviceLabel, vehicleLabel } from "../courierFormat";
 import ShareButton from "../../../Components/Share/ShareButton";
 
 function Section({ title, icon, children }) {
@@ -202,6 +202,13 @@ export default function CourierDetailsPage() {
                             {courier.price?.from != null && (
                                 <Typography sx={{ fontWeight: 800, color: "tintText.BE185D", mt: 0.5 }}>
                                     {priceText(t, courier, lang)}
+                                </Typography>
+                            )}
+                            {courier.price?.from != null && PRICE_EXTRAS.some((key) => Number(courier.price?.[key]) > 0) && (
+                                <Typography variant="body2" sx={{ color: "text.secondary" }}>
+                                    {PRICE_EXTRAS.filter((key) => Number(courier.price?.[key]) > 0)
+                                        .map((key) => `${t(`deliveryApp.suggest.${key}`, key)} +${money(t, courier.price[key], lang)}`)
+                                        .join(" · ")}
                                 </Typography>
                             )}
                         </Stack>

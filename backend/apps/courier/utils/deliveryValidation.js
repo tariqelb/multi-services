@@ -17,6 +17,7 @@ import {
     WEEK_DAYS,
 } from "./deliveryOptions.js";
 import { cleanPoint, distanceKm, sameArea, sameCity } from "../../main/utils/places.js";
+import { PRICE_KEYS, suggestDeliveryPrice } from "../services/deliveryPricing.js";
 
 const text = (value, max) => String(value ?? "").trim().slice(0, max);
 const number = (value) => {
@@ -56,7 +57,7 @@ export function buildCourierProfile(body = {}) {
     const services = pick(body.services, DELIVERY_SERVICES);
     const extras = pick(body.extras, DELIVERY_EXTRAS);
     const price = body.price || {};
-    const prices = Object.fromEntries(["from", "perKm", "night", "urgent"].map((key) => [key, number(price[key])]));
+    const prices = Object.fromEntries(PRICE_KEYS.map((key) => [key, number(price[key])]));
     const workDays = pick((Array.isArray(body.workDays) ? body.workDays : []).map(Number), WEEK_DAYS).sort();
     const workFrom = HOUR.test(String(body.workFrom || "")) ? body.workFrom : "";
     const workTo = HOUR.test(String(body.workTo || "")) ? body.workTo : "";
@@ -72,7 +73,7 @@ export function buildCourierProfile(body = {}) {
     if (!workDays.length) errors.workDays = "Choose the days you work.";
     if (!workFrom || !workTo) errors.workFrom = "Choose your working hours.";
     for (const [key, value] of Object.entries(prices)) if (value !== null && (value < 0 || value > LIMITS.maxPrice)) errors[`price.${key}`] = "Enter a valid price.";
-    if (prices.from === null) errors["price.from"] = "Enter your starting price.";
+    // Prices are set in Settings → My services (round 101); an old form may still send them.
     if (maxAdvance < 0 || maxAdvance > LIMITS.maxAdvance) errors.maxAdvance = `Up to ${LIMITS.maxAdvance} MAD.`;
 
     const data = {
@@ -101,7 +102,7 @@ export function buildCourierProfile(body = {}) {
         // "Buy for me" goes with the amount he can advance.
         extras: maxAdvance > 0 ? [...new Set([...extras, "buyForMe"])] : extras.filter((extra) => extra !== "buyForMe"),
         maxAdvance: Math.max(0, Math.min(maxAdvance, LIMITS.maxAdvance)),
-        price: Object.fromEntries(Object.entries(prices).map(([key, value]) => [key, value === null ? null : Math.round(value * 10) / 10])),
+        ...(body.price ? { price: Object.fromEntries(Object.entries(prices).map(([key, value]) => [key, value === null ? null : Math.round(value * 10) / 10])) } : {}),
         shareLocation: body.shareLocation === undefined ? true : yes(body.shareLocation),
         keepImages: (Array.isArray(body.keepImages) ? body.keepImages : []).map((name) => text(name, 200)).filter(Boolean),
     };
@@ -125,16 +126,28 @@ export function worksNow(profile, now = new Date()) {
 }
 
 /**
- * Price of a delivery with a delivery man's prices: start + km x per km
- * (+ urgent, + night). null when he gives no price.
+ * Price of a delivery with a delivery man's prices: start + road km x per km
+ * (+ urgent, + night, + medium/large load, + buy for me, + wait and return).
+ * null when he gives no price. (Old callers: amount only.)
  */
-export function estimatePrice(price = {}, { distanceKm: km = null, urgent = false, night = false } = {}) {
-    if (price.from == null) return null;
-    let total = price.from;
-    if (km && price.perKm) total += km * price.perKm;
-    if (urgent && price.urgent) total += price.urgent;
-    if (night && price.night) total += price.night;
-    return Math.round(total);
+export function estimatePrice(price = {}, options = {}) {
+    return suggestDeliveryPrice(price, options)?.amount ?? null;
+}
+
+/**
+ * PATCH /me/pricing body -> { values } or { errors }. Empty = not set (null).
+ * Only the keys sent are changed.
+ */
+export function readCourierPricing(body = {}) {
+    const values = {};
+    const errors = {};
+    for (const key of PRICE_KEYS) {
+        if (!(key in body)) continue;
+        const value = body[key] === "" || body[key] === null ? null : number(body[key]);
+        if (body[key] !== "" && body[key] !== null && (value === null || value < 0 || value > LIMITS.maxPrice)) errors[key] = "Enter a valid price.";
+        else values[key] = value === null ? null : Math.round(value * 10) / 10;
+    }
+    return Object.keys(errors).length ? { errors } : { values };
 }
 
 /* --------------------------------------------------

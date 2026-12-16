@@ -11,6 +11,7 @@ import PaymentsRoundedIcon from "@mui/icons-material/PaymentsRounded";
 
 import axiosInstance from "../../../api/axiosInstance";
 import SettingHelp from "../../../Components/Settings/SettingHelp";
+import PricingGuide from "../../../Components/Settings/PricingGuide";
 import { examplePrice } from "../ridePricing";
 import { langOf, money } from "../driverFormat";
 
@@ -42,6 +43,8 @@ export default function PricingSettings({ hideWithoutProfile = false, sx }) {
                     const values = toForm(data.profile.pricing);
                     setForm(values);
                     setSaved(values);
+                    // Opened from "Set my prices" (Ride requests): show this card.
+                    if (window.location.hash === "#taxi-pricing") setTimeout(() => document.getElementById("taxi-pricing")?.scrollIntoView({ behavior: "smooth", block: "start" }), 150);
                 }
             })
             .catch(() => !cancelled && setHasProfile(false));
@@ -90,7 +93,7 @@ export default function PricingSettings({ hideWithoutProfile = false, sx }) {
     );
 
     return (
-        <Paper id="taxi-pricing" variant="outlined" sx={{ p: { xs: 2, sm: 2.5 }, borderRadius: "16px", ...sx }}>
+        <Paper id="taxi-pricing" variant="outlined" sx={{ p: { xs: 2, sm: 2.5 }, borderRadius: "16px", scrollMarginTop: 90, ...sx }}>
             <Stack direction="row" spacing={1.5} sx={{ alignItems: "center", mb: 0.5 }}>
                 <PaymentsRoundedIcon color="primary" />
                 <Typography sx={{ fontWeight: 800 }}>{t("driverApp.pricing.title", "Taxi: my prices")}</Typography>
@@ -98,6 +101,8 @@ export default function PricingSettings({ hideWithoutProfile = false, sx }) {
             <Typography variant="body2" sx={{ color: "text.secondary", mb: 2 }}>
                 {t("driverApp.pricing.subtitle", "With your price per km, each ride request comes with a suggested price. You send it as it is or change it. Clients never see these settings.")}
             </Typography>
+
+            <PricingGuide kind="taxi" steps={["perKm", "pickupFee", "minimum", "night"]} defaultOpen={!saved.perKm} />
 
             <Stack direction="row" spacing={1.5} useFlexGap sx={{ flexWrap: "wrap" }}>
                 {field("perKm", t("driverApp.pricing.perKm", "Price per km"), t("driverApp.pricing.madPerKm", "MAD/km"), 100, "0.5")}

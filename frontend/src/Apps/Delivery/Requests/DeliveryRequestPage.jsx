@@ -11,7 +11,7 @@
 // Live: "courier:update" events refresh the page.
 
 import { useCallback, useEffect, useState } from "react";
-import { useLocation, useNavigate, useParams } from "react-router-dom";
+import { Link as RouterLink, useLocation, useNavigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import Badge from "@mui/material/Badge";
 import {
@@ -27,6 +27,7 @@ import {
     DialogTitle,
     Divider,
     InputAdornment,
+    Link,
     Paper,
     Stack,
     Step,
@@ -63,8 +64,9 @@ import DeliveryChat, { DeliveryChatDialog } from "../Components/DeliveryChat";
 import useDeliveryThreads from "../Components/useDeliveryThreads";
 import useCourierLive from "../useCourierLive";
 import getImageUrl from "../../../utils/getImageUrl";
-import { CANCEL_REASONS, JOB_NEXT, JOB_STEPS, formatDateTime, fullName, kg, langOf, money, nextLabel, requestStatusLabel, stepLabel, toneOf, vehicleLabel } from "../courierFormat";
+import { CANCEL_REASONS, JOB_NEXT, JOB_STEPS, formatDateTime, fullName, kg, langOf, money, nextLabel, requestStatusLabel, stepLabel, suggestionText, toneOf, vehicleLabel } from "../courierFormat";
 import useKeepAwake from "../../../native/useKeepAwake";
+import PaymentsRoundedIcon from "@mui/icons-material/PaymentsRounded";
 
 const localInput = (date) => {
     const pad = (value) => String(value).padStart(2, "0");
@@ -123,7 +125,9 @@ function OfferForm({ request, onSaved }) {
     const { t, i18n } = useTranslation();
     const lang = langOf(i18n);
     const mine = request.myOffer;
-    const [price, setPrice] = useState(mine?.price ?? "");
+    // My prices give a suggested price: it pre-fills my price, I can change it.
+    const suggestion = request.suggestedPrice || null;
+    const [price, setPrice] = useState(mine?.price ?? (suggestion ? String(suggestion.amount) : ""));
     const [availableAt, setAvailableAt] = useState(() =>
         mine?.availableAt ? localInput(new Date(mine.availableAt)) : request.when === "scheduled" && request.scheduledAt ? localInput(new Date(request.scheduledAt)) : localInput(new Date(Date.now() + 3600000))
     );
@@ -165,6 +169,31 @@ function OfferForm({ request, onSaved }) {
                 <Alert severity="success">{t("deliveryApp.offer.sent", "Your price was sent: {{price}}. You can change it until the client chooses.", { price: money(t, mine.price, lang) })}</Alert>
             )}
             {request.budget ? <Alert severity="info">{t("deliveryApp.offer.budget", "The client's budget: {{price}}.", { price: money(t, request.budget, lang) })}</Alert> : null}
+            {suggestion ? (
+                <Alert
+                    severity="info"
+                    icon={<PaymentsRoundedIcon />}
+                    action={
+                        String(suggestion.amount) !== String(price) ? (
+                            <Button color="inherit" size="small" onClick={() => setPrice(String(suggestion.amount))}>
+                                {t("deliveryApp.offer.useSuggestion", "Use it")}
+                            </Button>
+                        ) : null
+                    }
+                >
+                    <Typography variant="body2" sx={{ fontWeight: 700 }}>
+                        {t("deliveryApp.offer.suggested", "Suggested price: {{price}}", { price: money(t, suggestion.amount, lang) })}
+                    </Typography>
+                    <Typography variant="caption" sx={{ display: "block" }}>{suggestionText(t, suggestion, lang)}</Typography>
+                </Alert>
+            ) : (
+                !mine && (
+                    <Typography variant="body2" sx={{ color: "text.secondary" }}>
+                        {t("deliveryApp.offer.noPricing", "Tip: fill in your prices in your delivery profile and get a suggested price for each request.")}{" "}
+                        <Link component={RouterLink} to="/delivery-man/publish">{t("deliveryApp.offer.setPrices", "Set my prices")}</Link>
+                    </Typography>
+                )
+            )}
             <Box sx={{ display: "grid", gap: 2, gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" } }}>
                 <TextField
                     type="number"
